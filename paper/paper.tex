@@ -523,7 +523,22 @@ M\ddot\zeta_i=-MR_{0i0j}\zeta^j+q\big(\zeta^k\partial_kF_{i0}+F_{ij}\dot\zeta^j\
 
 逐项看：前三项是 Lorentz 力方程沿 $\gamma$ 的线性化，即测地偏离、场梯度和 $\boldsymbol v\times\boldsymbol B$ 力。后四项是一阶自力，只依赖正则场在 $\gamma$ 上的值和一阶导数。$-M h^{\rm R}_{i0,0}+\tfrac12Mh^{\rm R}_{00,i}$ 是引力自力，形式与 MiSaTaQuWa 方程相同；$q f^{\rm R}_{i0}$ 是电磁自力；$-\tfrac12qh^{\rm R}_{00}E_i$ 是引力自场对 Lorentz 力的修正，物理上是正则场的红移改变了物体所感受的背景电场。最后这一项在真空中不存在，是 \eqref{eq:eom1} 中唯一显式含背景电磁场的自力项，它来自 \eqref{eq:w1s}，即 $c_{00}$ 与均匀电场的乘积。
 
-两个极限：令 $q=0$，得到不带电物体在电真空中的运动，形式与 MiSaTaQuWa 方程相同，只是尾巴场换成了耦合问题中的正则场；令 $F=0$，从而 $\boldsymbol a=0$，得到真空中带电物体的运动，自力是引力和电磁两部分之和，互不耦合。
+\eqref{eq:eom1} 在各个极限下回到已知的方程，见表~\ref{tab:limits}。令 $F=0$，从而 $\boldsymbol a=0$，得到真空中带电物体的运动：背景是真空时，正则场的局部项为零，正则场就是尾巴场，自力是 MiSaTaQuWa 力与 DeWitt--Brehme 尾巴力 \citep{DeWittBrehme1960,Hobbs1968} 之和，引力和电磁两部分互不耦合。再令 $q=0$，只剩 MiSaTaQuWa 方程，这是 GW 推出的情形。令 $q=0$ 而保留 $F$，得到不带电物体在电真空中的运动，形式与 MiSaTaQuWa 方程相同，只是尾巴场换成了耦合问题中的正则场。
+\begin{table}[htbp]
+\centering\small
+\caption{一阶运动方程 \eqref{eq:eom1} 在各个极限下的形式。$h^{\rm tail}$、$f^{\rm tail}$ 是尾巴场；表中的方程都是沿 $\gamma$ 线性化的形式。}
+\label{tab:limits}
+\begin{tabular}{p{0.2\textwidth}p{0.36\textwidth}p{0.34\textwidth}}
+\hline
+情形 & 自力 & 已知结果\\
+\hline
+真空，不带电 & $-Mh^{\rm tail}_{i0,0}+\tfrac12Mh^{\rm tail}_{00,i}$ & MiSaTaQuWa \citep{MinoSasakiTanaka1997,QuinnWald1997}；GW\\
+真空，带电 & 上一行加 $q\,f^{\rm tail}_{i0}$ & MiSaTaQuWa 加 DeWitt--Brehme 尾巴力；两部分互不耦合\\
+电真空，不带电 & $-Mh^{\rm R}_{i0,0}+\tfrac12Mh^{\rm R}_{00,i}$，$h^{\rm R}$ 为耦合问题的正则场 & ZP 的 $q=0$ 情形，局部项 $\tfrac53M^2\boldsymbol E\times\boldsymbol B$ 来自正则场\\
+电真空，带电 & $q\,f^{\rm R}_{i0}-\tfrac12q\,h^{\rm R}_{00}E_i-Mh^{\rm R}_{i0,0}+\tfrac12Mh^{\rm R}_{00,i}$ & ZP 方程的线性化；本文由场方程推出\\
+\hline
+\end{tabular}
+\end{table}
 
 \subsection{规范协变的检验}\label{sec:first-gauge}
 
@@ -660,12 +675,22 @@ M\boldsymbol a_2=q\,e_2-M\,D^C_2 .
 
 $X\neq0$ 并不意味着存在新的力。检验是 Majumdar--Papapetrou 构型：把背景取为极端 RN 在静态观者 Fermi 坐标中的局部值，物体也取极端（$q=M$）。精确解在 MP 中处处平衡，所以任何正确的切分都必须给出零；而“近区解中的光滑项一律归正则场”这一朴素约定给出 $X\neq0$。这说明朴素约定把一部分奇异场，即奇异场与背景 Taylor 项的乘积，错归到了正则场。在 MP 中适用的切分是在线性变量 $(-g_{00})^{-1/2}$、$A_0(-g_{00})^{-1/2}$ 上取光滑部分；但要让近区计算实现这一切分，近区必须取共形平坦的规范，而这对一般背景在近区二阶就不相容。所以近区方法本身给不出一个唯一的、与约定无关的“多余的力”。按 P 规范的原则，奇异场是近区解中由 $M$、$q$ 和背景数据决定的部分，这些只含背景的项属于奇异场，\eqref{eq:eom2} 成立。
 
-\paragraph{范围。}综合起来，本小节能写的结论和它的范围是：
-\begin{itemize}[nosep]
-\item 背景场与物体一阶场之间没有新的耦合力：由近区计算确立，包括电场、磁场和加速度；
-\item 只含背景场的局部项：只在静态、轴对称、纯电的背景中实际计算过；磁场和时间依赖下的同类项没有计算，我们按同样的归属原则类推；
-\item 在已检验的范围内，不存在与切分约定无关的新的电磁--引力耦合力；若要给出与 Detweiler--Whiting 型正则场对应的、确定的二阶局部项，需要二阶奇异场的协变定义，这超出近区方法。
-\end{itemize}
+\paragraph{范围。}表~\ref{tab:second} 把二阶源项的各类、它们在平衡关系中的表现、确立的方式和实际计算过的范围放在一起。综合起来，能写的结论是：在已检验的范围内，不存在与切分约定无关的新的电磁--引力耦合力；只含背景场的局部项只在静态、轴对称、纯电的背景中实际计算过，磁场和时间依赖下的同类项是按同样的归属原则类推的；若要给出与 Detweiler--Whiting 型正则场对应的、确定的二阶局部项，需要二阶奇异场的协变定义，这超出近区方法。
+\begin{table}[htbp]
+\centering\small
+\caption{决定二阶运动的近区三阶方程中，各类源项的归属与检验范围。}
+\label{tab:second}
+\begin{tabular}{p{0.23\textwidth}p{0.22\textwidth}p{0.19\textwidth}p{0.22\textwidth}}
+\hline
+源项 & 在平衡关系中 & 怎样确立 & 计算过的范围\\
+\hline
+物体自身的一阶场（真空背景） & 不产生局部项；可解条件与零阶、一阶同形 & 近区计算（\S\ref{sec:second-vac}） & 含时间依赖，两种宇称\\
+背景均匀场、加速度乘物体一阶场 & 不出现 & 近区计算（双线性部分） & 电场、磁场、加速度；静态\\
+含时间导数的交叉项 & 不进入二阶 & 阶次（最早在近区四阶） & 一般\\
+只含背景场的项（$E^3$、$E\,\partial E$、$E$ 乘曲率） & 出现；归属依赖切分约定 & 近区计算与 MP 检验 & 静态、轴对称、纯电；其余为类推\\
+\hline
+\end{tabular}
+\end{table}
 与约定无关的检验需要一个规范无关的可观测量；静态情形中，它由第~\ref{sec:o-exact} 节的精确解提供。
 
 \subsection{与 Gralla 的正则场定义的关系}\label{sec:second-Gralla}
@@ -1261,8 +1286,6 @@ $\ell=2$ 潮汐解与已知解 & \texttt{rn\_l2\_known\_polar.py}、\texttt{rn\_
 \addcontentsline{toc}{section}{图表计划}
 %======================================================================
 \begin{itemize}[nosep]
-\item 表 1：四种一阶情形的逐级对照（calc.tex 总结表）。
-\item 表 2：二阶各类项的归属（交叉项为零；只含背景的项依赖约定；时间导数交叉项不进入）。
 \item 图 1：AB 构型示意（小黑洞与 RN 裸奇点、Weyl 棒）。
 \item 图 2：$B_1$、$B_2$ 随距离与荷质比的变化；可加“只用 ZP / 精确解”的对照（需先写清“只用 ZP”的定义）。
 \item 图 3（可选）：MP 检验中各约定下的剩余量对比。
