@@ -22,7 +22,7 @@
 
 \begin{center}
 \fbox{\parbox{0.92\textwidth}{\small
-\textbf{草稿状态。}引言、第 2、3 节已写成正文（2026 年 11 月 26 日；第 2 节中唯一性定理的条件仍需对照原文核实）；第 2、3 节于 2026 年 11 月 27 日按“从场方程一路推下来”的要求改写并定稿。原 \S2.6、\S2.7 的内容已拆到第 3、4、5 节第一次用到的地方，并已融入正文。第 4--7 节已于 2026 年 11 月 27--28 日写成正文（原第 5 节并入二阶运动，原第 7 节并入精确解检验）。附录目前是提纲，按 \texttt{derivations/p1/calc.tex} 第 9 章“工作总览”的合并方案写成，把原定的两篇（一阶推导；二阶结构与精确解检验）合为一篇。每节列出：要写的内容、主要结果、在 calc.tex 中的位置、完成状态。旧稿 \texttt{paper/archive/paper\_2026-11-24.tex}（只到一阶）中可以沿用的部分逐节注明。状态标记：[完成] 结果已有、只需改写；[部分] 有结果但需补充或核对；[待做] 尚未完成。
+\textbf{草稿状态。}引言、第 2、3 节已写成正文（2026 年 11 月 26 日；第 2 节中唯一性定理的条件仍需对照原文核实）；第 2、3 节于 2026 年 11 月 27 日按“从场方程一路推下来”的要求改写并定稿。原 \S2.6、\S2.7 的内容已拆到第 3、4、5 节第一次用到的地方，并已融入正文。第 4--7 节已于 2026 年 11 月 27--28 日写成正文（原第 5 节并入二阶运动，原第 7 节并入精确解检验）。附录 A--D 已于 2026 年 11 月 28 日写成正文；摘要尚未写，按 \texttt{derivations/p1/calc.tex} 第 9 章“工作总览”的合并方案写成，把原定的两篇（一阶推导；二阶结构与精确解检验）合为一篇。每节列出：要写的内容、主要结果、在 calc.tex 中的位置、完成状态。旧稿 \texttt{paper/archive/paper\_2026-11-24.tex}（只到一阶）中可以沿用的部分逐节注明。状态标记：[完成] 结果已有、只需改写；[部分] 有结果但需补充或核对；[待做] 尚未完成。
 }}
 \end{center}
 
@@ -346,7 +346,7 @@ w_4=(Y)+3(Z),
 
 纯规范扰动，即 $(h,a)=(\mathcal L_\xi g^{(0)},\mathcal L_\xi A^{(0)}+\dd\chi)$，是线性化方程的精确解，所以由场方程推出的任何关系都必须对它成立。取若干个生成元，例如 $\xi_0=\bar t\,(\boldsymbol c\cdot\bar{\boldsymbol x})$ 以及空间方向的线性和二次生成元，算出它们在 \eqref{eq:block-input} 中给出的各个输入矢量，代入 \eqref{eq:matrixform}，必须恒为零。这要求每个规范扰动对应的列组合落在矩阵的零空间中。以 $\xi_0=\bar t\,(\boldsymbol c\cdot\bar{\boldsymbol x})$ 为例，它给出 $D^A=2c$、$D^C=c$、$\dot K^B=-2Mc$，势的部分 $\mathcal L_\xi A^{(0)}$ 给出 $H'=qc$、$\dot K'^C=qc$。代入 (A) 行得 $3Mc-Mc-2Mc=0$，代入 (X) 行得 $qc-2qc+qc=0$，其余各行同样为零。代入 \eqref{eq:master} 的左边得 $4Mc-4Mc=0$，所以运动方程本身是规范不变的。电磁规范变换 $\chi=\bar t\,(\boldsymbol c\cdot\bar{\boldsymbol x})$ 给出 $E^0=E^C=c$，只通过 $e=0$ 进入，自动满足。
 
-这个检验不依赖具体的计算方法，可以逐列核对矩阵。我们的矩阵对所有生成元都满足它。用同样的检验，我们发现 GW 中真空情形的对应矩阵有两行不满足。我们核对的是 arXiv:0806.3293 的第 5 版，即 2011 年 4 月修订的版本；GW 同年的勘误 \citep{GrallaWald2011erratum} 订正了若干式子，但没有涉及这一矩阵。例如代入第一个生成元，其中一行给出非零的结果。对照直接计算，这两行是排印错误，它们不进入运动方程，所以 GW 的运动方程不受影响。在用线性化方程直接核对真空二阶的过程中，我们还发现 \citet{Gralla2012} 中近区二阶潮汐解和一个规范变换中的若干系数需要订正。这些订正的细节放在附录。
+这个检验不依赖具体的计算方法，可以逐列核对矩阵。我们的矩阵对所有生成元都满足它。用同样的检验，我们发现 GW 中真空情形的对应矩阵有两行不满足。我们核对的是 arXiv:0806.3293 的第 5 版，即 2011 年 4 月修订的版本；GW 同年的勘误 \citep{GrallaWald2011erratum} 订正了若干式子，但没有涉及这一矩阵。例如代入第一个生成元，其中一行给出非零的结果。对照直接计算，这两行是排印错误，它们不进入运动方程，所以 GW 的运动方程不受影响。在用线性化方程直接核对真空二阶的过程中，我们还发现 \citet{Gralla2012} 中近区二阶潮汐解和一个规范变换中的若干系数需要订正。这些订正的细节见附录~\ref{app:corr}。
 
 \subsection{量纲与宇称：哪些项能进入}\label{sec:struct-dim}
 
@@ -1158,15 +1158,103 @@ $q/M$ & $1/4$ & $1/2$ & $3/4$ & $1$\\
 \end{center}
 $q=0$ 时可以解析地算出，常数项为零。$q=M$ 时常数项不为零，而 MP 中物体在任何位置都平衡，真正的质量修正在极端时必须为零。所以这个常数项含有物体的场与背景 Taylor 项的乘积，不能识别为物体的质量修正，这就是正文的结论。
 
-\section*{其余附录（提纲）}
-\addcontentsline{toc}{section}{其余附录（提纲）}
+\section{文献中系数的订正}\label{app:corr}
 %======================================================================
-\begin{enumerate}[label=\Alph*.,nosep]
-\setcounter{enumi}{2}
-\item Gralla 2012 的订正：式 (11)、(13) 的两个 $M^2$ 系数，式 (46)--(48) 的 $a_{22}$，式 (47) 与 (12) 的矛盾，式 (29) 缺因子 $M$；均已代入线性化方程核对。\status{完成}
-\item Gralla--Wald 2008 中 $\ell=1$ 系数矩阵的订正：纯规范扰动代入其中两行不成立，我们的矩阵成立；核对针对 arXiv v5。2011 年勘误（CQG 28, 159501）已核对，未涉及这一矩阵。\status{完成}
-\item 计算的实现与复现：\texttt{trunc.py} 等脚本、核对方式（包括 $\sqrt{-g}$ 截断错误的发现与修正）。\status{部分}
-\end{enumerate}
+
+在核对系数矩阵和真空二阶的近区计算时，我们发现 GW 和 \citet{Gralla2012} 中有几处印出的系数需要订正。这些订正都不改变两篇文章的运动方程。下面逐一说明原文印出的是哪个量、印出的值、正确的值，以及我们怎样核对。为了避免引用原文的式号，我们用量本身来指明位置。
+
+\subsection{GW 的 \texorpdfstring{$\ell=1$}{l=1} 系数矩阵}\label{app:corr-GW}
+
+GW 在真空中给出了正文矩阵 \eqref{eq:matrix} 中度规列、Einstein 行那一块的对应物：输出是线性化 Ricci 张量在 $\ell=1$ 电宇称部分的六个系数矢量 $R^A,\dots,R^F$，输入是十个矢量：四个数据 $D^A$、$D^C$、$D^E$、$D^F$，六个未知项 $H^A$、$H^D$、$H^E$、$H^F$、$\dot K^B$、$\dot K^C$，另加一个自旋列。他们的输入矢量与我们的定义相同；他们的矩阵整体乘有因子 $-\tfrac12$，去掉自旋列并乘上这个因子以后，60 个系数中有 55 个与我们的完全相同。不同的 5 个在第一行和最后一行：
+\begin{center}\small
+\begin{tabular}{lccc}
+\hline
+位置 & 原文（已乘 $-\tfrac12$） & 本文 & 核对\\
+\hline
+$R^A$ 行，$D^C$ 列 & $0$ & $-M$ & \eqref{eq:app-DC00}\\
+$R^F$ 行，$D^A$ 列 & $0$ & $-\tfrac32M$ & \\
+$R^F$ 行，$D^C$ 列 & $-\tfrac32M$ & $M$ & \\
+$R^F$ 行，$D^E$ 列 & $\tfrac32M$ & $\tfrac12M$ & \\
+$R^F$ 行，$D^F$ 列 & $-\tfrac92M$ & $-\tfrac52M$ & \\
+\hline
+\end{tabular}
+\end{center}
+我们核对的是 arXiv:0806.3293 的第 5 版（2011 年 4 月修订）。GW 在 2011 年发表了勘误 \citep{GrallaWald2011erratum}，订正了均匀性假设的表述、坐标自由度的讨论、若干式子中的符号和因子以及附录中的二阶规范变换，但没有涉及这一矩阵。
+
+判断哪一方正确，用的是与计算方法无关的纯规范检验。纯规范扰动 $h=\mathcal L_\xi g^{(0)}$ 是线性化真空方程的精确解，所以它对应的输入必须落在矩阵的零空间里。取 $\xi_0=t\,(c\cdot x)$，它给出 $D^A=2c$、$D^C=c$、$\dot K^B=-2Mc$，其余为零（附录~\ref{app:matrix}）。代入原文矩阵的第一行，得
+\begin{equation*}
+\tfrac32M\cdot2c+0\cdot c+1\cdot(-2Mc)=Mc\neq0 ,
+\end{equation*}
+而代入我们的第一行得 $\tfrac32M\cdot2c-M\cdot c-2Mc=0$。我们的矩阵对附录~\ref{app:matrix} 中的全部生成元都通过这一检验。原文还给出了两个不含未知项的关系；其中不含自旋、用来读出运动的那一个，与我们的 \eqref{eq:master} 在真空中的形式相同，代入上面的生成元也为零。另一个含 $D^E$、$D^F$ 的关系，代入同一个生成元得 $-3M\cdot2c+2M\cdot c=-4Mc\neq0$；在正确的矩阵中，它对应的是恒等组合 $w_2$，不是约束。原文也指出这个关系不约束运动。此外，附录~\ref{app:matrix} 的逐项手算和不作分解的直接计算都给出 $R^A$ 行 $D^C$ 列为 $-M$。
+
+所以这两行是排印错误。运动方程只用到 $R^B$、$R^D$、$R^E$ 三行（即 $w_1$ 组合），这三行在原文中是对的，所以 GW 的运动方程不受影响。
+
+\subsection{\citet{Gralla2012} 中的几处系数}\label{app:corr-G12}
+
+\citet{Gralla2012} 在真空中推导二阶运动。我们在用自己的工具复现他的计算时，发现三处印出的式子需要订正。记 $\mathcal E_{nn}=\mathcal E_{ij}n^in^j$，$\mathcal B_{(n)i}=\epsilon_{ijk}n^j\mathcal B^k{}_ln^l$。
+
+第一处是近区二阶的 $\ell=2$ 潮汐解（Regge--Wheeler 规范，各向同性坐标）。原文印为
+\begin{align*}
+\bar g^{(2)}_{00}&=\mathcal E_{nn}\Big(-\bar r^2+2M\bar r+\tfrac32M^2\Big),\\
+\bar g^{(2)}_{ij}&=\mathcal E_{kl}n^kn^l\Big[\delta_{ij}\big(-\bar r^2-4M\bar r-5M^2\big)+n_in_j\big(2M\bar r-4M^2\big)\Big],
+\end{align*}
+$\bar g^{(2)}_{i0}$ 与我们的一致。我们把这两个式子原样代入 Schwarzschild 背景上的线性化真空方程，方程不成立；而直接求解方程（取相同的 $M^0$、$M^1$ 项和归一化）得到唯一的解，其中 $\bar g^{(2)}_{00}$ 的 $M^2$ 系数为 $-\tfrac32$，$n_in_j$ 项的 $M^2$ 系数为 $+4$。这一检验与规范无关：任何规范下的度规扰动都必须满足线性化方程。$M^0$、$M^1$ 各项与我们逐项一致，说明 $\mathcal E_{ij}$ 的符号、坐标和背景的约定都对得上，所以差别只在这两个系数本身。我们的结果还与已知的 Schwarzschild（以及 RN）潮汐闭式解换到各向同性坐标后的展开一致（附录~\ref{app:ck15}）。
+
+第二处是把一阶远区场变到 Lorenz 型 P 规范的规范矢量。原文印出的空间部分是
+\begin{equation*}
+v_i=r^2\big(2\mathcal E_{ij}n^j-n_i\,\mathcal E_{nn}\big)+O(r^3),
+\end{equation*}
+没有因子 $M$。规范矢量的量纲是长度，而 $\mathcal E_{ij}$ 的量纲是长度的 $-2$ 次方，所以 $r^2\mathcal E$ 是无量纲的，缺一个长度因子。把 $v_i$ 乘以 $M$，由它和潮汐解算出的 P 规范一阶场 $r$ 项，与原文印出的结果（$a_{21}$）逐项一致；不乘 $M$ 则不一致。所以这里漏印了因子 $M$。
+
+第三处是 P 规范中远区二阶场的 $r^0$ 项 $a_{22}$。由阶次的对应（\S\ref{sec:consequences}），它是近区二阶场静态 $\ell=2$ 部分中 $M^2\bar r^0$ 的项，因此由 Schwarzschild 上的线性化真空方程决定，不需要知道构造 P 规范的细节。取最一般的静态 $\ell=2$ 形式
+\begin{align*}
+(a_{00})_{22}&=c\,M^2\mathcal E_{nn},\qquad (a_{i0})_{22}=d\,M^2\mathcal B_{(n)i},\\
+(a_{ij})_{22}&=M^2\Big[e\,\delta_{ij}\mathcal E_{nn}+f\,n_in_j\mathcal E_{nn}+g\,\mathcal E_{ij}+k\,n_{(i}\mathcal E_{j)l}n^l\Big],
+\end{align*}
+方程给出
+\begin{equation*}
+c=\tfrac12,\qquad d=-\tfrac16,\qquad e=1+\tfrac k2,\qquad f=-k ,
+\end{equation*}
+$g$、$k$ 任意；它们正是这一阶允许的两个规范自由度。原文印的是
+\begin{equation*}
+c=-3,\qquad d=\tfrac{10}3,\qquad (e,f,g,k)=(-6,-1,8,0),
+\end{equation*}
+不满足方程：$c$、$d$ 与唯一允许的值不同，$(e,f)$ 也不满足 $e=1+k/2$、$f=-k$。$i0$ 分量还有一个不依赖我们计算的内部矛盾：上面的规范矢量没有静态的磁宇称部分，不改变 $(a_{i0})_{22}$，所以它应等于原文自己的 Regge--Wheeler 解中 $\bar g^{(2)}_{i0}$ 的 $M^2$ 系数 $-\tfrac16$，而原文印的是 $\tfrac{10}3$。我们也用另一种方法求了 $a_{22}$：把远区的一阶规范矢量看成近区的二阶规范变换，从 Regge--Wheeler 解中减去它的李导数，得到 $c=\tfrac12$、$d=-\tfrac16$、$k=-8$、$g=0$，满足方程，与第一种方法一致。
+
+这三处都不进入 \citet{Gralla2012} 的运动方程：二阶运动方程由规范论证得到，只用到一阶 H 场的潮汐部分 $\delta\mathcal E_{ij}$；$a_{22}$ 只进入二阶奇异场的 $r^0$ 项。
+
+\section{计算的实现}\label{app:code}
+%======================================================================
+
+正文和附录中的符号计算全部用 Python 和 sympy（1.14 版）以精确有理数完成；精确解检验中少数需要高精度数值的地方用 mpmath（60 位有效数字）。近区展开中同时按 $M$、$q$ 和到世界线的距离计阶，我们为此写了一个截断级数的工具，每一项带有若干标记，分别记录它在 $M$、$q$ 上的次数和它来自远区的哪一阶，乘法时自动丢弃超出所需阶数的项。
+
+下表列出正文各结果与核对它们的程序。每个结果都至少有一种独立的核对方式，列在最后一栏。
+\begin{center}\small
+\begin{tabular}{p{0.3\textwidth}p{0.3\textwidth}p{0.32\textwidth}}
+\hline
+结果 & 程序 & 独立核对\\
+\hline
+系数矩阵 \eqref{eq:matrix} & \texttt{level2.py}、\texttt{level2\_detail.py} & 分解计算与直接计算一致；纯规范检验\\
+近区一阶解（\S\ref{sec:first-near1}） & \texttt{level4\_l1.py} & 与远区奇异场逐项一致\\
+源项 \eqref{eq:w1s} & \texttt{level4\_Q.py}、\texttt{level4\_checks.py} & 恒等式与直接计算一致\\
+一阶运动的规范协变 & \texttt{level4\_gauge.py} & 改动系数后不变性被破坏\\
+诱导偶极（\S\ref{sec:o-dipole}） & \texttt{l1\_response.py}、\texttt{l1\_solve.py}、\texttt{l1\_gauge.py}、\texttt{l1\_decaying.py} & $q=0$ 极限；$g=2$\\
+真空带电的二阶（\S\ref{sec:second-vac}） & \texttt{ckpt15\_l1.py}、\texttt{ckpt15\_l1\_order3.py}、\texttt{ckpt15\_l2.py} & 规范项的抵消；$\ell=2$ 解与已知解一致\\
+电真空的二阶（\S\ref{sec:second-ev}） & \texttt{ck2nz.py}、\texttt{ckpt2\_axi.py}、\texttt{ck2iii\_struct.py}、\texttt{ck2iii\_gauge.py}、\texttt{ck2iii\_mp.py} & 12 个规范生成元下不变；MP 检验\\
+与 Gralla 定义之差 \eqref{eq:ck2C} & \texttt{ck2\_corrections.py} & 规范矢量导数全部消去\\
+AB 不变量、$B_1$、$B_2$ & \texttt{ab\_numeric.py}、\texttt{ab\_closed2.py}、\texttt{ab\_B2\_mp\_slope.py} & 解析与 60 位数值一致；Bonnor 极限\\
+AB 一阶、二阶检验 & \texttt{ab\_first\_num.py}、\texttt{ab\_second\_num.py}、\texttt{ab\_rule3p.py}、\texttt{ab\_mp\_limit.py} & MP 极限\\
+近极端的检验体拉氏量 \eqref{eq:r2L} & \texttt{r2\_testbody.py} & MP 点势能为常数\\
+近区二阶 $\ell=0$ 响应（附录~\ref{app:l0}） & \texttt{mass2\_gauge.py}、\texttt{mass2\_diag.py}、\texttt{mass2\_solve.py}、\texttt{mass2\_defs.py} & 两种准局部质量一致；$q=0$ 解析结果\\
+$\ell=2$ 潮汐解与已知解 & \texttt{rn\_l2\_known\_polar.py}、\texttt{rn\_l2\_known\_axial.py} & 由方程定出已知解的归一化\\
+文献订正（附录~\ref{app:corr}） & \texttt{level1.py}、\texttt{ckpt1\_l2.py}、\texttt{ckpt1\_a22.py} & 印出的式子代入方程；两种方法求 $a_{22}$\\
+\hline
+\end{tabular}
+\end{center}
+
+这里要如实记录计算中出现过的一个错误。截断级数工具最初把 $\sqrt{-g}$ 只展开到三阶。在多数情形下这已足够，但在电真空的二阶计算中，一阶数据（加速度和均匀电场）和背景曲率在 $M$、$q$ 上都是零阶的量，Maxwell 方程在三阶需要 $\sqrt{-g}$ 展开到六阶，截断使三阶方程看起来没有解。发现以后，我们把展开改到各标记的截断阶数之和，并用对角度规的精确展开核对；之后三阶方程相容。所有可能受影响的计算都重算过：一阶运动和真空带电的二阶结果逐项不变，只有电真空中只含背景场的那一类需要按修正后的工具重新计算，正文报告的是修正后的结果。
+
+全部程序和计算记录目前没有公开，可以向作者索取。
 
 %======================================================================
 \section*{图表计划}
@@ -1190,7 +1278,7 @@ $q=0$ 时可以解析地算出，常数项为零。$q=M$ 时常数项不为零�
 \item 文献核查：Bini--Geralico--Ruffini 2007；Pound 等人的二阶工作与带电情形。
 \item 确认 Gralla--Wald 2008 的 2011 年勘误内容。\status{完成：勘误未涉及 $\ell=1$ 系数矩阵，两行排印错误在 arXiv v5 中仍在；是否去信作者由作者本人决定}
 \item 摘要、引言、结论的措辞与第 6、7 节的验证范围严格一致。
-\item 把本稿的提纲逐节扩写成正文。
+\item 把本稿的提纲逐节扩写成正文。\status{完成：正文与附录；剩摘要}
 \end{enumerate}
 
 \bibliographystyle{plainnat}
