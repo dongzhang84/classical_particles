@@ -575,9 +575,11 @@ r^2h_0''-2h_0+4q\,w'=0,\qquad r\,D\,w''+2(Mr-q^2)\,w'-2r\,w+q\,(r\,h_0'-2h_0)=0 
 在视界处正则的解只有三个：外场解 $w=\tfrac B2(r^2-3q^2)$、$h_0=2qB\,r$；转动坐标系 $h_0\propto r^2$，是规范；以及 $w=\mu/r$、$h_0=-\tfrac{2M}q\tfrac\mu r+\tfrac{q\mu}{r^2}$，它是 Kerr--Newman 解对自旋的线性化，自旋 $J=M\mu/q$，满足 $\mu=qJ/M$，即旋磁比 $g=2$。最后一个是物体自身的自旋，是自由参数，不是外场诱导出来的。其余的解含对数，在视界处发散。外场解是有限项多项式，没有 $1/r$ 型的偶极项，所以 $\chi=0$。外场解到 $M$、$q$ 的一次正是 \S\ref{sec:first-near1} 中的 $h_{0i}=2q(\boldsymbol B\times n)_i$。这一结果与 \citet{PereniguezCardoso2022} 对磁响应的结论一致。
 
 \paragraph{电宇称：规范不变量。}偶宇称的扰动取 $h_{tt}=fH_0\cos\theta$、$h_{rr}=H_2\cos\theta/f$、$h_{AB}=r^2K\cos\theta\,\Omega_{AB}$、$h_{r\theta}=-h_1\sin\theta$、$\delta A_t=a_t\cos\theta$。这里有一个在不带电时不存在的困难：平移原点会在 Coulomb 势中产生电偶极项 $q\,\delta\cdot n/r^2$，在质量项中产生质量偶极，所以“电偶极”本身依赖于原点。物理的量是相对质心的电偶极。静态 $\ell=1$ 的规范矢量 $\xi^r=X(r)\cos\theta$、$\xi^\theta=-Y(r)\sin\theta/r^2$ 包含了这一平移。$q\neq0$ 时可以用 $a_t$ 吸收 $X$、用 $K$ 吸收 $Y$，得到三个规范不变量 $I_1,I_2,I_3$，它们就是 $a_t=K=0$ 规范中的 $H_0$、$H_2$、$h_1$；被吸收的 $X$ 正是把电偶极移到原点的平移，所以这些不变量自动相对质心定义了偶极。把一般解代入，三个不变量只依赖一个幅度 $\kappa$，并且都是 $r$ 的有限项多项式，即
-\begin{equation*}
-I_1=\tfrac23\kappa(q^2-M^2)\,r,\qquad I_2=-\tfrac23\kappa\big(5M^2r-3Mq^2-3Mr^2+q^2r\big),\qquad I_3=-\tfrac13\kappa\,r^2\big(2M^2-3Mr+q^2\big),
-\end{equation*}
+\begin{align*}
+I_1&=\tfrac23\kappa\,(q^2-M^2)\,r,\\
+I_2&=-\tfrac23\kappa\,\big(5M^2r-3Mq^2-3Mr^2+q^2r\big),\\
+I_3&=-\tfrac13\kappa\,r^2\big(2M^2-3Mr+q^2\big),
+\end{align*}
 没有 $1/r^k$ 项。极端时（$q=M$）$I_1$ 为零，而 $I_2=2\kappa M(r-M)^2$、$I_3=\kappa Mr^2(r-M)$ 不为零。$I_1$ 的消失有一个简单的原因：极端时外场解仍属于 Majumdar--Papapetrou 族，即调和函数 $U=1+M/\rho$ 加上一个线性项（$\rho$ 为各向同性半径），而这一族满足逐点的关系 $\sqrt{-g_{tt}}-A_t=1$（取 $q=M>0$）。这一关系在空间坐标变换下保持，所以在 $\delta A_t=0$ 的规范中 $\delta\sqrt{-g_{tt}}=0$，即 $H_0=0$；$I_1$ 正是这一规范中的 $H_0$。只剩一个幅度，与加速度和电场不独立（$M\boldsymbol a=q\boldsymbol E$）是一致的。
 
 \paragraph{电宇称：衰减解在视界处发散。}还要说明另一个可能的解被视界正则性排除。在 $a_t=K=0$ 规范中，Einstein 方程的一个分量只含 $H_0$：
@@ -785,101 +787,231 @@ L=\frac m2\,U^3\,\delta_{ij}v^iv^j-\frac{mM\,[\eta M+(\eta-\delta)\rho]}{\rho(\r
 \section{系数矩阵的推导}\label{app:matrix}
 %======================================================================
 
-本附录推导正文 \eqref{eq:matrix}。记号沿用 \S\ref{sec:struct-sym}，并省略近区量上的横线：$t,x^i,r,n^i$ 指 $\bar t,\bar x^i,\bar r,\bar n^i$，$(h,a)$ 指这一阶的近区场。由 \S\ref{sec:struct-hier} 的阶次分析，背景只需取 \eqref{eq:bgOM}，即 $g^{(0)}=\eta+Mb$，$b_{ab}=2\Phi\,\delta_{ab}$，$\Phi=1/r$，$A^{(0)}=-(q/r)\,\dd t$；数据列只经过背景的 $O(M,q)$ 部分进入，未知列只经过平直算子进入。
+本附录逐列推导正文的系数矩阵 \eqref{eq:matrix}。记号沿用 \S\ref{sec:struct-sym}，并省略近区量上的横线：$t$、$x^i$、$r$、$n^i$ 指 $\bar t$、$\bar x^i$、$\bar r$、$\bar n^i$，$(h,a)$ 指这一阶的近区度规扰动和势扰动。
 
-\subsection{线性化 Ricci 张量到 $O(M)$}
+先说明要算的是什么。矩阵的每一列对应 \eqref{eq:block-input} 中的一个输入矢量，例如 $D^A$ 列就是 $h_{00}=r\,D^A\!\cdot n$、其余为零的那个扰动。把它代入线性化的 Einstein--Maxwell 方程，按 \eqref{eq:block-output} 的形式读出 $1/r^2$ 阶和 $t/r^3$ 阶的系数，得到的九个数就是这一列。由 \S\ref{sec:struct-hier} 的阶次分析，有两点简化。第一，背景只需取到 $M$、$q$ 的一次，即 \eqref{eq:bgOM}：
+\begin{equation*}
+g^{(0)}_{ab}=\eta_{ab}+M\,b_{ab},\qquad b_{ab}=2\Phi\,\delta_{ab},\qquad \Phi=\frac1r,\qquad A^{(0)}=-\frac qr\,\dd t .
+\end{equation*}
+第二，数据列（$D$、$E$）对 $x$、$t$ 是线性的，平直的二阶微分算子作用在它们上面为零，所以它们只通过背景中正比于 $M$ 或 $q$ 的部分进入，系数正比于 $M$ 或 $q$；未知列（$H$、$\dot K$ 及带撇的电磁列）只通过平直算子进入，系数是纯数。
 
-取 $g=\eta+Mb+\epsilon h$，保留 $\epsilon$ 和 $M$ 的一次。约定 $R_{ab}=\partial_c\Gamma^c{}_{ab}-\partial_b\Gamma^c{}_{ca}+\Gamma^c{}_{cd}\Gamma^d{}_{ab}-\Gamma^c{}_{bd}\Gamma^d{}_{ca}$。下指标的 Christoffel 符号对度规线性，$\Gamma_{dab}=M\,G_{dab}+\tfrac12\epsilon P_{dab}$，其中
+\subsection{线性化 Ricci 张量}
+
+电磁应力是无迹的，所以 Einstein 方程等价于 $R_{ab}=8\pi T_{ab}$，我们分别计算两边。Ricci 张量取约定
+\begin{equation*}
+R_{ab}=\partial_c\Gamma^c{}_{ab}-\partial_b\Gamma^c{}_{ca}+\Gamma^c{}_{cd}\Gamma^d{}_{ab}-\Gamma^c{}_{bd}\Gamma^d{}_{ca}.
+\end{equation*}
+把度规写成 $g=\eta+Mb+\epsilon h$，只保留 $\epsilon$ 的一次和 $M$ 的一次。下指标的 Christoffel 符号对度规是线性的：
 \begin{equation}
+\Gamma_{dab}=M\,G_{dab}+\tfrac12\epsilon\,P_{dab},\qquad
 G_{dab}=\delta_{bd}\Phi_a+\delta_{ad}\Phi_b-\delta_{ab}\Phi_d,\qquad
 P_{dab}=\partial_ah_{bd}+\partial_bh_{ad}-\partial_dh_{ab},
 \label{eq:app-GP}
 \end{equation}
-$\Phi_0=0$，$\Phi_i=-n_i/r^2$。用 $\eta$ 升指标，逆度规为 $\eta^{cd}-Mb^{cd}-\epsilon h^{cd}$，于是
+其中 $\Phi_a=\partial_a\Phi$，即 $\Phi_0=0$、$\Phi_i=-n_i/r^2$。升指标时，逆度规是 $\eta^{cd}-Mb^{cd}-\epsilon h^{cd}$，于是上指标的 Christoffel 符号有三块：
 \begin{equation}
 \Gamma^c{}_{ab}=M\,G^c{}_{ab}+\epsilon\,C^c{}_{ab}+M\epsilon\,X^c{}_{ab},\qquad
 C^c{}_{ab}=\tfrac12\eta^{cd}P_{dab},\qquad
 X^c{}_{ab}=-\Phi\,\delta^{cd}P_{dab}-h^{cd}G_{dab}.
 \label{eq:app-X}
 \end{equation}
-背景 Christoffel 符号的非零分量是 $G^i{}_{00}=G^0{}_{0i}=n_i/r^2$，$G^k{}_{ij}=-(\delta_{jk}n_i+\delta_{ik}n_j-\delta_{ij}n_k)/r^2$，$G^c{}_{cd}=2\Phi_d$。代入后，Ricci 张量中 $\epsilon$ 一次的部分分成三块：
-\begin{gather}
-\mathcal R_0[h]_{ab}=\tfrac12\big(\partial^c\partial_ah_{bc}+\partial^c\partial_bh_{ac}-\Box h_{ab}-\partial_a\partial_bh\big),\qquad
-\mathcal R_{1a}[h]_{ab}=\partial_cX^c{}_{ab}-\partial_bX^c{}_{ca},\nonumber\\
-\mathcal R_{1b}[h]_{ab}=G^c{}_{cd}C^d{}_{ab}+C^c{}_{cd}G^d{}_{ab}-G^c{}_{bd}C^d{}_{ca}-C^c{}_{bd}G^d{}_{ca},
-\label{eq:app-R}
-\end{gather}
-$R_{ab}=\mathcal R_0+M(\mathcal R_{1a}+\mathcal R_{1b})$。未知列只用到平直的 $\mathcal R_0$，数据列对 $x$、$t$ 线性，$\mathcal R_0$ 作用为零，只用到 $\mathcal R_{1a}$、$\mathcal R_{1b}$。
-
-计算中反复用到下面几个恒等式，其中 $V$ 是常矢量，$Y_\ell$ 是 $n$ 的 $\ell$ 阶球谐函数：
-\begin{gather}
-\partial_in_j=\frac{\delta_{ij}-n_in_j}{r},\qquad
-\partial_i\partial_j(V\!\cdot n)=\frac{3(V\!\cdot n)n_in_j-V_in_j-V_jn_i-\delta_{ij}V\!\cdot n}{r^2},\nonumber\\
-\partial_k\Big(\frac{V_k}{r}\Big)=-\frac{V\!\cdot n}{r^2},\qquad
-\partial_j\Big(\frac{(V\!\cdot n)n_i}{r}\Big)=\frac{V_jn_i+\delta_{ij}V\!\cdot n-3(V\!\cdot n)n_in_j}{r^2},\qquad
-\nabla^2\big(r^pY_\ell\big)=\big[p(p+1)-\ell(\ell+1)\big]r^{p-2}Y_\ell .
-\label{eq:app-id}
-\end{gather}
-
-\subsection{未知列：平直算子}
-
-$H^A$ 列是静态的 $h_{00}=H^A\!\cdot n$，所以 $R_{00}=-\tfrac12\nabla^2(H^A\!\cdot n)=H^A\!\cdot n/r^2$，$R_{ij}=\tfrac12\partial_i\partial_j(H^A\!\cdot n)$；用 \eqref{eq:app-id} 读出它在 $R^A,R^D,R^E,R^F$ 中为 $1,\tfrac32,-1,-\tfrac12$。$H^F$ 列 $h_{ij}=f\delta_{ij}$（$f=H^F\!\cdot n$）给出 $R_{ij}=\tfrac12(2f\delta_{ij}/r^2-\partial_i\partial_jf)$，即 $R^D,R^E,R^F$ 中为 $-\tfrac32,1,\tfrac32$。$H^D$ 列 $h_{ij}=f\,n_in_j$ 给出与 $H^F$ 列相同的结果；这不是巧合，因为两者之差 $(V\!\cdot n)(n_in_j-\delta_{ij})$ 在平直时空中是纯规范的，等于 $\partial_{(i}\xi_{j)}$，$\xi_i=rV_i-(V\!\cdot x)n_i$。同样，$H^E$ 列 $h_{ij}=H^E_{(i}n_{j)}=\partial_{(i}(rH^E_{j)})$ 是纯规范的，整列为零。
-
-含时间的两列中，$\dot K^C$ 列 $h_{i0}=tV_i/r$ 给出 $R_{00}=\partial_k(V_k/r)=-V\!\cdot n/r^2$，$R_{i0}=\tfrac t{r^3}(\tfrac32V\!\cdot n\,n_i-\tfrac12V_i)$，$R_{ij}=V_{(i}n_{j)}/r^2$；$\dot K^B$ 列 $h_{i0}=t(V\!\cdot n)n_i/r$ 给出 $R_{00}=V\!\cdot n/r^2$，同样的 $R_{i0}$，以及 $R_{ij}=(3V\!\cdot n\,n_in_j-V_{(i}n_{j)}-V\!\cdot n\,\delta_{ij})/r^2$。两列的 $R_{i0}$ 相同，所以 $R^B$、$R^C$ 只依赖 $\dot K^B+\dot K^C$。
-
-\subsection{数据列：$O(M)$ 算子}
-
-$D^C$ 列 $h_{i0}=tV_i$ 决定矩阵第一行中与文献不同的那个系数，我们写出全部步骤。$P_{dab}$ 的非零分量只有 $P_{i00}=2V_i$，所以 $C^i{}_{00}=V_i$，$C^c{}_{cd}=0$；$h^{0i}=-tV_i$。由 \eqref{eq:app-X}，
+$G$ 是背景的 Christoffel 符号，$C$ 是扰动在平直时空中的 Christoffel 符号，$X$ 是两者的交叉。$G$ 的非零分量为
 \begin{equation*}
-X^i{}_{00}=-\frac{2V_i}r,\qquad X^0{}_{00}=\frac{tV\!\cdot n}{r^2},\qquad
-X^0{}_{ij}=-\frac t{r^2}\big(V_in_j+V_jn_i-\delta_{ij}V\!\cdot n\big),\qquad
-X^i{}_{0j}=-\frac{tV_in_j}{r^2}.
+G^i{}_{00}=G^0{}_{0i}=\frac{n_i}{r^2},\qquad
+G^k{}_{ij}=-\frac{\delta_{jk}n_i+\delta_{ik}n_j-\delta_{ij}n_k}{r^2},\qquad
+G^c{}_{cd}=2\Phi_d .
 \end{equation*}
-$00$ 分量中，$\mathcal R_{1a}=\partial_0X^0{}_{00}+\partial_kX^k{}_{00}=3V\!\cdot n/r^2$；$\mathcal R_{1b}$ 的四项依次为 $-2V\!\cdot n/r^2$、$0$、$-V\!\cdot n/r^2$、$-V\!\cdot n/r^2$，合计 $-4V\!\cdot n/r^2$。所以 $R_{00}=-M\,D^C\!\cdot n/r^2$，即 $R^A$ 中 $D^C$ 列的系数是 $-M$。$i0$ 分量只有 $\mathcal R_{1a}=-tV_k\partial_k(n_i/r^2)=\tfrac t{r^3}(3V\!\cdot n\,n_i-V_i)$；$ij$ 分量只有 $\mathcal R_{1a}=-(V_in_j+V_jn_i-\delta_{ij}V\!\cdot n)/r^2$。
+代入 Ricci 张量，$\epsilon$ 一次的部分是 $R_{ab}=\mathcal R_0[h]_{ab}+M\big(\mathcal R_{1a}[h]+\mathcal R_{1b}[h]\big)_{ab}$，其中平直部分
+\begin{equation}
+\mathcal R_0[h]_{ab}=\tfrac12\big(\partial^c\partial_ah_{bc}+\partial^c\partial_bh_{ac}-\Box h_{ab}-\partial_a\partial_bh\big)
+\label{eq:app-R0}
+\end{equation}
+作用在未知列上；两块 $O(M)$ 的修正
+\begin{align}
+\mathcal R_{1a}[h]_{ab}&=\partial_cX^c{}_{ab}-\partial_bX^c{}_{ca},\label{eq:app-R1a}\\
+\mathcal R_{1b}[h]_{ab}&=G^c{}_{cd}C^d{}_{ab}+C^c{}_{cd}G^d{}_{ab}-G^c{}_{bd}C^d{}_{ca}-C^c{}_{bd}G^d{}_{ca}\label{eq:app-R1b}
+\end{align}
+作用在数据列上。前者来自交叉项 $X$ 的导数，后者来自背景 Christoffel 符号与扰动 Christoffel 符号的乘积。
 
-$D^A$ 列 $h_{00}=V\!\cdot x$ 是均匀的引力势。$C^0{}_{0i}=C^i{}_{00}=-\tfrac12V_i$，$X^0{}_{0i}=(-V_i+(V\!\cdot n)n_i)/r$，$X^i{}_{00}=V_i/r$。$00$ 分量中 $\mathcal R_{1a}=-V\!\cdot n/r^2$，$\mathcal R_{1b}=\tfrac52V\!\cdot n/r^2$，所以 $R_{00}=\tfrac32M\,V\!\cdot n/r^2$；$ij$ 分量合计为 $M(3V\!\cdot n\,n_in_j-\tfrac32V\!\cdot n\,\delta_{ij})/r^2$。
+计算中要反复对 $n^i=x^i/r$ 和它的组合求导。下面几个恒等式都可以直接验证，其中 $V$ 是常矢量：
+\begin{align}
+\partial_in_j&=\frac{\delta_{ij}-n_in_j}{r},\label{eq:app-id1}\\
+\partial_i\partial_j(V\!\cdot n)&=\frac{3(V\!\cdot n)\,n_in_j-V_in_j-V_jn_i-\delta_{ij}\,V\!\cdot n}{r^2},\label{eq:app-id2}\\
+\partial_k\Big(\frac{V_k}{r}\Big)&=-\frac{V\!\cdot n}{r^2},\label{eq:app-id3}\\
+\partial_j\Big(\frac{(V\!\cdot n)\,n_i}{r}\Big)&=\frac{V_jn_i+\delta_{ij}\,V\!\cdot n-3(V\!\cdot n)\,n_in_j}{r^2}.\label{eq:app-id4}
+\end{align}
+另外，若 $Y_\ell$ 是 $n$ 的 $\ell$ 阶球谐函数，则
+\begin{equation}
+\nabla^2\big(r^pY_\ell\big)=\big[p(p+1)-\ell(\ell+1)\big]\,r^{p-2}\,Y_\ell ,
+\label{eq:app-id5}
+\end{equation}
+例如 $\nabla^2(V\!\cdot n)=-2\,V\!\cdot n/r^2$。
 
-静态的空间扰动 $D^E$（$h_{ij}=V_{(i}x_{j)}$）和 $D^F$（$h_{ij}=\delta_{ij}V\!\cdot x$）中，$X^0{}_{ab}=X^k{}_{0i}=0$，
+\subsection{未知列}
+
+未知列只用平直部分 \eqref{eq:app-R0}。先看 $H^A$ 列，$h_{00}=H^A\!\cdot n$，其余为零。它是静态的，只有 $00$ 和 $ij$ 分量：$R_{00}=-\tfrac12\nabla^2h_{00}$，$R_{ij}=\tfrac12\partial_i\partial_jh_{00}$。用 \eqref{eq:app-id2} 和 \eqref{eq:app-id5}，
+\begin{equation*}
+R_{00}=\frac{H^A\!\cdot n}{r^2},\qquad
+R_{ij}=\frac1{r^2}\Big(\tfrac32\,H^A\!\cdot n\,n_in_j-H^A_{(i}n_{j)}-\tfrac12\,H^A\!\cdot n\,\delta_{ij}\Big),
+\end{equation*}
+所以这一列在 $R^A$、$R^D$、$R^E$、$R^F$ 中依次为 $1$、$\tfrac32$、$-1$、$-\tfrac12$。
+
+空间部分的三列中，$H^F$ 列 $h_{ij}=(H^F\!\cdot n)\,\delta_{ij}$ 给出
+\begin{equation*}
+R_{ij}=\frac1{r^2}\Big(-\tfrac32\,H^F\!\cdot n\,n_in_j+H^F_{(i}n_{j)}+\tfrac32\,H^F\!\cdot n\,\delta_{ij}\Big),
+\end{equation*}
+$R_{00}=0$。$H^D$ 列 $h_{ij}=(H^D\!\cdot n)\,n_in_j$ 给出完全相同的结果。这不是巧合：两者之差 $(V\!\cdot n)(n_in_j-\delta_{ij})$ 在平直时空中是纯规范的，它等于 $\partial_{(i}\xi_{j)}$，$\xi_i=rV_i-(V\!\cdot x)\,n_i$。同样，$H^E$ 列 $h_{ij}=H^E_{(i}n_{j)}=\partial_{(i}\big(rH^E_{j)}\big)$ 也是纯规范的，整列为零。
+
+含时间的两列是 $h_{i0}$ 中的 $t/r$ 项。$\dot K^C$ 列 $h_{i0}=tV_i/r$（$V=\dot K^C$），用 \eqref{eq:app-id3}，
+\begin{equation*}
+R_{00}=-\frac{V\!\cdot n}{r^2},\qquad
+R_{i0}=\frac t{r^3}\Big(\tfrac32\,V\!\cdot n\,n_i-\tfrac12V_i\Big),\qquad
+R_{ij}=\frac{V_{(i}n_{j)}}{r^2}.
+\end{equation*}
+$\dot K^B$ 列 $h_{i0}=t\,(V\!\cdot n)\,n_i/r$（$V=\dot K^B$），用 \eqref{eq:app-id4} 和 \eqref{eq:app-id5}，
+\begin{equation*}
+R_{00}=\frac{V\!\cdot n}{r^2},\qquad
+R_{i0}=\frac t{r^3}\Big(\tfrac32\,V\!\cdot n\,n_i-\tfrac12V_i\Big),\qquad
+R_{ij}=\frac1{r^2}\big(3\,V\!\cdot n\,n_in_j-V_{(i}n_{j)}-V\!\cdot n\,\delta_{ij}\big).
+\end{equation*}
+两列的 $R_{i0}$ 相同，所以 $R^B$、$R^C$ 两行只依赖 $\dot K^B+\dot K^C$。
+
+\subsection{数据列}
+
+数据列用 \eqref{eq:app-R1a} 和 \eqref{eq:app-R1b}。$D^C$ 列决定矩阵第一行中与 GW 不同的那个系数（\S\ref{sec:struct-gauge}），我们写出全部步骤。这一列是 $h_{i0}=tV_i$（$V=D^C$），其余为零。$P_{dab}$ 只有一个非零分量 $P_{i00}=2V_i$，所以 $C^i{}_{00}=V_i$，$C^c{}_{cd}=0$；又 $h^{0i}=-tV_i$。由 \eqref{eq:app-X}，$X$ 的非零分量为
+\begin{equation*}
+X^i{}_{00}=-\frac{2V_i}r,\qquad
+X^0{}_{00}=\frac{t\,V\!\cdot n}{r^2},\qquad
+X^i{}_{0j}=-\frac{t\,V_in_j}{r^2},\qquad
+X^0{}_{ij}=-\frac t{r^2}\big(V_in_j+V_jn_i-\delta_{ij}\,V\!\cdot n\big).
+\end{equation*}
+先算 $00$ 分量。\eqref{eq:app-R1a} 给出
+\begin{equation*}
+\mathcal R_{1a,00}=\partial_0X^0{}_{00}+\partial_kX^k{}_{00}=\frac{V\!\cdot n}{r^2}+\frac{2\,V\!\cdot n}{r^2}=\frac{3\,V\!\cdot n}{r^2}.
+\end{equation*}
+\eqref{eq:app-R1b} 的四项依次是 $2\Phi_kC^k{}_{00}=-2V\!\cdot n/r^2$，$C^c{}_{cd}G^d{}_{00}=0$，$-G^0{}_{0k}C^k{}_{00}=-V\!\cdot n/r^2$，$-C^k{}_{00}G^0{}_{k0}=-V\!\cdot n/r^2$，合计
+\begin{equation*}
+\mathcal R_{1b,00}=-\frac{4\,V\!\cdot n}{r^2}.
+\end{equation*}
+两者相加，
+\begin{equation}
+R_{00}=M\,(3-4)\,\frac{V\!\cdot n}{r^2}=-\frac{M\,D^C\!\cdot n}{r^2},
+\label{eq:app-DC00}
+\end{equation}
+即 $D^C$ 列在 $R^A$ 中的系数是 $-M$。$i0$ 分量只有 $\mathcal R_{1a}$ 中含 $t$ 的项，$-tV_k\partial_k(n_i/r^2)=\tfrac t{r^3}(3\,V\!\cdot n\,n_i-V_i)$，给出 $R^B$、$R^C$ 中的 $3M$、$-M$；$ij$ 分量只有 $\mathcal R_{1a}=-(V_in_j+V_jn_i-\delta_{ij}V\!\cdot n)/r^2$，给出 $R^E$、$R^F$ 中的 $-2M$、$M$。
+
+$D^A$ 列是 $h_{00}=V\!\cdot x$（$V=D^A$），一个均匀的引力势。这时 $C^0{}_{0i}=C^i{}_{00}=-\tfrac12V_i$，$X$ 的非零分量是 $X^0{}_{0i}=\big(-V_i+(V\!\cdot n)n_i\big)/r$ 和 $X^i{}_{00}=V_i/r$。$00$ 分量中 $\mathcal R_{1a}=-V\!\cdot n/r^2$，$\mathcal R_{1b}=\tfrac52\,V\!\cdot n/r^2$；$ij$ 分量中两部分合计为
+\begin{equation*}
+R_{ij}=\frac M{r^2}\Big(3\,V\!\cdot n\,n_in_j-\tfrac32\,V\!\cdot n\,\delta_{ij}\Big).
+\end{equation*}
+所以这一列在 $R^A$、$R^D$、$R^F$ 中为 $\tfrac32M$、$3M$、$-\tfrac32M$。
+
+剩下两列是静态的空间扰动，$D^E$ 列 $h_{ij}=V_{(i}x_{j)}$ 和 $D^F$ 列 $h_{ij}=\delta_{ij}\,V\!\cdot x$。它们的 $X^0{}_{ab}$ 和 $X^k{}_{0i}$ 都为零，其余分量为
 \begin{equation*}
 X^k{}_{00}=-\frac{h_{kl}n_l}{r^2},\qquad
 X^k{}_{ij}=-\frac{P_{kij}}{r}+\frac{h_{kj}n_i+h_{ki}n_j-\delta_{ij}h_{kl}n_l}{r^2}.
 \end{equation*}
-按同样的步骤，$D^E$ 列给出 $R_{00}=\tfrac M2V\!\cdot n/r^2$、$R_{ij}=\tfrac M2V\!\cdot n\,\delta_{ij}/r^2$；$D^F$ 列给出 $R_{00}=\tfrac M2V\!\cdot n/r^2$、$R_{ij}=M(3V\!\cdot n\,n_in_j-2V_{(i}n_{j)}-\tfrac52V\!\cdot n\,\delta_{ij})/r^2$。
+按与上面相同的步骤，$D^E$ 列给出
+\begin{equation*}
+R_{00}=\frac M2\,\frac{V\!\cdot n}{r^2},\qquad R_{ij}=\frac M2\,\frac{V\!\cdot n\,\delta_{ij}}{r^2},
+\end{equation*}
+$D^F$ 列给出
+\begin{equation*}
+R_{00}=\frac M2\,\frac{V\!\cdot n}{r^2},\qquad
+R_{ij}=\frac M{r^2}\Big(3\,V\!\cdot n\,n_in_j-2V_{(i}n_{j)}-\tfrac52\,V\!\cdot n\,\delta_{ij}\Big).
+\end{equation*}
 
 \subsection{电磁部分}
 
-Coulomb 场 $F^{(0)}_{i0}=qn_i/r^2\equiv\mathcal E_i$。电磁应力 $8\pi T_{ab}=2F_{ac}F_b{}^c-\tfrac12g_{ab}F_{cd}F^{cd}$（即 \eqref{eq:T}）对 $F\to F^{(0)}+f$ 线性化，$O(q)$ 部分为 $2(F^{(0)}_{ac}f_b{}^c+f_{ac}F^{(0)}{}_b{}^c)-\eta_{ab}F^{(0)}_{cd}f^{cd}$。$E^0$、$E^C$ 列给出均匀电场 $f_{i0}=E^0_i-E^C_i=e_i$，代入得
+电磁部分有两处：Einstein 方程右边的电磁应力，以及 Maxwell 方程本身。Coulomb 场是 $F^{(0)}_{i0}=\partial_iA^{(0)}_0=qn_i/r^2$，记为 $\mathcal E_i$。
+
+先看应力。$8\pi T_{ab}=2F_{ac}F_b{}^c-\tfrac12g_{ab}F_{cd}F^{cd}$ 对 $F\to F^{(0)}+f$ 线性化，正比于 $q$ 的部分是
+\begin{equation*}
+8\pi\,\delta T_{ab}=2\big(F^{(0)}_{ac}f_b{}^c+f_{ac}F^{(0)}{}_b{}^c\big)-\eta_{ab}F^{(0)}_{cd}f^{cd}.
+\end{equation*}
+$E^0$ 列 $a_0=E^0\!\cdot x$ 和 $E^C$ 列 $a_i=tE^C_i$ 都给出均匀电场 $f_{i0}=E^0_i-E^C_i\equiv e_i$，$f_{ij}=0$。代入得
 \begin{equation*}
 -8\pi\,\delta T_{00}=-\frac{2q\,e\!\cdot n}{r^2},\qquad
--8\pi\,\delta T_{ij}=\frac{q}{r^2}\big(4e_{(i}n_{j)}-2\delta_{ij}\,e\!\cdot n\big),\qquad -8\pi\,\delta T_{0i}=0,
+-8\pi\,\delta T_{0i}=0,\qquad
+-8\pi\,\delta T_{ij}=\frac{q}{r^2}\big(4\,e_{(i}n_{j)}-2\,\delta_{ij}\,e\!\cdot n\big).
 \end{equation*}
-即 Coulomb 场与均匀电场的交叉能量密度和交叉 Maxwell 应力。所以 $E^0$ 列在 $R^A,R^E,R^F$ 中为 $-2q,4q,-2q$，$E^C$ 列为其相反数。两列只通过 $e$ 进入，这是电磁规范不变性的直接反映。
+这是 Coulomb 场与均匀电场的交叉能量密度和交叉 Maxwell 应力。所以 $E^0$ 列在 $R^A$、$R^E$、$R^F$ 中为 $-2q$、$4q$、$-2q$，$E^C$ 列为其相反数。两列只通过 $e$ 进入，这是电磁规范不变性的直接反映。
 
-Maxwell 方程 $\nabla_bF^{ab}=(-g)^{-1/2}\partial_b[(-g)^{1/2}g^{ac}g^{bd}F_{cd}]$ 的线性化分三部分。平直部分 $\partial_bf^{ab}$，即 $\mathcal M^0=\partial_if_{i0}$，$\mathcal M^i=-\partial_0f_{i0}+\partial_jf_{ij}$。$O(M)$ 部分来自背景 $g=\eta+2M\Phi\delta$：$\mathcal M^0_{(M)}=2\partial_i(\Phi f_{i0})$，$\mathcal M^i_{(M)}=-2\Phi\partial_0f_{i0}-2\partial_j(\Phi f_{ij})$。$O(q)$ 部分是度规扰动作用在 Coulomb 场上，$\mathcal M^a_{(q)}=\partial_bY^{ab}$，
+再看 Maxwell 方程。由 $\nabla_bF^{ab}=(-g)^{-1/2}\partial_b\big[(-g)^{1/2}g^{ac}g^{bd}F_{cd}\big]$，线性化后分成三部分。平直部分只作用在势扰动上：
+\begin{equation}
+\mathcal M^0_{\rm flat}=\partial_if_{i0},\qquad \mathcal M^i_{\rm flat}=-\partial_0f_{i0}+\partial_jf_{ij}.
+\label{eq:app-Mflat}
+\end{equation}
+$O(M)$ 部分是势扰动在背景度规 $\eta+2M\Phi\delta$ 中的散度：
+\begin{equation}
+\mathcal M^0_{(M)}=2\,\partial_i\big(\Phi f_{i0}\big),\qquad \mathcal M^i_{(M)}=-2\Phi\,\partial_0f_{i0}-2\,\partial_j\big(\Phi f_{ij}\big).
+\label{eq:app-MM}
+\end{equation}
+$O(q)$ 部分是度规扰动作用在 Coulomb 场上，$\mathcal M^a_{(q)}=\partial_bY^{ab}$，其中
+\begin{equation}
+Y^{0i}=\tfrac12\big(h_{00}+h_{kk}\big)\,\mathcal E_i-h_{ik}\,\mathcal E_k,\qquad Y^{ij}=h_{j0}\,\mathcal E_i-h_{i0}\,\mathcal E_j .
+\label{eq:app-Y}
+\end{equation}
+
+各列在 Maxwell 方程中的贡献如下。$E^0$ 列只经过 \eqref{eq:app-MM}，$\mathcal M^0_{(M)}=2e_i\partial_i\Phi=-2\,e\!\cdot n/r^2$，所以在 $R^X$ 中为 $-2M$，$E^C$ 列为 $2M$。三个静态的度规数据列 $D^A$、$D^E$、$D^F$ 经过 \eqref{eq:app-Y}，都给出 $\mathcal M^0_{(q)}=\tfrac q2\,V\!\cdot n/r^2$，即在 $R^X$ 中都是 $\tfrac q2$；物理上，远区场的梯度使近区度规偏离平直，Coulomb 场在这个度规中不再满足平直的 Maxwell 方程。$D^C$ 列给出 $Y^{ij}=qt\,(V_jx_i-V_ix_j)/r^3$，于是
 \begin{equation*}
-Y^{ab}=\tfrac12h\,F^{(0)ab}-h^{ac}F^{(0)}{}_c{}^b-h^{bd}F^{(0)a}{}_d,\qquad
-Y^{0i}=\tfrac12(h_{00}+h_{kk})\mathcal E_i-h_{ik}\mathcal E_k,\qquad Y^{ij}=h_{j0}\mathcal E_i-h_{i0}\mathcal E_j .
+\mathcal M^i_{(q)}=\frac{qt}{r^3}\big(V_i-3\,V\!\cdot n\,n_i\big),
 \end{equation*}
-由此：$E^0$ 列的 $\mathcal M^0_{(M)}=2e_i\partial_i\Phi=-2e\!\cdot n/r^2$，在 $R^X$ 中为 $-2M$。三个静态数据列 $D^A$、$D^E$、$D^F$ 都给出 $Y^{0i}$ 中正比于 $q$ 的项，$\mathcal M^0_{(q)}=\tfrac q2V\!\cdot n/r^2$，在 $R^X$ 中都是 $\tfrac q2$；物理上，远区场的梯度使近区度规偏离平直，Coulomb 场在这个度规中不再满足平直的 Maxwell 方程。$D^C$ 列给出 $Y^{ij}=qt(V_jx_i-V_ix_j)/r^3$，$\mathcal M^i_{(q)}=\tfrac{qt}{r^3}(V_i-3V\!\cdot n\,n_i)$，在 $R^Y$、$R^Z$ 中为 $-3q$、$q$。电磁的未知列只经过平直部分：$H'$ 列 $a_0=V\!\cdot n$ 给出 $\mathcal M^0=\nabla^2(V\!\cdot n)=-2V\!\cdot n/r^2$；$\dot K'^C$ 列 $a_i=tV_i/r$ 给出 $\mathcal M^0=V\!\cdot n/r^2$，$\mathcal M^i=\tfrac t{r^3}(3V\!\cdot n\,n_i-V_i)$；$\dot K'^B$ 列 $a_i=t(V\!\cdot n)n_i/r$ 给出 $\mathcal M^0=-V\!\cdot n/r^2$ 和同样的 $\mathcal M^i$。度规的未知列在 Maxwell 方程和电磁源中的贡献都在 $1/r^3$ 以下。
+在 $R^Y$、$R^Z$ 中为 $-3q$、$q$。电磁的未知列只经过平直部分 \eqref{eq:app-Mflat}：
+\begin{center}\small
+\begin{tabular}{lll}
+\hline
+列 & 势 & Maxwell 方程\\
+\hline
+$H'$ & $a_0=V\!\cdot n$ & $\mathcal M^0=-2\,V\!\cdot n/r^2$\\
+$\dot K'^C$ & $a_i=tV_i/r$ & $\mathcal M^0=V\!\cdot n/r^2$，\ $\mathcal M^i=t\,(3\,V\!\cdot n\,n_i-V_i)/r^3$\\
+$\dot K'^B$ & $a_i=t\,(V\!\cdot n)\,n_i/r$ & $\mathcal M^0=-V\!\cdot n/r^2$，\ $\mathcal M^i=t\,(3\,V\!\cdot n\,n_i-V_i)/r^3$\\
+\hline
+\end{tabular}
+\end{center}
+度规的未知列在 Maxwell 方程和电磁应力中的贡献都在 $1/r^3$ 以下，不进入。
 
 \subsection{合成与核对}
 
-把各列按 \eqref{eq:block-output} 读出系数，就得到 \eqref{eq:matrix}。度规的数据列在 Einstein 行中由 $\mathcal R_{1a}$、$\mathcal R_{1b}$ 两部分相加，例如 $D^A$ 列在 $R^A$ 中为 $-M+\tfrac52M=\tfrac32M$，$D^C$ 列为 $3M-4M=-M$。矩阵的结构与阶次分析一致：数据列全部正比于 $M$ 或 $q$，未知列都是纯数；$H^E$ 列为零，$H^D$、$H^F$ 两列相同，$\dot K^B$、$\dot K^C$ 在 $R^B$、$R^C$ 中只以和的形式出现，这些都来自平直时空中的规范自由度。
-
-每一列、每一部分都由独立的符号计算逐项核对：一个程序按 \eqref{eq:app-R} 和上面的分解计算，另一个不作分解，直接对 $\eta+Mb+\epsilon h$ 和完整的势计算 Einstein--Maxwell 方程，两者给出相同的矩阵。纯规范检验（\S\ref{sec:struct-gauge}）对下面四个生成元全部通过：
+把各列按 \eqref{eq:block-output} 读出系数，就得到 \eqref{eq:matrix}。度规数据列在 Einstein 行中的系数由 $\mathcal R_{1a}$、$\mathcal R_{1b}$ 两部分相加，下表列出这两部分各自的贡献（已乘 $M$，空格为零）：
 \begin{center}\small
-\begin{tabular}{p{0.22\textwidth}p{0.62\textwidth}}
+\begin{tabular}{l|l|cccccc}
+\hline
+列 & 部分 & $R^A$ & $R^B$ & $R^C$ & $R^D$ & $R^E$ & $R^F$\\
+\hline
+$D^A$ & $\mathcal R_{1a}$ & $-M$ & & & $3M$ & $-2M$ & $-M$\\
+ & $\mathcal R_{1b}$ & $\tfrac52M$ & & & & $2M$ & $-\tfrac12M$\\
+$D^C$ & $\mathcal R_{1a}$ & $3M$ & $3M$ & $-M$ & & $-2M$ & $M$\\
+ & $\mathcal R_{1b}$ & $-4M$ & & & & & \\
+$D^E$ & $\mathcal R_{1a}$ & & & & & $M$ & \\
+ & $\mathcal R_{1b}$ & $\tfrac12M$ & & & & $-M$ & $\tfrac12M$\\
+$D^F$ & $\mathcal R_{1a}$ & $-M$ & & & $3M$ & $-2M$ & $-3M$\\
+ & $\mathcal R_{1b}$ & $\tfrac32M$ & & & & & $\tfrac12M$\\
+\hline
+\end{tabular}
+\end{center}
+例如 $D^C$ 列在 $R^A$ 中为 $3M-4M=-M$，即 \eqref{eq:app-DC00}。矩阵的结构与阶次分析一致：数据列全部正比于 $M$ 或 $q$，未知列都是纯数；$H^E$ 列为零，$H^D$、$H^F$ 两列相同，$\dot K^B$、$\dot K^C$ 在 $R^B$、$R^C$ 中只以和的形式出现，这些都来自平直时空中的规范自由度。
+
+每一列、每一部分都由两个独立的符号计算核对。一个按本附录的分解逐项计算；另一个不作分解，直接对度规 $\eta+Mb+\epsilon h$ 和完整的势计算 Einstein--Maxwell 方程。两者给出相同的矩阵。
+
+矩阵还要通过纯规范检验（\S\ref{sec:struct-gauge}）：纯规范扰动是线性化方程的精确解，它对应的各列组合必须落在矩阵的零空间里。我们用了四个生成元，它们产生的系数如下：
+\begin{center}\small
+\begin{tabular}{ll}
 \hline
 规范变换 & 产生的非零系数\\
 \hline
-$\xi_0=t\,(c\cdot x)$ & $D^A=2c,\ D^C=c,\ \dot K^B=-2Mc,\ H'=qc,\ \dot K'^C=qc$\\
-$\xi_i=(c\cdot x)\,x_i$ & $D^E=D^F=2c,\ H^A=-2Mc,\ H^D=4Mc,\ H^F=-2Mc,\ H'=qc$\\
-$\xi_i=r^2c_i$ & $D^E=4c,\ H^A=-2Mc,\ H^E=4Mc,\ H^F=-2Mc,\ H'=qc$\\
+$\xi_0=t\,(c\cdot x)$ & $D^A=2c$，$D^C=c$，$\dot K^B=-2Mc$，$H'=qc$，$\dot K'^C=qc$\\
+$\xi_i=(c\cdot x)\,x_i$ & $D^E=D^F=2c$，$H^A=-2Mc$，$H^D=4Mc$，$H^F=-2Mc$，$H'=qc$\\
+$\xi_i=r^2c_i$ & $D^E=4c$，$H^A=-2Mc$，$H^E=4Mc$，$H^F=-2Mc$，$H'=qc$\\
 $\chi=t\,(c\cdot x)$ & $E^0=E^C=c$\\
 \hline
 \end{tabular}
 \end{center}
-例如第一个生成元代入 (X) 行，$\tfrac q2\cdot2c-2qc+qc=0$：$D^A$ 列中的 $\tfrac q2$ 恰好与势的变化 $H'$、$\dot K'^C$ 抵消。这一检验同时检验了 Maxwell 行中的 $qD$ 耦合项和电磁的未知列。
+代入矩阵的每一行，结果全部为零。以第一个生成元代入 $R^X$ 行为例：
+\begin{equation*}
+\tfrac q2\cdot2c\;-\;2\cdot qc\;+\;1\cdot qc=0,
+\end{equation*}
+三项分别来自 $D^A$ 列、$H'$ 列和 $\dot K'^C$ 列：度规的变化通过 $D^A$ 列在 Maxwell 方程中产生的项，恰好与势的变化抵消。所以这一检验同时检验了 Maxwell 行中的 $qD$ 耦合项和电磁的未知列。
 
 \section*{其余附录（提纲）}
 \addcontentsline{toc}{section}{其余附录（提纲）}
