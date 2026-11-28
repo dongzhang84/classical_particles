@@ -6,6 +6,10 @@
 
 ## 2026-11-27
 
+### 图 1 改为全英文标注
+
+- 图上文字一律用英文，由 matplotlib 调用 LaTeX 排版（Computer Modern），与正文公式字体一致；图题仍为中文。figcode/README 相应说明。
+
 ### 论文图 1（AB 平衡构型）
 
 - 沿用 geometry-research 的做法：`paper/figcode/` 中一图一个 matplotlib 脚本，输出 PDF 到 `paper/figures/`，`\includegraphics` 引入；附 README。项目 `.venv` 中安装了 matplotlib。
