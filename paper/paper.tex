@@ -11,43 +11,21 @@
 
 \newcommand{\dd}{\mathrm d}
 \newcommand{\M}{\mathcal M}
-\newenvironment{rev}{\par\bfseries}{\par}
-\newcommand{\status}[1]{\hfill{\small\color{blue!50!black}[#1]}}
 
 \title{带电小黑洞在电真空中的运动：\\一阶推导、二阶结构与精确解检验}
 \author{（作者待填）}
-\date{草稿（提纲阶段） \quad 2026 年 11 月 26 日}
+\date{2026 年 11 月 28 日}
+
+\setlength{\emergencystretch}{1.5em}
 
 \begin{document}
 \maketitle
 
-\begin{center}
-\fbox{\parbox{0.92\textwidth}{\small
-\textbf{草稿状态。}引言、第 2、3 节已写成正文（2026 年 11 月 26 日；第 2 节中唯一性定理的条件仍需对照原文核实）；第 2、3 节于 2026 年 11 月 27 日按“从场方程一路推下来”的要求改写并定稿。原 \S2.6、\S2.7 的内容已拆到第 3、4、5 节第一次用到的地方，并已融入正文。第 4--7 节已于 2026 年 11 月 27--28 日写成正文（原第 5 节并入二阶运动，原第 7 节并入精确解检验）。附录 A--D 已于 2026 年 11 月 28 日写成正文；摘要尚未写，按 \texttt{derivations/p1/calc.tex} 第 9 章“工作总览”的合并方案写成，把原定的两篇（一阶推导；二阶结构与精确解检验）合为一篇。每节列出：要写的内容、主要结果、在 calc.tex 中的位置、完成状态。旧稿 \texttt{paper/archive/paper\_2026-11-24.tex}（只到一阶）中可以沿用的部分逐节注明。状态标记：[完成] 结果已有、只需改写；[部分] 有结果但需补充或核对；[待做] 尚未完成。
-}}
-\end{center}
 
-\tableofcontents
+
 
 %======================================================================
-\section*{题目与摘要（草稿）}
-\addcontentsline{toc}{section}{题目与摘要（草稿）}
-%======================================================================
 
-\paragraph{题目。}\emph{Motion of a small charged black hole in electrovacuum from matched asymptotic expansions: first-order derivation, second-order structure, and an exact-solution test.}
-
-\paragraph{摘要要点。}
-\begin{enumerate}[nosep]
-\item 问题：小带电黑洞在电真空背景中运动，电磁与引力辐射反作用同时出现并耦合；ZP、LFW 的一阶方程以“运动由正则场驱动”为假设，LFW 明确指出耦合情形缺少匹配渐近展开的论证。
-\item 方法：Gralla--Wald 单参数解族与近区/远区匹配，从 Einstein--Maxwell 方程出发，不引入点粒子与正规化。
-\item 一阶结果：推出 ZP 方程（线性化形式）；零阶 Lorentz 力是近区一阶方程的可解条件；近区本身不产生局部力，ZP 中的局部系数全部来自正则场。
-\item 二阶结果：RN 在均匀场中的诱导偶极为零；把 Gralla 的二阶规范论证推广到 Einstein--Maxwell，二阶方程是检验体在“随世界线移动的正则场”中的形式；近区计算表明背景场与一阶正则场之间没有额外耦合；只含背景的局部项的归属依赖二阶奇异场的约定。
-\item 精确解检验：用 Alekseev--Belinski 两 RN 源平衡解，给出规范无关的平衡修正 $B_1$ 的闭式，作为“由正则场驱动”的独立旁证；二阶在 MP 线性变量中闭合。
-\item 结论：在已检验的范围内，电磁--引力耦合不改变运动方程的形式。
-\end{enumerate}
-\emph{摘要的措辞必须与第 5、6 节实际完成的验证范围一致；有效质量不写进摘要。}
-
-%======================================================================
 \section{引言}\label{sec:intro}
 %======================================================================
 
@@ -1268,19 +1246,6 @@ c=-3,\qquad d=\tfrac{10}3,\qquad (e,f,g,k)=(-6,-1,8,0),
 这三处都不进入 \citet{Gralla2012} 的运动方程：二阶运动方程由规范论证得到，只用到一阶 H 场的潮汐部分 $\delta\mathcal E_{ij}$；$a_{22}$ 只进入二阶奇异场的 $r^0$ 项。
 
 
-
-%======================================================================
-\section*{投稿前必须完成的事项}
-\addcontentsline{toc}{section}{投稿前必须完成的事项}
-%======================================================================
-\begin{enumerate}[nosep]
-\item 旧稿待核清单中的各项（引理 B 的出处、唯一性定理条件、多极矩、电磁规范光滑性、Futamase--Hogan--Itoh 对照、$G\to0$ 极限的约定）。
-\item 正则场局部系数的独立检验，或明确声明取自 ZP。
-\item 文献核查：Bini--Geralico--Ruffini 2007；Pound 等人的二阶工作与带电情形。
-\item 确认 Gralla--Wald 2008 的 2011 年勘误内容。\status{完成：勘误未涉及 $\ell=1$ 系数矩阵，两行排印错误在 arXiv v5 中仍在；是否去信作者由作者本人决定}
-\item 摘要、引言、结论的措辞与第 6、7 节的验证范围严格一致。
-\item 把本稿的提纲逐节扩写成正文。\status{完成：正文与附录；剩摘要}
-\end{enumerate}
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
