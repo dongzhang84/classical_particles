@@ -6,6 +6,13 @@
 
 ## 2026-11-27
 
+### 引理 B 的依据与两条引文
+
+- §4.1 引理：Hörmander、Dencker 原书读不到（付费墙），依据 Fewster 2025（arXiv:2503.12544，逐条转述 Dencker 的定义与定理）和 Sahlmann--Verch 2001（Rev. Math. Phys. 13, 1203）的整理，改写为：normally hyperbolic 方程组（主象征为实标量乘单位矩阵）满足 Dencker 定理的条件，偏振集沿零双特征线传播。原来“尚待核实”的规范一步补上论证：源是相对 $\gamma$ 的余法分布，波前集在余法丛中，对类时 $\gamma$ 与特征集不相交，推迟解出的规范矢量在 $\gamma$ 外光滑。正文如实说明依据的是二手整理；第 7 节相应措辞更新。
+- Geroch--Traschen：APS 摘要明确写点粒子和弦不能由该类度规描述，正文无需改。
+- Carter $g=2$：摘要未提，补引 Adamo--Newman 2014 综述，并注明 §5.1 独立给出 $g=2$。
+- 新增条目 Fewster 2025、Sahlmann--Verch 2001、Adamo--Newman 2014（arXiv 核实）。`paper/drafts/todo.md` 更新：只剩摘要、英文版、代码公开。
+
 ### 作者、$G\to0$ 极限、附录 D 放回
 
 - 作者：Dong Zhang。
