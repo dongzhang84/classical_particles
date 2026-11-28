@@ -13,7 +13,7 @@
 \newcommand{\M}{\mathcal M}
 
 \title{带电小黑洞在电真空中的运动：\\一阶推导、二阶结构与精确解检验}
-\author{（作者待填）}
+\author{Dong Zhang}
 \date{2026 年 11 月 28 日}
 
 \setlength{\emergencystretch}{1.5em}
@@ -508,7 +508,7 @@ M\ddot\zeta_i=-MR_{0i0j}\zeta^j+q\big(\zeta^k\partial_kF_{i0}+F_{ij}\dot\zeta^j\
 
 逐项看：前三项是 Lorentz 力方程沿 $\gamma$ 的线性化，即测地偏离、场梯度和 $\boldsymbol v\times\boldsymbol B$ 力。后四项是一阶自力，只依赖正则场在 $\gamma$ 上的值和一阶导数。$-M h^{\rm R}_{i0,0}+\tfrac12Mh^{\rm R}_{00,i}$ 是引力自力，形式与 MiSaTaQuWa 方程相同；$q f^{\rm R}_{i0}$ 是电磁自力；$-\tfrac12qh^{\rm R}_{00}E_i$ 是引力自场对 Lorentz 力的修正，物理上是正则场的红移改变了物体所感受的背景电场。最后这一项在真空中不存在，是 \eqref{eq:eom1} 中唯一显式含背景电磁场的自力项，它来自 \eqref{eq:w1s}，即 $c_{00}$ 与均匀电场的乘积。
 
-\eqref{eq:eom1} 在各个极限下回到已知的方程，见表~\ref{tab:limits}。令 $F=0$，从而 $\boldsymbol a=0$，得到真空中带电物体的运动：背景是真空时，正则场的局部项为零，正则场就是尾巴场，自力是 MiSaTaQuWa 力与 DeWitt--Brehme 尾巴力 \citep{DeWittBrehme1960,Hobbs1968} 之和，引力和电磁两部分互不耦合。再令 $q=0$，只剩 MiSaTaQuWa 方程，这是 GW 推出的情形。令 $q=0$ 而保留 $F$，得到不带电物体在电真空中的运动，形式与 MiSaTaQuWa 方程相同，只是尾巴场换成了耦合问题中的正则场。
+\eqref{eq:eom1} 在各个极限下回到已知的方程，见表~\ref{tab:limits}。令 $F=0$，从而 $\boldsymbol a=0$，得到真空中带电物体的运动：背景是真空时，正则场的局部项为零，正则场就是尾巴场，自力是 MiSaTaQuWa 力与 DeWitt--Brehme 尾巴力 \citep{DeWittBrehme1960,Hobbs1968} 之和，引力和电磁两部分互不耦合。再令 $q=0$，只剩 MiSaTaQuWa 方程，这是 GW 推出的情形。令 $q=0$ 而保留 $F$，得到不带电物体在电真空中的运动，形式与 MiSaTaQuWa 方程相同，只是尾巴场换成了耦合问题中的正则场。最后，恢复 $G$ 以后，度规扰动 $h^{\rm R}$ 的源——物体的质量，以及电荷经背景场对度规的耦合——都带有因子 $G$；令 $G\to0$，即不计物体自身的引力，含 $h^{\rm R}$ 的三项都消失，电磁正则场也不再与度规扰动耦合，只剩 $q\,f^{\rm R}_{i0}$。这就是检验电荷的 DeWitt--Brehme--Hobbs 自力 \citep{DeWittBrehme1960,Hobbs1968} 写成 Detweiler--Whiting 形式后沿 $\gamma$ 的线性化；在平直时空中，它就是 GHW 从解族推出的结果。
 \begin{table}[htbp]
 \centering\small
 \caption{一阶运动方程 \eqref{eq:eom1} 在各个极限下的形式。$h^{\rm tail}$、$f^{\rm tail}$ 是尾巴场；表中的方程都是沿 $\gamma$ 线性化的形式。}
@@ -521,6 +521,7 @@ M\ddot\zeta_i=-MR_{0i0j}\zeta^j+q\big(\zeta^k\partial_kF_{i0}+F_{ij}\dot\zeta^j\
 真空，带电 & 上一行加 $q\,f^{\rm tail}_{i0}$ & MiSaTaQuWa 加 DeWitt--Brehme 尾巴力；两部分互不耦合\\
 电真空，不带电 & $-Mh^{\rm R}_{i0,0}+\tfrac12Mh^{\rm R}_{00,i}$，$h^{\rm R}$ 为耦合问题的正则场 & ZP 的 $q=0$ 情形，局部项 $\tfrac53M^2\boldsymbol E\times\boldsymbol B$ 来自正则场\\
 电真空，带电 & $q\,f^{\rm R}_{i0}-\tfrac12q\,h^{\rm R}_{00}E_i-Mh^{\rm R}_{i0,0}+\tfrac12Mh^{\rm R}_{00,i}$ & ZP 方程的线性化；本文由场方程推出\\
+不计自身引力（$G\to0$） & $q\,f^{\rm R}_{i0}$，$f^{\rm R}$ 为不含引力耦合的电磁正则场 & DeWitt--Brehme--Hobbs 方程（Detweiler--Whiting 形式）的线性化；平直时空中即 GHW 的结果\\
 \hline
 \end{tabular}
 \end{table}
@@ -1246,6 +1247,39 @@ c=-3,\qquad d=\tfrac{10}3,\qquad (e,f,g,k)=(-6,-1,8,0),
 这三处都不进入 \citet{Gralla2012} 的运动方程：二阶运动方程由规范论证得到，只用到一阶 H 场的潮汐部分 $\delta\mathcal E_{ij}$；$a_{22}$ 只进入二阶奇异场的 $r^0$ 项。
 
 
+
+\section{计算的实现}\label{app:code}
+%======================================================================
+
+正文和附录中的符号计算全部用 Python 和 sympy（1.14 版）以精确有理数完成；精确解检验中少数需要高精度数值的地方用 mpmath（60 位有效数字）。近区展开中同时按 $M$、$q$ 和到世界线的距离计阶，我们为此写了一个截断级数的工具，每一项带有若干标记，分别记录它在 $M$、$q$ 上的次数和它来自远区的哪一阶，乘法时自动丢弃超出所需阶数的项。
+
+下表列出正文各结果与核对它们的程序。每个结果都至少有一种独立的核对方式，列在最后一栏。
+\begin{center}\small
+\begin{tabular}{p{0.3\textwidth}p{0.3\textwidth}p{0.32\textwidth}}
+\hline
+结果 & 程序 & 独立核对\\
+\hline
+系数矩阵 \eqref{eq:matrix} & \texttt{level2.py}、\texttt{level2\_detail.py} & 分解计算与直接计算一致；纯规范检验\\
+近区一阶解（\S\ref{sec:first-near1}） & \texttt{level4\_l1.py} & 与远区奇异场逐项一致\\
+源项 \eqref{eq:w1s} & \texttt{level4\_Q.py}、\texttt{level4\_checks.py} & 恒等式与直接计算一致\\
+一阶运动的规范协变 & \texttt{level4\_gauge.py} & 改动系数后不变性被破坏\\
+诱导偶极（\S\ref{sec:o-dipole}） & \texttt{l1\_response.py}、\texttt{l1\_solve.py}、\texttt{l1\_gauge.py}、\texttt{l1\_decaying.py} & $q=0$ 极限；$g=2$\\
+真空带电的二阶（\S\ref{sec:second-vac}） & \texttt{ckpt15\_l1.py}、\texttt{ckpt15\_l1\_order3.py}、\texttt{ckpt15\_l2.py} & 规范项的抵消；$\ell=2$ 解与已知解一致\\
+电真空的二阶（\S\ref{sec:second-ev}） & \texttt{ck2nz.py}、\texttt{ckpt2\_axi.py}、\texttt{ck2iii\_struct.py}、\texttt{ck2iii\_gauge.py}、\texttt{ck2iii\_mp.py} & 12 个规范生成元下不变；MP 检验\\
+与 Gralla 定义之差 \eqref{eq:ck2C} & \texttt{ck2\_corrections.py} & 规范矢量导数全部消去\\
+AB 不变量、$B_1$、$B_2$ & \texttt{ab\_numeric.py}、\texttt{ab\_closed2.py}、\texttt{ab\_B2\_mp\_slope.py} & 解析与 60 位数值一致；Bonnor 极限\\
+AB 一阶、二阶检验 & \texttt{ab\_first\_num.py}、\texttt{ab\_second\_num.py}、\texttt{ab\_rule3p.py}、\texttt{ab\_mp\_limit.py} & MP 极限\\
+近极端的检验体拉氏量 \eqref{eq:r2L} & \texttt{r2\_testbody.py} & MP 点势能为常数\\
+近区二阶 $\ell=0$ 响应（附录~\ref{app:l0}） & \texttt{mass2\_gauge.py}、\texttt{mass2\_diag.py}、\texttt{mass2\_solve.py}、\texttt{mass2\_defs.py} & 两种准局部质量一致；$q=0$ 解析结果\\
+$\ell=2$ 潮汐解与已知解 & \texttt{rn\_l2\_known\_polar.py}、\texttt{rn\_l2\_known\_axial.py} & 由方程定出已知解的归一化\\
+文献订正（附录~\ref{app:corr}） & \texttt{level1.py}、\texttt{ckpt1\_l2.py}、\texttt{ckpt1\_a22.py} & 印出的式子代入方程；两种方法求 $a_{22}$\\
+\hline
+\end{tabular}
+\end{center}
+
+这里要如实记录计算中出现过的一个错误。截断级数工具最初把 $\sqrt{-g}$ 只展开到三阶。在多数情形下这已足够，但在电真空的二阶计算中，一阶数据（加速度和均匀电场）和背景曲率在 $M$、$q$ 上都是零阶的量，Maxwell 方程在三阶需要 $\sqrt{-g}$ 展开到六阶，截断使三阶方程看起来没有解。发现以后，我们把展开改到各标记的截断阶数之和，并用对角度规的精确展开核对；之后三阶方程相容。所有可能受影响的计算都重算过：一阶运动和真空带电的二阶结果逐项不变，只有电真空中只含背景场的那一类需要按修正后的工具重新计算，正文报告的是修正后的结果。
+
+全部程序和计算记录目前没有公开，可以向作者索取。
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
