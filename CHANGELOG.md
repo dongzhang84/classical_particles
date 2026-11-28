@@ -6,6 +6,16 @@
 
 ## 2026-11-27
 
+### 引言与第 2 节引文说法的原文核对
+
+- 代理逐条对照原文核对 37 条说法：28 条准确，2 条只有通行引述（Geroch--Traschen、Carter 的 $g=2$），7 条已修改（关键几条亲自核对了原文）：
+  - Geroch--Jang 之后让度规随 $\lambda$ 变化的是 Ehlers--Geroch 2004（新增条目，arXiv 核实），GW 的新意是尺寸与质量同比例趋零；
+  - Kozameh 等：原文把引力能否稳定留作开放问题，不是“仍有 runaway 解”；KKR 2008 证明的是 Robinson--Trautman--Maxwell 特解不适定；
+  - Lopes Costa 2010（补 arXiv:0912.0834）：不是“建立在 Mazur、Bunting 之上”，而是补全此前论证的缺口；MP 解已被非简并条件排除，去掉连通性得到的是 Weinstein 解族；
+  - Gralla 2010 是由 Coulomb 场族取势的标度，再指出它正是不变标度；
+  - 纯电磁情形从场方程推出只限平直时空（GHW）；
+  - FHI“没有与 ZP 对照”改为“早于 ZP，也没有讨论引力自力”。
+
 ### 投稿前事项 3、4、5
 
 - **引用元数据（3）**：正文引用的 61 篇逐条用 arXiv / Crossref 核对标题、第一作者、期刊卷页年；52 条自动通过，9 条人工判断（重音字母误报 3 条，老文献与书 6 条）均无问题。更新两条：Ovcharenko--Podolsk\'y 已发表于 Phys. Rev. D 114, 024068 (2026)；Harte--Blanco--Flanagan 为 Phys. Rev. Lett. 135, 151401 (2025)（Crossref 核实）。引言与第 2 节中引文说法的原文核对另行进行。

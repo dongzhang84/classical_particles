@@ -61,9 +61,9 @@
 
 另一条研究路线是从场方程本身推出运动方程，而不预先假设一个点粒子。\citet{GrallaWald2008}（下称 GW；另见 \citealt{GrallaWald2011erratum}）考虑场方程的一族精确解，让物体的尺寸和质量一起趋于零，从中推出物体的世界线和它满足的运动方程，在真空中得到了 MiSaTaQuWa 方程，适用于包括黑洞在内的任意小物体。\citet{GrallaHarteWald2009}（下称 GHW）在平直时空中、忽略物体自身引力的条件下推出了一阶电磁自力，\citet{MoxonFlanagan2018} 把这一推导推进到电荷的二阶。\citet{Gralla2010,Gralla2013} 把框架推广到包括 Einstein--Maxwell 在内的一般场论，但只做到零阶，即推出 Lorentz 力，没有处理自力修正。纯引力情形，\citet{Pound2010} 建立了自洽展开，\citet{Gralla2012} 和 \citet{Pound2012,Pound2017} 把运动方程推进到二阶：在物体的自旋和四极矩可以忽略时，物体在二阶上沿一个光滑有效度规的测地线运动。\citet{HarteBlancoFlanagan2025} 给出了一个更一般的形式体系，把这类“检验体在有效场中运动”的结论推广到非线性场论中的扩展体，主要处理标量场，对引力情形作了说明。
 
-\citet{FutamaseHoganItoh2008} 也从 Einstein--Maxwell 场方程出发推导了小带电黑洞的运动方程，但对度规和势按到世界线距离的幂次展开的形式作了具体假设，作者也承认这限制了模型的普遍性。他们的结果含 Lorentz 力、电磁辐射反作用和一个正比于背景场平方的外场项，尾巴项中留有未定的积分函数，也没有与 ZP 的方程对照；我们在第~\ref{sec:o-first} 节把本文的一阶结果与它比较。另有一些工作采用了不同的途径：Kozameh、Newman 等人从无穷远处的渐近场读出物体的运动 \citep{KozamehNewmanOrtegaSilva2009}，得到的方程仍有 runaway 解，所用模型的适定性也有问题 \citep{KozamehKreissReula2008}；\citet{BurtonOsburn2020} 在 RN 背景上计算了带电紧致天体圆轨道的引力与电磁能流，用绝热近似给出旋近，没有计算自力本身。这些工作都没有给出一个一般的、从场方程推出并同时包含电磁自力、引力自力及其耦合的运动方程。
+\citet{FutamaseHoganItoh2008} 也从 Einstein--Maxwell 场方程出发推导了小带电黑洞的运动方程，但对度规和势按到世界线距离的幂次展开的形式作了具体假设，作者也承认这限制了模型的普遍性。他们的结果含 Lorentz 力、电磁辐射反作用和一个正比于背景场平方的外场项，尾巴项中留有未定的积分函数；这项工作早于 ZP，也没有讨论引力自力；我们在第~\ref{sec:o-first} 节把本文的一阶结果与它比较。另有一些工作采用了不同的途径：Kozameh、Newman 等人从无穷远处的渐近场读出物体的运动 \citep{KozamehNewmanOrtegaSilva2009}，得到的是 Abraham--Lorentz 型的方程，其不稳定性能否被引力项消除，作者留作开放问题；这一路线中常用的 Robinson--Trautman--Maxwell 特解也被证明不构成适定的初值问题 \citep{KozamehKreissReula2008}；\citet{BurtonOsburn2020} 在 RN 背景上计算了带电紧致天体圆轨道的引力与电磁能流，用绝热近似给出旋近，没有计算自力本身。这些工作都没有给出一个一般的、从场方程推出并同时包含电磁自力、引力自力及其耦合的运动方程。
 
-因此，纯引力和纯电磁情形的一阶运动方程都已经从场方程推出，耦合情形则还没有。LFW 在结论中也指出，纯电磁和纯引力情形中基于匹配渐近展开的论证，还没有推广到耦合的场；他们认为几种重整化处方彼此等价，所以预期不会出现意外。这个空缺一直没有补上，我们认为有一个具体的原因：自力研究的主要驱动力是极端质量比旋近，而那里的大黑洞不带电。从 ZP 的方程可以直接看出，在不带电的 Schwarzschild 或 Kerr 背景上，问题在一阶上自动解耦：扰动方程中把引力和电磁扰动联系起来的系数来自背景场 $F$，所以 $F=0$ 时两种扰动各自传播；降阶后的局部项（包括混合项）都正比于 $F$ 或 $\nabla F$，此时全部消失；尾巴项中的混合部分也消失。只有在带电背景上，耦合才真正出现，而带电黑洞在通常的天体物理环境中会被中和；暗 $U(1)$ 电荷是一个例外 \citep{Cardoso2016}。
+因此，纯引力情形（GW）和平直时空中的纯电磁情形（GHW）的一阶运动方程都已经从场方程推出，耦合情形则还没有。LFW 在结论中也指出，纯电磁和纯引力情形中基于匹配渐近展开的论证，还没有推广到耦合的场；他们认为几种重整化处方彼此等价，所以预期不会出现意外。这个空缺一直没有补上，我们认为有一个具体的原因：自力研究的主要驱动力是极端质量比旋近，而那里的大黑洞不带电。从 ZP 的方程可以直接看出，在不带电的 Schwarzschild 或 Kerr 背景上，问题在一阶上自动解耦：扰动方程中把引力和电磁扰动联系起来的系数来自背景场 $F$，所以 $F=0$ 时两种扰动各自传播；降阶后的局部项（包括混合项）都正比于 $F$ 或 $\nabla F$，此时全部消失；尾巴项中的混合部分也消失。只有在带电背景上，耦合才真正出现，而带电黑洞在通常的天体物理环境中会被中和；暗 $U(1)$ 电荷是一个例外 \citep{Cardoso2016}。
 
 一阶之外还有第二个问题。物体自身的非线性结构，即 Coulomb 场能量的引力、荷质比 $\xi$ 和物体对外场的响应，在二阶才第一次进入运动。纯引力情形，二阶的运动仍是“检验体在有效场中”的形式 \citep{Gralla2012,Pound2012,Pound2017}；对带电物体在电真空中的二阶运动，据我们所知还没有从场方程出发的推导。如果电磁与引力的耦合会让运动方程出现检验体方程以外的项，最可能在这里出现。困难在于，二阶的正则场与奇异场如何切分并不唯一，“多出来的项”可能只是切分约定的反映。要判断它们是否有物理内容，需要与约定无关的量。静态平衡提供了这样的量：\citet{Bonnor1993} 给出了 RN 场中带电检验粒子的平衡条件；\citet{BiniGeralicoRuffini2007} 把粒子的质量和电荷作为线性扰动源，得到的平衡条件与 Bonnor 的检验体条件相同；\citet{AlekseevBelinski2007} 给出了两个 RN 源静止平衡的精确解，并证明两个非极端黑洞不能平衡。两个极端源处处平衡，就是 Majumdar--Papapetrou 解 \citep{Majumdar1947,Papapetrou1947}。把精确解中的平衡条件按小黑洞的质量展开，其一阶、二阶修正就是规范无关的检验目标。
 
@@ -100,14 +100,14 @@ $E_{ab}$ 和 $\M^a$ 都是 $(g,A)$ 的非线性泛函。后面把场按小参数
 
 \subsection{解族与标度}\label{sec:family}
 
-用一族解来描述“越来越小的物体”，这一思路来自 \citet{GerochJang1975}，GW 把它推广到包括物体自身引力的情形。我们考虑 Einstein--Maxwell 方程的一族解 $(g_{ab}(\lambda),A_a(\lambda))$，参数 $\lambda\ge0$ 同时控制物体的尺寸、质量和电荷：物体的质量为 $\lambda M$，电荷为 $\lambda q$，荷质比 $\xi=q/M$ 在整族解中保持不变。$\lambda\to0$ 时物体缩成一条世界线，留下一个不含物体的背景。
+用一族解来描述“越来越小的物体”，这一思路来自 \citet{GerochJang1975}。\citet{EhlersGeroch2004} 让度规也随 $\lambda$ 变化并满足 Einstein 方程，但他们的条件实际上要求质量比尺寸更快地趋于零，因而得不到自力；GW 改为让尺寸和质量都与 $\lambda$ 成正比，保留了物体的自身引力及其自力效应。我们考虑 Einstein--Maxwell 方程的一族解 $(g_{ab}(\lambda),A_a(\lambda))$，参数 $\lambda\ge0$ 同时控制物体的尺寸、质量和电荷：物体的质量为 $\lambda M$，电荷为 $\lambda q$，荷质比 $\xi=q/M$ 在整族解中保持不变。$\lambda\to0$ 时物体缩成一条世界线，留下一个不含物体的背景。
 
 近区的标度由 Einstein--Maxwell 方程的一个对称性确定：对任意常数 $c$，变换
 \begin{equation}
 (g_{ab},A_a)\ \to\ (c^2g_{ab},\,cA_a)
 \label{eq:scaling-sym}
 \end{equation}
-把解映为解。原因是 $G_{ab}$ 在常数共形变换下不变；$T_{ab}$（指标全在下）中的 $F_{ac}F_{bd}g^{cd}$ 和 $g_{ab}F^2$ 都不随 $c$ 改变；$\nabla_bF^{ab}$ 整体乘以 $c^{-1}$，方程本身不变。\citet{Gralla2010} 正是据此选取电磁势的标度。按 GW（其第 II 节），对每个时刻 $t_0$，定义近区坐标 $\bar t=(t-t_0)/\lambda$、$\bar x^i=x^i/\lambda$，以及近区的场
+把解映为解。原因是 $G_{ab}$ 在常数共形变换下不变；$T_{ab}$（指标全在下）中的 $F_{ac}F_{bd}g^{cd}$ 和 $g_{ab}F^2$ 都不随 $c$ 改变；$\nabla_bF^{ab}$ 整体乘以 $c^{-1}$，方程本身不变。\citet{Gralla2010} 由 Coulomb 场族取 $\bar A=\lambda^{-1}A$，并指出这正是使 Einstein--Maxwell 理论不变的标度。按 GW（其第 II 节），对每个时刻 $t_0$，定义近区坐标 $\bar t=(t-t_0)/\lambda$、$\bar x^i=x^i/\lambda$，以及近区的场
 \begin{equation}
 \bar g_{ab}=\lambda^{-2}g_{ab},\qquad \bar A_a=\lambda^{-1}A_a.
 \label{eq:scaled}
@@ -181,7 +181,7 @@ g_{\mu\nu}=\sum_{i,j\ge0}\alpha^i\beta^j\,g^{[ij]}_{\mu\nu}(t,\theta,\phi)=\sum_
 \paragraph{(H)} 近区背景 $(\bar g^{(0)},\bar A^{(0)})$ 是一个 Kerr--Newman 解，参数为质量 $M$、电荷 $q$、比角动量 $\bar a$，并且严格次极端：$\bar a^2+q^2<M^2$。
 
 \medskip
-这条假设的动机来自电真空黑洞的唯一性定理。\citet{LopesCosta2010} 证明，在稳态、解析、$\mathcal I^+$ 正则、视界连通且非简并的电真空时空中，黑洞只能是 Kerr--Newman 解；这一结果建立在 \citet{Mazur1982} 和 \citet{Bunting1983} 的工作之上，综述见 \citet{ChruscielLopesCostaHeusler2012}。\S\ref{sec:consequences} 已经推出近区背景是稳态、渐近平直的电真空解，但解析性、视界的存在和正则性、视界的连通性和非简并性，都不能从 (i)--(iii) 推出。因此 (H) 必须作为假设写出，不能当作推论。视界连通的条件不能省：Majumdar--Papapetrou 解 \citep{Majumdar1947,Papapetrou1947} 给出了多个极端黑洞静态共存的例子。严格次极端的要求对应于视界非简并，即表面引力不为零。极端黑洞的表面引力为零，近视界几何与次极端情形本质不同，唯一性定理的上述形式也不再适用；本文不处理这一情形，近极端的问题在 \S\ref{sec:o-extremal} 讨论。
+这条假设的动机来自电真空黑洞的唯一性定理。\citet{LopesCosta2010} 证明，在稳态、解析、$\mathcal I^+$ 正则、视界连通且非简并的电真空时空中，黑洞只能是 Kerr--Newman 解；此前 \citet{Mazur1982} 和 \citet{Bunting1983} 已给出 Kerr--Newman 唯一性的论证；\citet{LopesCosta2010} 明确列出所需的全部假设（包括渐近平直和衰减条件），补全了此前论证中的技术缺口。综述见 \citet{ChruscielLopesCostaHeusler2012}。\S\ref{sec:consequences} 已经推出近区背景是稳态、渐近平直的电真空解，但解析性、视界的存在和正则性、视界的连通性和非简并性，都不能从 (i)--(iii) 推出。因此 (H) 必须作为假设写出，不能当作推论。这两个条件都不能省：去掉视界连通的要求，定理只能给出更大的 Weinstein 解族；同时放松非简并的要求，Majumdar--Papapetrou 解 \citep{Majumdar1947,Papapetrou1947} 就给出了多个极端黑洞静态共存的例子。严格次极端的要求对应于视界非简并，即表面引力不为零。极端黑洞的表面引力为零，近视界几何与次极端情形本质不同，唯一性定理的上述形式也不再适用；本文不处理这一情形，近极端的问题在 \S\ref{sec:o-extremal} 讨论。
 
 (H) 在运动中固定了什么，可以用量级来看。近区里黑洞的自旋是 $S=\lambda^2M\bar a$，电偶极和磁偶极也都是 $O(\lambda^2)$。它们产生的力（Papapetrou 自旋力，以及偶极在外场梯度中受的力）相对于 Lorentz 力是 $O(\lambda)$，所以进入一阶运动。对一般物体，这些偶极矩是自由参数；对 Kerr--Newman 解，它们由 $(M,q,\bar a)$ 完全固定：相对于质心的电偶极为零，磁偶极为 $\mu=q\bar a$，即旋磁比 $g=2$ \citep{Carter1968}。四极及更高的多极矩在近区里至少是 $O(\lambda^3)$，它们的力相对于 Lorentz 力至少是 $O(\lambda^2)$。外场在黑洞上诱导的偶极大小约为 $(\lambda M)^3F$，它产生的力同样比 Lorentz 力高 $\lambda^2$ 阶，所以不进入一阶运动，但会进入二阶；它是否为零，在 \S\ref{sec:o-dipole} 计算。与 ZP 的无自旋点粒子对照，并处理二阶运动时，我们取 $\bar a=0$，近区背景是 RN 解。
 
