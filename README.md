@@ -10,7 +10,7 @@
 
 | 文件 | 说明 |
 |---|---|
-| [`paper/paper_cn.pdf`](paper/paper_cn.pdf) | 中文版（xelatex，源文件 `paper/paper_cn.tex`）：摘要、正文七节、附录 A–D、三张图、八个表 |
+| [`paper/paper_cn.pdf`](paper/paper_cn.pdf) | 中文版（xelatex，源文件 `paper/paper_cn.tex`）：摘要、目录、正文七节、附录 A–D、三张图、八个表 |
 | [`paper/paper_en.pdf`](paper/paper_en.pdf) | 英文版（pdflatex，源文件 `paper/paper_en.tex`）：摘要、目录、正文七节、附录 A–C（不含附录 D“计算的实现”） |
 | [`paper/refs.bib`](paper/refs.bib) | 两版共用的文献库，66 篇被引用，62 条带 Crossref 核对过的 DOI |
 | [`derivations/p1/calc.pdf`](derivations/p1/calc.pdf) | 验证计算工作文档：记录每一步的中间式子和检验 |
@@ -20,7 +20,7 @@
 
 审阅：中文版第 1–7 节和附录经 Codex 逐节复核、订正；英文版由 Codex 翻译，逐节与中文对照过公式、表格、标号和引用。
 
-尚未做的（可选）：公开代码（附录 D 末句届时改为公开地址，公开前先确认）；中文版的日期仍写死、没有目录。
+尚未做的（可选）：公开代码（附录 D 末句届时改为公开地址，公开前先确认）。
 
 ## 早期内容
 
