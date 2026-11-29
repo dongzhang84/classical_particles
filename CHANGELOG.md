@@ -6,6 +6,11 @@
 
 ## 2026-11-27
 
+### 第 2 节两处小改（中英）
+
+- paper_cn §2.5：自旋 $S=\lambda^2M\bar a$ 和四极 $O(\lambda^3)$ 的量级是按远区（未标度）单位，原写“近区里”有误。
+- paper_en §2.6：补回“任意”，写成 “the body can be any small body, including a black hole”。
+
 ### 英文稿格式对齐暗物质综述，refs.bib 补 DOI
 
 - paper_en 导言区照 DM_review：pdflatex + T1/lmodern/microtype，图注 `caption`（小号、粗体标签），删去未用的 float、enumitem。latexmkrc 对 paper_en 改用 pdflatex，paper_cn 仍为 xelatex。
