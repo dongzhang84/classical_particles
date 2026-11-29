@@ -6,6 +6,13 @@
 
 ## 2026-11-27
 
+### 文献核对的补充修改
+
+- 用 INSPIRE 按 arXiv 号逐条查实 Claude Console 未能确认的卷页号：Zimmerman 2015（PRD 92, 064040）、LFW 加速粒子（PRD 90, 024064）、Moxon--Flanagan（PRD 97, 105001）、Kozameh 等（GRG 41, 1139）、Noumi--Wong（JHEP 08, 033）、Ovcharenko--Podolsk\'y（PRD 114, 024068）均与稿子一致；Chakraborty 等的四位作者也一致。
+- 改两条：KKR 2008 作者顺序为 Kozameh、Kreiss、Reula；Fewster 已发表于 J. Math. Anal. Appl. 562, 130685 (2026)。
+- §6.1：Krtou\v s--Zelnikov 的构型改为“不带电的 Schwarzschild 大黑洞加带电小物体、由支杆维持”（对照原文摘要）。
+- BGR 2008 “AB 解对裸奇点一方线性化后与其一阶解一致”：原文引言明确写明此结论见其附录，正文说法准确，无需改。
+
 ### 按审阅意见修改三处
 
 - 摘要：“二阶在 MP 极限中严格闭合”加限定为“在 MP 适配的切分下于该极限中严格闭合”，与 §6.3 一致（该切分本由 MP 标定）。
