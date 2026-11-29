@@ -6,6 +6,12 @@
 
 ## 2026-11-27
 
+### 英文版引言（paper_en.tex）的修改
+
+- 补上中文版已有的主张句（“We fill this gap. To our knowledge, this paper gives the first derivation…”），放在空缺段“…but not for the coupled system.”之后。
+- 参考文献由写死的 `thebibliography` 改为 `\bibliography{refs}` + `unsrtnat`，与中文版共用 refs.bib；编译后 42 条，按出现顺序编号。
+- 对正文的“below/later”暂时保留，全文翻译后换回交叉引用。摘要暂不译。
+
 ### 引言改回原文，只做局部校准
 
 - 上一版重写压缩过度（丢了研究问题、二阶动机、电真空的新困难、次极端假设的理由等），按作者要求恢复原来的引言全文。
