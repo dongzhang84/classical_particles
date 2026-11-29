@@ -6,6 +6,13 @@
 
 ## 2026-11-27
 
+### 附录复核：修复规范检验的复现链
+
+- Codex 复核附录 A–C 的公式均一致。附录 D 的问题：ck2iii_gauge.py 读 ckpt2_axi.pkl 的三阶记录，但该缓存会被 ckpt2_axi.py 其他参数组合的运行覆盖成只有一、二阶，于是 KeyError。
+- 修复：ckpt2_axi.py 在 `--light` 时把结果另存为 ckpt2_axi_o3_light.pkl；ck2iii_gauge.py 改读这个文件，缺失时提示先运行 `ckpt2_axi.py --light`，并打印生成元数、条件数和检验结论。重新运行（约 5 分钟）后：12 个生成元、29 个三阶条件（2 个含 $a_2$）全部严格不变，与正文一致。
+- level4_Q.py 的一阶残差诊断原先未代入 $R^2=x^2+y^2+z^2$，打印出两项 False。改为代入后化简，五项全部为 True。
+- 附录 D 表注明 ckpt2_axi.py 须先以 `--light` 运行。
+
 ### 英文引言的节号引用；§7 局部力的限定（中英）
 
 - paper_en 引言：“as we discuss later”“we compare it … below”换成 §5.6、§4.8 的节号引用；章节安排一段逐节写出第 2–7 节。

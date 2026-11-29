@@ -10,8 +10,16 @@ import ckpt2_axi as C
 __main__.Field = C.Field
 import trunc as T
 from trunc import x, y, z, R
-d = pickle.load(open('ckpt2_axi.pkl', 'rb'))
+# The order-3 conditions come from `python ckpt2_axi.py --light` (about 5 minutes), which
+# writes ckpt2_axi_o3_light.pkl.  Other flag combinations of ckpt2_axi.py overwrite
+# ckpt2_axi.pkl, so read the dedicated file.
+import os, sys
+SRC = 'ckpt2_axi_o3_light.pkl'
+if not os.path.exists(SRC):
+    sys.exit(f'{SRC} not found: run "python ckpt2_axi.py --light" first')
+d = pickle.load(open(SRC, 'rb'))
 cond3 = d['log'][3]['cond']
+print(f'{len(cond3)} order-3 conditions read from {SRC}')
 m = 3
 T.set_limits(C.EPS, 1, 0)
 g00, gss, A0 = C.rn_background(C.EPS)
@@ -56,12 +64,17 @@ for name, xi in gens:
     print(name, 'shifts:', {str(k): v for k, v in shift.items()}, flush=True)
 # invariance of the conditions that contain a2 (ho3s2_1)
 a2s = sp.Symbol('ho3s2_1')
+any_bad = False
+n_a2 = 0
 for ci, c in enumerate(cond3):
     num = sp.numer(sp.together(c))
     lin = [s_ for s_ in num.free_symbols if str(s_).startswith(('h', 'A', 'S')) and 'o3' in str(s_)]
+    n_a2 += a2s in num.free_symbols
     for name, sh in results.items():
         delta = sp.simplify(sum(sp.diff(num, s_) * sh.get(s_, 0) for s_ in lin))
         if delta != 0:
             print(f'condition {ci} NOT invariant under {name}: {delta}')
-print('invariance check done')
+            any_bad = True
+print(f'{len(results)} generators, {len(cond3)} conditions ({n_a2} contain a2)')
+print('invariance check done' + (': FAILURES above' if any_bad else ': every condition is invariant under all generators'))
 pickle.dump(results, open('ck2iii_gauge.pkl', 'wb'))

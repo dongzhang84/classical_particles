@@ -385,7 +385,7 @@ if __name__ == '__main__':
         data_syms += newfree
         log[m] = dict(sol=sol, cond=cond, free=newfree)
         pickle.dump({'log': log, 'F': F}, open('ckpt2_axi.pkl', 'wb'))
-        tag_ = ("_eps" + str(EPS) if EPS != 3 else "") + ("_radial" if RADIAL else "") + ("_iso" if ISO else "") + ("_conf" if CONF else "") + ("_isoall" if ISOALL else "")
+        tag_ = ("_eps" + str(EPS) if EPS != 3 else "") + ("_radial" if RADIAL else "") + ("_iso" if ISO else "") + ("_conf" if CONF else "") + ("_isoall" if ISOALL else "") + ("_light" if LIGHT else "")
         pickle.dump({'log': log, 'F': F}, open(f'ckpt2_axi_o{m}{tag_}.pkl', 'wb'))
         if m == 2 and '--stop2' in sys.argv:
             break

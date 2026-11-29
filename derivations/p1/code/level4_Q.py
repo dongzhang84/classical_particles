@@ -103,8 +103,10 @@ if __name__ == '__main__':
     print('computed', round(time.time() - t0, 1), 's', flush=True)
     # first-order residuals must vanish (both fields solve the O(eps) equations)
     for key in [(0, 1, 0), (0, 0, 1), (1, 1, 0), (1, 0, 1), (0, 1, 1)]:
-        bad = [sp.simplify(Ein[i][j].get(key, 0)) for i in range(4) for j in range(4)] + \
-              [sp.simplify(Mx[i].get(key, 0)) for i in range(4)]
+        # R stands for |x|; substitute it so that factors R^2 - x^2 - y^2 - z^2 vanish
+        onR = lambda e: sp.simplify(sp.sympify(e).subs(R, sp.sqrt(x**2 + y**2 + z**2)))
+        bad = [onR(Ein[i][j].get(key, 0)) for i in range(4) for j in range(4)] + \
+              [onR(Mx[i].get(key, 0)) for i in range(4)]
         print(key, 'residual zero:', all(b == 0 for b in bad), flush=True)
     for rp in (-2, -1, -3):
         out = project(Ein, Mx, (1, 1, 1), rp)

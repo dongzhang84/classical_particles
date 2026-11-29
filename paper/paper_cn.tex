@@ -1260,7 +1260,7 @@ c=-3,\qquad d=\tfrac{10}3,\qquad (e,f,g,k)=(-6,-1,8,0),
 一阶运动的规范协变 & \texttt{level4\_gauge.py} & 改动系数后不变性被破坏\\
 诱导偶极（\S\ref{sec:o-dipole}） & \texttt{l1\_response.py}、\texttt{l1\_solve.py}、\texttt{l1\_gauge.py}、\texttt{l1\_decaying.py} & $q=0$ 极限；$g=2$\\
 真空带电的二阶（\S\ref{sec:second-vac}） & \texttt{ckpt15\_l1.py}、\texttt{ckpt15\_l1\_order3.py}、\texttt{ckpt15\_analyse3.py}、\texttt{ckpt15\_l2.py} & 规范项的抵消；$\ell=2$ 解与已知解一致\\
-电真空的二阶（\S\ref{sec:second-ev}） & \texttt{ck2nz.py}、\texttt{ckpt2\_axi.py}、\texttt{ck2iii\_struct.py}、\texttt{ck2iii\_gauge.py}、\texttt{ck2iii\_mp.py} & 12 个规范生成元下不变；MP 检验\\
+电真空的二阶（\S\ref{sec:second-ev}） & \texttt{ck2nz.py}、\texttt{ckpt2\_axi.py}（先以 \texttt{-{}-light} 运行，生成三阶条件）、\texttt{ck2iii\_struct.py}、\texttt{ck2iii\_gauge.py}、\texttt{ck2iii\_mp.py} & 12 个规范生成元下不变；MP 检验\\
 与 Gralla 定义之差 \eqref{eq:ck2C} & \texttt{ck2\_corrections.py} & 规范矢量导数全部消去\\
 AB 不变量、$B_1$、$B_2$ & \texttt{ab\_numeric.py}、\texttt{ab\_closed2.py}、\texttt{ab\_B2\_mp\_slope.py} & 解析与 60 位数值一致；Bonnor 极限\\
 AB 一阶、二阶检验 & \texttt{ab\_first\_num.py}、\texttt{ab\_second\_num.py}、\texttt{ab\_rule3p.py}、\texttt{ab\_mp\_limit.py} & MP 极限\\
