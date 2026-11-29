@@ -534,7 +534,7 @@ M\ddot\zeta_i=-MR_{0i0j}\zeta^j+q\big(\zeta^k\partial_kF_{i0}+F_{ij}\dot\zeta^j\
 
 ZP 假设物体在度规 $g+h^{\rm R}$、电磁场 $F+f^{\rm R}$ 中按检验粒子的 Lorentz 力运动。把这一假设在 $\gamma$ 附近线性化，就是 \eqref{eq:testbody} 中取 $(h,f)=(h^{\rm R},f^{\rm R})$，与 \eqref{eq:eom1} 逐项相同。在协变的写法中，ZP 的方程含有 $\nabla_t h^{\rm R}_{0i}$、$\nabla_ih^{\rm R}_{00}$ 和 $-qh^{\rm R}_{ij}E_j$；在带加速度的 Fermi 坐标中，$\gamma$ 上 $\Gamma^i_{00}=\Gamma^0_{0i}=a_i$，协变导数展开后多出的 $Ma_jh^{\rm R}_{ij}$ 由零阶运动等于 $qh^{\rm R}_{ij}E_j$，正好抵消后者，剩下的就是 \eqref{eq:eom1}。LFW 从另一组假设（角平均加质量重整化）出发得到了同一结果；\citet{Zimmerman2015} 用点粒子有效场论也得到了它。\emph{三种处方给出同一个方程；据我们所知，本文第一次从场方程本身推出了它。}
 
-\paragraph{近区不产生局部力。}要得到显式的运动方程，还需要正则场在 $\gamma$ 上的值和导数。ZP 由耦合的 Hadamard 展开给出了它们：正则场等于若干局部项加上尾巴积分，局部项由 $M$、$q$ 和背景场决定。代入后，运动方程中出现 $\tfrac53M^2\,\boldsymbol E\times\boldsymbol B$、正比于 $qM\big(11-2q^2/M^2\big)\dot{\boldsymbol E}$ 的项等局部力。由 \S\ref{sec:struct-dim}，决定运动的那一块中，近区方程不产生不含远区数据的项；\eqref{eq:eom1} 中的所有自力都通过正则场进入。所以这些局部系数全部来自正则场在世界线附近的展开。对无自旋的带电黑洞，近区结构不给这些系数增加任何贡献。\emph{这一结论是本文的又一个结果：点粒子方法中“驱动运动的只是正则场”这一假设，在一阶上由近区方程的量纲和宇称结构保证。}
+\paragraph{近区不产生局部力。}要得到显式的运动方程，还需要正则场在 $\gamma$ 上的值和导数。ZP 由耦合的 Hadamard 展开给出了它们：正则场等于若干局部项加上尾巴积分，局部项由 $M$、$q$ 和背景场决定。代入后，运动方程中出现 $\tfrac53M^2\,\boldsymbol E\times\boldsymbol B$、正比于 $qM\big(11-2q^2/M^2\big)\dot{\boldsymbol E}$ 的项等局部力。由 \S\ref{sec:struct-dim}，决定运动的那一块中，近区方程不产生不含远区数据的项；\eqref{eq:eom1} 中的所有自力都通过正则场进入。所以这些局部系数全部来自正则场在世界线附近的展开。对无自旋的带电黑洞，近区结构不给这些系数增加任何贡献。\emph{这一结论是本文的又一个结果：对无自旋的带电黑洞，点粒子方法中“驱动运动的只是正则场”这一假设，在一阶上由近区方程的量纲、宇称和时间反演结构保证。}
 
 \paragraph{本节的限度。}正则场局部项的系数取自 ZP，本文没有独立推导。时间反演为奇的一块和磁宇称的 $\ell=1$ 部分不含 $\ddot\zeta$，与自旋的演化有关；在 $\bar a=0$ 的约定下本文没有分析它们。推导依赖第~\ref{sec:o-assump} 节的解族假设和 (H)。
 
@@ -696,7 +696,7 @@ $q=0$、真空时只剩 $\delta\mathcal E_{ik}Z^k$。方括号中是一阶正则
 
 \subsection{Alekseev--Belinski 平衡解与它的不变量表述}\label{sec:exact-AB}
 
-\citet{AlekseevBelinski2007} 给出了两个 RN 源静止平衡的精确解，不需要支杆。平衡条件为
+\citet{AlekseevBelinski2007}（下称 AB）给出了两个 RN 源静止平衡的精确解，不需要支杆。平衡条件为
 \begin{equation}
 m_1m_2=(e_1-\gamma)(e_2+\gamma),\qquad \gamma=\frac{m_2e_1-m_1e_2}{\ell+m_1+m_2},
 \label{eq:AB}
@@ -718,14 +718,14 @@ r_+^2\equiv\frac{A_1}{4\pi}=\frac{\mathcal D^2}{\ell^2-\sigma_2^2+\gamma^2},\qqu
 B=1+B_1\varepsilon+B_2\varepsilon^2+\dots,\qquad e_1=\varepsilon e .
 \label{eq:Bexp}
 \end{equation}
-$B$ 只由不变量构成，与坐标和切分约定都无关。展开给出 $B_0=1$：检验体极限精确回到 Bonnor 条件，这说明不变量的选取是对的。一阶修正有闭式，
+$B$ 只由不变量构成，与坐标和切分约定都无关。零阶时 $B=1$：检验体极限精确回到 Bonnor 条件，这说明不变量的选取是对的。一阶修正有闭式，
 \begin{equation}
 B_1=\frac{e\,m_2R^2\,(e_2^2-m_2^2)(R-m_2)}{e_2\,(e_2^2-m_2R)^3},\qquad R=\ell+m_2 ,
 \label{eq:ABB1}
 \end{equation}
 其中 $R=\ell+m_2$ 是 $\varepsilon=0$ 时检验体所在处的半径。$B_1$ 只正比于小黑洞的电荷，与其质量无关，并在大源取极端（$e_2=m_2$）时为零。$B_2$ 的表达式很长，但可以在任意参数点精确求值。大距离处 $B_1$ 趋于常数 $-e\,(e_2^2-m_2^2)/(e_2m_2^2)$，$B_2$ 也趋于常数。
 
-与已有工作的关系如下。\citet{BiniGeralicoRuffini2007} 在 RN 黑洞外求解了静止带电质点的一阶线性化问题，相容条件恰好是 Bonnor 条件；\citet{BiniGeralicoRuffini2008} 进一步表明，AB 解对裸奇点一方的质量和电荷线性化后与他们的一阶解一致。这两项工作都停在一阶，其中的小物体是裸奇点，而我们的小物体是黑洞。AB 本人在检验体极限下引入了红移后的静质量。\citet{KrtousZelnikov2020} 研究的是一个不带电的 Schwarzschild 大黑洞加一个带电的小物体（黑洞或裸奇点）、由支杆维持的构型，其中用到了视界面积和表面引力，并从支杆的张力读出了电磁自力。\citet{LaHayePoisson2020} 也从同类由支杆维持、以 Schwarzschild 为背景的系统中读出过自力。据我们所知，无支杆的 AB 平衡族此前没有被展开到检验体阶以外，也没有被用来检验正则场的处方；\eqref{eq:ABB1} 和下面的检验是本文新做的。我们的不变量参数化是把 AB 在一阶上的做法推广到各阶。
+与已有工作的关系如下。\citet{BiniGeralicoRuffini2007} 在 RN 黑洞外求解了静止带电质点的一阶线性化问题，相容条件恰好是 Bonnor 条件；\citet{BiniGeralicoRuffini2008} 进一步表明，AB 解对裸奇点一方的质量和电荷线性化后与他们的一阶解一致。这两项工作都停在一阶，其中的小物体是裸奇点，而我们的小物体是黑洞。AB 本人在检验体极限下引入了红移后的静质量。\citet{KrtousZelnikov2020} 研究的是一个不带电的 Schwarzschild 大黑洞加一个带电的小物体（黑洞或裸奇点）、由支杆维持的构型，其中用到了视界面积和表面引力，并从支杆的张力读出了电磁自力。\citet{LaHayePoisson2020} 也从同类由支杆维持、以 Schwarzschild 为背景的系统中读出过自力。据我们所知，无支杆的 AB 平衡族此前没有被展开到检验体阶以外，也没有被用来检验正则场的处方；\eqref{eq:ABB1} 和下面的检验是本文新做的。我们的不变量参数化是把 AB 在检验体极限下的做法推广到 $\varepsilon$ 的各阶。
 
 \subsection{一阶：检验体在正则场中静止}\label{sec:exact-first}
 

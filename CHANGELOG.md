@@ -6,6 +6,16 @@
 
 ## 2026-11-27
 
+### 英文版全文通读后的修改（2026-11-29）
+
+三个子代理分段通读英文全文（摘要到第 3 节、第 4–5 节、第 6–7 节与附录），逐条核实后修改。“首次推导”的说法按作者意见保持原样，不加限定。
+
+- 适用范围（英文）：引言“首次推导”句、§4 开头与 §4.5 主结果、§4.8 末句写明 nonspinning；§4.7 斜体结论改为“对无自旋带电黑洞，由量纲、宇称和时间反演结构保证”（§4.3 已说明单靠宇称不够）；§5 开头斜体结论补上“一般电真空中依赖 P 规范的归属原则”；§5.1 “A charged black hole” 改为 “An RN black hole”；§5.5 磁场、含时情形写明是推断而非计算；“This shows” 改为 “This indicates”。
+- 定义与引用（英文）：AB 在 §6.1 首次出现处定义；$B_0=1$ 改为“零阶时 $B=1$”；“AB's first-order treatment” 改为 test-body-limit treatment；§6.3 MP 极限一句重写并点明 $\Delta'$；§7 “the appendices” 改为 Appendix C，Gralla 补引用、时态改为 have explained，“Fewster [n]'s” 改写；附录 B 中指附录小节的 Sec. 改为 Appendix；附录 C 中 Gralla 单作者 Their 改为 His。
+- 行文（英文，约 25 处）：摘要交叉耦合一句重排、补逗号；material matter、motion equation、两次 directly、Dencker 的 their、would、namely、double and、命令式改陈述、删去重复句、“Below/below Fig.” 改为 bottom panel、式 (cconst) 末尾改句号等。
+- 中文同步四处：§4.7 加“对无自旋的带电黑洞”和“时间反演”；§6.1 定义“下称 AB”；“$B_0=1$”改为“零阶时 $B=1$”；“AB 在一阶上的做法”改为“在检验体极限下的做法”。
+- 未改：子代理建议的全局记号改名（$\xi$、$E^0$、$f$、$\chi$、$D$、$\mu$、$X$）与加粗统一，中英两版原样一致，改动面大，保留。
+
 ### Codex 终审后的两处修正
 
 - 图 2（ab_config）：示意图中 $\sigma_1^2$、$\sigma_2^2$ 的标注仍是旧式，改为 AB 定义 $m_1^2-e_1^2+2e_1\gamma$、$m_2^2-e_2^2-2e_2\gamma$，重新生成，中英两版共用。
