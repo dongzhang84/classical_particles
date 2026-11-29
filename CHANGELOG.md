@@ -6,6 +6,11 @@
 
 ## 2026-11-27
 
+### Claude Console 最后意见
+
+- 英文摘要：交叉耦合一句改为 “rules out any cross coupling of the body's own field with the background electric field, magnetic field, or acceleration”。
+- 文献 [17] Zimmerman 2015、[19] LFW 2014a、[24] Moxon–Flanagan 2018、[33] Kozameh 等 2009、[59] Noumi–Wong 2026、[61] Ovcharenko–Podolský 2026：期刊、卷号、页码（文章号）、年份和 DOI 逐条与 INSPIRE 记录对照，全部一致（这些卷页此前已由 Crossref 按卷号和首页双重匹配确认）。
+
 ### 英文版全文通读后的修改（2026-11-29）
 
 三个子代理分段通读英文全文（摘要到第 3 节、第 4–5 节、第 6–7 节与附录），逐条核实后修改。“首次推导”的说法按作者意见保持原样，不加限定。
