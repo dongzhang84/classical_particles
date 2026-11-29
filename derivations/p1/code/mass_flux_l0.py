@@ -1,8 +1,8 @@
 """Mass constancy at the order needed for second-order motion.
 
 The l = 0 part of the (0i) row of the near-zone linearized equations is the
-linearized mass-flux identity: on the flat leading operator, r^2 n^i E_0i averaged
-over the sphere equals g1 + k1, the t-coefficient of the 1/r part of h_ij, which is
+linearized mass-flux identity: on the flat leading operator, the r^-2 coefficient of n^i E_0i
+averaged over the sphere is g1 + k1, the t-coefficient of the 1/r part of h_ij, which is
 2 dM_ADM/dt (see mass_flux_identity.py). This script computes the
 l = 0 (0i) source built from products of two first-order near-zone fields (uniform
 E, B, acceleration a = qE/M, with all gauge parameters of level4_l1 kept) and
