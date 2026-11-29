@@ -346,6 +346,198 @@ On the right-hand side of the covariance identity, the $\mu_1\mu_2$ term is $\ma
 \end{equation}
 The Lie derivative here acts on both the metric and the potential. In particular, $\mathcal L_\xi A$ contains $\xi^cF_{ca}$, which is where coordinate transformations and electromagnetic perturbations mix in electrovacuum. The right-hand side is the known linear operator acting on $\mathcal L_\xi G_2$. We can write $\mathcal L_\xi G_2$ explicitly and assign it to columns of \eqref{eq:matrix} using \eqref{eq:block-input}. The quadratic terms in this class thus become known columns in \eqref{eq:matrixform}, and the solvability condition still reduces to linear algebra. The identity itself follows directly from covariance. Using it to turn quadratic terms of the second-order near-zone equation into matrix columns is a key step of our electrovacuum calculation.
 
+%======================================================================
+\section{First-Order Motion}\label{sec:o-first}
+%======================================================================
+
+Section~\ref{sec:o-structure} reduced the equation of motion to the relation \eqref{eq:master}: at near-zone order $m$, the far-zone data $D^A$, $D^C$, and $e$ obey $2MD^A-4MD^C+4q\,e=w_1s$. At $m=1$, this relation gave the zeroth-order equation $M\boldsymbol a=q\boldsymbol E$. Here we take $m=2$ and calculate both sides. On the left we need the first-order far-zone field near $\gamma$ and the way the worldline displacement $\zeta^i$ enters the near zone. On the right we need the full first-order near-zone solution and the source it produces. Equating the two sides gives the first-order equation of motion. The derivation uses the assumptions of Sec.~\ref{sec:o-assump} and the structure established in Sec.~\ref{sec:o-structure}; it requires no further principle.
+
+Here is the result in advance. \emph{We derive the first-order motion of a small charged black hole in a general electrovacuum background directly from the Einstein--Maxwell equations. The resulting equation, \eqref{eq:eom1}, is exactly the Lorentz-force equation for a test particle linearized about the worldline, with the metric and electromagnetic perturbations replaced by the Detweiler--Whiting regular fields.} ZP and LFW obtained the same equation, but both took motion in the regular field as a starting point: ZP adopted the Detweiler--Whiting prescription, while LFW relied on assumptions about renormalization. In the coupled gravitational--electromagnetic problem, this prescription had not previously been derived from the field equations; LFW explicitly listed such a derivation as unfinished work. We supply it here. Along the way we obtain three further results: the first-order near-zone solution agrees term by term with the far-zone singular field (Sec.~\ref{sec:first-near1}); a diffeomorphism identity makes the quadratic source calculable by hand (Sec.~\ref{sec:first-source}); and the near zone produces no local force of its own (Sec.~\ref{sec:first-ZP}).
+
+\subsection{The first-order far-zone field and the test-body equation}\label{sec:first-far}
+
+\paragraph{Far-zone perturbations.} The $n$th-order far-zone perturbation $(h^{(n)},a^{(n)})=\tfrac1{n!}\partial^n_\lambda(g,A)|_{\lambda=0}$ satisfies the linearized Einstein--Maxwell equations on the background away from $\gamma$, with a source built from lower-order fields when $n\ge2$. We need only first order and henceforth omit the superscript: $(h,a)$ denotes the first-order far-zone perturbation, and $f=\dd a$. By Sec.~\ref{sec:consequences}, it diverges no faster than $1/r$ near $\gamma$. Its $1/r$ coefficient is the large-$\bar r$ Coulomb field of the near-zone background \eqref{eq:RN}, with mass $M$ and charge $q$. By GW's argument, extended to general field theories by \citet{Gralla2010}, $(h,a)$ satisfies the linearized equations as a distribution on the whole spacetime, with point sources of mass $M$ and charge $q$ on $\gamma$. Integrability of the linearized Einstein equation requires conservation of the point-source stress tensor. This gives $M\boldsymbol a=q\boldsymbol E$, in agreement with the near-zone derivation in Sec.~\ref{sec:struct-matrix}. We can then put both the metric and potential perturbations in Lorenz gauge. Because the background electromagnetic field is nonzero, these perturbations couple in the linearized equations, and their retarded Green function is coupled as well \citep{ZimmermanPoisson2014}.
+
+\paragraph{The retarded solution.} The difference between $(h,a)$ and the retarded solution with the same point source is smooth away from $\gamma$ and satisfies the homogeneous equations everywhere, including on $\gamma$, because their distributional sources agree. To conclude that $(h,a)$ is the retarded solution plus a smooth field, we use the following lemma.
+
+\emph{Lemma.} In Lorenz gauge, a distribution that solves the homogeneous coupled system and is smooth away from $\gamma$ is smooth everywhere.
+
+\emph{Outline of proof.} In Lorenz gauge, the principal part of the system is $g^{ab}\nabla_a\nabla_b$ times the identity matrix; the couplings occur only at lower order. Such an operator is normally hyperbolic. For scalar operators with real principal symbol, the wavefront set lies in the characteristic set and propagates along bicharacteristics \citep{Hormander1985}. \citet{Dencker1982} extended this result to systems, including those with a real scalar principal symbol times the identity; their polarization set then propagates along the bicharacteristics of that scalar symbol. \citet{Fewster2025} presents these results for normally hyperbolic operators on vector bundles and notes that they satisfy the conditions of Dencker's theorem throughout the cotangent bundle (see also \citet{SahlmannVerch2001}). Thus, for a homogeneous solution, the wavefront set lies in $\{g^{ab}k_ak_b=0\}$ and propagates along null bicharacteristics. If the difference had a wavefront-set element $(x,k)$ on $\gamma$, then $k$ would be null. The corresponding bicharacteristic projects to a null geodesic, which must leave the timelike curve $\gamma$. The difference is smooth at those points, contradicting propagation. Its wavefront set is therefore empty.
+
+One further point is needed for the lemma: the field $(h,a)$ obtained from assumptions (i)--(iii) can be brought into Lorenz gauge by a transformation smooth away from $\gamma$ (GW chose such coordinates directly in vacuum). The required gauge vector solves a wave equation sourced by $\nabla^b\bar h_{ab}$, together with the divergence of the potential. By (iii), $(h,a)$ has an expansion in powers of $r$ near $\gamma$, with smooth angular and time dependence. The source is therefore conormal to $\gamma$ (using homogeneous extensions for powers that are not locally integrable), and its wavefront set lies in the conormal bundle of $\gamma$. Because $\gamma$ is timelike, every nonzero covector in that bundle is spacelike and lies outside the characteristic set. Its singularities cannot propagate along null bicharacteristics. A gauge vector obtained with the retarded Green function is consequently smooth away from $\gamma$; one may first apply a smooth time cutoff to the source and then use causality to remove the cutoff. This step uses the standard wavefront-set estimate for the action of an operator \citep{Fewster2025}. \emph{Our use of the retarded solution rests on this lemma and the cited results of microlocal analysis. We have not consulted H\"ormander's book or Dencker's paper directly; here we rely on the accounts in \citet{Fewster2025} and \citet{SahlmannVerch2001}.} The lemma implies that $(h,a)$ equals the retarded solution plus a smooth homogeneous solution, representing incoming radiation. As in GW, we set that solution to zero. This is a choice of initial conditions, not a result of the derivation. GW also noted that retaining it does not affect the argument; it can be carried through as part of the regular field.
+
+\paragraph{Two gauge transformations.}\label{sec:gauge} An infinitesimal diffeomorphism $\xi$ and electromagnetic gauge transformation $\chi$ act on the first-order perturbations as
+\begin{equation}
+h\to h-\mathcal L_\xi g,\qquad a\to a-\mathcal L_\xi A-\dd\chi .
+\label{eq:gauge1}
+\end{equation}
+The term $\mathcal L_\xi A$ contains $\xi^cF_{ca}$, so a coordinate transformation also changes the electromagnetic perturbation in electrovacuum. It changes the coordinate location of the worldline as well: $\zeta^i\to\zeta^i+\xi^i|_\gamma$. We derive the equation in Lorenz gauge and check its covariance under general smooth gauge transformations in Sec.~\ref{sec:first-gauge}.
+
+\paragraph{Singular and regular fields.} Following \citet{DetweilerWhiting2003} and ZP's construction for the coupled problem, we split the retarded solution into a singular field $(h^{\rm S},a^{\rm S})$ and a regular field $(h^{\rm R},a^{\rm R})$. The singular field depends only on local quantities near $\gamma$ and is singular on it. The regular field is smooth on $\gamma$, satisfies the homogeneous linearized equations, and contains the entire tail integral. Near $\gamma$, the singular field has a distance expansion whose coefficients are fixed by $M$, $q$, and the local background data: acceleration, electromagnetic field, and curvature. We expand it through order $r^0$ in accelerated Fermi coordinates \eqref{eq:fermiacc} and \eqref{eq:Abg}. The $r^0$ terms have three sources: the Coulomb field multiplied by the $a\cdot x$ term in the redshift and parallel-propagation factors; first-order coupling of the charge source to the metric through the background electromagnetic field; and first-order coupling of the mass source to the potential through that field. With $n^i=x^i/r$ and $M\boldsymbol a=q\boldsymbol E$, the result is
+\begin{equation}
+\begin{gathered}
+h^{\rm S}_{00}\supset5q\,\boldsymbol E\cdot n,\qquad
+h^{\rm S}_{0i}\supset2q(\boldsymbol B\times n)_i,\qquad
+h^{\rm S}_{ij}\supset q\big(-4E_{(i}n_{j)}+\delta_{ij}\,\boldsymbol E\cdot n\big),\\
+a^{\rm S}_0\supset-\Big(M+\frac{q^2}{2M}\Big)\boldsymbol E\cdot n,\qquad
+a^{\rm S}_i\supset M(\boldsymbol B\times n)_i .
+\end{gathered}
+\label{eq:Sr0}
+\end{equation}
+The term $-\tfrac{q^2}{2M}\boldsymbol E\cdot n=-\tfrac12q\,\boldsymbol a\cdot n$ in $a^{\rm S}_0$ comes from the Coulomb potential multiplied by the redshift factor. The $O(r)$ terms of the singular field are even functions of $x$ in $h^{\rm S}_{00}$, $h^{\rm S}_{ij}$, and $a^{\rm S}_0$, and static in $h^{\rm S}_{0i}$ and $a^{\rm S}_i$. By the parity and time-reversal classification of Sec.~\ref{sec:struct-sym}, none enters the sector that determines motion. We compare \eqref{eq:Sr0} with the near-zone solution in Sec.~\ref{sec:first-near1}.
+
+\paragraph{The test-body equation.} Before deriving the equation of motion, we write down the result with which to compare it. Let a test particle of mass $M$ and charge $q$ obey the Lorentz-force equation in the metric $g+h$ and electromagnetic field $F+f$, where $(h,f)$ is any smooth first-order perturbation. Let $\zeta^i$ be its displacement from $\gamma$. In Fermi coordinates, with proper time $t$ on $\gamma$ as parameter, linearize the equation in both $\zeta$ and $(h,f)$. For the background, $\Gamma^i_{00}=(1+a\cdot x)a_i+R_{0i0j}x^j$, $u^0=(1+a\cdot x)^{-1}$, and the field is evaluated at the displaced position, $F_{i0}(x)=E_i+x^k\partial_kF_{i0}$; the velocity produces a magnetic force $F_{ij}\dot\zeta^j$. The terms $-(a\cdot\zeta)a_i$ and $\tfrac qM(a\cdot\zeta)E_i$ cancel by the zeroth-order equation. For the perturbation, on $\gamma$ we have $\delta\Gamma^i_{00}=h_{i0,0}-\tfrac12h_{00,i}-h_{ij}a_j$, $1/u^0$ gains $-\tfrac12h_{00}$, and $F^i{}_0$ gains $f_{i0}-h_{ij}E_j$. Here too, $h_{ij}a_j$ cancels $-\tfrac qM h_{ij}E_j$. Combining the terms gives
+\begin{equation}
+M\ddot\zeta_i=-M R_{0i0j}\zeta^j+q\big(\zeta^k\partial_kF_{i0}+F_{ij}\dot\zeta^j\big)
++q\,f_{i0}-\tfrac12q\,h_{00}E_i-M\,h_{i0,0}+\tfrac12M\,h_{00,i},
+\label{eq:testbody}
+\end{equation}
+with the perturbations on the right evaluated on $\gamma$. The first three terms are geodesic deviation, the field gradient, and the $\boldsymbol v\times\boldsymbol B$ force; the last four are the force from the perturbing fields. We will show that the worldline displacement derived from the field equations obeys \eqref{eq:testbody} with $(h,f)$ equal to the regular field $(h^{\rm R},f^{\rm R})$.
+
+\subsection{The first-order near-zone solution: a charged black hole in uniform fields and under acceleration}\label{sec:first-near1}
+
+At $m=1$, Sec.~\ref{sec:struct-matrix} used only the left null vector $w_1$ to obtain $M\boldsymbol a=q\boldsymbol E$. To calculate the source $w_1s$, we need the full first-order near-zone field. We therefore solve the remaining rows of the $m=1$ system with the matrix \eqref{eq:matrix}.
+
+\paragraph{Electric-parity sector.} At $m=1$, the data in this sector are $D^A=-2\boldsymbol a$ and $E^0=\boldsymbol E$; all other data vanish. The only unknowns are the static terms $H^A,H^D,H^E,H^F,H'$. The rows give
+\begin{itemize}
+\item (A): $-3M\boldsymbol a+H^A-2q\boldsymbol E=0$, hence $H^A=3M\boldsymbol a+2q\boldsymbol E=5q\boldsymbol E$;
+\item (D): $-6M\boldsymbol a+\tfrac32(H^A-H^D-H^F)=0$, hence $H^D+H^F=q\boldsymbol E$;
+\item (E) and (F): both hold automatically after these substitutions, with (F) reducing to $3M\boldsymbol a-3q\boldsymbol E=0$;
+\item (X): $-q\boldsymbol a-2M\boldsymbol E-2H'=0$, hence $H'=-M\boldsymbol E-\tfrac12q\boldsymbol a=-\big(M+\tfrac{q^2}{2M}\big)\boldsymbol E$.
+\end{itemize}
+The quantities $H^E$ and $H^D-H^F$ remain free; they represent gauge freedom in flat spacetime.
+
+\paragraph{Magnetic-parity sector.} The background magnetic field contributes $a_i=\tfrac12(\boldsymbol B\times\bar{\boldsymbol x})_i$. This has magnetic parity and does not mix with the preceding sector. Its response at order $M$ is $a_i=M(\boldsymbol B\times n)_i$. The cross stress with the Coulomb field, $8\pi T_{0i}=2q(\boldsymbol B\times n)_i/\bar r^2$, drives the metric perturbation. For $h_{0i}=W(\boldsymbol B\times n)_i$, the flat operator gives $R_{0i}=W(\boldsymbol B\times n)_i/\bar r^2$, so $W=2q$. This is frame dragging due to the field angular momentum acquired by a charged black hole in a magnetic field.
+
+\paragraph{Comparison with the far-zone singular field.} By the order correspondence in Sec.~\ref{sec:consequences}, the $\bar r^0$ term at near-zone order $m=1$ comes from the $r^0$ term of the first-order far-zone field near $\gamma$. That field is the sum of singular and regular fields. The regular field is smooth on $\gamma$, so its $r^0$ term is constant and has no $\ell=1$ angular dependence. Thus every $\ell=1$, $\bar r^0$ term in the near-zone solution must come from the singular field. Choose $H^D=0$, $H^E=-4q\boldsymbol E$, and $H^F=q\boldsymbol E$. The near-zone solution then gives
+\begin{equation*}
+h_{00}=5q\,\boldsymbol E\cdot n,\qquad h_{ij}=q\big(-4E_{(i}n_{j)}+\delta_{ij}\boldsymbol E\cdot n\big),\qquad a_0=-\Big(M+\frac{q^2}{2M}\Big)\boldsymbol E\cdot n,
+\end{equation*}
+as well as $h_{0i}=2q(\boldsymbol B\times n)_i$ and $a_i=M(\boldsymbol B\times n)_i$. These agree with \eqref{eq:Sr0} term by term. It matters which parts are choices and which are checks. Since $H^E$ and $H^D-H^F$ are gauge freedoms, we chose their values to match the Lorenz gauge used in the far zone; their agreement is not a check. The nontrivial agreement concerns the quantities fixed by the equations: $H^A=5q\boldsymbol E$, $H^D+H^F=q\boldsymbol E$, $H'=-(M+q^2/2M)\boldsymbol E$, and the magnetic-parity coefficients $2q$ and $M$. The two sets of results come from different calculations: \eqref{eq:Sr0} follows from the Hadamard expansion of the far-zone retarded Green function, while the near-zone result follows from the linearized equations on RN. Their agreement tests the matching itself, as well as the electromagnetic columns and Maxwell rows of \eqref{eq:matrix}. \emph{This comparison is new to our calculation}: it requires a nonzero first-order near-zone field, which occurs in electrovacuum.
+
+\paragraph{Parts of the first-order near-zone field.} The field has four parts:
+\begin{enumerate}
+\item A constant metric perturbation $c_{\alpha\beta}$, combining the value of the regular field on $\gamma$ with terms generated by the displacement,
+\begin{equation}
+c_{00}=h^{\rm R}_{00}-2\,a\cdot\zeta,\qquad c_{0i}=h^{\rm R}_{0i}+\dot\zeta_i,\qquad c_{ij}=h^{\rm R}_{ij},
+\label{eq:cconst}
+\end{equation}
+and its $1/\bar r$ response on the RN background. Here $c_{\alpha\beta}$ is unrelated to the $1/r$ coefficient in \eqref{eq:beta-exp}. The term $-2a\cdot\zeta$ in $c_{00}$ comes from evaluating $g_{00}=-(1+a\cdot x)^2$ at $x=\lambda(\bar x+\zeta)$; the term $\dot\zeta_i$ in $c_{0i}$ comes from the $\lambda\dot\zeta^i\dd t$ contribution to $\dd x^i$.
+\item An external-field part, consisting of $h_{00}=-2a\cdot\bar x$, $a_0=\boldsymbol E\cdot\bar x$, $a_i=\tfrac12(\boldsymbol B\times\bar{\boldsymbol x})_i$, and the $\bar r^0$ responses found above. We call this part $G_2$; it satisfies $\mathcal E^{(1)}[G_2]=0$ by itself.
+\item A constant potential, which is pure gauge and produces no field.
+\item Monopole corrections $\delta M/\bar r$ and $\delta q/\bar r$.
+\end{enumerate}
+The body's dipole has been removed by the displacement (Sec.~\ref{sec:struct-hier}).
+
+\subsection{Far-zone data at second near-zone order}\label{sec:first-data}
+
+We now take $m=2$. Under the classification of Sec.~\ref{sec:struct-hier}, the data come from the expansions of the far-zone background and first-order field near $\gamma$, translated by $x=\lambda(\bar x+\zeta(t))$ and $t=t_0+\lambda\bar t$ into near-zone coordinates. Reading off the coefficients in \eqref{eq:block-input}, the three data entering \eqref{eq:master} are
+\begin{align}
+D^A_i&=h^{\rm R}_{00,i}-2a_i\,(a\cdot\zeta)-2R_{0i0j}\zeta^j,\qquad D^C_i=h^{\rm R}_{i0,0}+\ddot\zeta_i,\label{eq:DAC}\\
+e_i&=f^{\rm R}_{i0}+\zeta^k\partial_kF_{i0}+F_{ij}\dot\zeta^j .\label{eq:e2}
+\end{align}
+The terms have the following origins:
+\begin{itemize}
+\item $D^A$: the gradient of $h^{\rm R}_{00}$; the cross term $-2(a\cdot\bar x)(a\cdot\zeta)$ in $-(1+a\cdot x)^2$; and the cross term $-2R_{0i0j}\bar x^i\zeta^j$ in the tidal term $-R_{0i0j}x^ix^j$.
+\item $D^C$: the time derivative of $h^{\rm R}_{i0}$ and the $\bar t\,\ddot\zeta_i$ term in $\dot\zeta_i(t_0+\lambda\bar t)$, already noted in Sec.~\ref{sec:struct-sym}. This is where the worldline acceleration enters.
+\item $e$: the uniform electric field seen in the near zone. The regular field supplies $f^{\rm R}_{i0}$; evaluating the background field at the displaced position gives $\zeta^k\partial_kF_{i0}$. The term $F_{ij}\dot\zeta^j$ comes in two halves. Translating $A_0$ produces $\tfrac12F_{ji}\bar x^j\dot\zeta^i$, one half of $E^0$, while $A_i$ contains $\tfrac12\bar tF_{ji}\dot\zeta^j$, the other half in $E^C$. Only their sum gives the gauge-invariant motional electric field $\boldsymbol v\times\boldsymbol B$. This agrees with the appearance of $E^0$ and $E^C$ only through $e=E^0-E^C$ in Sec.~\ref{sec:struct-matrix}.
+\end{itemize}
+Only the regular field appears in the data. As discussed in Sec.~\ref{sec:first-far}, the singular field has no $\ell=1$, $r^1$ term in $h_{00}$, $h_{ij}$, or $a_0$; its $r^0$ terms in $h_{0i}$ and $a_i$ have magnetic parity. None enters this sector. Two facts together ensure this: the structure of the singular-field expansion and the parity and time-reversal classification of this sector. The first follows from ZP's coupled Hadamard representation: near $\gamma$, its $O(r)$ terms have only the forms $x^ix^j/s$ and $s$ times a constant, where $s$ is the distance from $\gamma$. They are therefore even in $x$ in $h_{00}$, $h_{ij}$, and $a_0$, and static in $h_{0i}$ and $a_i$. The second fact excludes them from the sector that determines motion. Parity alone would not establish this conclusion.
+
+\subsection{Source terms}\label{sec:first-source}
+
+The source in the second equation of \eqref{eq:hier} is $s=-\mathcal Q[\bar G^{(1)},\bar G^{(1)}]$. By Sec.~\ref{sec:struct-dim}, only products of the constant field $c$ with the external-field part $G_2$, together with monopole corrections, can enter the sector that determines motion.
+
+\paragraph{$c\times G_2$.} The constant $c_{\alpha\beta}$ and its $1/\bar r$ response are a gauge transformation of the RN background. Take
+\begin{equation}
+\xi^0=-c_{0i}\bar x^i-\tfrac12c_{00}\,\bar t,\qquad \xi^i=\tfrac12c_{ij}\bar x^j,
+\label{eq:xic}
+\end{equation}
+so that $\mathcal L_\xi\eta=c$. This part of the first-order near-zone field is $\mathcal L_\xi G_0$, with $G_0$ the RN background. By \eqref{eq:Eexpand}, its cross term with $G_2$ in $\mathcal Q[\bar G^{(1)},\bar G^{(1)}]$ is $2\mathcal Q[\mathcal L_\xi G_0,G_2]$. The identity \eqref{eq:Qident} then gives
+\begin{equation*}
+s\supset-2\mathcal Q[\mathcal L_\xi G_0,G_2]=\mathcal E^{(1)}[\mathcal L_\xi G_2].
+\end{equation*}
+The quadratic term has become the linear operator acting on $\mathcal L_\xi G_2$. We can write that Lie derivative directly. Since $G_2$ is static, $\xi^0\partial_0$ makes no contribution. From \eqref{eq:xic},
+\begin{itemize}
+\item for $h_{00}=-2a\cdot\bar x$, $(\mathcal L_\xi h)_{00}=\tfrac12c_{kl}\bar x^l\partial_kh_{00}+2h_{00}\partial_0\xi^0=\big(2c_{00}\,a-c\,a\big)\cdot\bar x$. This belongs to the $D^A$ column, with $D^{A\prime}=2c_{00}\,a-c\,a$ and $(c\,a)_i=c_{ij}a_j$;
+\item for $a_0=\boldsymbol E\cdot\bar x$, $(\mathcal L_\xi a)_0=\tfrac12c_{kl}\bar x^lE_k+a_0\partial_0\xi^0$. This belongs to the $E^0$ column, with $e'=\tfrac12c\,\boldsymbol E-\tfrac12c_{00}\boldsymbol E$;
+\item the remaining terms are either static $h_{0i}$ and $a_i$ terms in another sector, or $O(M,q)\,\bar r^0$ terms in the unknown columns $H,H'$, which $w_1$ removes. The products of magnetic-type terms with $c_{0i}$ behave in the same way.
+\end{itemize}
+The field $\mathcal L_\xi G_2$ has no term linear in $\bar t$, so $D^{C\prime}=0$. Thus $w_1s=w_1\mathsf A\,d'$. Using the coefficients on the left of \eqref{eq:master},
+\begin{equation}
+w_1s=2M\,D^{A\prime}+4q\,e'=4Mc_{00}\,a-2M\,c\,a+2q\,c\,\boldsymbol E-2q\,c_{00}\boldsymbol E=2q\,c_{00}\,\boldsymbol E ,
+\label{eq:w1s}
+\end{equation}
+where the last step uses $M\boldsymbol a=q\boldsymbol E$: the $c\,a$ and $c\,\boldsymbol E$ terms cancel, and $4Mc_{00}a=4qc_{00}\boldsymbol E$. Neither $c_{ij}$ nor $c_{0i}$ remains. The identity combinations $w_2,w_3,w_4$ vanish on these columns, as required by Sec.~\ref{sec:struct-matrix}.
+
+We also check the result directly, without \eqref{eq:Qident}. We substitute the metric $\eta+O(M)+\mu_1h_c+\mu_2h_2$ and the corresponding potential into the full Einstein--Maxwell equations, select the $\mu_1\mu_2$ term at first order in $M$ and $q$ and order $1/\bar r^2$, and project onto electric parity at $\ell=1$. Individual components depend on $c_{ij}$ and $c_{0i}\boldsymbol B$, but all these terms cancel in the $w_1$ combination, leaving \eqref{eq:w1s}. The $w_2$ combination vanishes, and the result is independent of the gauge parameters $H^E$ and $H^D-H^F$ from Sec.~\ref{sec:first-near1}. Appendix~\ref{app:Q} lists the individual components.
+
+\paragraph{Monopole corrections.} If the first-order near-zone field contains $\delta M/\bar r$ and $\delta q/\bar r$, direct calculation gives $w_1s\supset-4(\delta q\,\boldsymbol E-\delta M\,\boldsymbol a)$. This simply replaces $M,q$ by $M+\lambda\delta M,q+\lambda\delta q$ in the zeroth-order relation. From now on, we take $M,q$ to be the body's full mass and charge and set $\delta M=\delta q=0$.
+
+\paragraph{Why this step matters.} In vacuum, the first-order near-zone field can be set to zero, so GW's second-order near-zone equation has no quadratic term. In electrovacuum the quadratic term is unavoidable, and a direct calculation requires a second-order expansion of the Einstein--Maxwell equations. Identity \eqref{eq:Qident} reduces it to columns of the existing matrix, making the calculation possible by hand. \emph{Using diffeomorphism covariance to handle the quadratic near-zone source is a new step in our electrovacuum analysis.}
+
+\subsection{Equation of motion}\label{sec:first-eom}
+
+Substitute \eqref{eq:DAC}, \eqref{eq:e2}, \eqref{eq:cconst}, and \eqref{eq:w1s} into \eqref{eq:master}:
+\begin{equation*}
+\begin{split}
+4M\big(h^{\rm R}_{i0,0}+\ddot\zeta_i\big)={}&2M\big(h^{\rm R}_{00,i}-2a_i(a\cdot\zeta)-2R_{0i0j}\zeta^j\big)\\
+&+4q\big(f^{\rm R}_{i0}+\zeta^k\partial_kF_{i0}+F_{ij}\dot\zeta^j\big)-2q\big(h^{\rm R}_{00}-2a\cdot\zeta\big)E_i .
+\end{split}
+\end{equation*}
+The two terms containing $a\cdot\zeta$, namely $-4Ma_i(a\cdot\zeta)+4q(a\cdot\zeta)E_i$, cancel by the zeroth-order equation. We obtain
+\begin{equation}
+\boxed{\;
+M\ddot\zeta_i=-MR_{0i0j}\zeta^j+q\big(\zeta^k\partial_kF_{i0}+F_{ij}\dot\zeta^j\big)
++q\,f^{\rm R}_{i0}-\tfrac12q\,h^{\rm R}_{00}E_i-M\,h^{\rm R}_{i0,0}+\tfrac12M\,h^{\rm R}_{00,i}\;}
+\label{eq:eom1}
+\end{equation}
+This is exactly \eqref{eq:testbody} with the perturbations replaced by the regular fields. \emph{This is our first main result: to first order, a small charged black hole in electrovacuum moves like a test particle subject to the Lorentz force in the background plus regular fields.} This is a solvability condition of the near-zone equations, not an assumption.
+
+The first three terms are the Lorentz-force equation linearized along $\gamma$: geodesic deviation, the field gradient, and the $\boldsymbol v\times\boldsymbol B$ force. The last four are the first-order self-force and depend only on the value and first derivatives of the regular fields on $\gamma$. The terms $-M h^{\rm R}_{i0,0}+\tfrac12Mh^{\rm R}_{00,i}$ give the gravitational self-force in the same form as the MiSaTaQuWa equation; $q f^{\rm R}_{i0}$ is the electromagnetic self-force. The term $-\tfrac12qh^{\rm R}_{00}E_i$ corrects the Lorentz force for the gravitational self-field: physically, the regular field's redshift changes the background electric field felt by the body. This term is absent in vacuum. It is the only self-force term in \eqref{eq:eom1} that explicitly contains the background electromagnetic field and comes from \eqref{eq:w1s}, the product of $c_{00}$ with the uniform electric field.
+
+Equation \eqref{eq:eom1} reduces to known equations in several limits, summarized in Table~\ref{tab:limits}. If $F=0$, then $\boldsymbol a=0$ and the background is vacuum. The local terms in the regular fields vanish, so the regular fields are tail fields; the self-force is the sum of the MiSaTaQuWa force and the DeWitt--Brehme tail force \citep{DeWittBrehme1960,Hobbs1968}, with no coupling between their gravitational and electromagnetic parts. Setting $q=0$ as well leaves the MiSaTaQuWa equation derived by GW. Setting $q=0$ while keeping $F$ gives the same form of equation for a neutral body in electrovacuum, but now the regular field belongs to the coupled problem. Finally, restore $G$. Both sources of $h^{\rm R}$---the body's mass and the coupling of its charge to the metric through the background field---carry a factor of $G$. As $G\to0$, neglecting the body's own gravity, all three terms containing $h^{\rm R}$ disappear, the electromagnetic regular field decouples from the metric perturbation, and only $qf^{\rm R}_{i0}$ remains. This is the DeWitt--Brehme--Hobbs self-force of a test charge \citep{DeWittBrehme1960,Hobbs1968}, written in Detweiler--Whiting form and linearized along $\gamma$. In flat spacetime it is the result derived by GHW from a family of solutions.
+\begin{table}[htbp]
+\centering\small
+\caption{Limits of the first-order equation of motion \eqref{eq:eom1}. The fields $h^{\rm tail}$ and $f^{\rm tail}$ are tail fields. Each entry refers to the equation linearized along $\gamma$.}
+\label{tab:limits}
+\begin{tabular}{p{0.2\textwidth}p{0.36\textwidth}p{0.34\textwidth}}
+\hline
+Case & Self-force & Known result\\
+\hline
+Vacuum, neutral & $-Mh^{\rm tail}_{i0,0}+\tfrac12Mh^{\rm tail}_{00,i}$ & MiSaTaQuWa \citep{MinoSasakiTanaka1997,QuinnWald1997}; GW\\
+Vacuum, charged & Previous row plus $q\,f^{\rm tail}_{i0}$ & MiSaTaQuWa plus the DeWitt--Brehme tail force; the two parts do not couple\\
+Electrovacuum, neutral & $-Mh^{\rm R}_{i0,0}+\tfrac12Mh^{\rm R}_{00,i}$, with $h^{\rm R}$ the regular field of the coupled problem & The $q=0$ case of ZP; the local term $\tfrac53M^2\boldsymbol E\times\boldsymbol B$ comes from the regular field\\
+Electrovacuum, charged & $q\,f^{\rm R}_{i0}-\tfrac12q\,h^{\rm R}_{00}E_i-Mh^{\rm R}_{i0,0}+\tfrac12Mh^{\rm R}_{00,i}$ & Linearization of ZP's equation; derived here from the field equations\\
+Negligible self-gravity ($G\to0$) & $q\,f^{\rm R}_{i0}$, with $f^{\rm R}$ the electromagnetic regular field without gravitational coupling & Linearization of the DeWitt--Brehme--Hobbs equation in Detweiler--Whiting form; GHW in flat spacetime\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{A check of gauge covariance}\label{sec:first-gauge}
+
+We derived \eqref{eq:eom1} in Lorenz gauge. Under a smooth far-zone gauge transformation \eqref{eq:gauge1}, with smooth $\xi^\mu(t,x)$, the regular fields transform according to \eqref{eq:gauge1}, and the worldline's coordinate position becomes $\zeta^i+\xi^i(t,0)$. The same physical motion must satisfy the same equation in the new gauge. We checked this directly, taking $\xi^\mu$ to be an arbitrary quadratic polynomial in $x$ with coefficients that are arbitrary functions of $t$, the background metric to be \eqref{eq:fermiacc}, $\boldsymbol E(t)$ to vary arbitrarily, and $F_{ij}$, $\partial_kF_{\alpha\beta}$, and the Riemann components to have general values. The changes on the two sides of \eqref{eq:eom1} agree identically. The only background condition used is $M\boldsymbol a=q\boldsymbol E$.
+
+This check can distinguish coefficients. Replacing the coefficient $-\tfrac12$ of $qh^{\rm R}_{00}E_i$ by $-\tfrac13$, or adding $-qh^{\rm R}_{ij}E_j$, breaks gauge covariance. Thus the coupling term $-\tfrac12qh^{\rm R}_{00}E_i$ in \eqref{eq:eom1} is required by gauge covariance. The near-zone derivation independently gives the same coefficient without using a covariance argument.
+
+\subsection{Comparison with ZP and LFW; no local force from the near zone}\label{sec:first-ZP}
+
+ZP assumed that the body follows the test-particle Lorentz-force equation in the metric $g+h^{\rm R}$ and electromagnetic field $F+f^{\rm R}$. Linearizing that prescription near $\gamma$ gives \eqref{eq:testbody} with $(h,f)=(h^{\rm R},f^{\rm R})$, term for term identical to \eqref{eq:eom1}. In covariant form, ZP's equation contains $\nabla_t h^{\rm R}_{0i}$, $\nabla_i h^{\rm R}_{00}$, and $-qh^{\rm R}_{ij}E_j$. In accelerated Fermi coordinates, $\Gamma^i_{00}=\Gamma^0_{0i}=a_i$ on $\gamma$. Expanding the covariant derivatives produces an additional $Ma_jh^{\rm R}_{ij}=qh^{\rm R}_{ij}E_j$, which cancels the last term and leaves \eqref{eq:eom1}. LFW obtained the same result from a different set of assumptions, angular averaging and mass renormalization; \citet{Zimmerman2015} also obtained it using point-particle effective field theory. \emph{All three prescriptions give the same equation. To our knowledge, this is the first derivation of that equation from the field equations themselves.}
+
+\paragraph{No local force from the near zone.} An explicit equation of motion also requires the values and derivatives of the regular fields on $\gamma$. ZP obtained them from the coupled Hadamard expansion: the regular fields are sums of local terms fixed by $M$, $q$, and the background fields, and tail integrals. Substitution produces local forces including $\tfrac53M^2\,\boldsymbol E\times\boldsymbol B$ and a term proportional to $qM\big(11-2q^2/M^2\big)\dot{\boldsymbol E}$. By Sec.~\ref{sec:struct-dim}, the near-zone equations produce no term without far-zone data in the sector that determines motion; all self-force terms in \eqref{eq:eom1} enter through the regular field. These local coefficients therefore come entirely from the regular field's expansion near the worldline. For a nonspinning charged black hole, the near-zone structure adds nothing to them. \emph{This is another result of our analysis: at first order, the dimensions and parity of the near-zone equations guarantee the point-particle prescription that only the regular field drives motion.}
+
+\paragraph{Scope of this section.} We take the coefficients of the regular field's local terms from ZP and do not rederive them independently. The time-reversal-odd sector and the $\ell=1$ magnetic-parity sector contain no $\ddot\zeta$ and are related to spin evolution. We do not analyze them under the convention $\bar a=0$. The derivation relies on the solution-family assumptions of Sec.~\ref{sec:o-assump} and on (H).
+
+\subsection{Comparison with Futamase--Hogan--Itoh}\label{sec:first-FHI}
+
+\citet{FutamaseHoganItoh2008} also started from the Einstein--Maxwell equations and studied a small charged black hole in a general electrovacuum background. Their problem is the closest to ours in the literature, but the methods and results differ substantially.
+
+Their method does not use matched asymptotic expansions. In null coordinates based at the worldline, they expand each metric and potential function in a single power series in distance from the worldline, assuming a particular form for that series. They treat the black hole as a perturbation singular on the worldline in the background, requiring RN and Coulomb fields to dominate nearby, without imposing a horizon condition. Their equation of motion follows from an integrability condition: cross-sections of the null cones must be smoothly deformed spheres. The authors themselves noted that their assumed expansion restricts the model and that its generality remains to be studied. Our assumptions instead concern the existence and smoothness of a family of solutions and a Kerr--Newman near-zone background (Sec.~\ref{sec:o-assump}); we derive the form of the far-zone field, including the retarded solution.
+
+The overlap in results is the Lorentz force and electromagnetic radiation reaction. They obtained an Abraham--Lorentz--Dirac term with coefficient $\tfrac23q^2$; in our equation it is part of the local contribution to $qf^{\rm R}_{i0}$. They also obtained a term proportional to $q^2$ times an expression quadratic in the background field. As far as we can tell, its structure corresponds to the $\boldsymbol E\times\boldsymbol B$ term at order $q^2$ in the regular field's local contribution. Comparing coefficients would require a common set of conventions, which we do not pursue here. There are three differences. First, their final equation has no term corresponding to a MiSaTaQuWa-type gravitational self-force. This is not caused by their order truncation. They count mass and charge as first-order small quantities and calculate the equation of motion through third-order error, so terms of order $M^2$, $qM$, and $q^2$ are all within their calculation; terms of the latter two types do appear. Specifically, there is no term proportional to $M^2$ and no force driven by a metric perturbation. Their equation has no counterparts of our $-Mh^{\rm R}_{i0,0}+\tfrac12Mh^{\rm R}_{00,i}$ or the coupling term $-\tfrac12qh^{\rm R}_{00}E_i$. Second, their ``tail'' contribution contains undetermined integral functions and coordinate-dependent vectors; they too leave its physical interpretation open. Our tail effects are entirely contained in the regular field, which is uniquely fixed by the retarded solution. Third, they derive a term proportional to $qM$ times a derivative of the background field, but then absorb it by an infinitesimal Lorentz transformation of the velocity. In our calculation and ZP's, the corresponding $qM\dot{\boldsymbol E}$ term is a physical force with a definite coefficient. They did not compare their result with the Detweiler--Whiting prescription or ZP's equation.
+
+We now return to the main argument. At first order, gravitational--electromagnetic coupling does not change the form of the equation of motion: the charged black hole moves like a test particle under the Lorentz force in the background plus regular fields, with no local force produced by the near zone itself. Whether this remains true at second order depends on the third-order near-zone equation. Its source is built from lower-order near-zone fields, including the first-order response of the RN black hole to uniform external fields and acceleration. Section~\ref{sec:first-near1} found that response only to first order in $M$ and $q$. At second order we need its exact dependence on $M$ and $q$, particularly whether it contains an induced dipole falling as $1/\bar r^2$. If it does, the force on that dipole in an external-field gradient will enter second-order motion as an extra term beyond the test-body equation. The next section therefore begins with this response.
+
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
 
