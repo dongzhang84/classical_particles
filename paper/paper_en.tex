@@ -789,6 +789,385 @@ The coefficients of the regular field's local terms are presently taken from ZP.
 
 Finally, near-extremal systems may contain dynamical behavior invisible to our static test. Surface gravity falls and relaxation slows as extremality is approached. When the relaxation time becomes comparable to the timescale of changes in the external field, the quasistatic order-by-order response of the near zone assumed by the solution family may fail. Motion could then involve memory or coupling to horizon dynamics. This is the same question about the consistency of the assumptions as $\xi\to1$ raised in Sec.~\ref{sec:compare}. To describe long evolutions such as inspiral, one would also need a self-consistent evolution beyond the fixed time interval of our expansion and a connection to numerical self-force calculations.
 
+\appendix
+\section{Derivation of the Coefficient Matrix}\label{app:matrix}
+%======================================================================
+
+This appendix derives the coefficient matrix in \eqref{eq:matrix} one column at a time. We use the notation of Sec.~\ref{sec:struct-sym} and suppress bars on near-zone quantities: $t$, $x^i$, $r$, and $n^i$ stand for $\bar t$, $\bar x^i$, $\bar r$, and $\bar n^i$, while $(h,a)$ denotes the near-zone metric and potential perturbations at this order.
+
+Each column corresponds to one input vector in \eqref{eq:block-input}. For example, the $D^A$ column is the perturbation $h_{00}=r\,D^A\!\cdot n$ with all other components zero. We insert it into the linearized Einstein--Maxwell equations and read off the coefficients at orders $1/r^2$ and $t/r^3$ in the form \eqref{eq:block-output}. The nine resulting numbers make up that column. The order counting of Sec.~\ref{sec:struct-hier} gives two simplifications. First, we need the background only to first order in $M$ and $q$, as in \eqref{eq:bgOM}:
+\begin{equation*}
+g^{(0)}_{ab}=\eta_{ab}+M\,b_{ab},\qquad b_{ab}=2\Phi\,\delta_{ab},\qquad \Phi=\frac1r,\qquad A^{(0)}=-\frac qr\,\dd t .
+\end{equation*}
+Second, the data columns ($D$ and $E$) are linear in $x$ and $t$, so the flat-space second-order differential operator annihilates them. They enter only through terms proportional to $M$ or $q$ in the background, and their coefficients are accordingly proportional to $M$ or $q$. The unknown columns ($H$, $\dot K$, and the primed electromagnetic columns) enter only through the flat-space operator and have numerical coefficients.
+
+\subsection{Linearized Ricci tensor}
+
+The electromagnetic stress-energy tensor is traceless, so Einstein's equation is equivalent to $R_{ab}=8\pi T_{ab}$. We calculate the two sides separately. Our convention for the Ricci tensor is
+\begin{equation*}
+R_{ab}=\partial_c\Gamma^c{}_{ab}-\partial_b\Gamma^c{}_{ca}+\Gamma^c{}_{cd}\Gamma^d{}_{ab}-\Gamma^c{}_{bd}\Gamma^d{}_{ca}.
+\end{equation*}
+Write the metric as $g=\eta+Mb+\epsilon h$ and retain terms first order in $\epsilon$ and at most first order in $M$. The Christoffel symbol with its first index lowered is linear in the metric:
+\begin{equation}
+\Gamma_{dab}=M\,G_{dab}+\tfrac12\epsilon\,P_{dab},\qquad
+G_{dab}=\delta_{bd}\Phi_a+\delta_{ad}\Phi_b-\delta_{ab}\Phi_d,\qquad
+P_{dab}=\partial_ah_{bd}+\partial_bh_{ad}-\partial_dh_{ab},
+\label{eq:app-GP}
+\end{equation}
+where $\Phi_a=\partial_a\Phi$, so $\Phi_0=0$ and $\Phi_i=-n_i/r^2$. Raising the index with $\eta^{cd}-Mb^{cd}-\epsilon h^{cd}$ gives three pieces:
+\begin{equation}
+\Gamma^c{}_{ab}=M\,G^c{}_{ab}+\epsilon\,C^c{}_{ab}+M\epsilon\,X^c{}_{ab},\qquad
+C^c{}_{ab}=\tfrac12\eta^{cd}P_{dab},\qquad
+X^c{}_{ab}=-\Phi\,\delta^{cd}P_{dab}-h^{cd}G_{dab}.
+\label{eq:app-X}
+\end{equation}
+Here $G$ is the background Christoffel symbol, $C$ is the flat-space Christoffel symbol of the perturbation, and $X$ is their cross term. The nonzero components of $G$ are
+\begin{equation*}
+G^i{}_{00}=G^0{}_{0i}=\frac{n_i}{r^2},\qquad
+G^k{}_{ij}=-\frac{\delta_{jk}n_i+\delta_{ik}n_j-\delta_{ij}n_k}{r^2},\qquad
+G^c{}_{cd}=2\Phi_d .
+\end{equation*}
+Substituting into the Ricci tensor, the part first order in $\epsilon$ is $R_{ab}=\mathcal R_0[h]_{ab}+M\big(\mathcal R_{1a}[h]+\mathcal R_{1b}[h]\big)_{ab}$. The flat-space part,
+\begin{equation}
+\mathcal R_0[h]_{ab}=\tfrac12\big(\partial^c\partial_ah_{bc}+\partial^c\partial_bh_{ac}-\Box h_{ab}-\partial_a\partial_bh\big),
+\label{eq:app-R0}
+\end{equation}
+acts on the unknown columns. The two $O(M)$ corrections,
+\begin{align}
+\mathcal R_{1a}[h]_{ab}&=\partial_cX^c{}_{ab}-\partial_bX^c{}_{ca},\label{eq:app-R1a}\\
+\mathcal R_{1b}[h]_{ab}&=G^c{}_{cd}C^d{}_{ab}+C^c{}_{cd}G^d{}_{ab}-G^c{}_{bd}C^d{}_{ca}-C^c{}_{bd}G^d{}_{ca},\label{eq:app-R1b}
+\end{align}
+act on the data columns. The first comes from derivatives of $X$; the second comes from products of background and perturbative Christoffel symbols.
+
+We repeatedly differentiate $n^i=x^i/r$ and expressions built from it. For a constant vector $V$, the useful identities are
+\begin{align}
+\partial_in_j&=\frac{\delta_{ij}-n_in_j}{r},\label{eq:app-id1}\\
+\partial_i\partial_j(V\!\cdot n)&=\frac{3(V\!\cdot n)\,n_in_j-V_in_j-V_jn_i-\delta_{ij}\,V\!\cdot n}{r^2},\label{eq:app-id2}\\
+\partial_k\Big(\frac{V_k}{r}\Big)&=-\frac{V\!\cdot n}{r^2},\label{eq:app-id3}\\
+\partial_j\Big(\frac{(V\!\cdot n)\,n_i}{r}\Big)&=\frac{V_jn_i+\delta_{ij}\,V\!\cdot n-3(V\!\cdot n)\,n_in_j}{r^2}.\label{eq:app-id4}
+\end{align}
+If $Y_\ell$ is a spherical harmonic of degree $\ell$ on the unit sphere, then
+\begin{equation}
+\nabla^2\big(r^pY_\ell\big)=\big[p(p+1)-\ell(\ell+1)\big]\,r^{p-2}\,Y_\ell ,
+\label{eq:app-id5}
+\end{equation}
+so, for example, $\nabla^2(V\!\cdot n)=-2\,V\!\cdot n/r^2$.
+
+\subsection{Unknown columns}
+
+Only the flat-space part \eqref{eq:app-R0} is needed for the unknown columns. Consider first $H^A$, for which $h_{00}=H^A\!\cdot n$ and all other components vanish. The perturbation is static, and only the $00$ and $ij$ components remain: $R_{00}=-\tfrac12\nabla^2h_{00}$ and $R_{ij}=\tfrac12\partial_i\partial_jh_{00}$. Equations \eqref{eq:app-id2} and \eqref{eq:app-id5} give
+\begin{equation*}
+R_{00}=\frac{H^A\!\cdot n}{r^2},\qquad
+R_{ij}=\frac1{r^2}\Big(\tfrac32\,H^A\!\cdot n\,n_in_j-H^A_{(i}n_{j)}-\tfrac12\,H^A\!\cdot n\,\delta_{ij}\Big).
+\end{equation*}
+Thus the entries in rows $R^A$, $R^D$, $R^E$, and $R^F$ are $1$, $\tfrac32$, $-1$, and $-\tfrac12$.
+
+Among the three spatial columns, $H^F$, with $h_{ij}=(H^F\!\cdot n)\,\delta_{ij}$, gives
+\begin{equation*}
+R_{ij}=\frac1{r^2}\Big(-\tfrac32\,H^F\!\cdot n\,n_in_j+H^F_{(i}n_{j)}+\tfrac32\,H^F\!\cdot n\,\delta_{ij}\Big),
+\end{equation*}
+and $R_{00}=0$. The $H^D$ column, $h_{ij}=(H^D\!\cdot n)\,n_in_j$, gives exactly the same result. This agreement has a gauge explanation: their difference, $(V\!\cdot n)(n_in_j-\delta_{ij})$, is pure gauge in flat spacetime. It equals $\partial_{(i}\xi_{j)}$ for $\xi_i=rV_i-(V\!\cdot x)\,n_i$. Likewise, $H^E$, with $h_{ij}=H^E_{(i}n_{j)}=\partial_{(i}\big(rH^E_{j)}\big)$, is pure gauge, and its entire column vanishes.
+
+The two time-dependent columns come from the $t/r$ terms in $h_{i0}$. For $\dot K^C$, set $h_{i0}=tV_i/r$, with $V=\dot K^C$. Equation \eqref{eq:app-id3} gives
+\begin{equation*}
+R_{00}=-\frac{V\!\cdot n}{r^2},\qquad
+R_{i0}=\frac t{r^3}\Big(\tfrac32\,V\!\cdot n\,n_i-\tfrac12V_i\Big),\qquad
+R_{ij}=\frac{V_{(i}n_{j)}}{r^2}.
+\end{equation*}
+For $\dot K^B$, set $h_{i0}=t\,(V\!\cdot n)\,n_i/r$, with $V=\dot K^B$. Equations \eqref{eq:app-id4} and \eqref{eq:app-id5} give
+\begin{equation*}
+R_{00}=\frac{V\!\cdot n}{r^2},\qquad
+R_{i0}=\frac t{r^3}\Big(\tfrac32\,V\!\cdot n\,n_i-\tfrac12V_i\Big),\qquad
+R_{ij}=\frac1{r^2}\big(3\,V\!\cdot n\,n_in_j-V_{(i}n_{j)}-V\!\cdot n\,\delta_{ij}\big).
+\end{equation*}
+Their $R_{i0}$ components coincide, so rows $R^B$ and $R^C$ depend only on $\dot K^B+\dot K^C$.
+
+\subsection{Data columns}
+
+We use \eqref{eq:app-R1a} and \eqref{eq:app-R1b} for the data columns. The $D^C$ column determines the coefficient in the first row of the matrix that differs from GW (Sec.~\ref{sec:struct-gauge}), so we give the steps in full. Here $h_{i0}=tV_i$, with $V=D^C$, and all other components vanish. The only nonzero component of $P_{dab}$ is $P_{i00}=2V_i$. Hence $C^i{}_{00}=V_i$ and $C^c{}_{cd}=0$; also $h^{0i}=-tV_i$. Equation \eqref{eq:app-X} gives the nonzero components of $X$:
+\begin{equation*}
+X^i{}_{00}=-\frac{2V_i}r,\qquad
+X^0{}_{00}=\frac{t\,V\!\cdot n}{r^2},\qquad
+X^i{}_{0j}=-\frac{t\,V_in_j}{r^2},\qquad
+X^0{}_{ij}=-\frac t{r^2}\big(V_in_j+V_jn_i-\delta_{ij}\,V\!\cdot n\big).
+\end{equation*}
+For the $00$ component, \eqref{eq:app-R1a} gives
+\begin{equation*}
+\mathcal R_{1a,00}=\partial_0X^0{}_{00}+\partial_kX^k{}_{00}=\frac{V\!\cdot n}{r^2}+\frac{2\,V\!\cdot n}{r^2}=\frac{3\,V\!\cdot n}{r^2}.
+\end{equation*}
+The four terms in \eqref{eq:app-R1b} are, in order, $2\Phi_kC^k{}_{00}=-2V\!\cdot n/r^2$, $C^c{}_{cd}G^d{}_{00}=0$, $-G^0{}_{0k}C^k{}_{00}=-V\!\cdot n/r^2$, and $-C^k{}_{00}G^0{}_{k0}=-V\!\cdot n/r^2$. Their sum is
+\begin{equation*}
+\mathcal R_{1b,00}=-\frac{4\,V\!\cdot n}{r^2}.
+\end{equation*}
+Adding the two contributions yields
+\begin{equation}
+R_{00}=M\,(3-4)\,\frac{V\!\cdot n}{r^2}=-\frac{M\,D^C\!\cdot n}{r^2},
+\label{eq:app-DC00}
+\end{equation}
+so the $D^C$ entry in row $R^A$ is $-M$. In the $i0$ component, the only term proportional to $t$ comes from $\mathcal R_{1a}$: $-tV_k\partial_k(n_i/r^2)=\tfrac t{r^3}(3\,V\!\cdot n\,n_i-V_i)$. It gives $3M$ and $-M$ in rows $R^B$ and $R^C$. In the $ij$ component, only $\mathcal R_{1a}=-(V_in_j+V_jn_i-\delta_{ij}V\!\cdot n)/r^2$ contributes, giving $-2M$ and $M$ in rows $R^E$ and $R^F$.
+
+The $D^A$ column is $h_{00}=V\!\cdot x$, with $V=D^A$: a uniform gravitational potential. Now $C^0{}_{0i}=C^i{}_{00}=-\tfrac12V_i$, and the nonzero components of $X$ are $X^0{}_{0i}=\big(-V_i+(V\!\cdot n)n_i\big)/r$ and $X^i{}_{00}=V_i/r$. In the $00$ component, $\mathcal R_{1a}=-V\!\cdot n/r^2$ and $\mathcal R_{1b}=\tfrac52\,V\!\cdot n/r^2$. In the $ij$ component, their sum is
+\begin{equation*}
+R_{ij}=\frac M{r^2}\Big(3\,V\!\cdot n\,n_in_j-\tfrac32\,V\!\cdot n\,\delta_{ij}\Big).
+\end{equation*}
+The entries in rows $R^A$, $R^D$, and $R^F$ are therefore $\tfrac32M$, $3M$, and $-\tfrac32M$.
+
+The remaining two columns are static spatial perturbations: $h_{ij}=V_{(i}x_{j)}$ for $D^E$ and $h_{ij}=\delta_{ij}\,V\!\cdot x$ for $D^F$. Their $X^0{}_{ab}$ and $X^k{}_{0i}$ components vanish, while the others are
+\begin{equation*}
+X^k{}_{00}=-\frac{h_{kl}n_l}{r^2},\qquad
+X^k{}_{ij}=-\frac{P_{kij}}{r}+\frac{h_{kj}n_i+h_{ki}n_j-\delta_{ij}h_{kl}n_l}{r^2}.
+\end{equation*}
+Following the same steps, the $D^E$ column gives
+\begin{equation*}
+R_{00}=\frac M2\,\frac{V\!\cdot n}{r^2},\qquad R_{ij}=\frac M2\,\frac{V\!\cdot n\,\delta_{ij}}{r^2},
+\end{equation*}
+whereas the $D^F$ column gives
+\begin{equation*}
+R_{00}=\frac M2\,\frac{V\!\cdot n}{r^2},\qquad
+R_{ij}=\frac M{r^2}\Big(3\,V\!\cdot n\,n_in_j-2V_{(i}n_{j)}-\tfrac52\,V\!\cdot n\,\delta_{ij}\Big).
+\end{equation*}
+
+\subsection{Electromagnetic terms}
+
+The electromagnetic sector enters in two places: through the stress-energy tensor on the right-hand side of Einstein's equation and through Maxwell's equation itself. Write the Coulomb field as $F^{(0)}_{i0}=\partial_iA^{(0)}_0=qn_i/r^2\equiv\mathcal E_i$.
+
+We begin with the stress-energy tensor. Linearizing $8\pi T_{ab}=2F_{ac}F_b{}^c-\tfrac12g_{ab}F_{cd}F^{cd}$ about $F^{(0)}$, the terms proportional to $q$ are
+\begin{equation*}
+8\pi\,\delta T_{ab}=2\big(F^{(0)}_{ac}f_b{}^c+f_{ac}F^{(0)}{}_b{}^c\big)-\eta_{ab}F^{(0)}_{cd}f^{cd}.
+\end{equation*}
+The $E^0$ column, $a_0=E^0\!\cdot x$, and the $E^C$ column, $a_i=tE^C_i$, produce the same form of uniform electric field: $f_{i0}=E^0_i-E^C_i\equiv e_i$ and $f_{ij}=0$. Substitution gives
+\begin{equation*}
+-8\pi\,\delta T_{00}=-\frac{2q\,e\!\cdot n}{r^2},\qquad
+-8\pi\,\delta T_{0i}=0,\qquad
+-8\pi\,\delta T_{ij}=\frac{q}{r^2}\big(4\,e_{(i}n_{j)}-2\,\delta_{ij}\,e\!\cdot n\big).
+\end{equation*}
+These are the cross energy density and Maxwell stress of the Coulomb and uniform fields. Thus the $E^0$ entries in rows $R^A$, $R^E$, and $R^F$ are $-2q$, $4q$, and $-2q$; the $E^C$ entries have the opposite signs. Both columns enter only through $e$, as electromagnetic gauge invariance requires.
+
+For Maxwell's equation, we linearize $\nabla_bF^{ab}=(-g)^{-1/2}\partial_b\big[(-g)^{1/2}g^{ac}g^{bd}F_{cd}\big]$ and divide the result into three parts. The flat-space part acts only on the potential perturbation:
+\begin{equation}
+\mathcal M^0_{\rm flat}=\partial_if_{i0},\qquad \mathcal M^i_{\rm flat}=-\partial_0f_{i0}+\partial_jf_{ij}.
+\label{eq:app-Mflat}
+\end{equation}
+The $O(M)$ part is the divergence of the potential perturbation in the background metric $\eta+2M\Phi\delta$:
+\begin{equation}
+\mathcal M^0_{(M)}=2\,\partial_i\big(\Phi f_{i0}\big),\qquad \mathcal M^i_{(M)}=-2\Phi\,\partial_0f_{i0}-2\,\partial_j\big(\Phi f_{ij}\big).
+\label{eq:app-MM}
+\end{equation}
+The $O(q)$ part comes from the metric perturbation acting on the Coulomb field: $\mathcal M^a_{(q)}=\partial_bY^{ab}$, where
+\begin{equation}
+Y^{0i}=\tfrac12\big(h_{00}+h_{kk}\big)\,\mathcal E_i-h_{ik}\,\mathcal E_k,\qquad Y^{ij}=h_{j0}\,\mathcal E_i-h_{i0}\,\mathcal E_j .
+\label{eq:app-Y}
+\end{equation}
+
+We can now read off each column's contribution to Maxwell's equation. The $E^0$ column enters only through \eqref{eq:app-MM}: $\mathcal M^0_{(M)}=2e_i\partial_i\Phi=-2\,e\!\cdot n/r^2$. Its $R^X$ entry is therefore $-2M$, while that of $E^C$ is $2M$. The three static metric data columns $D^A$, $D^E$, and $D^F$ enter through \eqref{eq:app-Y}. Each gives $\mathcal M^0_{(q)}=\tfrac q2\,V\!\cdot n/r^2$, hence an $R^X$ entry of $\tfrac q2$. In physical terms, the far-zone field gradient bends the near-zone metric away from flat space, and the Coulomb field no longer satisfies the flat-space Maxwell equation in that metric. For $D^C$, we obtain $Y^{ij}=qt\,(V_jx_i-V_ix_j)/r^3$ and thus
+\begin{equation*}
+\mathcal M^i_{(q)}=\frac{qt}{r^3}\big(V_i-3\,V\!\cdot n\,n_i\big).
+\end{equation*}
+The entries in rows $R^Y$ and $R^Z$ are $-3q$ and $q$. The unknown electromagnetic columns enter only through the flat-space part \eqref{eq:app-Mflat}:
+\begin{center}\small
+\begin{tabular}{lp{0.25\textwidth}p{0.49\textwidth}}
+\hline
+Column & Potential & Maxwell equation\\
+\hline
+$H'$ & $a_0=V\!\cdot n$ & $\mathcal M^0=-2\,V\!\cdot n/r^2$\\
+$\dot K'^C$ & $a_i=tV_i/r$ & $\mathcal M^0=V\!\cdot n/r^2$; $\mathcal M^i=t\,(3\,V\!\cdot n\,n_i-V_i)/r^3$\\
+$\dot K'^B$ & $a_i=t\,(V\!\cdot n)\,n_i/r$ & $\mathcal M^0=-V\!\cdot n/r^2$; $\mathcal M^i=t\,(3\,V\!\cdot n\,n_i-V_i)/r^3$\\
+\hline
+\end{tabular}
+\end{center}
+The metric unknown columns contribute to Maxwell's equation and electromagnetic stress-energy only at orders below $1/r^3$, which do not enter here.
+
+\subsection{Assembly and checks}
+
+Reading the coefficients of each column in the form \eqref{eq:block-output} gives \eqref{eq:matrix}. The metric data columns in the Einstein rows receive contributions from both $\mathcal R_{1a}$ and $\mathcal R_{1b}$. The following table lists them separately, including the factor $M$; blank entries are zero:
+\begin{center}\small
+\begin{tabular}{l|l|cccccc}
+\hline
+Column & Part & $R^A$ & $R^B$ & $R^C$ & $R^D$ & $R^E$ & $R^F$\\
+\hline
+$D^A$ & $\mathcal R_{1a}$ & $-M$ & & & $3M$ & $-2M$ & $-M$\\
+ & $\mathcal R_{1b}$ & $\tfrac52M$ & & & & $2M$ & $-\tfrac12M$\\
+$D^C$ & $\mathcal R_{1a}$ & $3M$ & $3M$ & $-M$ & & $-2M$ & $M$\\
+ & $\mathcal R_{1b}$ & $-4M$ & & & & & \\
+$D^E$ & $\mathcal R_{1a}$ & & & & & $M$ & \\
+ & $\mathcal R_{1b}$ & $\tfrac12M$ & & & & $-M$ & $\tfrac12M$\\
+$D^F$ & $\mathcal R_{1a}$ & $-M$ & & & $3M$ & $-2M$ & $-3M$\\
+ & $\mathcal R_{1b}$ & $\tfrac32M$ & & & & & $\tfrac12M$\\
+\hline
+\end{tabular}
+\end{center}
+For example, the $D^C$ entry in row $R^A$ is $3M-4M=-M$, as in \eqref{eq:app-DC00}. The structure of the matrix agrees with the order counting: data columns are proportional to $M$ or $q$, whereas unknown columns have numerical coefficients. The $H^E$ column vanishes, the $H^D$ and $H^F$ columns coincide, and $\dot K^B$ and $\dot K^C$ enter rows $R^B$ and $R^C$ only through their sum. These properties follow from flat-space gauge freedom.
+
+Two independent symbolic calculations check every column and each of its parts. One computes the decomposition used in this appendix term by term. The other evaluates the Einstein--Maxwell equations directly for the metric $\eta+Mb+\epsilon h$ and the full potential, without that decomposition. Both give the same matrix.
+
+The matrix must also pass a pure-gauge test (Sec.~\ref{sec:struct-gauge}). A pure-gauge perturbation is an exact solution of the linearized equations, so its combination of columns must lie in the matrix's null space. We use four generators, whose nonzero coefficients are
+\begin{center}\small
+\begin{tabular}{p{0.28\textwidth}p{0.66\textwidth}}
+\hline
+Gauge transformation & Nonzero coefficients\\
+\hline
+$\xi_0=t\,(c\cdot x)$ & $D^A=2c$, $D^C=c$, $\dot K^B=-2Mc$, $H'=qc$, $\dot K'^C=qc$\\
+$\xi_i=(c\cdot x)\,x_i$ & $D^E=D^F=2c$, $H^A=-2Mc$, $H^D=4Mc$, $H^F=-2Mc$, $H'=qc$\\
+$\xi_i=r^2c_i$ & $D^E=4c$, $H^A=-2Mc$, $H^E=4Mc$, $H^F=-2Mc$, $H'=qc$\\
+$\chi=t\,(c\cdot x)$ & $E^0=E^C=c$\\
+\hline
+\end{tabular}
+\end{center}
+Every row vanishes for each of these substitutions. For the first generator, row $R^X$ gives
+\begin{equation*}
+\tfrac q2\cdot2c\;-\;2\cdot qc\;+\;1\cdot qc=0.
+\end{equation*}
+The three terms come from the $D^A$, $H'$, and $\dot K'^C$ columns. The metric change in the $D^A$ column is exactly canceled by the change in the potential. This test therefore checks both the $qD$ coupling in the Maxwell rows and the unknown electromagnetic columns.
+
+\section{Details of the Near-Zone Calculations}\label{app:second}
+%======================================================================
+
+This appendix supplies details of several near-zone calculations used in the main text: the direct calculation of the first-order source (Sec.~\ref{sec:first-source}), the induced dipole (Sec.~\ref{sec:o-dipole}), the second-order near-zone checks (Secs.~\ref{sec:second-vac} and \ref{sec:second-ev}), and the second-order $\ell=0$ near-zone response mentioned in Sec.~\ref{sec:exact-second}. As in Appendix~\ref{app:matrix}, we suppress bars on near-zone quantities.
+
+\subsection{Direct calculation of the first-order source}\label{app:Q}
+
+Section~\ref{sec:first-source} used the diffeomorphism identity \eqref{eq:Qident} to obtain $w_1s=2q\,c_{00}\boldsymbol E$. As an independent check, we calculate the quadratic term directly, without using that identity. We take the metric to be
+\begin{equation*}
+g=\eta+M b+\mu_1h_c+\mu_2h_2 ,
+\end{equation*}
+where $h_c$ contains the constant $c_{\alpha\beta}$ and its $1/r$ response on the RN background, while $h_2$ is the metric of the external-field part $G_2$. We similarly include both parts of the potential. We substitute them into the full Einstein--Maxwell equations, retain the $\mu_1\mu_2$ term to first order in $M$ and $q$ and at order $1/r^2$, and project onto the electric-parity $\ell=1$ sector. Call the resulting quadratic term $Q$. Since the field equation is $\mathcal E^{(1)}+Q=0$, we have $s=-Q$. The $x$ components of its rows in \eqref{eq:block-output} are, with the other components obtained by cyclic permutation,
+\begin{align*}
+Q^A&=\tfrac q2\big(2c_{00}E_x+3c_{11}E_x+c_{22}E_x+c_{33}E_x+2c_{12}E_y+2c_{13}E_z\big),\\
+Q^D&=\tfrac{3q}{10}\big(10B_yc_{03}-10B_zc_{02}+5c_{00}E_x+7c_{11}E_x+4c_{22}E_x+4c_{33}E_x\\
+&\hspace{4em}+3c_{12}E_y+3c_{13}E_z\big),\\
+Q^E&=-\tfrac q5\big(10B_yc_{03}-10B_zc_{02}+15c_{00}E_x+7c_{11}E_x+4c_{22}E_x+4c_{33}E_x\\
+&\hspace{4em}+3c_{12}E_y+3c_{13}E_z\big),\\
+Q^F&=-\tfrac q{10}\big(30B_yc_{03}-30B_zc_{02}+5c_{00}E_x+6c_{11}E_x+7c_{22}E_x+7c_{33}E_x\\
+&\hspace{4em}-c_{12}E_y-c_{13}E_z\big).
+\end{align*}
+The two rows at order $t/r^3$, $Q^B$ and $Q^C$, vanish. The time component of Maxwell's equation does not vanish:
+\begin{equation*}
+Q^X=\frac1{10M}\Big[(2M^2+q^2)\big(3c_{11}E_x+c_{22}E_x+c_{33}E_x+2c_{12}E_y+2c_{13}E_z\big)-5q^2c_{00}E_x\Big].
+\end{equation*}
+It determines only the second-order homogeneous electromagnetic coefficient $H'$ (Sec.~\ref{sec:struct-matrix}); it does not enter $w_1$, which contains only Einstein rows. Apart from $Q^X$, the spatial Maxwell rows vanish at this order. Although the individual components depend on $c_{ij}$ and on $c_{0i}\boldsymbol B$, all of these terms cancel in the combination that determines motion:
+\begin{equation*}
+w_1Q=\tfrac23Q^D+Q^E=-2q\,c_{00}E_x .
+\end{equation*}
+Thus $w_1s=2q\,c_{00}\boldsymbol E$, in agreement with \eqref{eq:w1s}. The identity combination $w_2Q=-Q^A+Q^D+Q^F$ also vanishes. Neither combination depends on the gauge parameters $H^E$ or $H^D-H^F$ of Sec.~\ref{sec:first-near1}: adding arbitrary gauge terms to the $1/r$ part of the first-order field leaves both unchanged. Products of two electric-type fields, an electric-type and a magnetic-type field, or two magnetic-type fields all vanish in this sector, as the parity argument in Sec.~\ref{sec:struct-dim} predicts.
+
+\subsection{Induced dipoles}\label{app:dipole}
+
+Here we solve the static $\ell=1$ response of an RN black hole to a uniform external field exactly in $M$ and $q$. In Schwarzschild-like coordinates, the background has $f=1-2M/r+q^2/r^2$, $D=r^2f$, and $A=-(q/r)\,\dd t$. We take the azimuthal mode with $m=0$, placing the external field along the $z$ axis, and separate the perturbations by parity. For electric parity, write
+\begin{gather*}
+h_{tt}=f\,H_0(r)\cos\theta,\qquad h_{rr}=\frac{H_2(r)\cos\theta}{f},\qquad
+h_{AB}=r^2K(r)\cos\theta\,\Omega_{AB},\qquad h_{r\theta}=-h_1(r)\sin\theta,\\
+\delta A_t=a_t(r)\cos\theta ;
+\end{gather*}
+the $\delta A_r$ and $\delta A_\theta$ pieces are constrained by the radial Maxwell equation to be pure gauge and can be removed. For magnetic parity, write
+\begin{equation*}
+h_{t\phi}=h_0(r)\sin^2\theta,\qquad \delta A_\phi=w(r)\sin^2\theta .
+\end{equation*}
+Without expanding in $M$ or $q$, the linearized Einstein--Maxwell equations reduce exactly to ordinary differential equations for these functions.
+
+For magnetic parity, the equations are \eqref{eq:dip-mag}. Seeking the general solution among Laurent polynomials leaves three free parameters, corresponding to the three solutions listed in the main text: the external-field solution $w=\tfrac B2(r^2-3q^2)$, $h_0=2qB\,r$; a rotating coordinate system, $h_0\propto r^2$; and the Kerr--Newman spin mode $w=\mu/r$, $h_0=-\tfrac{2M}q\tfrac\mu r+\tfrac{q\mu}{r^2}$. The remaining solutions contain $\log(r-r_\pm)$ and are not regular at the horizon. The spin mode automatically gives $\mu=qJ/M$, the Kerr--Newman gyromagnetic ratio $g=2$, which checks the equations.
+
+For electric parity, the main complication is gauge freedom. A static $\ell=1$ gauge vector has components $\xi^r=X(r)\cos\theta$ and $\xi^\theta=-Y(r)\sin\theta/r^2$. It changes the functions by
+\begin{align*}
+\delta H_0&=\frac{2(q^2-Mr)}{rD}\,X, &
+\delta H_2&=2X'+\frac{2(q^2-Mr)}{rD}\,X, &
+\delta K&=\frac{2(rX-Y)}{r^2},\\
+\delta h_1&=\frac{r^3X+(rY'-2Y)D}{rD}, &
+\delta a_t&=\frac{q}{r^2}\,X .
+\end{align*}
+When $q\neq0$, we can use $a_t$ to absorb $X$ and $K$ to absorb $Y$. Set
+\begin{equation*}
+X_{\rm e}=\frac{r^2a_t}{q},\qquad Y_{\rm e}=rX_{\rm e}-\tfrac12r^2K .
+\end{equation*}
+Then
+\begin{align*}
+I_1&=H_0-\frac{2(q^2-Mr)}{rD}\,X_{\rm e},\\
+I_2&=H_2-2X_{\rm e}'-\frac{2(q^2-Mr)}{rD}\,X_{\rm e},\\
+I_3&=h_1-\frac{r^3X_{\rm e}+(rY_{\rm e}'-2Y_{\rm e})D}{rD}
+\end{align*}
+are invariant under these gauge transformations. They are precisely $H_0$, $H_2$, and $h_1$ in the gauge $a_t=K=0$. The absorbed $X$ includes the translation that moves an electric dipole relative to the origin. These invariants remove that translation and thus define the dipole relative to the center of mass.
+
+In a general gauge, the electric-parity Laurent-polynomial solution has 13 free parameters, most of which are gauge. Upon substitution into the invariants, all three depend on just one combination,
+\begin{equation*}
+\kappa=\frac{qK_2-3a_1}{Mq},
+\end{equation*}
+where $a_1$ and $K_2$ are the coefficients of $a_t\supset a_1r$ and $K\supset K_2r^2$ in the general solution. The resulting $I_1,I_2,I_3$ are those in Sec.~\ref{sec:o-dipole}. In a gauge with the standard large-distance form, $K_2=0$ and $a_t\to Er$, so $\kappa=-3E/(Mq)$ and $I_1=2E(M^2-q^2)\,r/(Mq)$. Section~\ref{sec:o-dipole} explains why it vanishes at $q=M$.
+
+Finally, consider the decaying solution. In the gauge $a_t=K=0$, one Einstein equation contains only $H_0$ and takes the form \eqref{eq:dip-ode}. One solution is $H_0=r$. Writing $H_0=r\,v(r)$ reduces the equation to
+\begin{equation*}
+\frac{v''}{v'}=-\frac2r-\frac{2(r^2-q^2)}{rD}.
+\end{equation*}
+Using $D=(r-r_+)(r-r_-)$ and $r_+r_-=q^2$, the partial-fraction decomposition is
+\begin{equation*}
+\frac{r^2-q^2}{rD}=-\frac1r+\frac1{r-r_+}+\frac1{r-r_-}.
+\end{equation*}
+Integration gives $v'=1/D^2$, so the second solution is $H_0=r\int\dd r/D^2$. It approaches $-1/(3r^2)$ at large $r$ but diverges at the horizon. This is why the induced electric dipole is excluded in the main text.
+
+Two limits provide checks. At $q=0$, the external-field solution reduces to $A_t=-E(r-2M)\cos\theta$ for a Schwarzschild black hole in a uniform electric field, with no dipole term. The case $q=M$ is discussed in Sec.~\ref{sec:o-dipole}.
+
+\subsection{Second-order near-zone calculation for a charged black hole in vacuum}\label{app:ck15}
+
+This calculation supports Sec.~\ref{sec:second-vac}. The order-counting rule is that the power of length in a term, plus its powers of $M$ and $q$, equals its near-zone order; $\bar t$ counts as one power of length. The first-order far-zone field is proportional to $M$ and $q$, so we assign the first-order acceleration $\boldsymbol a_1$ and the uniform fields $\boldsymbol f$ and $\boldsymbol b$ order $\varepsilon^1$.
+
+The $\ell=1$ ansatz at second near-zone order has two parts. The data are $h_{00}=-2\boldsymbol a_1\cdot x$, $A_0=\boldsymbol f\cdot x$, and $A_i=\tfrac12(\boldsymbol b\times x)_i$, all of order $\varepsilon^1r$. The unknowns are the most general $\ell=1$ terms at $\varepsilon^1r$, $\varepsilon^2r^0$, and $\varepsilon^3r^{-1}$, with 12 unknown vectors at each power when both parities are included. The third-order near-zone ansatz contains the $\bar t\,\partial_{t_0}$ derivative of the second-order solution, giving independent time derivatives to the data and free parameters, as well as the most general $\ell=1$ terms at $\varepsilon^1r^2$, $\varepsilon^2r$, and $\varepsilon^3r^0$. The second-order data within $\varepsilon^2r$ are $h_{00}=-2\boldsymbol a_2\cdot x$, $A_0=\boldsymbol E_2\cdot x$, and $A_i=\tfrac12(\boldsymbol B_2\times x)_i$. We use isotropic coordinates for the RN background and expand it through $\varepsilon^2$. A truncated-series calculation evaluates every component of the full Einstein--Maxwell equations through $\varepsilon^3$. In row reduction, we place the data in the final columns; rows with pivots in those columns are precisely the constraints on the data.
+
+At second near-zone order, the only constraint is $M\boldsymbol a_1=q\boldsymbol f$, with no correction through $\varepsilon^3$; magnetic parity imposes no constraint. At third near-zone order, we obtain \eqref{eq:ck15}. The other constraints involve only time derivatives of gauge modes in the magnetic-parity $h_{ij}$ or relations among the $r^2$ terms of the first-order far-zone field that follow from the flat-space equations, such as the relation between $\partial_t\boldsymbol E$ and the magnetic-field gradient.
+
+We use the same method for the static $\ell=2$ part at second near-zone order. The data are the vacuum tidal fields $\mathcal E_{ij}$ and $\mathcal B_{ij}$ at order $\bar r^2$; the unknowns are the most general $\ell=2$ metric and potential terms at $\varepsilon\bar r$ and $\varepsilon^2\bar r^0$. The equations impose no constraints. In a Regge--Wheeler-type gauge, define $\mathcal E_{nn}=\mathcal E_{ij}n^in^j$ and $\mathcal B_{(n)i}=\epsilon_{ijk}n^j\mathcal B^k{}_ln^l$. The solution is
+\begin{align*}
+\bar g^{(2)}_{00}&\supset\mathcal E_{nn}\Big(2M\bar r-\tfrac32(M^2+q^2)\Big), &
+\bar g^{(2)}_{i0}&\supset\mathcal B_{(n)i}\Big(\tfrac23M\bar r-\tfrac16(M^2-q^2)\Big),\\
+\bar A^{(2)}_0&=q\,\mathcal E_{nn}\Big(-\tfrac12\bar r+\tfrac12M\Big), &
+\bar A^{(2)}_i&=q\,\mathcal B_{(n)i}\Big(\tfrac16\bar r+\tfrac13M\Big).
+\end{align*}
+The $h_{ij}$ terms are the same as at $q=0$, where the solution reduces to the Schwarzschild tidal solution. We also transformed the closed-form solution of \citet{CardosoEtAl2017}, using \citet{RaiSantoni2024} for its electromagnetic part, to isotropic coordinates and expanded it in $1/\bar r$. It agrees term by term with the displayed $\bar g_{00}$, $\bar g_{i0}$, and potential.
+
+\subsection{Second-order near-zone calculation in general electrovacuum}\label{app:ck2}
+
+This calculation supports Sec.~\ref{sec:second-ev}. The near-zone equations are polynomial in the data, so we can calculate the sources in the $\ell=1$ sector separately for different data monomials.
+
+For the cross terms, we retain only terms bilinear in the background uniform fields and acceleration on one side and the first-order data on the other. At first near-zone order, we use the $\ell=1$ solution for RN in the background uniform fields $(\boldsymbol E,\boldsymbol B)$ and acceleration $\boldsymbol a_0$, whose solvability condition is $M\boldsymbol a_0=q\boldsymbol E$. At second near-zone order, the part linear in the first-order data $(\boldsymbol f,\boldsymbol b)$ is independent of the background. It is the second-order solution of the previous subsection, with solvability condition $M\boldsymbol a_1=q\boldsymbol f$. We set the free parameters of both solutions to zero, as in P gauge. At third order we take the most general $\ell=1$ ansatz, use separate markers for powers of the background and the first-order data, evaluate the full Einstein--Maxwell equations, retain only their bilinear part, project onto both parity sectors at $\ell=1$, and row-reduce. The relation for $a_2$ is
+\begin{equation*}
+6M\boldsymbol a_2-6q\,e_2-(M^2-q^2)(h_E+2h_F)=0 .
+\end{equation*}
+It is exactly the static part of \eqref{eq:ck15} and contains no bilinear source. Bilinear terms appear only in relations that the $r^2$ coefficients of the first-order far-zone field must satisfy, for example,
+\begin{equation*}
+2a_B-4a_C=\frac qM\big(\boldsymbol B\times\boldsymbol f-\boldsymbol E\times\boldsymbol b\big),\qquad
+h_B-2h_C=2\big(\boldsymbol B\times\boldsymbol f-\boldsymbol E\times\boldsymbol b\big).
+\end{equation*}
+Here $a_B$, $a_C$, $h_B$, and $h_C$ are $\ell=1$ coefficients of those $r^2$ terms. These relations belong to the far-zone field equations and do not enter $a_2$.
+
+We calculate the background-only class in a static, axisymmetric, purely electric background. The background electric field points along the $z$ axis. We expand the full nonlinear near-zone equations through third order and the RN background through $\varepsilon^3$, using the most general axisymmetric ansatz at each order and keeping the background data---the field gradients and curvature at order $r^2$---symbolic. At third order, we switch to the same structured $\ell=1$ ansatz used for the cross terms and project onto $\ell=1$. We take Fermi (radial) coordinates for the background and set $h_E=h_F=0$ for the first-order field, following the convention of \eqref{eq:ck15}. Under these conditions, we read off
+\begin{equation*}
+X\equiv6(Ma_2-qe_2).
+\end{equation*}
+It is proportional to the background electric field $E$. Its bracket contains three kinds of background-only data---the field gradient and curvature at order $r^2$, and $E^2$---each multiplied by a fifth-degree polynomial in $M$ and $q$, with an overall factor $1/M^2$. It is nonzero. Gauge consistency provides a nontrivial check: every condition containing $a_2$ is exactly invariant under all 12 axisymmetric third-order gauge generators.
+
+The MP test determines how to assign $X$. We take the background to be an extremal RN solution of unit mass and charge and read off its local data in Fermi coordinates for a static observer a distance $L$ away in isotropic coordinates. The small body is also extremal, $q=M$. The exact MP solution is in equilibrium at every position, so a correct split must give $X=0$. The naive convention instead gives
+\begin{equation*}
+X=-\frac{221}{20480}M^3,\quad -\frac{19}{14580}M^3,\quad -\frac{47}{500000}M^3\qquad(L=3,5,9),
+\end{equation*}
+all nonzero. Splitting the variables $\psi_1=(-g_{00})^{-1/2}$ and $\psi_2=A_0\psi_1$ still leaves a nonzero residual in MP unless the near-zone metric is also put in a conformally flat gauge; for a general background, that gauge is already incompatible at second near-zone order. This is the basis for the statement in the main text that the near-zone method alone cannot supply a unique, convention-independent additional force.
+
+\subsection{\texorpdfstring{Second-order $\ell=0$ near-zone response}{Second-order l=0 near-zone response}}\label{app:l0}
+
+As mentioned in Sec.~\ref{sec:exact-second}, we calculated the second-order $\ell=0$ near-zone response at fixed horizon area and charge to test whether the nonextremal residual can be interpreted as a correction to the body's mass. The calculation has three steps.
+
+First we choose the gauge of the first-order field. From the general solution in Sec.~\ref{app:dipole}, we impose both regularity at the horizon, requiring $H_0+H_2$ to contain a factor of $D$, and the standard large-distance near-zone form, $H_0\to-2ar$ and $a_t\to Er$, with $H_2$, $K$, and $h_1$ not growing. Both conditions can be met. The resulting first-order metric is diagonal ($h_1=0$), the horizon remains at $r=r_+$, and the entire solution tends smoothly to zero as $q\to0$, consistent with the vanishing first-order metric at $q=0$.
+
+Second, we solve the $\ell=0$ equations at second order. Take $g_{tt}\supset f\,P(r)$, $g_{rr}\supset R(r)/f$, and $\delta A_t\supset b(r)$, with the angular metric in area gauge. Because the first-order metric is diagonal, the full metric has the form $-A\,\dd t^2+B\,\dd r^2+C(\dd\theta^2+\sin^2\theta\,\dd\phi^2)$. We can derive the Einstein--Maxwell equations for general $A$, $B$, $C$, and $A_t$, then substitute their small-parameter expansions and retain second order. To project onto $\ell=0$, we angular-average the $tt$ and $rr$ equations and the time component of Maxwell's equation. For the angular equations we instead average the trace $(E_{\theta\theta}+E_{\phi\phi}/\sin^2\theta)/2$, because $E_{\theta\theta}$ alone contains a trace-free $\ell=2$ part. The resulting system has a Laurent-polynomial solution regular at the horizon. Thus the horizon remains at $r=r_+$ and its area is unchanged. The remaining free parameters only rescale time or shift the potential by a constant, so the charge is unchanged as well.
+
+Third, we read off the mass. At large distance, the Hawking mass of spheres at constant $r$ and the angle-averaged Misner--Sharp mass have the same constant term. For $M=1$ and unit external-field amplitude, the terms are
+\begin{center}\small
+\begin{tabular}{lcccc}
+\hline
+$q/M$ & $1/4$ & $1/2$ & $3/4$ & $1$\\
+\hline
+Constant term & $\tfrac{17}{2048}$ & $\tfrac1{128}$ & $-\tfrac{159}{2048}$ & $-\tfrac38$\\
+\hline
+\end{tabular}
+\end{center}
+At $q=0$, the constant term can be calculated analytically and vanishes. At $q=M$, it does not vanish, even though a body in MP is in equilibrium at every position and a genuine mass correction must vanish at extremality. Thus this constant term also contains products of the body's field with background Taylor terms. It cannot be identified with a correction to the body's mass, as concluded in the main text.
+
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
 
