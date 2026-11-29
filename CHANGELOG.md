@@ -6,6 +6,12 @@
 
 ## 2026-11-27
 
+### 英文稿格式对齐暗物质综述，refs.bib 补 DOI
+
+- paper_en 导言区照 DM_review：pdflatex + T1/lmodern/microtype，图注 `caption`（小号、粗体标签），删去未用的 float、enumitem。latexmkrc 对 paper_en 改用 pdflatex，paper_cn 仍为 xelatex。
+- paper_en 参考文献改为 `\bibliography{refs}` + unsrtnat（数字编号，按出现顺序），引言加第 2 节共 50 条。
+- refs.bib 69 条中 62 条补上 DOI：经 Crossref 检索，逐条要求卷号与首页（或文章号）都和已有条目一致才采用，JHEP、JCAP、Maxwell 1865 等单独核对。没有 DOI 的 7 条：Abraham 1905、Lorentz 1909、Hörmander 1985、Bunting 1983 博士论文、Nordström 1918、Papapetrou 1947、仅 arXiv 的 Chakraborty 等 2026。中英两版文献表都显示 DOI。
+
 ### 第 2 节按 Codex 复核改三处（第 2、3 节定稿）
 
 - §2.1：Bianchi 恒等式给出的是 $4\pi\nabla^aT_{ab}=F_{bc}\nabla_aF^{ac}$，补上因子 $4\pi$。

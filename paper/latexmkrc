@@ -1,2 +1,4 @@
 $pdf_mode = 5;   # xelatex: ctexart 不能用 pdflatex 编译
 $bibtex_use = 2;
+# 英文稿 paper_en 用 pdflatex（T1 + lmodern + microtype）
+foreach my $a (@ARGV) { $pdf_mode = 1 if $a =~ /paper_en/; }
