@@ -65,5 +65,4 @@ fig.tight_layout(w_pad=1.0)
 for a_, lab in ((axL, '(a)'), (axR, '(b)')):
     bb = a_.get_position(); fig.text(bb.x0, 0.97, lab, fontsize=10, va='top')
 fig.savefig('../figures/ab_config.pdf', bbox_inches='tight')
-fig.savefig('../figures/ab_config.png', dpi=200, bbox_inches='tight')
 print('saved ../figures/ab_config.pdf')
