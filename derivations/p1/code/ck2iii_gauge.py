@@ -35,6 +35,7 @@ for a_ in range(0, 6):
         xi = [0] + [(xs[i] * mono if kind == 'f' else zh[i] * mono) for i in range(3)]
         gens.append((f'{kind}{a_}', xi))
 results = {}
+fit_fail = False
 for name, xi in gens:
     # L_xi g = xi^c d_c g_ab + g_cb d_a xi^c + g_ac d_b xi^c ; xi carries slot 0, marker 1 -> keys (k,1,0)
     xiq = [T.S({(1, 1, 0): sp.sympify(v)}) if v != 0 else {} for v in xi]
@@ -54,7 +55,7 @@ for name, xi in gens:
             eqs += C.reduce_eq(sp.expand(A[a] - LA[a].get((k, 1, 0), 0)))
         sol = sp.solve(eqs, syms, dict=True)
         if not sol:
-            print(name, 'slot', k, ': L_xi(RN) not representable in the ansatz'); continue
+            print(name, 'slot', k, ': L_xi(RN) not representable in the ansatz'); fit_fail = True; continue
         sol = sol[0]
         for s_ in syms:
             v = sp.simplify(sol.get(s_, 0))
@@ -76,5 +77,7 @@ for ci, c in enumerate(cond3):
             print(f'condition {ci} NOT invariant under {name}: {delta}')
             any_bad = True
 print(f'{len(results)} generators, {len(cond3)} conditions ({n_a2} contain a2)')
-print('invariance check done' + (': FAILURES above' if any_bad else ': every condition is invariant under all generators'))
+print('invariance check done' + (': FAILURES above' if (any_bad or fit_fail) else ': every condition is invariant under all generators'))
 pickle.dump(results, open('ck2iii_gauge.pkl', 'wb'))
+if any_bad or fit_fail:
+    sys.exit(1)
