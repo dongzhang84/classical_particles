@@ -46,7 +46,7 @@ There are several ways to derive motion from field equations. Methods based on s
 
 Our question is: what is the equation of motion, through second order, for a small black hole of mass $M$ and charge $q$ in a general electrovacuum background? At first order, we derive an equation containing the electromagnetic and gravitational self-forces and their coupling, and ask whether the black hole itself adds local terms beyond the ZP equation. At second order, we ask whether that coupling or the black hole's structure changes the form of test-body motion in a regular field. We consider a one-parameter family of exact Einstein--Maxwell solutions, labeled by $\lambda$, in which the hole's mass, charge, and size all shrink as $\lambda\to0$. Far from the hole, the solution is an electrovacuum background plus perturbations in $\lambda$. Close to it, we rescale by its size and obtain RN plus perturbations driven by the far-zone multipole expansion. We match the two expansions where both apply. At each near-zone order, the dipole equations have a regular solution only if the worldline obeys a certain condition. That condition is the equation of motion: the second near-zone order gives first-order motion, and the third gives second-order motion. At first order, the field that drives motion is the total field minus a singular field centered on the worldline. At second order, this split must be specified more carefully. The method applies to black holes without introducing material matter or a nonlinear point source.
 
-We proceed as follows. Section~\ref{sec:o-assump} sets out the solution family and its assumptions, and Sec.~\ref{sec:o-structure} derives the structure of the near-zone equations. In Sec.~\ref{sec:o-first}, their solvability condition yields leading- and first-order motion, which we compare term by term with ZP and with \citet{FutamaseHoganItoh2008}. In Sec.~\ref{sec:o-second} we calculate the induced dipoles of an RN black hole in uniform electric and magnetic fields with the required acceleration, extend \citet{Gralla2012}'s second-order argument to Einstein--Maxwell theory, and test the coupled terms directly in the near zone. The vacuum-background second-order result is checked directly; in electrovacuum, we directly calculate the cross terms involving a uniform background field and first-order body data. Local terms containing only background data are calculated in the static, axisymmetric, purely electric case, where their assignment depends on the singular-field split. For a split-independent check, Sec.~\ref{sec:o-exact} recasts the \citet{AlekseevBelinski2007} equilibrium solution in invariant terms, expands it in the size of the small black hole, and discusses the near-extremal limit. Section~\ref{sec:o-disc} gives our conclusions and open questions. Appendices give the coefficient matrix, corrections to coefficients printed by GW and \citet{Gralla2012}, and details needed to reproduce the calculations. We do not calculate numerical self-forces on general orbits or address superextremal bodies, quantum effects, astrophysical applications, or waveforms.
+We proceed as follows. Section~\ref{sec:o-assump} sets out the solution family and its assumptions, and Sec.~\ref{sec:o-structure} derives the structure of the near-zone equations. In Sec.~\ref{sec:o-first}, their solvability condition yields leading- and first-order motion, which we compare term by term with ZP and with \citet{FutamaseHoganItoh2008}. In Sec.~\ref{sec:o-second} we calculate the induced dipoles of an RN black hole in uniform electric and magnetic fields with the required acceleration, extend \citet{Gralla2012}'s second-order argument to Einstein--Maxwell theory, and test the coupled terms directly in the near zone. The vacuum-background second-order result is checked directly; in electrovacuum, we directly calculate the cross terms involving a uniform background field and first-order body data. Local terms containing only background data are calculated in the static, axisymmetric, purely electric case, where their assignment depends on the singular-field split. For a split-independent check, Sec.~\ref{sec:o-exact} recasts the \citet{AlekseevBelinski2007} equilibrium solution in invariant terms, expands it in the size of the small black hole, and discusses the near-extremal limit. Section~\ref{sec:o-disc} gives our conclusions and open questions. Appendices give the coefficient matrix, near-zone calculation details, and corrections to coefficients printed by GW and \citet{Gralla2012}. We do not calculate numerical self-forces on general orbits or address superextremal bodies, quantum effects, astrophysical applications, or waveforms.
 
 \section{Solution Family and Assumptions}\label{sec:o-assump}
 
@@ -1182,6 +1182,74 @@ Constant term & $\tfrac{17}{2048}$ & $\tfrac1{128}$ & $-\tfrac{159}{2048}$ & $-\
 \end{tabular}
 \end{table}
 At $q=0$, the constant term can be calculated analytically and vanishes. At $q=M$, it does not vanish, even though a body in MP is in equilibrium at every position and a genuine mass correction must vanish at extremality. Thus this constant term also contains products of the body's field with background Taylor terms. It cannot be identified with a correction to the body's mass, as concluded in the main text.
+
+\section{Corrections to Coefficients in Earlier Work}\label{app:corr}
+%======================================================================
+
+While checking the coefficient matrix and the second-order near-zone calculation in vacuum, we found several coefficients printed by GW and \citet{Gralla2012} that need correction. None of these corrections changes either paper's equation of motion. For each case, we identify the quantity and the printed and corrected values, then explain the check. We refer to the quantities themselves so that the comparison does not depend on the original equation numbering.
+
+\subsection{GW's \texorpdfstring{$\ell=1$}{l=1} coefficient matrix}\label{app:corr-GW}
+
+In vacuum, GW gave the counterpart of the metric-column, Einstein-row block of our matrix \eqref{eq:matrix}. The outputs are the six coefficient vectors $R^A,\dots,R^F$ of the electric-parity $\ell=1$ linearized Ricci tensor. The inputs are ten vectors: the four data vectors $D^A$, $D^C$, $D^E$, $D^F$ and the six unknowns $H^A$, $H^D$, $H^E$, $H^F$, $\dot K^B$, $\dot K^C$, together with a separate spin column. Their input vectors have the same definitions as ours, and their matrix carries an overall factor of $-\tfrac12$. After removing the spin column and applying that factor, 55 of its 60 coefficients agree with ours. Table~\ref{tab:app-GW} lists the five differences, all in the first and last rows.
+\begin{table}[htbp]
+\centering\small
+\caption{Five coefficients in GW's $\ell=1$ matrix that differ from ours. The printed GW values include their overall factor of $-\tfrac12$.}
+\label{tab:app-GW}
+\begin{tabular}{p{0.34\textwidth}ccc}
+\hline
+Position & GW (times $-\tfrac12$) & This work & Check\\
+\hline
+$R^A$ row, $D^C$ column & $0$ & $-M$ & \eqref{eq:app-DC00}\\
+$R^F$ row, $D^A$ column & $0$ & $-\tfrac32M$ & \\
+$R^F$ row, $D^C$ column & $-\tfrac32M$ & $M$ & \\
+$R^F$ row, $D^E$ column & $\tfrac32M$ & $\tfrac12M$ & \\
+$R^F$ row, $D^F$ column & $-\tfrac92M$ & $-\tfrac52M$ & \\
+\hline
+\end{tabular}
+\end{table}
+Our comparison uses version 5 of arXiv:0806.3293, revised in April 2011. GW published an erratum in 2011 \citep{GrallaWald2011erratum} correcting the statement of the uniformity assumption, the discussion of coordinate freedom, signs and factors in several expressions, and a second-order gauge transformation in an appendix. It did not address this matrix.
+
+A pure-gauge test, independent of the method used to calculate the matrix, determines which values are correct. A pure-gauge perturbation $h=\mathcal L_\xi g^{(0)}$ solves the linearized vacuum equations exactly, so its inputs must lie in the matrix's null space. Take $\xi_0=t\,(c\cdot x)$. It gives $D^A=2c$, $D^C=c$, and $\dot K^B=-2Mc$, with the other inputs zero (Appendix~\ref{app:matrix}). GW's first row then gives
+\begin{equation*}
+\tfrac32M\cdot2c+0\cdot c+1\cdot(-2Mc)=Mc\neq0 ,
+\end{equation*}
+whereas our first row gives $\tfrac32M\cdot2c-M\cdot c-2Mc=0$. Our matrix passes this test for all the generators in Appendix~\ref{app:matrix}. GW also gave two relations without unknowns. The one without spin that determines motion has the same vacuum form as our \eqref{eq:master} and vanishes for the generator above. The other relation includes $D^E$ and $D^F$; the same generator gives $-3M\cdot2c+2M\cdot c=-4Mc\neq0$. In the corrected matrix it is the identity combination $w_2$, not a constraint. GW likewise noted that this relation does not constrain motion. In addition, both the term-by-term calculation in Appendix~\ref{app:matrix} and our direct calculation without decomposition give $-M$ for the $D^C$ entry in row $R^A$.
+
+We therefore identify these entries in the first and last rows as printing errors. The equation of motion uses only rows $R^B$, $R^D$, and $R^E$, through the $w_1$ combination. Those rows are correct in GW, so their equation of motion is unaffected.
+
+\subsection{Coefficients in Gralla (2012)}\label{app:corr-G12}
+
+\citet{Gralla2012} derived second-order motion in vacuum. While reproducing that calculation with our tools, we found three printed expressions that need correction. Write $\mathcal E_{nn}=\mathcal E_{ij}n^in^j$ and $\mathcal B_{(n)i}=\epsilon_{ijk}n^j\mathcal B^k{}_ln^l$.
+
+The first is the second-order $\ell=2$ near-zone tidal solution, in Regge--Wheeler gauge and isotropic coordinates. The printed expressions are
+\begin{align*}
+\bar g^{(2)}_{00}&=\mathcal E_{nn}\Big(-\bar r^2+2M\bar r+\tfrac32M^2\Big),\\
+\bar g^{(2)}_{ij}&=\mathcal E_{kl}n^kn^l\Big[\delta_{ij}\big(-\bar r^2-4M\bar r-5M^2\big)+n_in_j\big(2M\bar r-4M^2\big)\Big],
+\end{align*}
+while $\bar g^{(2)}_{i0}$ agrees with our result. Substituting the two printed expressions directly into the linearized vacuum equations on Schwarzschild gives a nonzero residual. Solving those equations with the same $M^0$ and $M^1$ terms and normalization instead gives a unique solution whose $M^2$ coefficient in $\bar g^{(2)}_{00}$ is $-\tfrac32$ and whose $M^2$ coefficient multiplying $n_in_j$ is $+4$. This test does not depend on gauge: a metric perturbation in any gauge must satisfy the linearized equations. The $M^0$ and $M^1$ terms agree term by term, confirming that the sign of $\mathcal E_{ij}$ and the coordinate and background conventions match. Only the two stated coefficients differ. Our result also agrees with the large-distance expansion of the known closed-form Schwarzschild and RN tidal solutions after transformation to isotropic coordinates (Appendix~\ref{app:ck15}).
+
+The second expression is the gauge vector that takes the first-order far-zone field to the Lorenz-type P gauge. Its printed spatial part is
+\begin{equation*}
+v_i=r^2\big(2\mathcal E_{ij}n^j-n_i\,\mathcal E_{nn}\big)+O(r^3),
+\end{equation*}
+with no factor of $M$. A gauge vector has dimensions of length, while $\mathcal E_{ij}$ has dimensions of inverse length squared; $r^2\mathcal E$ is therefore dimensionless and needs one power of length. Multiplying this term in $v_i$ by $M$ makes the resulting $r$ term of the first-order P-gauge field agree term by term with the printed expression $a_{21}$. Without $M$, it does not agree. We conclude that this factor was omitted in print.
+
+The third expression is $a_{22}$, the $r^0$ term of the second-order far-zone field in P gauge. By the order correspondence of Sec.~\ref{sec:consequences}, it is the $M^2\bar r^0$ term in the static $\ell=2$ part of the second-order near-zone field. The linearized vacuum equations on Schwarzschild therefore determine it without requiring the details of the P-gauge construction. Take the most general static $\ell=2$ form
+\begin{align*}
+(a_{00})_{22}&=c\,M^2\mathcal E_{nn},\qquad (a_{i0})_{22}=d\,M^2\mathcal B_{(n)i},\\
+(a_{ij})_{22}&=M^2\Big[e\,\delta_{ij}\mathcal E_{nn}+f\,n_in_j\mathcal E_{nn}+g\,\mathcal E_{ij}+k\,n_{(i}\mathcal E_{j)l}n^l\Big].
+\end{align*}
+The equations require
+\begin{equation*}
+c=\tfrac12,\qquad d=-\tfrac16,\qquad e=1+\tfrac k2,\qquad f=-k ,
+\end{equation*}
+while $g$ and $k$ are arbitrary, representing the two gauge freedoms allowed at this order. The printed values are
+\begin{equation*}
+c=-3,\qquad d=\tfrac{10}3,\qquad (e,f,g,k)=(-6,-1,8,0),
+\end{equation*}
+which do not satisfy the equations: $c$ and $d$ differ from their required values, and $(e,f)$ fails $e=1+k/2$ and $f=-k$. There is also an internal inconsistency in the $i0$ component that does not depend on our calculation. The gauge vector above has no static magnetic-parity part and cannot change $(a_{i0})_{22}$. This coefficient should therefore equal the $M^2$ coefficient $-\tfrac16$ of $\bar g^{(2)}_{i0}$ in Gralla's own Regge--Wheeler solution, whereas the printed value is $\tfrac{10}3$. We obtained $a_{22}$ by a second route as well: treating the first-order far-zone gauge vector as a second-order near-zone gauge transformation and subtracting its Lie derivative from the Regge--Wheeler solution gives $c=\tfrac12$, $d=-\tfrac16$, $k=-8$, and $g=0$. These values satisfy the field equations and agree with the first method.
+
+None of these three corrections enters the equation of motion in \citet{Gralla2012}. Their second-order equation follows from a gauge argument and uses only the tidal part $\delta\mathcal E_{ij}$ of the first-order H field; $a_{22}$ enters only the $r^0$ term of the second-order singular field.
 
 \bibliographystyle{unsrtnat}
 \bibliography{refs}

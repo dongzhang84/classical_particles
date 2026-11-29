@@ -6,6 +6,10 @@
 
 ## 2026-11-27
 
+### 英文附录 C（Codex 译）
+
+- paper_en 加入附录 C（文献中系数的订正）。7 个公式环境与中文一致，表 7 的 21 处数学式全同，并带 caption。GW 第 5 版与 2011 勘误的写法、三处 Gralla 2012 订正（量纲论证、$a_{22}$）都已带入。英文稿 51 页，无未定义引用。
+
 ### 附录标题与附录表格的 caption（中英）
 
 - 附录的节标题显示为“附录 A 系数矩阵的推导”（中文，ctexset）和 “Appendix A: Derivation of the Coefficient Matrix”（英文），不再只有字母。
