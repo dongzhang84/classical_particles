@@ -1,7 +1,7 @@
 """图 1：Alekseev--Belinski 平衡构型示意（论文 §6.1）。图上文字为英文，用 LaTeX 排版。
 左：物理图像——小的非极端带电黑洞静止在大的 RN 裸奇点外，无支杆；标出所用的不变量。
 右：Weyl 坐标 (rho, z) 中的表示——小黑洞的视界是 z 轴上一段长 2 sigma_1 的棒，
-大源 sigma_2^2 = m_2^2 - e_2^2 < 0，没有视界；两源中心的 Weyl 距离为 ell。
+大源 sigma_2^2 = m_2^2 - e_2^2 - 2 e_2 gamma < 0，没有视界；两源中心的 Weyl 距离为 ell。
 运行：python fig_ab_config.py  → ../figures/ab_config.pdf"""
 import matplotlib
 matplotlib.use('Agg')
@@ -49,11 +49,11 @@ ax.text(0.12, 9.35, r'$z$', va='top'); ax.text(3.35, -0.12, r'$\rho$', va='top',
 # 大源（点，sigma_2^2<0）
 z2 = 1.6
 ax.plot(0, z2, marker='*', ms=11, color='k', clip_on=False)
-ax.text(0.35, z2, r'large source: $\sigma_2^2=m_2^2-e_2^2<0$,' '\n' r'no horizon', va='center', fontsize=8.5)
+ax.text(0.35, z2, r'large source: $\sigma_2^2=m_2^2-e_2^2-2e_2\gamma<0$,' '\n' r'no horizon', va='center', fontsize=8.5)
 # 小黑洞的棒
 z1, s1 = 7.2, 0.9
 ax.plot([0, 0], [z1 - s1, z1 + s1], lw=5, color='k', solid_capstyle='butt', clip_on=False)
-ax.text(0.35, z1 + 0.2, r'horizon of the small hole:' '\n' r'rod of length $2\sigma_1$, $\sigma_1^2=m_1^2-e_1^2$', va='center', fontsize=8.5)
+ax.text(0.35, z1 + 0.2, r'horizon of the small hole:' '\n' r'rod of length $2\sigma_1$, $\sigma_1^2=m_1^2-e_1^2+2e_1\gamma$', va='center', fontsize=8.5)
 ax.plot(0, z1, marker='o', ms=3.2, color='w', zorder=5, clip_on=False)
 # 距离 ell
 ax.annotate('', xy=(-0.35, z1), xytext=(-0.35, z2), arrowprops=dict(arrowstyle='<->', lw=0.9))
