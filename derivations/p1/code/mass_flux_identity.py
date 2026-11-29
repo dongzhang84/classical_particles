@@ -1,7 +1,14 @@
-"""Flat linearized identity used in mass_flux_l0.py: r^2 G_0r = g1 + k1 = 2 dM/dt."""
-# Flat linearized Einstein tensor for the most general l=0, time-odd near-zone ansatz
-# h00 = t*alpha(r), h0i = n_i*beta(r), hij = t*(gamma(r) d_ij + kappa(r) n_i n_j).
-# Check: the sphere integral of r^2 G_{0r} depends only on the 1/r coefficient of alpha (the mass rate).
+"""Flat linearized identity used in mass_flux_l0.py and in Sec. 5.3 of the paper.
+
+Most general l = 0, time-odd near-zone ansatz on the flat leading operator:
+  h00 = t*alpha(r),  h0i = n_i*beta(r),  hij = t*(gamma(r) d_ij + kappa(r) n_i n_j),
+with gamma = g1/r + g2 and kappa = k1/r + k2.  The script prints r^2 G_0r and
+finds r*k2 + g1 + k1: it does not involve alpha or beta, only the spatial metric.
+The k2 term is a t*r^0 piece of h_ij, not of the t/r form of a mass rate, and is
+absent under the near-zone asymptotics used here.  The script then computes the
+ADM mass of the spatial metric g1/r d_ij + k1/r n_i n_j and finds (g1 + k1)/2, so
+the t-coefficient obeys g1 + k1 = 2 dM_ADM/dt, i.e. r^2 G_0r = 2 dM/dt.
+"""
 import sympy as sp
 t,x,y,z=sp.symbols('t x y z',real=True); X=[t,x,y,z]
 r=sp.sqrt(x**2+y**2+z**2); n=[x/r,y/r,z/r]
@@ -28,3 +35,13 @@ G0r=sp.simplify(sum(G0[i]*n[i] for i in range(3)))
 # evaluate on the z axis (spherical symmetry) -> r^2 G_0r
 val=sp.simplify((G0r*r**2).subs({x:0,y:0}).subs(z,sp.Symbol('R',positive=True)))
 print('r^2 G_0r =',sp.expand(val))
+
+# ADM mass of the spatial metric h_ij = g1/r d_ij + k1/r n_i n_j:
+# M = (1/16 pi) oint (d_j h_ij - d_i h_jj) dS_i, evaluated on a sphere of radius R.
+xs=[x,y,z]
+hij=[[g1/r*(1 if i==j else 0)+k1/r*n[i]*n[j] for j in range(3)] for i in range(3)]
+htr=sum(hij[i][i] for i in range(3))
+flux=sum(n[i]*(sum(sp.diff(hij[i][j],xs[j]) for j in range(3))-sp.diff(htr,xs[i])) for i in range(3))
+Rr=sp.Symbol('R',positive=True)
+fz=sp.simplify((flux*r**2).subs({x:0,y:0}).subs(z,Rr))   # spherically symmetric
+print('ADM mass =', sp.simplify(4*sp.pi*fz/(16*sp.pi)))

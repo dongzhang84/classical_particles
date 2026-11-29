@@ -2,7 +2,8 @@
 
 The l = 0 part of the (0i) row of the near-zone linearized equations is the
 linearized mass-flux identity: on the flat leading operator, r^2 n^i E_0i averaged
-over the sphere equals 2 dM/dt for a monopole M(t). This script computes the
+over the sphere equals g1 + k1, the t-coefficient of the 1/r part of h_ij, which is
+2 dM_ADM/dt (see mass_flux_identity.py). This script computes the
 l = 0 (0i) source built from products of two first-order near-zone fields (uniform
 E, B, acceleration a = qE/M, with all gauge parameters of level4_l1 kept) and
 finds it zero at every power of r, so dM/dt = 0.  The l = 0 E_00 source is printed
