@@ -394,18 +394,17 @@ M\ddot\zeta_i=-M R_{0i0j}\zeta^j+q\big(\zeta^k\partial_kF_{i0}+F_{ij}\dot\zeta^j
 \end{equation}
 with the perturbations on the right evaluated on $\gamma$. The first three terms are geodesic deviation, the field gradient, and the $\boldsymbol v\times\boldsymbol B$ force; the last four are the force from the perturbing fields. We will show that the worldline displacement derived from the field equations obeys \eqref{eq:testbody} with $(h,f)$ equal to the regular field $(h^{\rm R},f^{\rm R})$.
 
-\subsection{The first-order near-zone solution: a charged black hole in uniform fields and under acceleration}\label{sec:first-near1}
+\subsection{The first-order near-zone solution}\label{sec:first-near1}
 
-At $m=1$, Sec.~\ref{sec:struct-matrix} used only the left null vector $w_1$ to obtain $M\boldsymbol a=q\boldsymbol E$. To calculate the source $w_1s$, we need the full first-order near-zone field. We therefore solve the remaining rows of the $m=1$ system with the matrix \eqref{eq:matrix}.
+At $m=1$, Sec.~\ref{sec:struct-matrix} used only the left null vector $w_1$ to obtain $M\boldsymbol a=q\boldsymbol E$. To calculate the source $w_1s$, we need the full first-order near-zone field: the response of a charged black hole to uniform electric and magnetic fields and to acceleration. We therefore solve the remaining rows of the $m=1$ system with the matrix \eqref{eq:matrix}.
 
-\paragraph{Electric-parity sector.} At $m=1$, the data in this sector are $D^A=-2\boldsymbol a$ and $E^0=\boldsymbol E$; all other data vanish. The only unknowns are the static terms $H^A,H^D,H^E,H^F,H'$. The rows give
-\begin{itemize}
-\item (A): $-3M\boldsymbol a+H^A-2q\boldsymbol E=0$, hence $H^A=3M\boldsymbol a+2q\boldsymbol E=5q\boldsymbol E$;
-\item (D): $-6M\boldsymbol a+\tfrac32(H^A-H^D-H^F)=0$, hence $H^D+H^F=q\boldsymbol E$;
-\item (E) and (F): both hold automatically after these substitutions, with (F) reducing to $3M\boldsymbol a-3q\boldsymbol E=0$;
-\item (X): $-q\boldsymbol a-2M\boldsymbol E-2H'=0$, hence $H'=-M\boldsymbol E-\tfrac12q\boldsymbol a=-\big(M+\tfrac{q^2}{2M}\big)\boldsymbol E$.
-\end{itemize}
-The quantities $H^E$ and $H^D-H^F$ remain free; they represent gauge freedom in flat spacetime.
+\paragraph{Electric-parity sector.} At $m=1$, the data in this sector are $D^A=-2\boldsymbol a$ and $E^0=\boldsymbol E$; all other data vanish. The only unknowns are the static terms $H^A,H^D,H^E,H^F,H'$. Rows (A), (D), and (X) give $-3M\boldsymbol a+H^A-2q\boldsymbol E=0$, $-6M\boldsymbol a+\tfrac32(H^A-H^D-H^F)=0$, and $-q\boldsymbol a-2M\boldsymbol E-2H'=0$, respectively. Using $M\boldsymbol a=q\boldsymbol E$, their solutions are
+\begin{align*}
+H^A&=3M\boldsymbol a+2q\boldsymbol E=5q\boldsymbol E,\\
+H^D+H^F&=q\boldsymbol E,\\
+H'&=-M\boldsymbol E-\tfrac12q\boldsymbol a=-\Big(M+\frac{q^2}{2M}\Big)\boldsymbol E.
+\end{align*}
+Rows (E) and (F) then hold automatically, with (F) reducing to $3M\boldsymbol a-3q\boldsymbol E=0$. The quantities $H^E$ and $H^D-H^F$ remain free; they represent gauge freedom in flat spacetime.
 
 \paragraph{Magnetic-parity sector.} The background magnetic field contributes $a_i=\tfrac12(\boldsymbol B\times\bar{\boldsymbol x})_i$. This has magnetic parity and does not mix with the preceding sector. Its response at order $M$ is $a_i=M(\boldsymbol B\times n)_i$. The cross stress with the Coulomb field, $8\pi T_{0i}=2q(\boldsymbol B\times n)_i/\bar r^2$, drives the metric perturbation. For $h_{0i}=W(\boldsymbol B\times n)_i$, the flat operator gives $R_{0i}=W(\boldsymbol B\times n)_i/\bar r^2$, so $W=2q$. This is frame dragging due to the field angular momentum acquired by a charged black hole in a magnetic field.
 
@@ -415,18 +414,15 @@ h_{00}=5q\,\boldsymbol E\cdot n,\qquad h_{ij}=q\big(-4E_{(i}n_{j)}+\delta_{ij}\b
 \end{equation*}
 as well as $h_{0i}=2q(\boldsymbol B\times n)_i$ and $a_i=M(\boldsymbol B\times n)_i$. These agree with \eqref{eq:Sr0} term by term. It matters which parts are choices and which are checks. Since $H^E$ and $H^D-H^F$ are gauge freedoms, we chose their values to match the Lorenz gauge used in the far zone; their agreement is not a check. The nontrivial agreement concerns the quantities fixed by the equations: $H^A=5q\boldsymbol E$, $H^D+H^F=q\boldsymbol E$, $H'=-(M+q^2/2M)\boldsymbol E$, and the magnetic-parity coefficients $2q$ and $M$. The two sets of results come from different calculations: \eqref{eq:Sr0} follows from the Hadamard expansion of the far-zone retarded Green function, while the near-zone result follows from the linearized equations on RN. Their agreement tests the matching itself, as well as the electromagnetic columns and Maxwell rows of \eqref{eq:matrix}. \emph{This comparison is new to our calculation}: it requires a nonzero first-order near-zone field, which occurs in electrovacuum.
 
-\paragraph{Parts of the first-order near-zone field.} The field has four parts:
-\begin{enumerate}
-\item A constant metric perturbation $c_{\alpha\beta}$, combining the value of the regular field on $\gamma$ with terms generated by the displacement,
+\paragraph{Parts of the first-order near-zone field.} The first-order near-zone field has four parts. The first is the constant metric perturbation $c_{\alpha\beta}$, which combines the value of the regular field on $\gamma$ with terms generated by the displacement:
 \begin{equation}
 c_{00}=h^{\rm R}_{00}-2\,a\cdot\zeta,\qquad c_{0i}=h^{\rm R}_{0i}+\dot\zeta_i,\qquad c_{ij}=h^{\rm R}_{ij},
 \label{eq:cconst}
 \end{equation}
-and its $1/\bar r$ response on the RN background. Here $c_{\alpha\beta}$ is unrelated to the $1/r$ coefficient in \eqref{eq:beta-exp}. The term $-2a\cdot\zeta$ in $c_{00}$ comes from evaluating $g_{00}=-(1+a\cdot x)^2$ at $x=\lambda(\bar x+\zeta)$; the term $\dot\zeta_i$ in $c_{0i}$ comes from the $\lambda\dot\zeta^i\dd t$ contribution to $\dd x^i$.
-\item An external-field part, consisting of $h_{00}=-2a\cdot\bar x$, $a_0=\boldsymbol E\cdot\bar x$, $a_i=\tfrac12(\boldsymbol B\times\bar{\boldsymbol x})_i$, and the $\bar r^0$ responses found above. We call this part $G_2$; it satisfies $\mathcal E^{(1)}[G_2]=0$ by itself.
-\item A constant potential, which is pure gauge and produces no field.
-\item Monopole corrections $\delta M/\bar r$ and $\delta q/\bar r$.
-\end{enumerate}
+This part also includes its $1/\bar r$ response on the RN background. Here $c_{\alpha\beta}$ is unrelated to the $1/r$ coefficient in \eqref{eq:beta-exp}. The term $-2a\cdot\zeta$ in $c_{00}$ comes from evaluating $g_{00}=-(1+a\cdot x)^2$ at $x=\lambda(\bar x+\zeta)$; the term $\dot\zeta_i$ in $c_{0i}$ comes from the $\lambda\dot\zeta^i\dd t$ contribution to $\dd x^i$.
+
+The second, the external-field part, consists of $h_{00}=-2a\cdot\bar x$, $a_0=\boldsymbol E\cdot\bar x$, $a_i=\tfrac12(\boldsymbol B\times\bar{\boldsymbol x})_i$, and the $\bar r^0$ responses found above. We call this part $G_2$; it satisfies $\mathcal E^{(1)}[G_2]=0$ by itself. The remaining two are a constant potential, which is pure gauge and produces no field, and the monopole corrections $\delta M/\bar r$ and $\delta q/\bar r$.
+
 The body's dipole has been removed by the displacement (Sec.~\ref{sec:struct-hier}).
 
 \subsection{Far-zone data at second near-zone order}\label{sec:first-data}

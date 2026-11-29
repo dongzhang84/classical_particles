@@ -406,18 +406,17 @@ M\ddot\zeta_i=-M R_{0i0j}\zeta^j+q\big(\zeta^k\partial_kF_{i0}+F_{ij}\dot\zeta^j
 \end{equation}
 右边的扰动在 $\gamma$ 上取值。前三项是测地偏离、场梯度和 $\boldsymbol v\times\boldsymbol B$ 力，后四项是扰动场对检验粒子的作用。下面要证明的是：从场方程推出的世界线修正满足 \eqref{eq:testbody}，其中 $(h,f)$ 恰好是正则场 $(h^{\rm R},f^{\rm R})$。
 
-\subsection{近区一阶解：带电黑洞在均匀场和加速度中}\label{sec:first-near1}
+\subsection{近区一阶解}\label{sec:first-near1}
 
-\S\ref{sec:struct-matrix} 在 $m=1$ 时只用了左零向量 $w_1$，读出了 $M\boldsymbol a=q\boldsymbol E$。源项 $w_1s$ 需要近区一阶场的完整形式，所以先用矩阵 \eqref{eq:matrix} 的其余各行把 $m=1$ 的方程解完。
+\S\ref{sec:struct-matrix} 在 $m=1$ 时只用了左零向量 $w_1$，读出了 $M\boldsymbol a=q\boldsymbol E$。源项 $w_1s$ 需要近区一阶场的完整形式，即带电黑洞在均匀电场、磁场和加速度中的响应，所以先用矩阵 \eqref{eq:matrix} 的其余各行把 $m=1$ 的方程解完。
 
-\paragraph{电宇称部分。}$m=1$ 时这一块的数据是 $D^A=-2\boldsymbol a$、$E^0=\boldsymbol E$，其余数据为零，未知项只有静态的 $H^A,H^D,H^E,H^F,H'$。各行给出
-\begin{itemize}[nosep]
-\item (A)：$-3M\boldsymbol a+H^A-2q\boldsymbol E=0$，所以 $H^A=3M\boldsymbol a+2q\boldsymbol E=5q\boldsymbol E$；
-\item (D)：$-6M\boldsymbol a+\tfrac32(H^A-H^D-H^F)=0$，所以 $H^D+H^F=q\boldsymbol E$；
-\item (E)、(F)：代入以上两式后自动成立，(F) 化为 $3M\boldsymbol a-3q\boldsymbol E=0$；
-\item (X)：$-q\boldsymbol a-2M\boldsymbol E-2H'=0$，所以 $H'=-M\boldsymbol E-\tfrac12q\boldsymbol a=-\big(M+\tfrac{q^2}{2M}\big)\boldsymbol E$。
-\end{itemize}
-$H^E$ 和 $H^D-H^F$ 不受约束，它们是平直时空中的规范自由度。
+\paragraph{电宇称部分。}$m=1$ 时这一块的数据是 $D^A=-2\boldsymbol a$、$E^0=\boldsymbol E$，其余数据为零，未知项只有静态的 $H^A,H^D,H^E,H^F,H'$。(A)、(D)、(X) 三行分别给出 $-3M\boldsymbol a+H^A-2q\boldsymbol E=0$、$-6M\boldsymbol a+\tfrac32(H^A-H^D-H^F)=0$ 和 $-q\boldsymbol a-2M\boldsymbol E-2H'=0$。利用 $M\boldsymbol a=q\boldsymbol E$，解为
+\begin{align*}
+H^A&=3M\boldsymbol a+2q\boldsymbol E=5q\boldsymbol E,\\
+H^D+H^F&=q\boldsymbol E,\\
+H'&=-M\boldsymbol E-\tfrac12q\boldsymbol a=-\Big(M+\frac{q^2}{2M}\Big)\boldsymbol E.
+\end{align*}
+代入后 (E)、(F) 两行自动成立，(F) 化为 $3M\boldsymbol a-3q\boldsymbol E=0$。$H^E$ 和 $H^D-H^F$ 不受约束，它们是平直时空中的规范自由度。
 
 \paragraph{磁宇称部分。}背景磁场给出 $a_i=\tfrac12(\boldsymbol B\times\bar{\boldsymbol x})_i$，属于磁宇称，与上面不混合。它在 $O(M)$ 背景中的响应是 $a_i=M(\boldsymbol B\times n)_i$。它与 Coulomb 场的交叉应力 $8\pi T_{0i}=2q(\boldsymbol B\times n)_i/\bar r^2$ 驱动度规：对 $h_{0i}=W(\boldsymbol B\times n)_i$，平直算子给出 $R_{0i}=W(\boldsymbol B\times n)_i/\bar r^2$，所以 $W=2q$。这是带电黑洞在磁场中获得的场角动量引起的参考系拖曳。
 
@@ -427,18 +426,14 @@ h_{00}=5q\,\boldsymbol E\cdot n,\qquad h_{ij}=q\big(-4E_{(i}n_{j)}+\delta_{ij}\b
 \end{equation*}
 以及 $h_{0i}=2q(\boldsymbol B\times n)_i$、$a_i=M(\boldsymbol B\times n)_i$，与 \eqref{eq:Sr0} 逐项相同。这里要分清哪些是选取的，哪些是检验。$H^E$ 和 $H^D-H^F$ 是规范自由度，上面的取值只是为了对应远区所用的 Lorenz 规范，它们的一致不是检验。真正非平凡的一致是由方程确定的那些量：$H^A=5q\boldsymbol E$、$H^D+H^F=q\boldsymbol E$、$H'=-(M+q^2/2M)\boldsymbol E$，以及磁宇称部分的系数 $2q$ 和 $M$。这两组结果来源完全不同：\eqref{eq:Sr0} 来自远区推迟 Green 函数的 Hadamard 展开，这里的结果来自近区 RN 背景上的线性化方程。它们一致，是匹配本身的一个非平凡检验，也检验了矩阵 \eqref{eq:matrix} 中的电磁列和 Maxwell 行。\emph{这一对照是本文新做的}：它要求近区一阶场不为零，而这只在电真空中出现。
 
-\paragraph{近区一阶场的组成。}综上，近区一阶场由四部分组成：
-\begin{enumerate}[nosep]
-\item 常数度规 $c_{\alpha\beta}$，即正则场在 $\gamma$ 上的值加上平移产生的项，
+\paragraph{近区一阶场的组成。}综上，近区一阶场由四部分组成。第一部分是常数度规 $c_{\alpha\beta}$，即正则场在 $\gamma$ 上的值加上平移产生的项，
 \begin{equation}
 c_{00}=h^{\rm R}_{00}-2\,a\cdot\zeta,\qquad c_{0i}=h^{\rm R}_{0i}+\dot\zeta_i,\qquad c_{ij}=h^{\rm R}_{ij},
 \label{eq:cconst}
 \end{equation}
 以及它在 RN 背景中的 $1/\bar r$ 响应（这里的 $c_{\alpha\beta}$ 与 \eqref{eq:beta-exp} 中的 $1/r$ 系数无关）。$c_{00}$ 中的 $-2a\cdot\zeta$ 来自 $g_{00}=-(1+a\cdot x)^2$ 在 $x=\lambda(\bar x+\zeta)$ 处的值，$c_{0i}$ 中的 $\dot\zeta_i$ 来自 $\dd x^i$ 中的 $\lambda\dot\zeta^i\dd t$。
-\item 外场部分：$h_{00}=-2a\cdot\bar x$、$a_0=\boldsymbol E\cdot\bar x$、$a_i=\tfrac12(\boldsymbol B\times\bar{\boldsymbol x})_i$，以及上面求出的 $\bar r^0$ 响应。记这一部分为 $G_2$，它单独满足 $\mathcal E^{(1)}[G_2]=0$。
-\item 常数势，是纯规范，不产生场。
-\item 单极修正 $\delta M/\bar r$、$\delta q/\bar r$。
-\end{enumerate}
+
+第二部分是外场部分，包括 $h_{00}=-2a\cdot\bar x$、$a_0=\boldsymbol E\cdot\bar x$、$a_i=\tfrac12(\boldsymbol B\times\bar{\boldsymbol x})_i$，以及上面求出的 $\bar r^0$ 响应。记这一部分为 $G_2$，它单独满足 $\mathcal E^{(1)}[G_2]=0$。其余两部分是常数势和单极修正 $\delta M/\bar r$、$\delta q/\bar r$，前者是纯规范，不产生场。
 物体的偶极已由平移消去（\S\ref{sec:struct-hier}）。
 
 \subsection{近区二阶的远区数据}\label{sec:first-data}
