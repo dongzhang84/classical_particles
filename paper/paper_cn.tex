@@ -68,7 +68,7 @@
 4\pi T_{ab}=F_{ac}F_b{}^c-\tfrac14g_{ab}F_{cd}F^{cd}.
 \label{eq:T}
 \end{equation}
-场方程由两部分组成。一部分是以 \eqref{eq:T} 为源的 Einstein 方程 $G_{ab}=8\pi T_{ab}$，它决定度规；另一部分是弯曲时空中的无源 Maxwell 方程 $\nabla_bF^{ab}=0$，它决定电磁场，其中的协变导数依赖度规。另一半 Maxwell 方程 $\dd F=0$ 由 $F=\dd A$ 自动满足。只有 Einstein 方程是不够的：由 Bianchi 恒等式，它只给出 $\nabla^aT_{ab}=F_{bc}\nabla_aF^{ac}=0$，当 $F$ 退化时这比 Maxwell 方程弱，所以 Maxwell 方程必须单独列出。两部分合起来构成封闭的方程组，通称 Einstein--Maxwell 方程。我们把两部分的左边分别记为
+场方程由两部分组成。一部分是以 \eqref{eq:T} 为源的 Einstein 方程 $G_{ab}=8\pi T_{ab}$，它决定度规；另一部分是弯曲时空中的无源 Maxwell 方程 $\nabla_bF^{ab}=0$，它决定电磁场，其中的协变导数依赖度规。另一半 Maxwell 方程 $\dd F=0$ 由 $F=\dd A$ 自动满足。只有 Einstein 方程是不够的：由 Bianchi 恒等式，它只给出 $4\pi\nabla^aT_{ab}=F_{bc}\nabla_aF^{ac}=0$，当 $F$ 退化时这比 Maxwell 方程弱，所以 Maxwell 方程必须单独列出。两部分合起来构成封闭的方程组，通称 Einstein--Maxwell 方程。我们把两部分的左边分别记为
 \begin{equation}
 E_{ab}\equiv G_{ab}-8\pi T_{ab},\qquad \M^a\equiv\nabla_bF^{ab},
 \label{eq:EMdef}
@@ -89,7 +89,7 @@ $E_{ab}$ 和 $\M^a$ 都是 $(g,A)$ 的非线性泛函。后面把场按小参数
 (g_{ab},A_a)\ \to\ (c^2g_{ab},\,cA_a)
 \label{eq:scaling-sym}
 \end{equation}
-把解映为解。原因是 $G_{ab}$ 在常数共形变换下不变；$T_{ab}$（指标全在下）中的 $F_{ac}F_{bd}g^{cd}$ 和 $g_{ab}F^2$ 都不随 $c$ 改变；$\nabla_bF^{ab}$ 整体乘以 $c^{-1}$，方程本身不变。\citet{Gralla2010} 由 Coulomb 场族取 $\bar A=\lambda^{-1}A$，并指出这正是使 Einstein--Maxwell 理论不变的标度。按 GW（其第 II 节），对每个时刻 $t_0$，定义近区坐标 $\bar t=(t-t_0)/\lambda$、$\bar x^i=x^i/\lambda$，以及近区的场
+把解映为解。原因是 $G_{ab}$ 在常数共形变换下不变；$T_{ab}$（指标全在下）中的 $F_{ac}F_{bd}g^{cd}$ 和 $g_{ab}F^2$ 都不随 $c$ 改变；$\nabla_bF^{ab}$ 整体乘以 $c^{-3}$，方程本身不变。\citet{Gralla2010} 由 Coulomb 场族取 $\bar A=\lambda^{-1}A$，并指出这正是使 Einstein--Maxwell 理论不变的标度。按 GW（其第 II 节），对每个时刻 $t_0$，定义近区坐标 $\bar t=(t-t_0)/\lambda$、$\bar x^i=x^i/\lambda$，以及近区的场
 \begin{equation}
 \bar g_{ab}=\lambda^{-2}g_{ab},\qquad \bar A_a=\lambda^{-1}A_a.
 \label{eq:scaled}
@@ -112,7 +112,7 @@ $E_{ab}$ 和 $\M^a$ 都是 $(g,A)$ 的非线性泛函。后面把场按小参数
 
 我们沿用 GW 的三条假设，按 \citet{Gralla2010} 第 IV 节的写法，把其中的度规换成一对场 $(g_{\mu\nu},A_\mu)$。记 $r=|x|$。我们要求：对每个 $\lambda\ge0$，存在坐标 $(t,x^i)$ 和一个电磁规范，使下面三条成立。
 
-\paragraph{(i) 普通极限。}存在常数 $\bar R>0$，使得在 $r\ge\lambda\bar R$ 上，$(g_{\mu\nu},A_\mu)$ 满足 \eqref{eq:EM}，并且对 $(\lambda,t,x^i)$ 联合光滑。$\lambda=0$ 时，$(g_{\mu\nu},A_\mu)$ 在包括 $r=0$ 在内的区域上处处光滑，曲线 $\gamma$：$r=0$ 是类时的。
+\paragraph{(i) 普通极限。}存在常数 $\bar R>0$，使得在 $r>\lambda\bar R$ 上，$(g_{\mu\nu},A_\mu)$ 满足 \eqref{eq:EM}，并且对 $(\lambda,t,x^i)$ 联合光滑。$\lambda=0$ 时这一区域是 $r>0$，所以联合光滑不包括 $(\lambda,r)=(0,0)$ 这一角点，否则会与 (ii) 的 RN 标度极限矛盾。另外要求 $\lambda=0$ 的背景场 $(g_{\mu\nu},A_\mu)$ 能光滑延拓到 $r=0$，并且曲线 $\gamma$：$r=0$ 是类时的。
 
 \paragraph{(ii) 标度极限。}在 $\bar r\ge\bar R$ 上，$(\bar g_{\bar\mu\bar\nu},\bar A_{\bar\mu})$ 对 $(\lambda,t_0,\bar t,\bar x^i)$ 联合光滑，包括 $\lambda=0$。
 
@@ -121,7 +121,7 @@ $E_{ab}$ 和 $\M^a$ 都是 $(g,A)$ 的非线性泛函。后面把场按小参数
 \medskip
 对 $r<\lambda\bar R$ 的区域不做任何假设，这一区域可以是普通物质，也可以是黑洞。只有在 \S\ref{sec:H} 加上附加假设 (H) 之后，物体才被指定为黑洞。
 
-三条假设是用势 $A_\mu$ 而不是场强 $F_{\mu\nu}$ 表述的，这带来两点需要说明。第一，$A_\mu$ 的分量依赖规范，所以假设应读作“存在一个规范，使 (i)--(iii) 成立”，这和 GW 中“存在坐标”的地位相同。允许的规范变换 $A\to A+\dd\psi$ 中，$\psi(\lambda,x)$ 应满足与 GW 中坐标变换同类的光滑性要求，使 (i)--(iii) 在变换下保持；\citet{Gralla2010} 没有讨论这一点，这一要求是我们补上的。第二，区域 $r\ge\lambda\bar R$ 含有包住物体的二维球面，在这样的区域上，闭形式 $F$ 能写成 $\dd A$ 的条件是 $F$ 在该球面上的积分为零，也就是物体没有磁荷。因此用势表述的假设隐含了零磁荷，我们把它明确列为假设的一部分。采用势而不是场强，是因为推导中要处理两种规范的混合：无穷小微分同胚 $\zeta$ 会使 $A_a$ 改变 $\zeta^cF_{ca}$（\S\ref{sec:gauge}），这一步离不开势。
+三条假设是用势 $A_\mu$ 而不是场强 $F_{\mu\nu}$ 表述的，这带来两点需要说明。第一，$A_\mu$ 的分量依赖规范，所以假设应读作“存在一个规范，使 (i)--(iii) 成立”，这和 GW 中“存在坐标”的地位相同。允许的规范变换 $A\to A+\dd\psi$ 中，$\psi(\lambda,x)$ 应满足与 GW 中坐标变换同类的光滑性要求，使 (i)--(iii) 在变换下保持；\citet{Gralla2010} 没有讨论这一点，这一要求是我们补上的。第二，区域 $r>\lambda\bar R$ 含有包住物体的二维球面，在这样的区域上，闭形式 $F$ 能写成 $\dd A$ 的条件是 $F$ 在该球面上的积分为零，也就是物体没有磁荷。因此用势表述的假设隐含了零磁荷，我们把它明确列为假设的一部分。采用势而不是场强，是因为推导中要处理两种规范的混合：无穷小微分同胚 $\zeta$ 会使 $A_a$ 改变 $\zeta^cF_{ca}$（\S\ref{sec:gauge}），这一步离不开势。
 
 \subsection{直接推论}\label{sec:consequences}
 
