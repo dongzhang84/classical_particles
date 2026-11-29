@@ -6,6 +6,12 @@
 
 ## 2026-11-27
 
+### 论文改名为 paper_cn.tex，清理旧文件
+
+- `paper/paper.tex` 改名为 `paper/paper_cn.tex`（git mv，保留历史），重新编译出 `paper/paper_cn.pdf`（49 页，无错误、无溢出）。
+- 删除旧的 `paper/paper.pdf`、全部 `paper.*` 编译中间文件，以及 `paper/archive/`（2026-11-24 的旧稿，git 历史中仍可取回）。
+- README 与 calc.tex 中指向旧文件名的地方相应更新。`paper-notes.*` 是另一份推导笔记，未删除。
+
 ### 文献核对的补充修改
 
 - 用 INSPIRE 按 arXiv 号逐条查实 Claude Console 未能确认的卷页号：Zimmerman 2015（PRD 92, 064040）、LFW 加速粒子（PRD 90, 024064）、Moxon--Flanagan（PRD 97, 105001）、Kozameh 等（GRG 41, 1139）、Noumi--Wong（JHEP 08, 033）、Ovcharenko--Podolsk\'y（PRD 114, 024068）均与稿子一致；Chakraborty 等的四位作者也一致。
