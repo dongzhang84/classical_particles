@@ -798,6 +798,7 @@ L=\frac\mu2\,U^3\,\delta_{ij}v^iv^j-\frac{\mu m_2\,[\eta m_2+(\eta-\delta)\rho]}
 
 %======================================================================
 \appendix
+\ctexset{section={name={附录,}}}
 \section{系数矩阵的推导}\label{app:matrix}
 %======================================================================
 
@@ -971,8 +972,11 @@ Y^{0i}=\tfrac12\big(h_{00}+h_{kk}\big)\,\mathcal E_i-h_{ik}\,\mathcal E_k,\qquad
 \begin{equation*}
 \mathcal M^i_{(q)}=\frac{qt}{r^3}\big(V_i-3\,V\!\cdot n\,n_i\big),
 \end{equation*}
-在 $R^Y$、$R^Z$ 中为 $-3q$、$q$。电磁的未知列只经过平直部分 \eqref{eq:app-Mflat}：
-\begin{center}\small
+在 $R^Y$、$R^Z$ 中为 $-3q$、$q$。电磁的未知列只经过平直部分 \eqref{eq:app-Mflat}，结果见表~\ref{tab:app-emunk}。
+\begin{table}[htbp]
+\centering\small
+\caption{电磁的未知列：各列的势扰动及其在 Maxwell 方程中产生的项。}
+\label{tab:app-emunk}
 \begin{tabular}{lll}
 \hline
 列 & 势 & Maxwell 方程\\
@@ -982,13 +986,16 @@ $\dot K'^C$ & $a_i=tV_i/r$ & $\mathcal M^0=V\!\cdot n/r^2$，\ $\mathcal M^i=t\,
 $\dot K'^B$ & $a_i=t\,(V\!\cdot n)\,n_i/r$ & $\mathcal M^0=-V\!\cdot n/r^2$，\ $\mathcal M^i=t\,(3\,V\!\cdot n\,n_i-V_i)/r^3$\\
 \hline
 \end{tabular}
-\end{center}
+\end{table}
 度规的未知列在 Maxwell 方程和电磁应力中的贡献都在 $1/r^3$ 以下，不进入。
 
 \subsection{合成与核对}
 
-把各列按 \eqref{eq:block-output} 读出系数，就得到 \eqref{eq:matrix}。度规数据列在 Einstein 行中的系数由 $\mathcal R_{1a}$、$\mathcal R_{1b}$ 两部分相加，下表列出这两部分各自的贡献（已乘 $M$，空格为零）：
-\begin{center}\small
+把各列按 \eqref{eq:block-output} 读出系数，就得到 \eqref{eq:matrix}。度规数据列在 Einstein 行中的系数由 $\mathcal R_{1a}$、$\mathcal R_{1b}$ 两部分相加，表~\ref{tab:app-split} 列出这两部分各自的贡献。
+\begin{table}[htbp]
+\centering\small
+\caption{度规数据列在 Einstein 行中的系数，按 $\mathcal R_{1a}$、$\mathcal R_{1b}$ 两部分分列（已乘 $M$，空格为零）。}
+\label{tab:app-split}
 \begin{tabular}{l|l|cccccc}
 \hline
 列 & 部分 & $R^A$ & $R^B$ & $R^C$ & $R^D$ & $R^E$ & $R^F$\\
@@ -1003,13 +1010,16 @@ $D^F$ & $\mathcal R_{1a}$ & $-M$ & & & $3M$ & $-2M$ & $-3M$\\
  & $\mathcal R_{1b}$ & $\tfrac32M$ & & & & & $\tfrac12M$\\
 \hline
 \end{tabular}
-\end{center}
+\end{table}
 例如 $D^C$ 列在 $R^A$ 中为 $3M-4M=-M$，即 \eqref{eq:app-DC00}。矩阵的结构与阶次分析一致：数据列全部正比于 $M$ 或 $q$，未知列都是纯数；$H^E$ 列为零，$H^D$、$H^F$ 两列相同，$\dot K^B$、$\dot K^C$ 在 $R^B$、$R^C$ 中只以和的形式出现，这些都来自平直时空中的规范自由度。
 
 每一列、每一部分都由两个独立的符号计算核对。一个按本附录的分解逐项计算；另一个不作分解，直接对度规 $\eta+Mb+\epsilon h$ 和完整的势计算 Einstein--Maxwell 方程。两者给出相同的矩阵。
 
-矩阵还要通过纯规范检验（\S\ref{sec:struct-gauge}）：纯规范扰动是线性化方程的精确解，它对应的各列组合必须落在矩阵的零空间里。我们用了四个生成元，它们产生的系数如下：
-\begin{center}\small
+矩阵还要通过纯规范检验（\S\ref{sec:struct-gauge}）：纯规范扰动是线性化方程的精确解，它对应的各列组合必须落在矩阵的零空间里。我们用了四个生成元，它们产生的系数见表~\ref{tab:app-gauge}。
+\begin{table}[htbp]
+\centering\small
+\caption{纯规范检验所用的四个生成元及其产生的非零系数。}
+\label{tab:app-gauge}
 \begin{tabular}{ll}
 \hline
 规范变换 & 产生的非零系数\\
@@ -1020,7 +1030,7 @@ $\xi_i=r^2c_i$ & $D^E=4c$，$H^A=-2Mc$，$H^E=4Mc$，$H^F=-2Mc$，$H'=qc$\\
 $\chi=t\,(c\cdot x)$ & $E^0=E^C=c$\\
 \hline
 \end{tabular}
-\end{center}
+\end{table}
 代入矩阵的每一行，结果全部为零。以第一个生成元代入 $R^X$ 行为例：
 \begin{equation*}
 \tfrac q2\cdot2c\;-\;2\cdot qc\;+\;1\cdot qc=0,
@@ -1164,8 +1174,11 @@ X=-\frac{221}{20480}M^3,\quad -\frac{19}{14580}M^3,\quad -\frac{47}{500000}M^3\q
 
 第二步是二阶 $\ell=0$ 的方程。二阶度规取 $g_{tt}\supset f\,P(r)$、$g_{rr}\supset R(r)/f$、势取 $\delta A_t\supset b(r)$，角向部分取面积规范。一阶度规是对角的，所以完整的度规是 $-A\,\dd t^2+B\,\dd r^2+C(\dd\theta^2+\sin^2\theta\,\dd\phi^2)$ 的形式，可以先对一般的 $A$、$B$、$C$ 和 $A_t$ 写出 Einstein--Maxwell 方程，再代入按小参数的展开、取二阶项。投影到 $\ell=0$ 时，$tt$、$rr$ 分量和 Maxwell 方程的 $t$ 分量直接对角度平均；角向分量要取迹 $(E_{\theta\theta}+E_{\phi\phi}/\sin^2\theta)/2$，因为单独的 $E_{\theta\theta}$ 中含有 $\ell=2$ 的无迹部分。这一组方程有 Laurent 多项式解，它在视界处正则，所以视界仍在 $r=r_+$，面积不变；剩下的自由参数只是时间的标度和常数势，所以电荷也不变。
 
-第三步是读出质量。Hawking 质量（$r$ 为常数的球面）和角平均的 Misner--Sharp 质量，在大距离展开中给出相同的常数项（$M=1$，外场幅度取 1）：
-\begin{center}\small
+第三步是读出质量。Hawking 质量（$r$ 为常数的球面）和角平均的 Misner--Sharp 质量，在大距离展开中给出相同的常数项，见表~\ref{tab:app-l0}。
+\begin{table}[htbp]
+\centering\small
+\caption{由近区二阶 $\ell=0$ 响应读出的准局部质量的常数项（$M=1$，外场幅度取 1）。}
+\label{tab:app-l0}
 \begin{tabular}{lcccc}
 \hline
 $q/M$ & $1/4$ & $1/2$ & $3/4$ & $1$\\
@@ -1173,7 +1186,7 @@ $q/M$ & $1/4$ & $1/2$ & $3/4$ & $1$\\
 常数项 & $\tfrac{17}{2048}$ & $\tfrac1{128}$ & $-\tfrac{159}{2048}$ & $-\tfrac38$\\
 \hline
 \end{tabular}
-\end{center}
+\end{table}
 $q=0$ 时可以解析地算出，常数项为零。$q=M$ 时常数项不为零，而 MP 中物体在任何位置都平衡，真正的质量修正在极端时必须为零。所以这个常数项含有物体的场与背景 Taylor 项的乘积，不能识别为物体的质量修正，这就是正文的结论。
 
 \section{文献中系数的订正}\label{app:corr}
@@ -1183,8 +1196,11 @@ $q=0$ 时可以解析地算出，常数项为零。$q=M$ 时常数项不为零�
 
 \subsection{GW 的 \texorpdfstring{$\ell=1$}{l=1} 系数矩阵}\label{app:corr-GW}
 
-GW 在真空中给出了正文矩阵 \eqref{eq:matrix} 中度规列、Einstein 行那一块的对应物：输出是线性化 Ricci 张量在 $\ell=1$ 电宇称部分的六个系数矢量 $R^A,\dots,R^F$，输入是十个矢量：四个数据 $D^A$、$D^C$、$D^E$、$D^F$，六个未知项 $H^A$、$H^D$、$H^E$、$H^F$、$\dot K^B$、$\dot K^C$，另加一个自旋列。他们的输入矢量与我们的定义相同；他们的矩阵整体乘有因子 $-\tfrac12$，去掉自旋列并乘上这个因子以后，60 个系数中有 55 个与我们的完全相同。不同的 5 个在第一行和最后一行：
-\begin{center}\small
+GW 在真空中给出了正文矩阵 \eqref{eq:matrix} 中度规列、Einstein 行那一块的对应物：输出是线性化 Ricci 张量在 $\ell=1$ 电宇称部分的六个系数矢量 $R^A,\dots,R^F$，输入是十个矢量：四个数据 $D^A$、$D^C$、$D^E$、$D^F$，六个未知项 $H^A$、$H^D$、$H^E$、$H^F$、$\dot K^B$、$\dot K^C$，另加一个自旋列。他们的输入矢量与我们的定义相同；他们的矩阵整体乘有因子 $-\tfrac12$，去掉自旋列并乘上这个因子以后，60 个系数中有 55 个与我们的完全相同。不同的 5 个在第一行和最后一行，列在表~\ref{tab:app-GW} 中。
+\begin{table}[htbp]
+\centering\small
+\caption{GW 的 $\ell=1$ 系数矩阵中与本文不同的 5 个系数（原文的值已乘 $-\tfrac12$）。}
+\label{tab:app-GW}
 \begin{tabular}{lccc}
 \hline
 位置 & 原文（已乘 $-\tfrac12$） & 本文 & 核对\\
@@ -1196,7 +1212,7 @@ $R^F$ 行，$D^E$ 列 & $\tfrac32M$ & $\tfrac12M$ & \\
 $R^F$ 行，$D^F$ 列 & $-\tfrac92M$ & $-\tfrac52M$ & \\
 \hline
 \end{tabular}
-\end{center}
+\end{table}
 我们核对的是 arXiv:0806.3293 的第 5 版（2011 年 4 月修订）。GW 在 2011 年发表了勘误 \citep{GrallaWald2011erratum}，订正了均匀性假设的表述、坐标自由度的讨论、若干式子中的符号和因子以及附录中的二阶规范变换，但没有涉及这一矩阵。
 
 判断哪一方正确，用的是与计算方法无关的纯规范检验。纯规范扰动 $h=\mathcal L_\xi g^{(0)}$ 是线性化真空方程的精确解，所以它对应的输入必须落在矩阵的零空间里。取 $\xi_0=t\,(c\cdot x)$，它给出 $D^A=2c$、$D^C=c$、$\dot K^B=-2Mc$，其余为零（附录~\ref{app:matrix}）。代入原文矩阵的第一行，得
@@ -1248,8 +1264,11 @@ c=-3,\qquad d=\tfrac{10}3,\qquad (e,f,g,k)=(-6,-1,8,0),
 
 正文和附录中的符号计算全部用 Python 和 sympy（1.14 版）以精确有理数完成；精确解检验中少数需要高精度数值的地方用 mpmath（60 位有效数字）。近区展开中同时按 $M$、$q$ 和到世界线的距离计阶，我们为此写了一个截断级数的工具，每一项带有若干标记，分别记录它在 $M$、$q$ 上的次数和它来自远区的哪一阶，乘法时自动丢弃超出所需阶数的项。
 
-下表列出正文各结果与核对它们的程序。每个结果都至少有一种独立的核对方式，列在最后一栏。
-\begin{center}\small
+表~\ref{tab:app-code} 列出正文各结果与核对它们的程序。每个结果都至少有一种独立的核对方式，列在最后一栏。
+\begin{table}[htbp]
+\centering\small
+\caption{正文各结果、计算它们的程序与独立的核对方式。}
+\label{tab:app-code}
 \begin{tabular}{p{0.3\textwidth}p{0.3\textwidth}p{0.32\textwidth}}
 \hline
 结果 & 程序 & 独立核对\\
@@ -1271,7 +1290,7 @@ $\ell=2$ 潮汐解与已知解 & \texttt{rn\_l2\_known\_polar.py}、\texttt{rn\_
 文献订正（附录~\ref{app:corr}） & \texttt{level1.py}、\texttt{ckpt1\_l2.py}、\texttt{ckpt1\_a22.py} & 印出的式子代入方程；两种方法求 $a_{22}$\\
 \hline
 \end{tabular}
-\end{center}
+\end{table}
 
 这里要如实记录计算中出现过的一个错误。截断级数工具最初把 $\sqrt{-g}$ 只展开到三阶。在多数情形下这已足够，但在电真空的二阶计算中，一阶数据（加速度和均匀电场）和背景曲率在 $M$、$q$ 上都是零阶的量，Maxwell 方程在三阶需要 $\sqrt{-g}$ 展开到六阶，截断使三阶方程看起来没有解。发现以后，我们把展开改到各标记的截断阶数之和，并用对角度规的精确展开核对；之后三阶方程相容。所有可能受影响的计算都重算过：一阶运动和真空带电的二阶结果逐项不变，只有电真空中只含背景场的那一类需要按修正后的工具重新计算，正文报告的是修正后的结果。
 

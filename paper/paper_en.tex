@@ -790,6 +790,9 @@ The coefficients of the regular field's local terms are presently taken from ZP.
 Finally, near-extremal systems may contain dynamical behavior invisible to our static test. Surface gravity falls and relaxation slows as extremality is approached. When the relaxation time becomes comparable to the timescale of changes in the external field, the quasistatic order-by-order response of the near zone assumed by the solution family may fail. Motion could then involve memory or coupling to horizon dynamics. This is the same question about the consistency of the assumptions as $\xi\to1$ raised in Sec.~\ref{sec:compare}. To describe long evolutions such as inspiral, one would also need a self-consistent evolution beyond the fixed time interval of our expansion and a connection to numerical self-force calculations.
 
 \appendix
+\makeatletter
+\renewcommand\@seccntformat[1]{\ifnum\pdfstrcmp{#1}{section}=0 Appendix~\thesection:\ \else\csname the#1\endcsname\quad\fi}
+\makeatother
 \section{Derivation of the Coefficient Matrix}\label{app:matrix}
 %======================================================================
 
@@ -963,8 +966,11 @@ We can now read off each column's contribution to Maxwell's equation. The $E^0$ 
 \begin{equation*}
 \mathcal M^i_{(q)}=\frac{qt}{r^3}\big(V_i-3\,V\!\cdot n\,n_i\big).
 \end{equation*}
-The entries in rows $R^Y$ and $R^Z$ are $-3q$ and $q$. The unknown electromagnetic columns enter only through the flat-space part \eqref{eq:app-Mflat}:
-\begin{center}\small
+The entries in rows $R^Y$ and $R^Z$ are $-3q$ and $q$. The unknown electromagnetic columns enter only through the flat-space part \eqref{eq:app-Mflat}. Table~\ref{tab:app-emunk} lists the results.
+\begin{table}[htbp]
+\centering\small
+\caption{Unknown electromagnetic columns: the potential perturbation in each column and the term it produces in Maxwell's equations.}
+\label{tab:app-emunk}
 \begin{tabular}{lp{0.25\textwidth}p{0.49\textwidth}}
 \hline
 Column & Potential & Maxwell equation\\
@@ -974,13 +980,16 @@ $\dot K'^C$ & $a_i=tV_i/r$ & $\mathcal M^0=V\!\cdot n/r^2$; $\mathcal M^i=t\,(3\
 $\dot K'^B$ & $a_i=t\,(V\!\cdot n)\,n_i/r$ & $\mathcal M^0=-V\!\cdot n/r^2$; $\mathcal M^i=t\,(3\,V\!\cdot n\,n_i-V_i)/r^3$\\
 \hline
 \end{tabular}
-\end{center}
+\end{table}
 The metric unknown columns contribute to Maxwell's equation and electromagnetic stress-energy only at orders below $1/r^3$, which do not enter here.
 
 \subsection{Assembly and checks}
 
-Reading the coefficients of each column in the form \eqref{eq:block-output} gives \eqref{eq:matrix}. The metric data columns in the Einstein rows receive contributions from both $\mathcal R_{1a}$ and $\mathcal R_{1b}$. The following table lists them separately, including the factor $M$; blank entries are zero:
-\begin{center}\small
+Reading the coefficients of each column in the form \eqref{eq:block-output} gives \eqref{eq:matrix}. The metric data columns in the Einstein rows receive contributions from both $\mathcal R_{1a}$ and $\mathcal R_{1b}$. Table~\ref{tab:app-split} lists them separately.
+\begin{table}[htbp]
+\centering\small
+\caption{Contributions of $\mathcal R_{1a}$ and $\mathcal R_{1b}$ to the metric data columns in the Einstein rows, including the factor $M$. Blank entries are zero.}
+\label{tab:app-split}
 \begin{tabular}{l|l|cccccc}
 \hline
 Column & Part & $R^A$ & $R^B$ & $R^C$ & $R^D$ & $R^E$ & $R^F$\\
@@ -995,13 +1004,16 @@ $D^F$ & $\mathcal R_{1a}$ & $-M$ & & & $3M$ & $-2M$ & $-3M$\\
  & $\mathcal R_{1b}$ & $\tfrac32M$ & & & & & $\tfrac12M$\\
 \hline
 \end{tabular}
-\end{center}
+\end{table}
 For example, the $D^C$ entry in row $R^A$ is $3M-4M=-M$, as in \eqref{eq:app-DC00}. The structure of the matrix agrees with the order counting: data columns are proportional to $M$ or $q$, whereas unknown columns have numerical coefficients. The $H^E$ column vanishes, the $H^D$ and $H^F$ columns coincide, and $\dot K^B$ and $\dot K^C$ enter rows $R^B$ and $R^C$ only through their sum. These properties follow from flat-space gauge freedom.
 
 Two independent symbolic calculations check every column and each of its parts. One computes the decomposition used in this appendix term by term. The other evaluates the Einstein--Maxwell equations directly for the metric $\eta+Mb+\epsilon h$ and the full potential, without that decomposition. Both give the same matrix.
 
-The matrix must also pass a pure-gauge test (Sec.~\ref{sec:struct-gauge}). A pure-gauge perturbation is an exact solution of the linearized equations, so its combination of columns must lie in the matrix's null space. We use four generators, whose nonzero coefficients are
-\begin{center}\small
+The matrix must also pass a pure-gauge test (Sec.~\ref{sec:struct-gauge}). A pure-gauge perturbation is an exact solution of the linearized equations, so its combination of columns must lie in the matrix's null space. We use four generators; Table~\ref{tab:app-gauge} lists the nonzero coefficients they produce.
+\begin{table}[htbp]
+\centering\small
+\caption{The four gauge generators used in the pure-gauge test and the nonzero coefficients they produce.}
+\label{tab:app-gauge}
 \begin{tabular}{p{0.28\textwidth}p{0.66\textwidth}}
 \hline
 Gauge transformation & Nonzero coefficients\\
@@ -1012,7 +1024,7 @@ $\xi_i=r^2c_i$ & $D^E=4c$, $H^A=-2Mc$, $H^E=4Mc$, $H^F=-2Mc$, $H'=qc$\\
 $\chi=t\,(c\cdot x)$ & $E^0=E^C=c$\\
 \hline
 \end{tabular}
-\end{center}
+\end{table}
 Every row vanishes for each of these substitutions. For the first generator, row $R^X$ gives
 \begin{equation*}
 \tfrac q2\cdot2c\;-\;2\cdot qc\;+\;1\cdot qc=0.
@@ -1156,8 +1168,11 @@ First we choose the gauge of the first-order field. From the general solution in
 
 Second, we solve the $\ell=0$ equations at second order. Take $g_{tt}\supset f\,P(r)$, $g_{rr}\supset R(r)/f$, and $\delta A_t\supset b(r)$, with the angular metric in area gauge. Because the first-order metric is diagonal, the full metric has the form $-A\,\dd t^2+B\,\dd r^2+C(\dd\theta^2+\sin^2\theta\,\dd\phi^2)$. We can derive the Einstein--Maxwell equations for general $A$, $B$, $C$, and $A_t$, then substitute their small-parameter expansions and retain second order. To project onto $\ell=0$, we angular-average the $tt$ and $rr$ equations and the time component of Maxwell's equation. For the angular equations we instead average the trace $(E_{\theta\theta}+E_{\phi\phi}/\sin^2\theta)/2$, because $E_{\theta\theta}$ alone contains a trace-free $\ell=2$ part. The resulting system has a Laurent-polynomial solution regular at the horizon. Thus the horizon remains at $r=r_+$ and its area is unchanged. The remaining free parameters only rescale time or shift the potential by a constant, so the charge is unchanged as well.
 
-Third, we read off the mass. At large distance, the Hawking mass of spheres at constant $r$ and the angle-averaged Misner--Sharp mass have the same constant term. For $M=1$ and unit external-field amplitude, the terms are
-\begin{center}\small
+Third, we read off the mass. At large distance, the Hawking mass of spheres at constant $r$ and the angle-averaged Misner--Sharp mass have the same constant term. Table~\ref{tab:app-l0} lists them.
+\begin{table}[htbp]
+\centering\small
+\caption{Constant term of the quasi-local mass read from the second-order $\ell=0$ near-zone response, for $M=1$ and unit external-field amplitude.}
+\label{tab:app-l0}
 \begin{tabular}{lcccc}
 \hline
 $q/M$ & $1/4$ & $1/2$ & $3/4$ & $1$\\
@@ -1165,7 +1180,7 @@ $q/M$ & $1/4$ & $1/2$ & $3/4$ & $1$\\
 Constant term & $\tfrac{17}{2048}$ & $\tfrac1{128}$ & $-\tfrac{159}{2048}$ & $-\tfrac38$\\
 \hline
 \end{tabular}
-\end{center}
+\end{table}
 At $q=0$, the constant term can be calculated analytically and vanishes. At $q=M$, it does not vanish, even though a body in MP is in equilibrium at every position and a genuine mass correction must vanish at extremality. Thus this constant term also contains products of the body's field with background Taylor terms. It cannot be identified with a correction to the body's mass, as concluded in the main text.
 
 \bibliographystyle{unsrtnat}
