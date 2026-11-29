@@ -4,17 +4,23 @@
 
 ## 当前主线（2026-11 起）
 
-**带电小黑洞在电磁与引力辐射反作用同时存在时的一阶运动**：用 Gralla–Wald 的"一族精确解"方法，从 Einstein–Maxwell 场方程推导运动方程，与 Zimmerman–Poisson 2014 的方程对照。
+**带电小黑洞在电磁自力、引力自力及其耦合同时存在时的运动**：用 Gralla–Wald 型单参数解族与匹配渐近展开，从 Einstein–Maxwell 场方程推出一阶运动方程（据我们所知首次），推进到二阶，并用 Alekseev–Belinski 精确解做与切分约定无关的检验。
+
+**论文已完成（2026-11-29）**，中英两版：
 
 | 文件 | 说明 |
 |---|---|
-| [`paper/paper_cn.pdf`](paper/paper_cn.pdf) | 论文中文版（xelatex，源文件 `paper/paper_cn.tex`）：一阶推导、二阶结构与精确解检验，正文、附录、摘要和图都已完成 |
-| [`derivations/p1/calc.pdf`](derivations/p1/calc.pdf) | 验证计算工作文档：分四级逐步推进，记录每一步的中间式子和检验 |
-| [`derivations/p1/`](derivations/p1/) | 推导草稿（C0、C1）和计算代码 |
+| [`paper/paper_cn.pdf`](paper/paper_cn.pdf) | 中文版（xelatex，源文件 `paper/paper_cn.tex`）：摘要、正文七节、附录 A–D、三张图、八个表 |
+| [`paper/paper_en.pdf`](paper/paper_en.pdf) | 英文版（pdflatex，源文件 `paper/paper_en.tex`）：摘要、目录、正文七节、附录 A–C（不含附录 D“计算的实现”） |
+| [`paper/refs.bib`](paper/refs.bib) | 两版共用的文献库，66 篇被引用，62 条带 Crossref 核对过的 DOI |
+| [`derivations/p1/calc.pdf`](derivations/p1/calc.pdf) | 验证计算工作文档：记录每一步的中间式子和检验 |
+| [`derivations/p1/code/`](derivations/p1/code/) | 全部符号与数值计算程序（附录 D 的表列出每个结果对应的脚本） |
 | [`docs/problem.md`](docs/problem.md) | 问题陈述与新颖性核查 |
 | [`CHANGELOG.md`](CHANGELOG.md) | 每一步做了什么、得到什么、还欠什么 |
 
-进度：验证计算第 1 级（复现 Gralla–Wald 2008）、第 2 级（物体带电，背景不带电：运动方程恰好多出尾巴电场的洛伦兹力）已通过；第 3 级（物体不带电，背景带电）已写出计划，尚未开始计算。背景不带电情形的结果已写入论文第 4.5 节。
+审阅：中文版第 1–7 节和附录经 Codex 逐节复核、订正；英文版由 Codex 翻译，逐节与中文对照过公式、表格、标号和引用。
+
+尚未做的（可选）：公开代码（附录 D 末句届时改为公开地址，公开前先确认）；中文版的日期仍写死、没有目录。
 
 ## 早期内容
 
