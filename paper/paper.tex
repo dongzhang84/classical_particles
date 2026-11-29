@@ -4,7 +4,7 @@
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{graphicx}
 \usepackage{amsmath,amssymb}
-\usepackage[authoryear,round]{natbib}
+\usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{xcolor}
 \usepackage{enumitem}
@@ -29,15 +29,15 @@
 \section{引言}\label{sec:intro}
 %======================================================================
 
-一个小物体在弯曲时空中运动时，它自身产生的场会反过来作用于它，使轨道偏离背景中的测地线或 Lorentz 力轨道。这种作用称为自力，它的耗散部分就是辐射反作用（综述见 \citealt{PoissonPoundVega2011,BarackPound2019}）。这一问题最早可以追溯到平直时空中带电粒子的辐射阻尼：\citet{Abraham1905} 和 \citet{Lorentz1909} 从带电球模型得到辐射反作用力，\citet{Dirac1938} 把它写成狭义相对论的协变形式，即 Lorentz--Abraham--Dirac 方程。这个方程含加速度的时间导数，有 runaway 解和预加速度，在 Coulomb 吸引场中也给出非物理的解 \citep{Eliezer1943}，通常用降阶的形式代替。\citet{DeWittBrehme1960} 把它推广到弯曲时空，出现了依赖粒子过去历史的尾巴项：场被时空曲率散射后又回到粒子上。他们只考虑了粒子的电荷，背景时空是给定的，粒子自身的引力场没有考虑。\citet{Hobbs1968} 后来修正了他们的结果，补上了含背景 Ricci 张量的项。
+一个小物体在弯曲时空中运动时，它自身产生的场会反过来作用于它，使轨道偏离背景中的测地线或 Lorentz 力轨道。这种作用称为自力，它的耗散部分就是辐射反作用（综述见 \citet{PoissonPoundVega2011,BarackPound2019}）。这一问题最早可以追溯到平直时空中带电粒子的辐射阻尼：\citet{Abraham1905} 和 \citet{Lorentz1909} 从带电球模型得到辐射反作用力，\citet{Dirac1938} 把它写成狭义相对论的协变形式，即 Lorentz--Abraham--Dirac 方程。这个方程含加速度的时间导数，有 runaway 解和预加速度，在 Coulomb 吸引场中也给出非物理的解 \citep{Eliezer1943}，通常用降阶的形式代替。\citet{DeWittBrehme1960} 把它推广到弯曲时空，出现了依赖粒子过去历史的尾巴项：场被时空曲率散射后又回到粒子上。他们只考虑了粒子的电荷，背景时空是给定的，粒子自身的引力场没有考虑。\citet{Hobbs1968} 后来修正了他们的结果，补上了含背景 Ricci 张量的项。
 
 物体自身的引力带来同样的问题：只有质量时，一阶自力由 \citet{MinoSasakiTanaka1997} 和 \citet{QuinnWald1997} 给出的 MiSaTaQuWa 方程描述，研究的主要动力是极端质量比旋近 \citep{BarackPound2019}。当物体同时带有质量 $M$ 和电荷 $q$，并在一个本身带电的背景中运动时，即背景是电真空时空（除电磁场外没有物质，时空弯曲只由电磁场的能量--动量产生；$F=0$ 时退化为真空），两种扰动耦合在一起：粒子电荷产生的电磁扰动通过能量--动量张量成为度规扰动的源，粒子质量产生的度规扰动又通过 Maxwell 方程扰动背景电磁场。因此这个问题不是两个已知问题的简单叠加。
 
 这样的物体，最自然的例子是在大的带电黑洞附近运动的带电小黑洞。在只有 Einstein--Maxwell 场 \citep{Maxwell1865,Einstein1916}、不引入任何物质的理论里，描述带电孤立物体的自然对象是具有正则视界的黑洞，其荷质比 $\xi\equiv q/M$ 满足 $\xi\le1$；超极端的 Reissner--Nordstr\"om（RN）解 \citep{Reissner1916,Nordstrom1918} 虽然也满足场方程，但带有裸奇点。对这类物体，电磁自力正比于 $q^2=\xi^2M^2$，引力自力正比于 $M^2$，耦合部分正比于 $qM$。没有一个独立的小参数能把它们分开；在 $\xi\sim1$ 时三者完全相当，没有理由只保留其中一个。此前在 RN 背景上的电磁自力计算 \citep{ZimmermanVegaPoissonHaas2013} 只保留了粒子电荷直接产生的电磁扰动，既没有考虑它经背景电磁场诱导出的引力扰动，也没有考虑引力扰动反过来对电磁场的影响；作者自己也指出，荷质比很大时可以忽略粒子质量直接产生的引力扰动，但忽略这两种耦合扰动缺乏同样的理由。本文研究的正是两种辐射反作用同时存在、并且耦合的运动。
 
-\citet{ZimmermanPoisson2014}（下称 ZP）把点粒子的自力理论推广到非真空背景。他们把耦合的引力和电磁扰动当作一个多分量场来处理，构造了相应的 Hadamard 型 Green 函数，导出了电真空中带电质点的一阶运动方程。他们的方程用背景运动方程降阶，不含加速度的时间导数，因此没有 runaway 解。\citet{Zimmerman2015} 又用有效作用量和维数正规化得到了电真空中的局部自力与尾巴项。\citet{LinzFriedmanWiseman2014b}（下称 LFW；另见 \citealt{LinzFriedmanWiseman2014a}）从模式求和正规化的角度研究了同一问题，得到发散的质量只是 $m_{\rm GR}+m_{\rm EM}$，没有 $qm$ 的混合部分，混合只出现在有限的自力中。几项工作的结果互相一致，但都不是从场方程出发的推导：ZP 在形式上对点粒子写下运动方程，正规化沿用 \citet{DetweilerWhiting2003} 的处方；LFW 的重整化方式（角平均加质量重整化）是作为假设引入的。
+\citet{ZimmermanPoisson2014}（下称 ZP）把点粒子的自力理论推广到非真空背景。他们把耦合的引力和电磁扰动当作一个多分量场来处理，构造了相应的 Hadamard 型 Green 函数，导出了电真空中带电质点的一阶运动方程。他们的方程用背景运动方程降阶，不含加速度的时间导数，因此没有 runaway 解。\citet{Zimmerman2015} 又用有效作用量和维数正规化得到了电真空中的局部自力与尾巴项。\citet{LinzFriedmanWiseman2014b}（下称 LFW；另见 \citet{LinzFriedmanWiseman2014a}）从模式求和正规化的角度研究了同一问题，得到发散的质量只是 $m_{\rm GR}+m_{\rm EM}$，没有 $qm$ 的混合部分，混合只出现在有限的自力中。几项工作的结果互相一致，但都不是从场方程出发的推导：ZP 在形式上对点粒子写下运动方程，正规化沿用 \citet{DetweilerWhiting2003} 的处方；LFW 的重整化方式（角平均加质量重整化）是作为假设引入的。
 
-另一条研究路线是从场方程本身推出运动方程，而不预先假设一个点粒子。\citet{GrallaWald2008}（下称 GW；另见 \citealt{GrallaWald2011erratum}）考虑场方程的一族精确解，让物体的尺寸和质量一起趋于零，从中推出物体的世界线和它满足的运动方程，在真空中得到了 MiSaTaQuWa 方程，适用于包括黑洞在内的任意小物体。\citet{GrallaHarteWald2009}（下称 GHW）在平直时空中、忽略物体自身引力的条件下推出了一阶电磁自力，\citet{MoxonFlanagan2018} 把这一推导推进到电荷的二阶。\citet{Gralla2010,Gralla2013} 把框架推广到包括 Einstein--Maxwell 在内的一般场论，但只做到零阶，即推出 Lorentz 力，没有处理自力修正。纯引力情形，\citet{Pound2010} 建立了自洽展开，\citet{Gralla2012} 和 \citet{Pound2012,Pound2017} 把运动方程推进到二阶：在物体的自旋和四极矩可以忽略时，物体在二阶上沿一个光滑有效度规的测地线运动。\citet{HarteBlancoFlanagan2025} 给出了一个更一般的形式体系，把这类“检验体在有效场中运动”的结论推广到非线性场论中的扩展体，主要处理标量场，对引力情形作了说明。
+另一条研究路线是从场方程本身推出运动方程，而不预先假设一个点粒子。\citet{GrallaWald2008}（下称 GW；另见 \citet{GrallaWald2011erratum}）考虑场方程的一族精确解，让物体的尺寸和质量一起趋于零，从中推出物体的世界线和它满足的运动方程，在真空中得到了 MiSaTaQuWa 方程，适用于包括黑洞在内的任意小物体。\citet{GrallaHarteWald2009}（下称 GHW）在平直时空中、忽略物体自身引力的条件下推出了一阶电磁自力，\citet{MoxonFlanagan2018} 把这一推导推进到电荷的二阶。\citet{Gralla2010,Gralla2013} 把框架推广到包括 Einstein--Maxwell 在内的一般场论，但只做到零阶，即推出 Lorentz 力，没有处理自力修正。纯引力情形，\citet{Pound2010} 建立了自洽展开，\citet{Gralla2012} 和 \citet{Pound2012,Pound2017} 把运动方程推进到二阶：在物体的自旋和四极矩可以忽略时，物体在二阶上沿一个光滑有效度规的测地线运动。\citet{HarteBlancoFlanagan2025} 给出了一个更一般的形式体系，把这类“检验体在有效场中运动”的结论推广到非线性场论中的扩展体，主要处理标量场，对引力情形作了说明。
 
 \citet{FutamaseHoganItoh2008} 也从 Einstein--Maxwell 场方程出发推导了小带电黑洞的运动方程，但对度规和势按到世界线距离的幂次展开的形式作了具体假设，作者也承认这限制了模型的普遍性。他们的结果含 Lorentz 力、电磁辐射反作用和一个正比于背景场平方的外场项，尾巴项中留有未定的积分函数；这项工作早于 ZP，也没有讨论引力自力；我们在第~\ref{sec:o-first} 节把本文的一阶结果与它比较。另有一些工作采用了不同的途径：Kozameh、Newman 等人从无穷远处的渐近场读出物体的运动 \citep{KozamehNewmanOrtegaSilva2009}，得到的是 Abraham--Lorentz 型的方程，其不稳定性能否被引力项消除，作者留作开放问题；这一路线中常用的 Robinson--Trautman--Maxwell 特解也被证明不构成适定的初值问题 \citep{KozamehKreissReula2008}；\citet{BurtonOsburn2020} 在 RN 背景上计算了带电紧致天体圆轨道的引力与电磁能流，用绝热近似给出旋近，没有计算自力本身。这些工作都没有给出一个一般的、从场方程推出并同时包含电磁自力、引力自力及其耦合的运动方程。
 
@@ -134,7 +134,7 @@ $A_\mu$ 的展开形式相同，系数记为 $b^{[A]}_\mu$、$c^{[A]}_\mu$。从
 \bar A^{(0)}_{\bar\mu}=b^{[A]}_\mu(t_0)+\frac{c^{[A]}_\mu(t_0,\theta,\phi)}{\bar r}+O(\bar r^{-2})
 \label{eq:nearzone-bg}
 \end{equation}
-不依赖 $\bar t$，在 $\bar r\to\infty$ 时趋于常数，并且满足 Einstein--Maxwell 方程。也就是说，近区背景是一个稳态、渐近平直的电真空解。稳态性不是假设，而是由 $g_{\mu\nu}(\lambda)$ 对 $t$ 的光滑性推出的（\citealt{GrallaWald2008,Gralla2010}）。常数 $b^{[A]}_\mu(t_0)$ 是纯规范。
+不依赖 $\bar t$，在 $\bar r\to\infty$ 时趋于常数，并且满足 Einstein--Maxwell 方程。也就是说，近区背景是一个稳态、渐近平直的电真空解。稳态性不是假设，而是由 $g_{\mu\nu}(\lambda)$ 对 $t$ 的光滑性推出的（\citet{GrallaWald2008,Gralla2010}）。常数 $b^{[A]}_\mu(t_0)$ 是纯规范。
 
 \eqref{eq:nearzone-bg} 由 (iii) 直接得到。在固定的 $(t,\theta,\phi)$ 下，把 $g_{\mu\nu}$ 在 $(\alpha,\beta)=(0,0)$ 处作双重 Taylor 展开，
 \begin{equation}
@@ -368,13 +368,13 @@ w_4=(Y)+3(Z),
 
 \subsection{远区一阶场与检验体的答案}\label{sec:first-far}
 
-\paragraph{远区扰动。}第 $n$ 阶远区扰动 $(h^{(n)},a^{(n)})=\tfrac1{n!}\partial^n_\lambda(g,A)|_{\lambda=0}$ 在 $\gamma$ 以外满足背景上的线性化 Einstein--Maxwell 方程（$n\ge2$ 时带有低阶场构成的源）。本节只用一阶，下面省去上标，$(h,a)$ 即一阶远区扰动，$f=\dd a$。由 \S\ref{sec:consequences}，它在 $\gamma$ 附近最多像 $1/r$ 那样奇异，$1/r$ 的系数就是近区背景 \eqref{eq:RN} 在大 $\bar r$ 处的 $1/\bar r$ 项，即质量 $M$ 和电荷 $q$ 的 Coulomb 场。按 GW 的论证（\citealt{Gralla2010} 把它推广到一般场论），$(h,a)$ 作为分布在整个时空中满足带点源的线性化方程，源是沿 $\gamma$ 的质量 $M$ 和电荷 $q$。线性化 Einstein 方程的可积性要求点源的能动量守恒，这正是零阶运动 $M\boldsymbol a=q\boldsymbol E$；它已在 \S\ref{sec:struct-matrix} 由近区方程推出，两者一致。于是可以对度规和势同时取 Lorenz 规范。由于背景电磁场不为零，度规扰动和势扰动在线性化方程中耦合，推迟 Green 函数也是耦合的 \citep{ZimmermanPoisson2014}。
+\paragraph{远区扰动。}第 $n$ 阶远区扰动 $(h^{(n)},a^{(n)})=\tfrac1{n!}\partial^n_\lambda(g,A)|_{\lambda=0}$ 在 $\gamma$ 以外满足背景上的线性化 Einstein--Maxwell 方程（$n\ge2$ 时带有低阶场构成的源）。本节只用一阶，下面省去上标，$(h,a)$ 即一阶远区扰动，$f=\dd a$。由 \S\ref{sec:consequences}，它在 $\gamma$ 附近最多像 $1/r$ 那样奇异，$1/r$ 的系数就是近区背景 \eqref{eq:RN} 在大 $\bar r$ 处的 $1/\bar r$ 项，即质量 $M$ 和电荷 $q$ 的 Coulomb 场。按 GW 的论证（\citet{Gralla2010} 把它推广到一般场论），$(h,a)$ 作为分布在整个时空中满足带点源的线性化方程，源是沿 $\gamma$ 的质量 $M$ 和电荷 $q$。线性化 Einstein 方程的可积性要求点源的能动量守恒，这正是零阶运动 $M\boldsymbol a=q\boldsymbol E$；它已在 \S\ref{sec:struct-matrix} 由近区方程推出，两者一致。于是可以对度规和势同时取 Lorenz 规范。由于背景电磁场不为零，度规扰动和势扰动在线性化方程中耦合，推迟 Green 函数也是耦合的 \citep{ZimmermanPoisson2014}。
 
 \paragraph{推迟解。}$(h,a)$ 与同一点源的推迟解之差，在 $\gamma$ 外光滑，并且在包括 $\gamma$ 在内的整个区域上满足齐次方程（两者的分布源相同）。要说明 $(h,a)$ 是推迟解加光滑场，需要下面的引理。
 
 \emph{引理。}在 Lorenz 规范下，满足齐次耦合方程组、并且在 $\gamma$ 外光滑的分布，处处光滑。
 
-\emph{证明概要。}Lorenz 规范下方程组的主部是 $g^{ab}\nabla_a\nabla_b$ 乘单位矩阵，耦合只出现在低阶项中。这样的算子称为 normally hyperbolic 算子。对标量算子，主象征为实时，波前集在特征集之外为空，并在特征集内沿双特征线传播 \citep{Hormander1985}；\citet{Dencker1982} 把这一结果推广到方程组，主象征为实标量乘单位矩阵正是他所处理的情形之一，此时偏振集沿标量主象征的双特征线传播。\citet{Fewster2025} 把这些结果整理到向量丛上的 normally hyperbolic 算子，并指出这类算子在整个余切丛上都满足 Dencker 定理的条件（另见 \citealt{SahlmannVerch2001}）。所以，源为零时，差值的波前集包含在特征集 $\{g^{ab}k_ak_b=0\}$ 中，并沿零双特征线传播。若差值的波前集含有 $\gamma$ 上的一点 $(x,k)$，则 $k$ 是零余矢量，过它的零双特征线投影为一条零测地线；$\gamma$ 类时，这条零测地线上有 $\gamma$ 外的点，差值在那里光滑，与传播性矛盾。所以波前集为空。
+\emph{证明概要。}Lorenz 规范下方程组的主部是 $g^{ab}\nabla_a\nabla_b$ 乘单位矩阵，耦合只出现在低阶项中。这样的算子称为 normally hyperbolic 算子。对标量算子，主象征为实时，波前集在特征集之外为空，并在特征集内沿双特征线传播 \citep{Hormander1985}；\citet{Dencker1982} 把这一结果推广到方程组，主象征为实标量乘单位矩阵正是他所处理的情形之一，此时偏振集沿标量主象征的双特征线传播。\citet{Fewster2025} 把这些结果整理到向量丛上的 normally hyperbolic 算子，并指出这类算子在整个余切丛上都满足 Dencker 定理的条件（另见 \citet{SahlmannVerch2001}）。所以，源为零时，差值的波前集包含在特征集 $\{g^{ab}k_ak_b=0\}$ 中，并沿零双特征线传播。若差值的波前集含有 $\gamma$ 上的一点 $(x,k)$，则 $k$ 是零余矢量，过它的零双特征线投影为一条零测地线；$\gamma$ 类时，这条零测地线上有 $\gamma$ 外的点，差值在那里光滑，与传播性矛盾。所以波前集为空。
 
 引理还用到一点：由 (i)--(iii) 给出的 $(h,a)$ 可以经一个在 $\gamma$ 外光滑的规范变换化到 Lorenz 规范（GW 在真空情形是直接这样选取坐标的）。所需的规范矢量满足以 $\nabla^b\bar h_{ab}$（以及势的散度）为源的波动方程。由 (iii)，$(h,a)$ 在 $\gamma$ 附近按 $r$ 的幂次（及光滑的角向和时间依赖）展开，所以这个源是相对于 $\gamma$ 的余法分布（必要时对不局部可积的幂次取齐次延拓），它的波前集包含在 $\gamma$ 的余法丛中。$\gamma$ 类时，余法丛中的非零余矢量都是类空的，与特征集不相交；所以源的奇异性不会沿零双特征线传出，用推迟 Green 函数（对源先作光滑的时间截断，再由因果性去掉截断的影响）解出的规范矢量在 $\gamma$ 外光滑。这一步用到的是波前集在算子作用下的标准估计 \citep{Fewster2025}。\emph{在本文中，推迟解这一步以上述引理及其所引的微局部分析结果为依据；我们没有读到 Hörmander 和 Dencker 的原书，这里依据的是 \citet{Fewster2025} 和 \citet{SahlmannVerch2001} 对这些结果的整理。}由引理，$(h,a)$ 等于推迟解加一个光滑的齐次解；后者对应入射辐射。与 GW 一样，我们把它取为零：这是对初始条件的选择，不是推导的结论。GW 也指出，保留它并不影响论证，它可以并入正则场一路带入计算。
 
@@ -1281,7 +1281,7 @@ $\ell=2$ 潮汐解与已知解 & \texttt{rn\_l2\_known\_polar.py}、\texttt{rn\_
 
 全部程序和计算记录目前没有公开，可以向作者索取。
 
-\bibliographystyle{plainnat}
+\bibliographystyle{unsrtnat}
 \bibliography{refs}
 
 \end{document}
