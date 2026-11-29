@@ -228,11 +228,7 @@ A_0=E_ix^i+O(x^2),\qquad A_i=\tfrac12(\boldsymbol B\times\boldsymbol x)_i+O(x^2)
 \end{equation}
 这是本文的核心方程组。每一阶都是同一个线性算子 $\mathcal E^{(1)}$ 作用在这一阶的场上，右边是由低阶场构成的源。零阶、一阶、二阶的运动分别来自这里的第一、二、三式。
 
-\paragraph{输入的分类。}\eqref{eq:hier} 的解在大 $\bar r$ 处的形式由 \S\ref{sec:consequences} 的阶次对应决定：近区第 $m$ 阶中 $\bar r^{m-n}$ 的项来自远区第 $n$ 阶。据此，$\bar G^{(m)}$ 中的项分成两类。
-\begin{itemize}[nosep]
-\item $n\le m-1$ 的项，即 $\bar r$、$\bar t$ 的正幂次项。它们来自远区背景和前 $m-1$ 阶远区场在 $\gamma$ 上的值和导数，以及平移 $\zeta^i$ 产生的项。求第 $m$ 阶时，它们视为给定，称为\emph{远区数据}。其中含有待定的世界线修正。
-\item $n\ge m$ 的项，即 $\bar r^0$ 和 $\bar r$ 的负幂次项，以及它们经 $t_0$ 依赖产生的 $\bar t$ 项。它们来自远区第 $m$ 阶及更高阶的场，而这些场此时还没有确定。从近区一方看，它们是 $\mathcal E^{(1)}$ 的齐次解，系数在这一阶上是自由的，由近区解的内部结构和更高阶的匹配决定。我们称之为\emph{未知齐次项}。
-\end{itemize}
+\paragraph{输入的分类。}\eqref{eq:hier} 的解在大 $\bar r$ 处的形式由 \S\ref{sec:consequences} 的阶次对应决定：近区第 $m$ 阶中 $\bar r^{m-n}$ 的项来自远区第 $n$ 阶。据此，$\bar G^{(m)}$ 中的项分成两类。第一类是 $n\le m-1$ 的项，即 $\bar r$、$\bar t$ 的正幂次项。它们来自远区背景和前 $m-1$ 阶远区场在 $\gamma$ 上的值和导数，以及平移 $\zeta^i$ 产生的项。求第 $m$ 阶时，它们视为给定，称为\emph{远区数据}。其中含有待定的世界线修正。第二类是 $n\ge m$ 的项，即 $\bar r^0$ 和 $\bar r$ 的负幂次项，以及它们经 $t_0$ 依赖产生的 $\bar t$ 项。它们来自远区第 $m$ 阶及更高阶的场，而这些场此时还没有确定。从近区一方看，它们是 $\mathcal E^{(1)}$ 的齐次解，系数在这一阶上是自由的，由近区解的内部结构和更高阶的匹配决定。我们称之为\emph{未知齐次项}。
 于是第 $m$ 阶的问题是：给定远区数据，是否存在未知齐次项，使 \eqref{eq:hier} 在大 $\bar r$ 展开的每一阶上都成立。对一般的数据，答案是否定的；数据必须满足的条件称为可解条件。它不是额外的假设，而是“解族存在”这一假设的直接后果。它是解族存在的必要条件，我们并不由近区的渐近系数证明解的存在。
 
 \paragraph{领头的非平凡阶。}把 $\mathcal E^{(1)}$ 按近区背景展开，$\mathcal E^{(1)}=\mathcal E_0+\mathcal E_1+\dots$。$\mathcal E_0$ 是 Minkowski 时空、零背景电磁场上的线性化算子，其中度规和势互不耦合；$\mathcal E_k$ 含背景中 $(M,q)^k/\bar r^k$ 的项，每多一个 $M$ 或 $q$ 就多一个 $1/\bar r$。$\mathcal E^{(1)}$ 是二阶微分算子。远区数据中 $\bar r$ 的一次项被 $\mathcal E_0$ 消去（两次导数作用在线性函数上为零），经 $\mathcal E_1$ 给出 $(M,q)/\bar r^2$；未知齐次项中 $\bar r^0$ 的项经 $\mathcal E_0$ 直接给出 $1/\bar r^2$，$\bar t/\bar r$ 的项给出 $\bar t/\bar r^3$ 和（经时间导数）$1/\bar r^2$。所以在静态部分的 $1/\bar r^2$ 阶和 $\bar t/\bar r^3$ 阶上，数据和未知项第一次同时出现，可解条件就在这两阶上读出。这也说明，在这两阶上背景只需保留到 $M$、$q$ 的一次：
@@ -249,7 +245,7 @@ A_0=E_ix^i+O(x^2),\qquad A_i=\tfrac12(\boldsymbol B\times\boldsymbol x)_i+O(x^2)
 
 对任意一个对称张量场 $X_{\alpha\beta}$（下面它既可以是度规扰动，也可以是 Einstein 方程的分量），它的 $\ell=1$ 电宇称部分可以写成
 \begin{equation}
-X_{00}=X^A_in^i,\qquad X_{i0}=X^B_jn^jn_i+X^C_i,\qquad X_{ij}=X^D_kn^kn_in_j+X^E_{(i}n_{j)}+X^F_kn^k\delta_{ij},
+X_{00}=X^A_in^i,\qquad X_{i0}=X^B_jn^jn_i+X^C_i,\qquad X_{ij}=X^D_kn^kn_in_j+X^E_{(i}n_{j)}+X^F_kn^k\delta_{ij}.
 \label{eq:harm}
 \end{equation}
 这是由 $n^i=\bar x^i/\bar r$、$\delta_{ij}$ 和一个常矢量能构造的全部对称张量，系数 $X^A_i,\dots,X^F_i$ 可以依赖 $\bar r$ 和 $\bar t$；矢量 $V_\alpha$（例如电磁势）的对应部分为 $V_0=V^0_in^i$、$V_i=V^B_jn^jn_i+V^C_i$。系数是三维矢量，对应 $\ell=1$ 的三个 $m$ 值。时间反演下 $g_{00}$、$g_{ij}$、$A_0$ 为偶，$g_{0i}$、$A_i$ 为奇，所以在这一块中 $g_{0i}$、$A_i$ 的分量必须是 $\bar t$ 的奇函数。
