@@ -56,25 +56,10 @@ print('order-3 conditions on the data:')
 for c in cond:
     print('  ', c)
 print('order-3 free:', free3)
-sol3 = []
-if sol3:
-    S = sol3[0]
-    print('order 3 solvable; free:', [s for s in unk if s not in S])
-    for tag, U in [('r^2', V1), ('r^1', V2), ('r^0', V3)]:
-        for k, v in U.items():
-            vals = [sp.factor(S.get(s, s)) for s in v]
-            if any(vv != 0 for vv in vals):
-                print(tag, k, vals)
-    cond = []
-else:
-    A_, b_ = sp.linear_eq_to_matrix(eqs, unk)
-    aug = A_.row_join(b_)
-    rref, piv = aug.rref()
-    cond = [sp.factor(rref[i, -1]) for i in range(rref.rows)
-            if all(rref[i, j] == 0 for j in range(len(unk))) and rref[i, -1] != 0]
-    print('conditions on the data:')
-    for c in cond:
-        print('  ', c)
+# The conditions above come from the ordered row reduction (data columns last).
+# The order-3 solvability condition on the second-order data, with the r^2
+# coefficients of the first-order far field treated as data, is extracted by
+# ckpt15_analyse3.py from the equations saved in ckpt15_eqs3.pkl.
 pickle.dump({'sol2': {str(k): v for k, v in sol2.items()}, 'cond': cond,
-             'sol3': {str(k): v for k, v in (sol3[0] if sol3 else {}).items()}},
+             'sol3': {str(k): v for k, v in sol3.items()}},
             open('ckpt15_order3.pkl', 'wb'))

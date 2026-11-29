@@ -625,7 +625,7 @@ j^{\rm H}-\mathcal L_\xi h^{\rm H}+\tfrac12\big(\mathcal L_\xi\mathcal L_\xi g-\
 \boxed{\;\text{二阶运动}=\text{检验体在正则场 }(h^{\rm R},j^{\rm R};\,a^{\rm R},b^{\rm R})\text{ 中的二阶微扰 Lorentz 力方程，}\;}
 \label{eq:eom2}
 \end{equation}
-正则场按 \eqref{eq:Rdef} 定义。这一步是精确的，不需要解出 $\Xi$。物体的电荷由 Gauss 定律守恒。质量若在一阶随时间变化，会以 $\bar t\,\delta\dot M/\bar r$ 的形式出现在近区二阶场中；这一项是 $\bar t\,\partial_{t_0}$ 作用在近区一阶场的单极部分上，而单极部分已并入 $M$ 并为零，所以到二阶运动所需的阶数，$M$ 不变。
+正则场按 \eqref{eq:Rdef} 定义。这一步是精确的，不需要解出 $\Xi$。物体的电荷由 Gauss 定律守恒。质量若在一阶随时间变化，会以 $\bar t\,\delta\dot M/\bar r$ 的形式出现在近区二阶场中。决定它的是线性化方程 $(0i)$ 分量的 $\ell=0$ 部分。在领头的平直算子上，这一部分的球面平均满足 $\bar r^2\,n^iE^{(1)}_{0i}=2\,\delta\dot M$，这是线性化 Bianchi 恒等式给出的质量守恒，与规范无关。所以 $\delta\dot M$ 只能来自这一分量中的源项，即流入物体的能流。近区二阶的源是两个近区一阶场的乘积。我们直接算了它在 $(0i)$ 分量中的 $\ell=0$ 部分，一阶场包括均匀电场、磁场和加速度的响应以及全部规范参数，结果在 $\bar r$ 的各个幂次上都为零。这也可以从对称性看出：这一分量是时间反演下为奇的真标量，只能由电型场与磁型场的乘积给出，而两者能组成的唯一标量 $\boldsymbol E\cdot\boldsymbol B$ 是赝标量。所以 $\delta\dot M=0$，到二阶运动所需的阶数，$M$ 不变。
 
 前提的状况需要分情形说明。背景为真空时，前提由近区计算直接验证（\S\ref{sec:second-vac}）。背景为一般电真空时，背景场与物体一阶场之间的交叉项已由近区计算确立为零；只含背景场的项出现在平衡关系中，前提成立的条件是按“奇异场 $=$ 近区解中由 $M$、$q$ 和背景数据决定的部分”这一原则把它们归入奇异场（\S\ref{sec:second-ev}）。所以 \eqref{eq:eom2} 在电真空中的成立，依赖这一归属原则。
 
@@ -633,10 +633,7 @@ j^{\rm H}-\mathcal L_\xi h^{\rm H}+\tfrac12\big(\mathcal L_\xi\mathcal L_\xi g-\
 
 背景 $F=0$、$R_{ab}=0$ 时，$\gamma$ 是背景测地线。P 规范中，一阶场在 $\gamma$ 附近没有 $r^0$ 项：奇异场在真空中没有 $r^0$ 项，正则场在 $\gamma$ 上的值被规范变换吸收。由阶次的对应，近区一阶场只剩单极修正，吸收进 $M$、$q$ 后为零。于是近区二阶和三阶的方程都是 RN 上的线性问题：\eqref{eq:hier} 中的二次项和三次项都至少含一个近区一阶场，全部为零。这是带电物体自身的电荷与质量直接耦合（$q^2M$、$qM^2$ 型）第一次进入运动、而又没有背景场混入的最干净的情形。
 
-在 $\ell=1$ 块中取最一般的拟设，把完整的 Einstein--Maxwell 方程展开到所需的阶（拟设与求解方法见附录~\ref{app:ck15}），得到的结果是：
-\begin{itemize}[nosep]
-\item $m=2$：唯一的约束是 $M\boldsymbol a_1=q\boldsymbol f$，其中 $\boldsymbol a_1$、$\boldsymbol f$ 是一阶的加速度和均匀电场；它与第~\ref{sec:o-first} 节在背景场为零时的结果相同。$\bar r^0$ 项与 \S\ref{sec:first-near1} 逐项相同，只是这里的外场是物体自身的一阶正则场。
-\item $m=3$：约束为
+在 $\ell=1$ 块中取最一般的拟设，把完整的 Einstein--Maxwell 方程展开到所需的阶（拟设与求解方法见附录~\ref{app:ck15}），得到的结果如下。在 $m=2$，唯一的约束是 $M\boldsymbol a_1=q\boldsymbol f$，其中 $\boldsymbol a_1$、$\boldsymbol f$ 是一阶的加速度和均匀电场；它与第~\ref{sec:o-first} 节在背景场为零时的结果相同。$\bar r^0$ 项与 \S\ref{sec:first-near1} 逐项相同，只是这里的外场是物体自身的一阶正则场。在 $m=3$，约束为
 \begin{equation}
 6Ma_2-6q\boldsymbol E_2+6M\dot h_C+6q\,\dot a_C-(M^2-q^2)(h_E+2h_F)=0 .
 \label{eq:ck15}
@@ -646,7 +643,6 @@ j^{\rm H}-\mathcal L_\xi h^{\rm H}+\tfrac12\big(\mathcal L_\xi\mathcal L_\xi g-\
 M\boldsymbol a_2=q\,e_2-M\,D^C_2 .
 \label{eq:ck15a2}
 \end{equation}
-\end{itemize}
 \eqref{eq:ck15a2} 正是主关系 \eqref{eq:master} 在源项为零时的形式（$D^A=-2\boldsymbol a_2$）：同一个关系贯穿零阶、一阶和二阶，只是数据换成了二阶的。它恰好是检验体在 H 场中的二阶微扰 Lorentz 力方程在 $Z=0$ 处的内容，因为后者的所有二次项都含 $h^{\rm H}(\gamma)$ 或速度，在 P 规范中为零。所以 \S\ref{sec:second-cov} 的前提在真空中成立。特别是，\emph{近区没有产生任何局部项}：没有 $\dot{\boldsymbol E}$、$\dot{\boldsymbol a}_1$ 的项，也没有 $q^2/M$、$qM$ 型的自耦合修正；二阶近区场对一阶数据的依赖经时间导数进入三阶，但在可解条件中全部消去。
 
 同样的计算给出近区二阶的静态 $\ell=2$ 部分，即 RN 在潮汐场中的响应，包括潮汐场在 Coulomb 场上感应出的 $\ell=2$ 电磁场。它属于二阶奇异场。把已知的闭式解换到各向同性坐标、按 $1/\bar r$ 展开，与我们的解比较了 $h_{tt}$、$h_{t\phi}$ 和势的各项，全部一致：偶宇称的度规部分与 \citet{CardosoEtAl2017} 一致，电磁部分与 \citet{RaiSantoni2024} 给出的形式一致；奇宇称与 \citet{CardosoEtAl2017} 一致。这是对我们计算方法的一个检验。物体也没有获得诱导自旋：近区 $m$ 阶的 Kerr--Newman 自旋模式通过自旋力进入 $m+1$ 阶的运动，二阶运动需要近区一阶的自旋，而它为零。
@@ -692,7 +688,7 @@ $X\neq0$ 并不意味着存在新的力。检验是 Majumdar--Papapetrou 构型�
 $q=0$、真空时只剩 $\delta\mathcal E_{ik}Z^k$。方括号中是一阶正则电磁场在位移处的取值和偏离速度上的磁力，在 \eqref{eq:eom2} 中它们本来就包含在检验体方程里。$a_{1i}\dot Z^0$ 和 $-a_{0i}(\boldsymbol a_1\cdot Z)$ 只在物体带电（$\boldsymbol a_1\neq0$）时出现，后者还需要背景场使零阶世界线加速（$\boldsymbol a_0\neq0$），是电真空中带电物体特有的修正。它们都来自正则场定义的差，不是新的力。
 
 \medskip
-总结本节：二阶上，诱导偶极为零，背景场与物体一阶场之间没有新的耦合，二阶运动由 \eqref{eq:eom2} 给出；只含背景场的局部项依赖二阶奇异场的约定。下一节用精确解给出一个与约定无关的检验。
+总结本节：二阶上，诱导偶极为零，背景场与物体一阶场之间没有新的耦合。真空背景中，二阶运动由 \eqref{eq:eom2} 给出。一般电真空中，在 P 规范和 \S\ref{sec:second-ev} 的归属原则下，二阶运动同样由 \eqref{eq:eom2} 给出，而只含背景场的局部项依赖二阶奇异场的约定。下一节用精确解给出一个与约定无关的检验。
 
 %======================================================================
 \section{精确解检验与近极端极限}\label{sec:o-exact}
@@ -1057,7 +1053,11 @@ Q^E&=-\tfrac q5\big(10B_yc_{03}-10B_zc_{02}+15c_{00}E_x+7c_{11}E_x+4c_{22}E_x+4c
 Q^F&=-\tfrac q{10}\big(30B_yc_{03}-30B_zc_{02}+5c_{00}E_x+6c_{11}E_x+7c_{22}E_x+7c_{33}E_x\\
 &\hspace{4em}-c_{12}E_y-c_{13}E_z\big),
 \end{align*}
-$t/r^3$ 阶的三行 $Q^B$、$Q^C$ 以及 Maxwell 行为零。各个分量都依赖 $c_{ij}$ 和 $c_{0i}\boldsymbol B$，但在决定运动的组合中，这些依赖全部消去：
+$t/r^3$ 阶的两行 $Q^B$、$Q^C$ 为零。Maxwell 的时间行不为零，
+\begin{equation*}
+Q^X=\frac1{10M}\Big[(2M^2+q^2)\big(3c_{11}E_x+c_{22}E_x+c_{33}E_x+2c_{12}E_y+2c_{13}E_z\big)-5q^2c_{00}E_x\Big],
+\end{equation*}
+但它只决定二阶的电磁齐次项 $H'$（\S\ref{sec:struct-matrix}），不进入只含 Einstein 行的 $w_1$。$Q^X$ 之外，Maxwell 的空间行在这一阶为零。各个分量都依赖 $c_{ij}$ 和 $c_{0i}\boldsymbol B$，但在决定运动的组合中，这些依赖全部消去：
 \begin{equation*}
 w_1Q=\tfrac23Q^D+Q^E=-2q\,c_{00}E_x ,
 \end{equation*}
@@ -1264,12 +1264,13 @@ c=-3,\qquad d=\tfrac{10}3,\qquad (e,f,g,k)=(-6,-1,8,0),
 源项 \eqref{eq:w1s} & \texttt{level4\_Q.py}、\texttt{level4\_checks.py} & 恒等式与直接计算一致\\
 一阶运动的规范协变 & \texttt{level4\_gauge.py} & 改动系数后不变性被破坏\\
 诱导偶极（\S\ref{sec:o-dipole}） & \texttt{l1\_response.py}、\texttt{l1\_solve.py}、\texttt{l1\_gauge.py}、\texttt{l1\_decaying.py} & $q=0$ 极限；$g=2$\\
-真空带电的二阶（\S\ref{sec:second-vac}） & \texttt{ckpt15\_l1.py}、\texttt{ckpt15\_l1\_order3.py}、\texttt{ckpt15\_l2.py} & 规范项的抵消；$\ell=2$ 解与已知解一致\\
+真空带电的二阶（\S\ref{sec:second-vac}） & \texttt{ckpt15\_l1.py}、\texttt{ckpt15\_l1\_order3.py}、\texttt{ckpt15\_analyse3.py}、\texttt{ckpt15\_l2.py} & 规范项的抵消；$\ell=2$ 解与已知解一致\\
 电真空的二阶（\S\ref{sec:second-ev}） & \texttt{ck2nz.py}、\texttt{ckpt2\_axi.py}、\texttt{ck2iii\_struct.py}、\texttt{ck2iii\_gauge.py}、\texttt{ck2iii\_mp.py} & 12 个规范生成元下不变；MP 检验\\
 与 Gralla 定义之差 \eqref{eq:ck2C} & \texttt{ck2\_corrections.py} & 规范矢量导数全部消去\\
 AB 不变量、$B_1$、$B_2$ & \texttt{ab\_numeric.py}、\texttt{ab\_closed2.py}、\texttt{ab\_B2\_mp\_slope.py} & 解析与 60 位数值一致；Bonnor 极限\\
 AB 一阶、二阶检验 & \texttt{ab\_first\_num.py}、\texttt{ab\_second\_num.py}、\texttt{ab\_rule3p.py}、\texttt{ab\_mp\_limit.py} & MP 极限\\
 近极端的检验体拉氏量 \eqref{eq:r2L} & \texttt{r2\_testbody.py} & MP 点势能为常数\\
+质量不变（\S\ref{sec:second-cov}） & \texttt{mass\_flux\_l0.py}、\texttt{mass\_flux\_identity.py} & 通量恒等式与规范无关；$\boldsymbol E\cdot\boldsymbol B$ 宇称论证\\
 近区二阶 $\ell=0$ 响应（附录~\ref{app:l0}） & \texttt{mass2\_gauge.py}、\texttt{mass2\_diag.py}、\texttt{mass2\_solve.py}、\texttt{mass2\_defs.py} & 两种准局部质量一致；$q=0$ 解析结果\\
 $\ell=2$ 潮汐解与已知解 & \texttt{rn\_l2\_known\_polar.py}、\texttt{rn\_l2\_known\_axial.py} & 由方程定出已知解的归一化\\
 文献订正（附录~\ref{app:corr}） & \texttt{level1.py}、\texttt{ckpt1\_l2.py}、\texttt{ckpt1\_a22.py} & 印出的式子代入方程；两种方法求 $a_{22}$\\
