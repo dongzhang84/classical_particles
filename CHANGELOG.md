@@ -6,6 +6,11 @@
 
 ## 2026-11-27
 
+### 依赖图改用 Graphviz 竖排
+
+- Mermaid 图太小看不清，改用 Graphviz（brew 安装）生成竖排的 `docs/verif_blueprint.pdf`（矢量）和 `docs/verif_blueprint.png`（预览），Markdown 里嵌入预览、链接 PDF。
+- 版面：按章节分块从上到下排，每块每行 4 个节点；节点写 id、中文短名、目标状态；只画传递约简后的边；对假设与文献的依赖不画箭头，写进节点的“依据”一行，避免长线交叉。
+
 ### 验证阶段 1：结论依赖图（docs/verif_blueprint.md）
 
 - 76 个节点：假设 5、文献 9、文中论证 25、只有我们的程序算过 36、独立核算 1（左零空间，Codex 另算）。矩阵按四块列节点。正文全部公式标签都已覆盖。节点表加 Mermaid 依赖图，GitHub 直接渲染。
