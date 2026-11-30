@@ -22,6 +22,22 @@ lake build                                # 约 45 秒
 
 没有那个目录时，改用 `lake exe cache get` 下载 Mathlib 缓存（约 8 GB）。`.lake/` 不进仓库。
 
+## 结构
+
+```
+ChargedBH.lean            库入口
+ChargedBH/Smoke.lean      冒烟测试
+ChargedBH/Defs.lean       记号：lmul（行向量左乘）、rmul（矩阵乘列向量）
+ChargedBH/Data.lean       由 lean_gen.py 从 blind_results.json 生成，勿手改
+ChargedBH/Statement.lean  L1–L10 的形式陈述（复查只需看这个文件）
+ChargedBH/Matrix.lean     L1–L5 的证明
+ChargedBH/Motion.lean     L6、L7、L10 的证明
+ChargedBH/Literature.lean L8、L9 的证明
+lean_gen.py               生成 Data.lean
+numeric_check.py          用随机有理数核对 L1–L10 的陈述（与 Lean 无关）
+check.sh                  编译零警告、无自定义公理、#print axioms
+```
+
 ## 检查
 
 ```sh
@@ -30,4 +46,17 @@ lake build                                # 约 45 秒
 
 ## 定理对照
 
-（L1–L10 完成后填写：Lean 定理名、论文标签、依赖图节点。）
+| 编号 | Lean 定理（`Statement.lean`） | 论文 | 依赖图节点 |
+|---|---|---|---|
+| L1 | `L1` | §3.3 左零向量 | `null` |
+| L2 | `L2a`（线性无关）、`L2b`（张成） | §3.3，等价于 rank U = 5 | `null` |
+| L3 | `L3` | `eq:master` 左边 | `master` |
+| L4 | `L4` | §3.3 恒等式、Maxwell 行无约束 | `mxfree` |
+| L5 | `L5_table5_*`（4 条）、`L5_blind_generator_*`（7 条） | §3.4、附录 A 表 5；盲算 B4 | `gauge3` |
+| L6 | `L6` | 零阶 $Ma=qE$ | `lor0` |
+| L7 | `L7` | `eq:w1s` 的相消 | `w1s`（只此相消一步） |
+| L8 | `L8` | 附录 C.1 表 7 | `GWcorr` |
+| L9 | `L9` | 附录 C.2 系数比较 | `Gcoef` |
+| L10 | `L10` | `eq:DAC`、`eq:e2`、`eq:cconst`、`eq:w1s` 代入 `eq:master` 与 `eq:eom1` 等价 | `eom1alg` |
+
+共 21 条定理，`./check.sh` 全部通过：编译零错误零警告，每条只依赖 `propext`、`Classical.choice`、`Quot.sound`。`python3 numeric_check.py` 通过。

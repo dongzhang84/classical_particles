@@ -6,6 +6,13 @@
 
 ## 2026-11-27
 
+### 阶段 3 第 2–5 步：L1–L10 在 Lean 中证完
+
+- `lean_gen.py` 从 `blind_results.json` 生成 `Data.lean`（矩阵、11 组纯规范输入：表 5 的 4 组与盲算 B4 的 7 组、GW 原印值），并断言未知块不含 $M,q$。
+- `Statement.lean` 放 21 条陈述，证明分在 `Matrix.lean`（L1–L5）、`Motion.lean`（L6、L7、L10）、`Literature.lean`（L8、L9）。L1、L2 按计划不经过秩：$w_kU=0$、线性无关、任一左零向量是它们的显式组合。
+- `./check.sh` 通过：编译零错误零警告，无自定义公理，21 条定理的 `#print axioms` 只有 `propext`、`Classical.choice`、`Quot.sound`。`numeric_check.py`（随机有理数，与 Lean 无关）通过。
+- 待 Codex 复查陈述是否忠实于论文，之后升级依赖图。
+
 ### 阶段 3 第 1 步：搭建 lean/
 
 - 在仓库根目录建 `lean/`，库名 `ChargedBH`，照 `geometry-research/lean` 的配置：Lean 与 Mathlib 均为 `v4.37.0-rc1`（Mathlib 提交 `31ce06e`），沿用已装的工具链；Mathlib 缓存用 APFS 克隆复制（约 19 秒，不重新下载），`.lake/` 不进仓库。
