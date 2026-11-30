@@ -10,7 +10,7 @@
 | 阶段 | 状态 | 文档 |
 |---|---|---|
 | 1 依赖图 | 完成（2026-11-29，Codex 两轮复查） | `docs/verif_blueprint.md`、`docs/verif_blueprint.pdf` |
-| 2 盲重算 | 第 1–5 步完成：Maxima 安装试跑、规格（Codex 审查）、盲算、访问审计、我们一方导出。**第 6 步 Codex 比对未做**，报告第 4、5 节待填 | `docs/verif_blind_spec.md`、`docs/verif_blind_report.md` |
+| 2 盲重算 | **完成，验收通过**（2026-11-29）。Maxima ctensor 独立实现与我们的程序逐元一致：B0 RN 展开、B1 矩阵 135 元、B2 近区一阶解、B3 源项九行与 $w_1Q$；B5 与 `eq:dip-ode` 一致。依赖图 7 个节点升为 🔵 | `docs/verif_blind_spec.md`、`docs/verif_blind_report.md`、`derivations/p1/code/blind_compare.py` |
 | 3 Lean | 未开始 | — |
 | 4 系数 1/5 | 未开始 | — |
 | 5 Lean（v2） | 未开始 | — |

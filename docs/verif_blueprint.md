@@ -14,16 +14,16 @@
 
 ## 统计
 
-共 81 个节点。⚠️ 假设 5 个，📖 文献 9 个，📝 文中论证 28 个，🟡 我们的程序 38 个，🔵 独立复算 1 个。
+共 81 个节点。⚠️ 假设 5 个，📖 文献 9 个，📝 文中论证 28 个，🟡 我们的程序 31 个，🔵 独立复算 8 个。
 
-**`eom1` 的上游**共 33 个节点（含自身）：⚠️ 假设 3，📖 文献 3，📝 文中论证 16，🟡 我们的程序 10，🔵 独立复算 1。
-其中 🟡 节点 10 个，计划升级的：`RN`、`mat_Dg`、`mat_De`、`mat_U`、`mat_Mx`、`master`、`lor0`、`near1`、`w1s`、`eom1alg`。不升级的：无。
+**`eom1` 的上游**共 33 个节点（含自身）：⚠️ 假设 3，📖 文献 3，📝 文中论证 16，🟡 我们的程序 3，🔵 独立复算 8。
+其中 🟡 节点 3 个，计划升级的：`master`、`lor0`、`eom1alg`。不升级的：无。
 
-**`eom2vac` 的上游**共 31 个节点（含自身）：⚠️ 假设 3，📖 文献 1，📝 文中论证 12，🟡 我们的程序 14，🔵 独立复算 1。
-其中 🟡 节点 14 个，计划升级的：`RN`、`mat_Dg`、`mat_De`、`mat_U`、`mat_Mx`、`master`、`lor0`、`near1`、`dipsol`（v2，可选）。不升级的：`dmag`、`dinv`、`ddecay`、`mass`、`ck15`。
+**`eom2vac` 的上游**共 31 个节点（含自身）：⚠️ 假设 3，📖 文献 1，📝 文中论证 12，🟡 我们的程序 8，🔵 独立复算 7。
+其中 🟡 节点 8 个，计划升级的：`master`、`lor0`、`dipsol`（v2，可选）。不升级的：`dmag`、`dinv`、`ddecay`、`mass`、`ck15`。
 
-**`eom2ev` 的上游**共 36 个节点（含自身）：⚠️ 假设 5，📖 文献 1，📝 文中论证 12，🟡 我们的程序 17，🔵 独立复算 1。
-其中 🟡 节点 17 个，计划升级的：`RN`、`mat_Dg`、`mat_De`、`mat_U`、`mat_Mx`、`master`、`lor0`、`near1`、`dipsol`（v2，可选）。不升级的：`dmag`、`dinv`、`ddecay`、`mass`、`ck15`、`cross0`、`bgX`、`mpX`。
+**`eom2ev` 的上游**共 36 个节点（含自身）：⚠️ 假设 5，📖 文献 1，📝 文中论证 12，🟡 我们的程序 11，🔵 独立复算 7。
+其中 🟡 节点 11 个，计划升级的：`master`、`lor0`、`dipsol`（v2，可选）。不升级的：`dmag`、`dinv`、`ddecay`、`mass`、`ck15`、`cross0`、`bgX`、`mpX`。
 
 ## 节点表
 
@@ -65,7 +65,7 @@
 
 | id | 陈述 | 位置 | 依赖 | 类别 | 当前 | 目标 | 依据 |
 |---|---|---|---|---|---|---|---|
-| `RN` | RN 各向同性展开 `eq:RN` 与线性阶背景 `eq:bgOM` | §3.1 | `A_H` | B | 🟡 | 🔵 | level2.py；Codex 验算三个系数；阶段 2 盲 agent 独立给出完整的 `eq:RN`（含 $1/\bar r^2$ 系数）和 `eq:bgOM` |
+| `RN` | RN 各向同性展开 `eq:RN` 与线性阶背景 `eq:bgOM` | §3.1 | `A_H` | B | 🔵 | 🔵 | level2.py；Codex 验算三个系数；阶段 2 盲 agent 独立给出完整的 `eq:RN`（含 $1/\bar r^2$ 系数）和 `eq:bgOM`；Maxima ctensor 独立实现，逐元一致，见 `docs/verif_blind_report.md` |
 | `hier` | 逐阶近区方程 `eq:nearexp`、`eq:Eexpand`、`eq:hier` | §3.1 | `conv`、`scaling`、`conseq`、`A_fam` | E | 📝 | 📝 | — |
 | `classify` | 输入分为远区数据与未知齐次项，可解条件为必要条件 | §3.1 | `ordmatch`、`hier` | E | 📝 | 📝 | — |
 | `sector` | 约化到 $\ell=1$ 电型时间偶块 `eq:harm`、`eq:block-input`、`eq:block-output` | §3.2 | `RN`、`hier` | E | 📝 | 📝 | — |
@@ -76,10 +76,10 @@
 
 | id | 陈述 | 位置 | 依赖 | 类别 | 当前 | 目标 | 依据 |
 |---|---|---|---|---|---|---|---|
-| `mat_Dg` | 矩阵块一：度规数据列 $D^A,D^C,D^E,D^F$ × Einstein 行 | §3.3 `eq:matrix`，附录 A.3 | `sector`、`RN` | C | 🟡 | 🔵 | level2.py、level2_detail.py（分解与直接两种算法）；Codex 复跑 |
-| `mat_De` | 矩阵块二：电磁数据列 $E^0,E^C$（全部 9 行） | §3.3 `eq:matrix`，附录 A.4 | `sector`、`RN`、`conv` | C | 🟡 | 🔵 | 同上 |
-| `mat_U` | 矩阵块三：未知列 $H,\dot K,H',\dot K'$（全部 9 行） | §3.3 `eq:matrix`，附录 A.2、A.4 | `sector`、`RN` | C | 🟡 | 🔵 | 同上 |
-| `mat_Mx` | 矩阵块四：度规数据列 × Maxwell 行（$qD$ 项） | §3.3 `eq:matrix`，附录 A.4 | `sector`、`RN`、`conv` | C | 🟡 | 🔵 | 同上 |
+| `mat_Dg` | 矩阵块一：度规数据列 $D^A,D^C,D^E,D^F$ × Einstein 行 | §3.3 `eq:matrix`，附录 A.3 | `sector`、`RN` | C | 🔵 | 🔵 | level2.py、level2_detail.py（分解与直接两种算法）；Codex 复跑；Maxima ctensor 独立实现，逐元一致，见 `docs/verif_blind_report.md` |
+| `mat_De` | 矩阵块二：电磁数据列 $E^0,E^C$（全部 9 行） | §3.3 `eq:matrix`，附录 A.4 | `sector`、`RN`、`conv` | C | 🔵 | 🔵 | 同上；Maxima ctensor 独立实现，逐元一致，见 `docs/verif_blind_report.md` |
+| `mat_U` | 矩阵块三：未知列 $H,\dot K,H',\dot K'$（全部 9 行） | §3.3 `eq:matrix`，附录 A.2、A.4 | `sector`、`RN` | C | 🔵 | 🔵 | 同上；Maxima ctensor 独立实现，逐元一致，见 `docs/verif_blind_report.md` |
+| `mat_Mx` | 矩阵块四：度规数据列 × Maxwell 行（$qD$ 项） | §3.3 `eq:matrix`，附录 A.4 | `sector`、`RN`、`conv` | C | 🔵 | 🔵 | 同上；Maxima ctensor 独立实现，逐元一致，见 `docs/verif_blind_report.md` |
 | `gauge3` | 纯规范检验：生成元给出的列组合落在零空间（表 5） | §3.4，附录 A.5 | `mat_Dg`、`mat_De`、`mat_U`、`mat_Mx` | A | 🟡 | ✅ | level2.py；Lean L5 |
 | `null` | 未知块秩 5，左零空间 4 维，基 $w_1\dots w_4$（`eq:matrixform`、`eq:solv`） | §3.3 | `mat_U` | A | 🔵 | ✅ | Codex 另行核算；Lean L1、L2 |
 | `master` | 主关系 `eq:master`：$2MD^A-4MD^C+4q\,e=w_1s$ | §3.3 | `null`、`mat_Dg`、`mat_De`、`classify` | A | 🟡 | ✅ | level2.py；Codex 复跑；Lean L3 |
@@ -101,12 +101,12 @@
 | `far1` | 远区一阶场为点源分布解，等于推迟解加光滑场（引理 B），两种规范变换 `eq:gauge1` | §4.1 | `conseq`、`lor0`、`L_micro` | E | 📝 | 📝 | — |
 | `Sr0` | 远区奇异场的 $r^0$ 项 `eq:Sr0` | §4.1 | `far1`、`L_ZPhad`、`L_Fermi` | E | 📝 | 📝 | 由 Hadamard 展开写出，与近区解对照 |
 | `testbody` | 检验体 Lorentz 力方程的线性化 `eq:testbody` | §4.1 | `L_Fermi` | E | 📝 | 📝 | — |
-| `near1` | 近区一阶解的 $\bar r^0$ 系数（$H^A=5q\boldsymbol E$ 等，含磁型） | §4.2 | `mat_Dg`、`mat_De`、`mat_U`、`mat_Mx`、`lor0` | C | 🟡 | 🔵 | level4_l1.py |
+| `near1` | 近区一阶解的 $\bar r^0$ 系数（$H^A=5q\boldsymbol E$ 等，含磁型） | §4.2 | `mat_Dg`、`mat_De`、`mat_U`、`mat_Mx`、`lor0` | C | 🔵 | 🔵 | level4_l1.py；Maxima ctensor 独立实现，逐元一致，见 `docs/verif_blind_report.md` |
 | `match1` | 近区一阶解与远区奇异场逐项一致 | §4.2 | `near1`、`Sr0` | A | 🟡 | 🟡 | level4_l1.py |
 | `cconst` | 近区一阶场的组成与 `eq:cconst` | §4.2 | `near1`、`L_Fermi` | E | 📝 | 📝 | — |
 | `data2` | 近区二阶的远区数据 `eq:DAC`、`eq:e2`，奇异场不进入 | §4.3 | `far1`、`Sr0`、`L_ZPhad`、`sector` | E | 📝 | 📝 | — |
 | `mono` | 单极修正只重定义 $M$、$q$ | §4.4 | `master` | E | 📝 | 📝 | — |
-| `w1s` | 源项 `eq:w1s`：$w_1s=2q\,c_{00}\boldsymbol E$（经规范矢量 `eq:xic`） | §4.4，附录 B.1 | `Qid`、`cconst`、`near1`、`master`、`dimpar`、`mono` | C | 🟡 | 🔵 | level4_Q.py、level4_checks.py（恒等式与直接计算两法）；Codex 复跑；Lean L7 检验相消一步 |
+| `w1s` | 源项 `eq:w1s`：$w_1s=2q\,c_{00}\boldsymbol E$（经规范矢量 `eq:xic`） | §4.4，附录 B.1 | `Qid`、`cconst`、`near1`、`master`、`dimpar`、`mono` | C | 🔵 | 🔵 | level4_Q.py、level4_checks.py（恒等式与直接计算两法）；Codex 复跑；Lean L7 检验相消一步；Maxima ctensor 独立实现，逐元一致，见 `docs/verif_blind_report.md` |
 | `eom1alg` | 代数引理：把 `eq:DAC`、`eq:e2`、`eq:cconst`、`eq:w1s` 代入 `eq:master` 恰好化成 `eq:eom1` | §4.5 | `master`、`data2`、`cconst`、`w1s`、`lor0` | A | 🟡 | ✅ | Codex 复得；Lean L10 只证这一步代入 |
 | `eom1` | 一阶运动方程 `eq:eom1`（主结果，物理推导） | §4.5 | `eom1alg`、`data2`、`cconst`、`w1s`、`testbody`、`lor0` | E | 📝 | 📝 | 由上游节点组合而成，本身不做机器检验 |
 | `gcov1` | 一阶方程的规范协变 | §4.6 | `eom1` | C | 🟡 | 🟡 | level4_gauge.py（改系数即失败） |
@@ -120,7 +120,7 @@
 | `dipsol` | 代数引理：所列显式解（磁型三解、$I_1,I_2,I_3$、衰减解 $H_0=r\int D^{-2}$ 的闭式）满足各自的常微分方程 | §5.1，附录 B.2 | `RN` | B | 🟡 | ✅ | Codex 代入残差为零；Lean 检验只证代入，属阶段 5（v2，可选），v1 发布时仍为 🟡 |
 | `dmag` | 磁型扇区只有三个视界正则解，$\chi=0$，$g=2$ `eq:dip-mag`（含完备性与视界条件） | §5.1，附录 B.2 | `dipsol`、`RN` | C | 🟡 | 🟡 | l1_response.py、l1_solve.py |
 | `dinv` | 电型规范不变量 $I_1,I_2,I_3$ 为有限多项式 | §5.1，附录 B.2 | `dipsol`、`RN` | C | 🟡 | 🟡 | l1_gauge.py；Codex 代入残差为零 |
-| `ddecay` | 衰减解 $H_0=r\int D^{-2}$ 在视界发散 `eq:dip-ode` | §5.1，附录 B.2 | `dipsol`、`RN` | E | 🟡 | 🟡 | l1_decaying.py；Codex 检验；视界发散是解析判断 |
+| `ddecay` | 衰减解 $H_0=r\int D^{-2}$ 在视界发散 `eq:dip-ode` | §5.1，附录 B.2 | `dipsol`、`RN` | E | 🟡 | 🟡 | l1_decaying.py；Codex 检验；视界发散是解析判断；方程 `eq:dip-ode` 本身已由盲算方从完整 RN 背景独立推出（$q\neq0$），见 `docs/verif_blind_report.md` |
 | `dip0` | 诱导电偶极与磁偶极严格为零（含极端，MP 解释） | §5.1 | `dmag`、`dinv`、`ddecay`、`lor0` | E | 📝 | 📝 | — |
 | `Pg` | 电真空中 P 规范存在 | §5.2 | `dip0`、`master`、`L_G12` | E | 📝 | 📝 | — |
 | `Rdef` | 二阶正则场定义 `eq:Rdef` | §5.2 | `Pg` | E | 📝 | 📝 | — |
