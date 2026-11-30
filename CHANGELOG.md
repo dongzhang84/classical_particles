@@ -6,6 +6,12 @@
 
 ## 2026-11-27
 
+### 阶段 2 第 4、5 步：盲算完成，访问审计干净
+
+- 盲算方（全新子代理，仓库外目录，Maxima 5.50.0 + ctensor）约 13 分钟完成 B0–B5，B4 的 7 个生成元全部通过，8 处自行判断记在 notes。
+- 访问审计：31 次工具调用全部是 Bash，路径只在盲算目录和 Maxima 安装目录内，无网络访问。
+- 存档：`blind_results.json`、`blind_maxima_run.tar.gz`（全部源文件与日志）；我们一方的同格式结果 `blind_ours.json` 及导出脚本 `blind_ours_export.py`。报告 `docs/verif_blind_report.md` 第 1–3 节已填，比对（第 4、5 节）交 Codex。
+
 ### 阶段 2 第 3 步：规格经 Codex 审查定稿
 
 - Codex 审查：无泄露，各向同性半径关系式可保留，约定与论文一致。按其意见补两处：B3 各行按第 3 节规定的阶读取（时间奇的行取 $\bar t/\bar r^3$）；结果允许精确有理函数，并定义“$M$、$q$ 的一次阶”为 $(M,q)\mapsto\varepsilon(M,q)$、固定 $q/M$ 取 $\varepsilon$ 一次项（否则会误删 $q^2/M$ 项）。改正一处节号笔误，把“多项式”改为中性的“表达式”。
