@@ -173,8 +173,11 @@ if __name__ == '__main__':
         e_, t_ = projected_equations(Ein, Mx, (N, 1, 1), range(-6, 3))
         eqs += e_; tags += t_
     print(f'{len(eqs)} projected equations', flush=True)
-    data = list(e2) + list(B2) + list(a2)
-    unk = [s for k in (3, 2, 1) for v in V[k].values() for s in v
+    # The slot-1 r^2 coefficients belong to the far-zone data.  Eliminating
+    # them as responses hides every solvability condition at this order.
+    data = list(e2) + list(B2) + list(a2) + [s for v in V[1].values() for s in v
+                                                  if isinstance(s, sp.Symbol)]
+    unk = [s for k in (3, 2) for v in V[k].values() for s in v
            if isinstance(s, sp.Symbol) and s not in data]
     sol3, cond, free3 = solve_ordered(eqs, unk, data)
     print('class (ii) solvability conditions on the second-order data:')
