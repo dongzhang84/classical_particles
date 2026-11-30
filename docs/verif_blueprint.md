@@ -20,10 +20,10 @@
 其中 🟡 节点 0 个，计划升级的：无。不升级的：无。
 
 **`eom2vac` 的上游**共 31 个节点（含自身）：⚠️ 假设 3，📖 文献 1，📝 文中论证 12，🟡 我们的程序 6，🔵 独立复算 6，✅ Lean 3。
-其中 🟡 节点 6 个，计划升级的：`dipsol`（v2，可选）。不升级的：`dmag`、`dinv`、`ddecay`、`mass`、`ck15`。
+其中 🟡 节点 6 个，计划升级的：`dipsol`、`dmag`、`dinv`、`ddecay`、`mass`、`ck15`。不升级的：无。
 
 **`eom2ev` 的上游**共 36 个节点（含自身）：⚠️ 假设 5，📖 文献 1，📝 文中论证 12，🟡 我们的程序 9，🔵 独立复算 6，✅ Lean 3。
-其中 🟡 节点 9 个，计划升级的：`dipsol`（v2，可选）。不升级的：`dmag`、`dinv`、`ddecay`、`mass`、`ck15`、`cross0`、`bgX`、`mpX`。
+其中 🟡 节点 9 个，计划升级的：`dipsol`、`dmag`、`dinv`、`ddecay`、`mass`、`ck15`、`cross0`。不升级的：`bgX`、`mpX`。
 
 ## 节点表
 
@@ -117,21 +117,21 @@
 
 | id | 陈述 | 位置 | 依赖 | 类别 | 当前 | 目标 | 依据 |
 |---|---|---|---|---|---|---|---|
-| `dipsol` | 代数引理：所列显式解（磁型三解、$I_1,I_2,I_3$、衰减解 $H_0=r\int D^{-2}$ 的闭式）满足各自的常微分方程 | §5.1，附录 B.2 | `RN` | B | 🟡 | ✅ | Codex 代入残差为零；Lean 检验只证代入，属阶段 5（v2，可选），v1 发布时仍为 🟡 |
-| `dmag` | 磁型扇区只有三个视界正则解，$\chi=0$，$g=2$ `eq:dip-mag`（含完备性与视界条件） | §5.1，附录 B.2 | `dipsol`、`RN` | C | 🟡 | 🟡 | l1_response.py、l1_solve.py |
-| `dinv` | 电型规范不变量 $I_1,I_2,I_3$ 为有限多项式 | §5.1，附录 B.2 | `dipsol`、`RN` | C | 🟡 | 🟡 | l1_gauge.py；Codex 代入残差为零 |
-| `ddecay` | 衰减解 $H_0=r\int D^{-2}$ 在视界发散 `eq:dip-ode` | §5.1，附录 B.2 | `dipsol`、`RN` | E | 🟡 | 🟡 | l1_decaying.py；Codex 检验；视界发散是解析判断；方程 `eq:dip-ode` 本身已由盲算方从完整 RN 背景独立推出（$q\neq0$），见 `docs/verif_blind_report.md` |
+| `dipsol` | 代数引理：所列显式解（磁型三解、$I_1,I_2,I_3$、衰减解 $H_0=r\int D^{-2}$ 的闭式）满足各自的常微分方程 | §5.1，附录 B.2 | `RN` | B | 🟡 | ✅ | Codex 代入残差为零；Lean 检验只证代入，属阶段 4 的 S4–S6 |
+| `dmag` | 磁型扇区只有三个视界正则解，$\chi=0$，$g=2$ `eq:dip-mag`（含完备性与视界条件） | §5.1，附录 B.2 | `dipsol`、`RN` | C | 🟡 | 🔵 | l1_response.py、l1_solve.py；阶段 4 独立复算 |
+| `dinv` | 电型规范不变量 $I_1,I_2,I_3$ 为有限多项式 | §5.1，附录 B.2 | `dipsol`、`RN` | C | 🟡 | 🔵 | l1_gauge.py；Codex 代入残差为零；阶段 4 独立复算 |
+| `ddecay` | 衰减解 $H_0=r\int D^{-2}$ 在视界发散 `eq:dip-ode` | §5.1，附录 B.2 | `dipsol`、`RN` | E | 🟡 | 🔵 | l1_decaying.py；Codex 检验；视界发散是解析判断；方程 `eq:dip-ode` 本身已由盲算方从完整 RN 背景独立推出（$q\neq0$），见 `docs/verif_blind_report.md`；阶段 4 独立复算 |
 | `dip0` | 诱导电偶极与磁偶极严格为零（含极端，MP 解释） | §5.1 | `dmag`、`dinv`、`ddecay`、`lor0` | E | 📝 | 📝 | — |
 | `Pg` | 电真空中 P 规范存在 | §5.2 | `dip0`、`master`、`L_G12` | E | 📝 | 📝 | — |
 | `Rdef` | 二阶正则场定义 `eq:Rdef` | §5.2 | `Pg` | E | 📝 | 📝 | — |
-| `mass` | 质量到所需阶不变（通量恒等式加零源） | §5.3 | `hier`、`near1` | C | 🟡 | 🟡 | mass_flux_identity.py、mass_flux_l0.py；Codex 复跑 |
+| `mass` | 质量到所需阶不变（通量恒等式加零源） | §5.3 | `hier`、`near1` | C | 🟡 | 🔵 | mass_flux_identity.py、mass_flux_l0.py；Codex 复跑；阶段 4 独立复算 |
 | `eom2vac` | 真空背景中二阶运动由 `eq:eom2` 给出 | §5.3–5.4 | `Rdef`、`Pg`、`mass`、`L_G12`、`vacprem` | E | 📝 | 📝 | — |
 | `eom2ev` | 一般电真空中二阶运动由 `eq:eom2` 给出（以归属原则为前提） | §5.3、§5.5 | `Rdef`、`Pg`、`mass`、`L_G12`、`evprem` | E | 📝 | 📝 | — |
 | `eom2` | 二阶结论汇总：`eq:eom2`，真空直接确立，电真空以归属原则为前提 | §5.3，第 5 节末小结 | `eom2vac`、`eom2ev` | E | 📝 | 📝 | 汇总节点，两条路径各自成立 |
-| `ck15` | 真空 $m=3$ 条件 `eq:ck15`、`eq:ck15a2` | §5.4，附录 B.3 | `master`、`RN` | C | 🟡 | 🟡 | ckpt15_l1.py、ckpt15_l1_order3.py、ckpt15_analyse3.py（对 $M,q$ 符号求解）；Codex 数值行空间检验 |
+| `ck15` | 真空 $m=3$ 条件 `eq:ck15`、`eq:ck15a2` | §5.4，附录 B.3 | `master`、`RN` | C | 🟡 | 🔵 | ckpt15_l1.py、ckpt15_l1_order3.py、ckpt15_analyse3.py（对 $M,q$ 符号求解）；Codex 数值行空间检验；阶段 4 独立复算 |
 | `vacprem` | 真空中前提成立，近区无局部项 | §5.4 | `ck15`、`master` | E | 📝 | 📝 | — |
 | `l2tid` | $\ell=2$ 潮汐解与已知闭式解一致 | §5.4，附录 B.3 | `RN` | C | 🟡 | 🟡 | ckpt15_l2.py、rn_l2_known_*.py；与 Cardoso 等 2017、Rai–Santoni 2024 一致 |
-| `cross0` | 背景场与物体一阶场的交叉项为零（电、磁、加速度，静态） | §5.5，附录 B.4 | `dip0`、`ck15` | C | 🟡 | 🟡 | ck2nz.py |
+| `cross0` | 背景场与物体一阶场的交叉项为零（电、磁、加速度，静态） | §5.5，附录 B.4 | `dip0`、`ck15` | C | 🟡 | 🔵 | ck2nz.py；阶段 4 独立复算 |
 | `bgX` | 只含背景项 $X\neq0$（静态轴对称纯电），12 个规范生成元下不变 | §5.5，附录 B.4 | `dip0`、`ck15` | C | 🟡 | 🟡 | ckpt2_axi.py --light、ck2iii_struct.py、ck2iii_gauge.py |
 | `mpX` | MP 检验：朴素约定下 $X\neq0$，$X$ 依赖约定 | §5.5，附录 B.4 | `bgX` | C | 🟡 | 🟡 | ck2iii_mp.py；Codex 复现三个分数 |
 | `evprem` | 一般电真空中前提成立（依赖归属原则） | §5.5，表 2 | `cross0`、`bgX`、`mpX`、`A_Prule`、`A_ext` | E | 📝 | 📝 | — |
@@ -149,7 +149,7 @@
 | `T1` | 一阶检验：检验体在正则场中静止（静态） | §6.2 | `ABinv`、`eom1` | D | 🟡 | 🟡 | ab_first_num.py；Codex 复现残差 |
 | `naive` | 朴素切分：$\Delta\to0.0049$，MP 检验失败 | §6.3 | `ABinv` | D | 🟡 | 🟡 | ab_second_num.py |
 | `psi` | $\psi$ 切分：MP 极限严格闭合，非极端残余 | §6.3、图 3 | `ABinv` | D | 🟡 | 🟡 | ab_rule3p.py、ab_mp_limit.py；Codex 复现趋势 |
-| `fifth` | 剩余量大距离首项系数 1/5 `eq:Deltap` | §6.3 | `psi` | D | 🟡 | 🔵 | ab_rule3p_asym.py（数值外推）；阶段 4 求解析 |
+| `fifth` | 剩余量大距离首项系数 1/5 `eq:Deltap` | §6.3 | `psi` | D | 🟡 | 🔵 | ab_rule3p_asym.py（数值外推）；阶段 5 求解析 |
 | `r2L` | 近极端检验体拉氏量 `eq:r2L` | §6.4 | `L_FE`、`L_Bonnor` | B | 🟡 | 🟡 | r2_testbody.py；Codex 独立展开验证势能项 |
 | `nearext` | 近极端无新主导阶结构（静态检验体近似） | §6.4 | `B1`、`B2`、`r2L` | E | 📝 | 📝 | — |
 
@@ -164,6 +164,6 @@
 1. 矩阵 `eq:matrix` 按四块列为四个节点，盲重算和 Lean 检验按块对应。附录 A 的中间式子不单列。
 2. 状态只按现有记录定。Codex 复跑我们的程序算 🟡，只有它另行核算的左零空间算 🔵。我们自己的内部检验（两种算法互核、纯规范检验、$q=0$ 极限、与文献闭式解一致）写在“依据”一栏，不用来升级状态。
 3. 📝 节点是文中的人工论证，本计划不做机器检验。它们之中最关键的是 `dimpar`、`Qid`、`data2`、`eom2`、`dip0`。
-4. 二阶电真空的大计算（`bgX`、`mpX`、`cross0`）、真空二阶 `ck15`、质量不变 `mass` 与精确解的数值节点保持 🟡，计划不做盲重算，理由是计算量大，且二阶结论本身已以 `A_Prule` 为前提。它们都在 `eom2` 的上游，这是本计划有意留下的缺口。
+4. 第 5 节的计算节点由阶段 4 独立复算：`ck15`、`dmag`、`dinv`、`ddecay`、`mass`（必做）与 `cross0`（建议做）。只含背景的项 `bgX`、`mpX` 与 `gdiff` 为可选，精确解的数值节点保持 🟡。
 5. 对计划的增补：`RN` 由阶段 2 的盲 agent 独立给出完整的 `eq:RN` 与 `eq:bgOM`；阶段 3 增加 Lean 定理 L10，只检验 `eom1alg` 这一步代入。这样 `eom1` 上游的 🟡 节点全部有升级计划，`eom1` 本身作为物理推导仍是 📝。
 6. 二阶分成两条路径：`eom2vac`（真空，由近区计算直接确立）和 `eom2ev`（一般电真空，依赖假设 `A_Prule`、`A_ext`），`eom2` 只是汇总，两条路径各自成立，不是缺一不可。
