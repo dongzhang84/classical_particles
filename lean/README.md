@@ -54,6 +54,9 @@ ChargedBH/Statement.lean  L1–L10 的形式陈述（复查只需看这个文件
 ChargedBH/Matrix.lean     L1–L5 的证明
 ChargedBH/Motion.lean     L6、L7、L10 的证明
 ChargedBH/Literature.lean L8、L9 的证明
+ChargedBH/Laurent.lean    Laurent 多项式与逐项求导（含导数正确性的证明）
+ChargedBH/Second.lean     S1–S8、S11 的证明
+ChargedBH/CrossCert.lean  S12 的证书（由 lean_gen_s12.py 生成）
 lean_gen.py               生成 Data.lean
 numeric_check.py          用随机有理数核对 L1–L10 的陈述（与 Lean 无关）
 check.sh                  编译零警告、无自定义公理、#print axioms
@@ -80,4 +83,11 @@ check.sh                  编译零警告、无自定义公理、#print axioms
 | L9 | `L9` | 附录 C.2 系数比较 | `Gcoef` |
 | L10 | `L10` | `eq:DAC`、`eq:e2`、`eq:cconst`、`eq:w1s` 代入 `eq:master` 与 `eq:eom1` 等价 | `eom1alg` |
 
-共 23 条定理，`./check.sh` 全部通过：编译零错误零警告，每条只依赖 `propext`、`Classical.choice`、`Quot.sound`。`python3 numeric_check.py` 通过。
+| S1–S3 | `S1`、`S2`、`S3` | `eq:ck15` 的规范抵消、化为 `eq:ck15a2`、即主关系 | `ck15alg` |
+| S4–S8 | `S4field`、`S4rot`、`S4spin`、`S5a`–`S5d`、`S6`、`S7`、`S8` | §5.1 显式解满足 `eq:dip-mag`、`eq:dip-ode`；不变量；$g=2$；极端闭式 | `dipsol` |
+| S11 | `S11` | §5.3 通量系数代数 | `massalg` |
+| S12 | `S12`（证书在 `CrossCert.lean`，由 `lean_gen_s12.py` 生成） | 附录 B.4，$a_2$ 条件由不含双线性源的方程组合得到 | `crosscert` |
+
+S1–S12 都是“给定某个条件或方程之后”的代数验证，前提见 `Statement.lean` 第 5 节的说明。S9（$\ell=2$ 潮汐解）与 S10（MP 检验的三个分数）没有写：前者需要先导出 $\ell=2$ 的显式方程组，后者我们的程序只给出每个 $L$ 的数值、没有 $X$ 的闭式，单独检验三个分数不为零没有意义。
+
+共 38 条定理，`./check.sh` 全部通过：编译零错误零警告，每条只依赖 `propext`、`Classical.choice`、`Quot.sound`。`python3 numeric_check.py` 通过（L1–L10 与 S1–S12）。

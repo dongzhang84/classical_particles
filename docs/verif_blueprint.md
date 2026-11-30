@@ -14,7 +14,7 @@
 
 ## 统计
 
-共 81 个节点。⚠️ 假设 5 个，📖 文献 9 个，📝 文中论证 28 个，🟡 我们的程序 18 个，🔵 独立复算 13 个，✅ Lean 8 个。
+共 84 个节点。⚠️ 假设 5 个，📖 文献 9 个，📝 文中论证 28 个，🟡 我们的程序 21 个，🔵 独立复算 13 个，✅ Lean 8 个。
 
 **`eom1` 的上游**共 33 个节点（含自身）：⚠️ 假设 3，📖 文献 3，📝 文中论证 16，🔵 独立复算 7，✅ Lean 4。
 其中 🟡 节点 0 个，计划升级的：无。不升级的：无。
@@ -117,7 +117,7 @@
 
 | id | 陈述 | 位置 | 依赖 | 类别 | 当前 | 目标 | 依据 |
 |---|---|---|---|---|---|---|---|
-| `dipsol` | 代数引理：所列显式解（磁型三解、$I_1,I_2,I_3$、衰减解 $H_0=r\int D^{-2}$ 的闭式）满足各自的常微分方程 | §5.1，附录 B.2 | `RN` | B | 🟡 | ✅ | Codex 代入残差为零；Lean 检验只证代入，属阶段 4 的 S4–S6 |
+| `dipsol` | 代数引理：所列显式解（磁型三解、$I_1,I_2,I_3$、衰减解 $H_0=r\int D^{-2}$ 的闭式）满足各自的常微分方程 | §5.1，附录 B.2 | `RN` | B | 🟡 | ✅ | Codex 代入残差为零；Lean S4–S8（S4 三个磁型解、S5 H₀ 方程与降阶、S6 不变量、S7 代数部分、S8 极端闭式）已写成，待 Codex 复查陈述 |
 | `dmag` | 磁型扇区只有三个视界正则解，$\chi=0$，$g=2$ `eq:dip-mag`（含完备性与视界条件） | §5.1，附录 B.2 | `dipsol`、`RN` | C | 🔵 | 🔵 | l1_response.py、l1_solve.py；阶段 4 独立复算；Maxima ctensor 独立实现（阶段 4 第一轮），方程与三个解一致，见 `docs/verif_blind2_report.md` |
 | `dinv` | 电型规范不变量 $I_1,I_2,I_3$ 为有限多项式 | §5.1，附录 B.2 | `dipsol`、`RN` | C | 🔵 | 🔵 | l1_gauge.py；Codex 代入残差为零；阶段 4 独立复算；Maxima ctensor 独立实现（阶段 4 第一轮），不变量与通解一致，见 `docs/verif_blind2_report.md` |
 | `ddecay` | 衰减解 $H_0=r\int D^{-2}$ 在视界发散 `eq:dip-ode` | §5.1，附录 B.2 | `dipsol`、`RN` | E | 🟡 | 🟡 | l1_decaying.py；Codex 检验；视界发散是解析判断；方程 `eq:dip-ode` 本身已由盲算方从完整 RN 背景独立推出（$q\neq0$），见 `docs/verif_blind_report.md`；方程与解由阶段 4 独立复算，但本节点是视界发散的解析判断，不因此升级；方程由 Einstein 与 Maxwell 方程的组合得到（正文已订正措辞） |
@@ -129,6 +129,9 @@
 | `eom2ev` | 一般电真空中二阶运动由 `eq:eom2` 给出（以归属原则为前提） | §5.3、§5.5 | `Rdef`、`Pg`、`mass`、`L_G12`、`evprem` | E | 📝 | 📝 | — |
 | `eom2` | 二阶结论汇总：`eq:eom2`，真空直接确立，电真空以归属原则为前提 | §5.3，第 5 节末小结 | `eom2vac`、`eom2ev` | E | 📝 | 📝 | 汇总节点，两条路径各自成立 |
 | `ck15` | 真空 $m=3$ 条件 `eq:ck15`、`eq:ck15a2` | §5.4，附录 B.3 | `master`、`RN` | C | 🔵 | 🔵 | ckpt15_l1.py、ckpt15_l1_order3.py、ckpt15_analyse3.py（对 $M,q$ 符号求解）；Codex 数值行空间检验；阶段 4 独立复算；Maxima ctensor 独立实现（阶段 4 第一轮），$q\neq0$ 时三阶条件按行空间一致，含 $\boldsymbol a_2$ 的条件即 `eq:ck15`；$q=0$ 尚未单独消元，见 `docs/verif_blind2_report.md` |
+| `ck15alg` | 代数引理：`eq:ck15` 的规范依赖抵消，`h_E=h_F=0` 时化为 `eq:ck15a2`，且 `eq:ck15a2` 即主关系（S1–S3） | §5.4 | `ck15`、`master` | A | 🟡 | ✅ | Lean S1–S3 已写成，待 Codex 复查陈述 |
+| `massalg` | 代数引理：给定通量系数与 ADM 质量，源为零推出质量不变（S11） | §5.3 | `mass` | A | 🟡 | ✅ | Lean S11 已写成，待 Codex 复查陈述 |
+| `crosscert` | 代数引理：盲算三阶双线性方程组中五条不含源的方程线性组合出 $a_2$ 条件（S12 证书） | §5.5，附录 B.4 | `cross0` | A | 🟡 | ✅ | Lean S12 已写成，待 Codex 复查陈述 |
 | `vacprem` | 真空中前提成立，近区无局部项 | §5.4 | `ck15`、`master` | E | 📝 | 📝 | — |
 | `l2tid` | $\ell=2$ 潮汐解与已知闭式解一致 | §5.4，附录 B.3 | `RN` | C | 🔵 | 🔵 | ckpt15_l2.py、rn_l2_known_*.py；与 Cardoso 等 2017、Rai–Santoni 2024 一致；阶段 4 第一轮（V2）独立求解并比较；Maxima ctensor 独立实现（阶段 4 第一轮），通解经规范参数映射后十组系数一致，见 `docs/verif_blind2_report.md` |
 | `cross0` | 背景场与物体一阶场的交叉项为零（电、磁、加速度，静态） | §5.5，附录 B.4 | `dip0`、`ck15` | C | 🔵 | 🔵 | ck2nz.py；阶段 4 独立复算；Maxima ctensor 独立实现（阶段 4 第二轮）：$\boldsymbol a_2$ 的运动条件逐系数一致、无双线性源，另 18 条条件一致；三条 Maxwell 辅助条件（约束远区 $r^2$ 数据，不进入 $a_2$）因低阶场代表不同尚未做规范映射，见 `docs/verif_blind3_report.md` |

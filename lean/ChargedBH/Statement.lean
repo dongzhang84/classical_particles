@@ -3,6 +3,8 @@ module
 public import ChargedBH.Matrix
 public import ChargedBH.Motion
 public import ChargedBH.Literature
+public import ChargedBH.Second
+public import ChargedBH.CrossCert
 
 /-!
 # 形式陈述 L1–L10
@@ -162,5 +164,102 @@ theorem L8coef (M q : ℚ) (hM : M ≠ 0) :
 theorem L9 :
     let c : ℚ := -3; let d : ℚ := 10 / 3; let e : ℚ := -6; let f : ℚ := -1; let k : ℚ := 0
     c ≠ 1 / 2 ∧ d ≠ -1 / 6 ∧ e ≠ 1 + k / 2 ∧ f ≠ -k := L9'
+
+/-! ## 第 5 节（二阶）：给定条件或方程之后的代数验证（S1–S8、S11、S12）
+
+这些定理都以某个已由计算得到的条件或方程为前提（见 `docs/verif_plan.md` 阶段 4）：`eq:ck15` 来自
+三阶近区计算（阶段 4 第一轮独立复算，限 `q ≠ 0`），`eq:dip-mag`、`eq:dip-ode` 来自完整 RN 背景上的
+线性化方程（第一轮独立推出）。它们不证明这些条件或方程本身，也不证明解的完备性、视界正则性或
+任何物理结论。导数用 `LP.d` 写出，`LP.hasDerivAt` 证明它就是通常的导数（`r ≠ 0`）。 -/
+
+/-- S1：`eq:ck15` 左边在规范矢量 `ξᵢ = r³(c₁vᵢ + c₂nᵢ n·v)` 下不变：`a₂ → a₂ + Mc`、`E₂ → E₂ + qc`、
+`h_E + 2h_F → h_E + 2h_F + 6c`（`c = c₁ + c₂`，这里把平移记在 `h_E` 上）。 -/
+theorem S1 (M q a₂ E₂ hCd aCd hE hF c : ℚ) :
+    ck15LHS M q (a₂ + M * c) (E₂ + q * c) hCd aCd (hE + 6 * c) hF
+      = ck15LHS M q a₂ E₂ hCd aCd hE hF := S1' M q a₂ E₂ hCd aCd hE hF c
+
+/-- S2：`h_E = h_F = 0` 时，`eq:ck15` 等价于 `eq:ck15a2`：`M a₂ = q e₂ − M D^C₂`，
+其中 `e₂ = E₂ − ȧ_C`、`D^C₂ = ḣ_C`。 -/
+theorem S2 (M q a₂ E₂ hCd aCd : ℚ) :
+    ck15LHS M q a₂ E₂ hCd aCd 0 0 = 0 ↔ M * a₂ = q * (E₂ - aCd) - M * hCd :=
+  S2' M q a₂ E₂ hCd aCd
+
+/-- S3：`eq:ck15a2` 就是主关系在源为零、数据 `D^A = −2a₂` 下的形式（用 L3）。 -/
+theorem S3 (M q a₂ e₂ DC₂ : ℚ) :
+    masterLHS M q ![-2 * a₂, DC₂, 0, 0, e₂, 0] = 0 ↔ M * a₂ = q * e₂ - M * DC₂ :=
+  S3' M q a₂ e₂ DC₂
+
+/-- S4：磁宇称 `eq:dip-mag` 的三个解：外场解、刚性转动、自旋解（用 `J` 参数化，需 `M ≠ 0`）。 -/
+theorem S4field (M q B : ℝ) :
+    magSolves M q [(1, 2 * q * B)] [(2, B / 2), (0, -3 * q ^ 2 * B / 2)] := S4field' M q B
+theorem S4rot (M q : ℝ) : magSolves M q [(2, 1)] [] := S4rot' M q
+theorem S4spin (M q J : ℝ) (hM : M ≠ 0) :
+    magSolves M q [(-1, -2 * J), (-2, q ^ 2 * J / M)] [(-1, q * J / M)] := S4spin' M q J hM
+
+/-- S5(a)：`H₀ = r` 满足 `eq:dip-ode`。 -/
+theorem S5a (M q r : ℝ) :
+    odeH M q r (LP.eval [(1, 1)] r) ((LP.d [(1, 1)]).eval r)
+      ((LP.d (LP.d [(1, 1)])).eval r) = 0 := S5a' M q r
+
+/-- S5(b)：令 `H₀ = r v`，`eq:dip-ode` 化为 `r D v'' + 2v'(D + r² − q²) = 0`（乘以 `r²`）。 -/
+theorem S5b (M q r v v' v'' : ℝ) :
+    odeH M q r (r * v) (v + r * v') (2 * v' + r * v'')
+      = r ^ 2 * (r * (r ^ 2 - 2 * M * r + q ^ 2) * v''
+          + 2 * v' * ((r ^ 2 - 2 * M * r + q ^ 2) + r ^ 2 - q ^ 2)) := S5b' M q r v v' v''
+
+/-- S5(c)：`v' = 1/D²`、`v'' = −2D'/D³` 满足降阶后的方程。 -/
+theorem S5c (M q r : ℝ) :
+    let D := r ^ 2 - 2 * M * r + q ^ 2
+    r * D * (-2 * (2 * r - 2 * M) / D ^ 3) + 2 * (1 / D ^ 2) * (D + r ^ 2 - q ^ 2) = 0 :=
+  S5c' M q r
+
+/-- S5(d)：`−2D'/D³` 确实是 `1/D²` 的导数（`D ≠ 0`）。 -/
+theorem S5d (M q r : ℝ) (hD : r ^ 2 - 2 * M * r + q ^ 2 ≠ 0) :
+    HasDerivAt (fun x => 1 / (x ^ 2 - 2 * M * x + q ^ 2) ^ 2)
+      (-2 * (2 * r - 2 * M) / (r ^ 2 - 2 * M * r + q ^ 2) ^ 3) r := S5d' M q r hD
+
+/-- S6：`I₁` 满足 `eq:dip-ode`；`q = M` 时 `I₁ = 0`，`I₂ = 2κM(r − M)²`，`I₃ = κMr²(r − M)`。 -/
+theorem S6 (κ M q : ℝ) :
+    (∀ r, r ≠ 0 → odeH M q r (I1 κ M q r) (2 / 3 * κ * (q ^ 2 - M ^ 2)) 0 = 0) ∧
+    (∀ r, I1 κ M M r = 0) ∧
+    (∀ r, I2 κ M M r = 2 * κ * M * (r - M) ^ 2) ∧
+    (∀ r, I3 κ M M r = κ * M * r ^ 2 * (r - M)) := S6' κ M q
+
+/-- S7：外场显式解没有 `1/r` 偶极项；自旋解的 `1/r` 系数给出 `μ = qJ/M`，按 `μ = g qJ/(2M)`
+定义的旋磁比为 `g = 2`。物理上的 `χ = 0` 还需要解的完备性与视界条件，不在此证明。 -/
+theorem S7 (M q B J : ℝ) (hM : M ≠ 0) (hq : q ≠ 0) (hJ : J ≠ 0) :
+    (∀ p ∈ ([(2, B / 2), (0, -3 * q ^ 2 * B / 2)] : LP), p.1 ≠ -1) ∧
+    (let μ := q * J / M
+     let g := 2 * M * μ / (q * J)
+     g = 2) := S7' M q B J hM hq hJ
+
+/-- S8：极端情形（`q = M`，用 `s = r − M`）衰减解 `H₀ = −r/[3(r − M)³]` 满足 `eq:dip-ode`。 -/
+theorem S8 (M s : ℝ) (hs : s ≠ 0) :
+    let H : LP := [(-2, -1 / 3), (-3, -M / 3)]
+    odeH M M (s + M) (H.eval s) (H.d.eval s) (H.d.d.eval s) = 0 ∧
+    H.eval s = -(s + M) / (3 * s ^ 3) := S8' M s hs
+
+/-- S11：给定通量平均的 `r⁰` 系数 `g₁ + k₁`、ADM 质量变化率 `(g₁ + k₁)/2` 与源为零，则质量不变。 -/
+theorem S11 (g₁ k₁ k₂ Mdot src : ℝ) (hADM : (g₁ + k₁) / 2 = Mdot) (hsrc : g₁ + k₁ = src)
+    (h0 : src = 0) : Mdot = 0 ∧ ∀ r : ℝ, r * k₂ + g₁ + k₁ - r * k₂ = 2 * Mdot :=
+  S11' g₁ k₁ k₂ Mdot src hADM hsrc h0
+
+set_option linter.style.whitespace false in  -- 方程逐字照盲算文件
+/-- S12（`cross0`，证书）：盲算第二轮三阶双线性方程组中的五条（不含双线性源变量）线性组合出
+`a₂` 的运动条件；方程逐字取自 `blind3_V4_m3_eqs.txt`，见 `CrossCert.lean`。 -/
+theorem S12 (M q A_1_2_x A_3_0_x D_1_2_x D_2_1_x D_3_0_x E2_x E_1_2_x E_2_1_x F_1_2_x F_2_1_x
+    F_3_0_x a2_x : ℚ)
+    (h0 : -(2*A_1_2_x) = 0)
+    (h6 : 2*D_1_2_x-2*F_1_2_x = 0)
+    (h58 : -(((E_1_2_x+A_1_2_x)*q^2-8*E2_x*q+(-(6*F_1_2_x)-E_1_2_x-6*D_1_2_x-3*A_1_2_x)*M^2
+      +(4*F_2_1_x+4*D_2_1_x)*M-2*F_3_0_x-2*D_3_0_x+2*A_3_0_x)/4) = 0)
+    (h60 : -(((F_1_2_x-D_1_2_x+2*A_1_2_x)*q^2+4*E2_x*q+6*M*a2_x
+      +(3*F_1_2_x+2*E_1_2_x-3*D_1_2_x-2*A_1_2_x)*M^2+(-F_2_1_x-E_2_1_x+D_2_1_x)*M-2*A_3_0_x)/2) = 0)
+    (h62 : ((3*F_1_2_x-E_1_2_x+5*D_1_2_x-2*A_1_2_x)*q^2+8*E2_x*q+12*M*a2_x
+      +(19*F_1_2_x-3*E_1_2_x+33*D_1_2_x)*M^2+(-(18*F_2_1_x)+2*E_2_1_x-22*D_2_1_x)*M
+      +10*F_3_0_x+10*D_3_0_x-6*A_3_0_x)/4 = 0) :
+    M * a2_x - q * E2_x + (q^2 - M^2) / 6 * (E_1_2_x + 2 * F_1_2_x) = 0 :=
+  S12' M q A_1_2_x A_3_0_x D_1_2_x D_2_1_x D_3_0_x E2_x E_1_2_x E_2_1_x F_1_2_x F_2_1_x F_3_0_x
+    a2_x h0 h6 h58 h60 h62
 
 end ChargedBH

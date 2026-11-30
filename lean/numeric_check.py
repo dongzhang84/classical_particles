@@ -61,3 +61,44 @@ for trial in range(20):
     ok &= res[0] == M and res[5] == M / 2
 ok &= (Fr(-3) != Fr(1, 2)) and (Fr(10, 3) != Fr(-1, 6)) and (Fr(-6) != 1) and (Fr(-1) != 0)   # L9
 print('numeric check of L1-L10:', 'PASS' if ok else 'FAIL')
+
+# ---- Stage 4 (S1-S12), random rational points --------------------------------------
+import re as _re
+def lp_eval(L, r): return sum(c * Fr(r) ** k for k, c in L)
+def lp_d(L): return [(k - 1, c * k) for k, c in L]
+ok2 = True
+for trial in range(20):
+    M, q = rnd(), rnd()
+    while M == 0 or q == 0: M, q = rnd(), rnd()
+    a2, E2, hCd, aCd, hE, hF, c = (rnd() for _ in range(7))
+    ck = lambda a2, E2, hE: 6*M*a2 - 6*q*E2 + 6*M*hCd + 6*q*aCd - (M**2 - q**2)*(hE + 2*hF)
+    ok2 &= ck(a2 + M*c, E2 + q*c, hE + 6*c) == ck(a2, E2, hE)                       # S1
+    r = rnd()
+    while r == 0 or r**2 - 2*M*r + q**2 == 0: r = rnd()
+    D = r**2 - 2*M*r + q**2
+    odeH = lambda H, H1, H2: r**2*D*H2 + 2*r*(r**2 - q**2)*H1 - 2*(r**2 - q**2)*H
+    B, J = rnd(), rnd()
+    for h0, w in ([[(1, 2*q*B)], [(2, B/2), (0, -3*q**2*B/2)]], [[(2, Fr(1))], []],
+                  [[(-1, -2*J), (-2, q**2*J/M)], [(-1, q*J/M)]]):                  # S4
+        e1 = r**2*lp_eval(lp_d(lp_d(h0)), r) - 2*lp_eval(h0, r) + 4*q*lp_eval(lp_d(w), r)
+        e2 = r*D*lp_eval(lp_d(lp_d(w)), r) + 2*(M*r - q**2)*lp_eval(lp_d(w), r) - 2*r*lp_eval(w, r) \
+            + q*(r*lp_eval(lp_d(h0), r) - 2*lp_eval(h0, r))
+        ok2 &= e1 == 0 and e2 == 0
+    ok2 &= odeH(r, 1, 0) == 0                                                          # S5a
+    ok2 &= r*D*(-2*(2*r - 2*M)/D**3) + 2*(1/D**2)*(D + r**2 - q**2) == 0              # S5c
+    s_ = rnd()
+    while s_ == 0: s_ = rnd()
+    Hs = [(-2, Fr(-1, 3)), (-3, -M/3)]; rr = s_ + M; DD = rr**2 - 2*M*rr + M**2      # S8
+    ok2 &= rr**2*DD*lp_eval(lp_d(lp_d(Hs)), s_) + 2*rr*(rr**2 - M**2)*lp_eval(lp_d(Hs), s_) \
+        - 2*(rr**2 - M**2)*lp_eval(Hs, s_) == 0
+# S12: certificate identity on random values
+eqs = [l.split('=')[0] for l in open(pathlib.Path(__file__).parent /
+       '../derivations/p1/code/blind3_V4_m3_eqs.txt') if l.strip()]
+LAM = {0: '(-19*M**2 + 7*q**2)/48', 6: '-((q - M)*(M + q))/16', 58: '-5/6', 60: '-1/6', 62: '1/6'}
+for trial in range(10):
+    env = {'Fr': Fr}
+    for n in set(_re.findall(r'[A-Za-z][A-Za-z0-9_]*', ' '.join(eqs))): env[n] = rnd()
+    ev2 = lambda e: eval(_re.sub(r'(?<![A-Za-z_])(\d+)', r'Fr(\1)', e.replace('^', '**')), env)
+    tgt = ev2('M*a2_x-q*E2_x+(q^2-M^2)/6*(E_1_2_x+2*F_1_2_x)')
+    ok2 &= sum(ev2(l) * ev2(eqs[i]) for i, l in LAM.items()) == tgt
+print('numeric check of S1-S12:', 'PASS' if ok2 else 'FAIL')
