@@ -32,14 +32,16 @@
 用两个记号参数区分数据的来源：$\mu_1$ 标记背景数据 $(\boldsymbol E,\boldsymbol B,\boldsymbol a_0)$ 的次数，$\mu_2$ 标记一阶数据 $(\boldsymbol f,\boldsymbol b,\boldsymbol a_1)$ 及其诱导量的次数。本任务只要 $\mu_1\mu_2$ 项（**双线性部分**）。
 
 **近区一阶（$m=1$）场 $U_b$**（$\mu_1$ 的一次）：RN 在背景均匀场和加速度中的 $\ell=1$ 响应。
-- 数据（$\varepsilon^0\bar r$）：`A_0_1` $=-2\boldsymbol a_0$，`P0_0_1` $=\boldsymbol E$，`MP_0_1` $=\tfrac12\boldsymbol B$。
+- 数据（$\varepsilon^0\bar r$）：`A_0_1` $=-2\boldsymbol a_0$，`P0_0_1` $=\boldsymbol E$，`MP_0_1` $=\tfrac12\boldsymbol B$。$\varepsilon^0\bar r$ 上其余九个结构作为规范选择**直接取零**（背景用 Fermi 坐标和给定的势规范），不纳入拟设。
 - 未知：$\varepsilon^1\bar r^0$、$\varepsilon^2\bar r^{-1}$、$\varepsilon^3\bar r^{-2}$ 上最一般的 $\ell=1$ 项（两种宇称）。
-- 在 RN 背景（展开到所需的 $\varepsilon$ 阶）上解线性化方程，得到可解条件和响应。**方程没有定出的自由参数一律取零。**
+- 在 RN 背景（展开到所需的 $\varepsilon$ 阶）上解线性化方程，得到可解条件和响应。方程没有定出的自由参数取零（P 规范的代表）。
 
 **近区二阶（$m=2$）场 $U_1$**（$\mu_2$ 的一次，与背景无关）：即上一轮 V1 的近区二阶解。
 - 数据（$\varepsilon^1\bar r$）：`A_1_1` $=-2\boldsymbol a_1$，`P0_1_1` $=\boldsymbol f$，`MP_1_1` $=\tfrac12\boldsymbol b$。
 - 未知：$\varepsilon^1\bar r$（其余系数）、$\varepsilon^2\bar r^0$、$\varepsilon^3\bar r^{-1}$ 上最一般的 $\ell=1$ 项。
-- 可解条件照上一轮施加；**自由参数一律取零**。可以直接复用 `round1/` 中的解，但请核对它在本任务的截断下仍然成立。
+- 可解条件照上一轮施加；方程没有定出的自由参数取零。可以直接复用 `round1/` 中的解，但请核对它在本任务的截断下仍然成立。
+
+**关于“自由参数取零”**：哪些系数算“自由参数”取决于消元顺序，不同的选择会给出不同（彼此差一个规范变换）的 $U_b$、$U_1$。所以请**逐个列出你置零的系数**，并交付**完整的** $U_b$、$U_1$（每个结构在每个 $\varepsilon^k\bar r^p$ 上的系数，置零后的形式），说明它们对应的规范。比对时会先对齐低阶场的规范，再判断 $\boldsymbol a_2$ 条件中的交叉项。
 
 **近区三阶（$m=3$）场的双线性部分 $U_3$**（$\mu_1\mu_2$ 的一次）：
 - $\varepsilon^1\bar r^2$、$\varepsilon^2\bar r^1$、$\varepsilon^3\bar r^0$ 上最一般的 $\ell=1$ 项（两种宇称）。
@@ -65,7 +67,8 @@
 
 - 曲率约定与上一轮一致（可复用上一轮的检查）。
 - $U_b$、$U_1$ 代回各自的线性化方程，残差为零。
-- 取一个 $\varepsilon^1$ 阶、$\bar r^3$ 的平直规范矢量（例如上一轮 V1 第 4.3 节第 4 项的形式），确认它产生的扰动满足 $m=3$ 的方程（双线性部分在规范变换下的表现，请说明你的处理）。如果这一项不适用于双线性部分，说明理由。
+- **双线性源的极化恒等式（必做）**：记 $Q[\cdot]$ 为场方程中关于扰动的二次部分。分别计算 (a) 直接取 $\mu_1\mu_2$ 系数得到的双线性源，(b) $Q[U_b+U_1]-Q[U_b]-Q[U_1]$（在第三阶、所需截断下），要求两者逐分量一致。
+- **纯规范检验（可选，额外）**：取一个带 $\mu_1\mu_2$ 的 $\varepsilon^1$ 阶、$\bar r^3$ 平直规范矢量（例如上一轮 V1 第 4.3 节第 4 项的形式），确认它产生的扰动满足 $m=3$ 的双线性方程。注意它只检验 $U_3$ 的齐次算子，不检验双线性源。
 
 ---
 
@@ -76,7 +79,8 @@
 {
   "tool": "Maxima x.y, ctensor",
   "reused_from_round1": ["..."],
-  "Ub": {"m1_conditions": ["..."], "response": {"...": "..."}},
+  "Ub": {"m1_conditions": ["..."], "zeroed_coefficients": ["..."], "full_field": {"X_k_p": "..."}, "gauge": "..."},
+  "U1": {"zeroed_coefficients": ["..."], "full_field": {"X_k_p": "..."}, "gauge": "..."},
   "U1_check": "...",
   "V4": {"m3_conditions": ["..."], "a2_conditions": ["..."],
          "bilinear_source_in_a2_condition": "yes/no",
