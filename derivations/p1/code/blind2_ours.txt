@@ -1,0 +1,161 @@
+# 我们一方的结果（第一轮比对用），由 blind2_ours_export.sh 生成
+=================== l1_response.py
+===== polar
+E00: -(-2*M*r + q**2 + r**2)*(-2*M*r**4*Derivative(H0(r), (r, 2)) - M*r**3*Derivative(H0(r), r) + M*r**3*Derivative(H2(r), r) - 2*M*r**3*Derivative(K(r), r) - 4*M*r*h1(r) + q**2*r**3*Derivative(H0(r), (r, 2)) - q**2*r**2*Derivative(H0(r), r) - q**2*r**2*Derivative(H2(r), r) + 2*q**2*r**2*Derivative(K(r), r) + 2*q**2*r*H0(r) + 4*q**2*h1(r) + 4*q*r**3*Derivative(a(r), r) + r**5*Derivative(H0(r), (r, 2)) + 2*r**4*Derivative(H0(r), r) - 2*r**3*H0(r))*cos(theta)/(2*r**7)
+E02: 2*q*(-b(r) + Derivative(c(r), r))*(-2*M*r + q**2 + r**2)*sin(theta)/r**4
+E11: (-2*M*r**4*Derivative(H0(r), (r, 2)) + 4*M*r**4*Derivative(K(r), (r, 2)) + 3*M*r**3*Derivative(H0(r), r) - 3*M*r**3*Derivative(H2(r), r) + 6*M*r**3*Derivative(K(r), r) + 8*M*r**2*Derivative(h1(r), r) - 4*M*r*h1(r) + q**2*r**3*Derivative(H0(r), (r, 2)) - 2*q**2*r**3*Derivative(K(r), (r, 2)) - 3*q**2*r**2*Derivative(H0(r), r) + q**2*r**2*Derivative(H2(r), r) - 2*q**2*r**2*Derivative(K(r), r) + 2*q**2*r*H0(r) - 4*q**2*r*Derivative(h1(r), r) + 4*q**2*h1(r) + 4*q*r**3*Derivative(a(r), r) + r**5*Derivative(H0(r), (r, 2)) - 2*r**5*Derivative(K(r), (r, 2)) + 2*r**4*Derivative(H2(r), r) - 4*r**4*Derivative(K(r), r) + 2*r**3*H2(r) - 4*r**3*Derivative(h1(r), r))*cos(theta)/(2*r**3*(-2*M*r + q**2 + r**2))
+E12: -(-2*M*r**3*Derivative(H0(r), r) + 2*M*r**3*Derivative(K(r), r) + 3*M*r**2*H0(r) - M*r**2*H2(r) + 4*M*r*h1(r) + q**2*r**2*Derivative(H0(r), r) - q**2*r**2*Derivative(K(r), r) - 2*q**2*r*H0(r) - 2*q**2*h1(r) + 4*q*r**2*a(r) + r**4*Derivative(H0(r), r) - r**4*Derivative(K(r), r) - r**3*H0(r) + r**3*H2(r) - 2*r**2*h1(r))*sin(theta)/(2*r**2*(-2*M*r + q**2 + r**2))
+E22: -(-2*M*r**3*Derivative(K(r), (r, 2)) + 2*M*r**2*Derivative(H0(r), r) + 2*M*r**2*Derivative(H2(r), r) - 6*M*r**2*Derivative(K(r), r) - 4*M*r*Derivative(h1(r), r) - 4*M*h1(r) + q**2*r**2*Derivative(K(r), (r, 2)) - q**2*r*Derivative(H0(r), r) - q**2*r*Derivative(H2(r), r) + 2*q**2*r*Derivative(K(r), r) + 2*q**2*H0(r) + 2*q**2*Derivative(h1(r), r) + 4*q*r**2*Derivative(a(r), r) + r**4*Derivative(K(r), (r, 2)) - r**3*Derivative(H0(r), r) - r**3*Derivative(H2(r), r) + 4*r**3*Derivative(K(r), r) + r**2*H0(r) - 3*r**2*H2(r) + 2*r**2*Derivative(h1(r), r) + 4*r*h1(r))*cos(theta)/(2*r**2)
+E33: -(-2*M*r**3*Derivative(K(r), (r, 2)) + 2*M*r**2*Derivative(H0(r), r) + 2*M*r**2*Derivative(H2(r), r) - 6*M*r**2*Derivative(K(r), r) - 4*M*r*Derivative(h1(r), r) - 4*M*h1(r) + q**2*r**2*Derivative(K(r), (r, 2)) - q**2*r*Derivative(H0(r), r) - q**2*r*Derivative(H2(r), r) + 2*q**2*r*Derivative(K(r), r) + 2*q**2*H0(r) + 2*q**2*Derivative(h1(r), r) + 4*q*r**2*Derivative(a(r), r) + r**4*Derivative(K(r), (r, 2)) - r**3*Derivative(H0(r), r) - r**3*Derivative(H2(r), r) + 4*r**3*Derivative(K(r), r) + r**2*H0(r) - 3*r**2*H2(r) + 2*r**2*Derivative(h1(r), r) + 4*r*h1(r))*sin(theta)**2*cos(theta)/(2*r**2)
+M0: (-2*M*q*r**3*Derivative(H0(r), r) + 2*M*q*r**3*Derivative(H2(r), r) - 4*M*q*r**3*Derivative(K(r), r) - 8*M*q*r*h1(r) - 4*M*r**5*Derivative(a(r), (r, 2)) - 8*M*r**4*Derivative(a(r), r) + q**3*r**2*Derivative(H0(r), r) - q**3*r**2*Derivative(H2(r), r) + 2*q**3*r**2*Derivative(K(r), r) + 4*q**3*h1(r) + 2*q**2*r**4*Derivative(a(r), (r, 2)) + 4*q**2*r**3*Derivative(a(r), r) + q*r**4*Derivative(H0(r), r) - q*r**4*Derivative(H2(r), r) + 2*q*r**4*Derivative(K(r), r) + 4*q*r**2*h1(r) + 2*r**6*Derivative(a(r), (r, 2)) + 4*r**5*Derivative(a(r), r) - 4*r**4*a(r))*sin(2*theta)/(4*r**2*(-2*M*r + q**2 + r**2))
+M1: -(-b(r) + Derivative(c(r), r))*(-2*M*r + q**2 + r**2)*sin(2*theta)/r**2
+M2: -(-2*M*r**2*Derivative(b(r), r) + 2*M*r**2*Derivative(c(r), (r, 2)) + 2*M*r*b(r) - 2*M*r*Derivative(c(r), r) + q**2*r*Derivative(b(r), r) - q**2*r*Derivative(c(r), (r, 2)) - 2*q**2*b(r) + 2*q**2*Derivative(c(r), r) + r**3*Derivative(b(r), r) - r**3*Derivative(c(r), (r, 2)))*sin(theta)**2/r**3
+===== axial
+E03: -(-2*M*r + q**2 + r**2)*(4*q*Derivative(w(r), r) + r**2*Derivative(h0(r), (r, 2)) - 2*h0(r))*sin(theta)**2/(2*r**4)
+M3: -(-2*M*r**2*Derivative(w(r), (r, 2)) + 2*M*r*Derivative(w(r), r) + q**2*r*Derivative(w(r), (r, 2)) - 2*q**2*Derivative(w(r), r) + q*r*Derivative(h0(r), r) - 2*q*h0(r) + r**3*Derivative(w(r), (r, 2)) - 2*r*w(r))*sin(theta)/r**3
+=================== l1_solve.py
+axial solutions: 1
+  h0(r) = (-2*M*r*w[-1] + h0[2]*q*r**4 + 4*q**2*r**3*w[2] + q**2*w[-1])/(q*r**2)
+  w(r) = -(3*q**2*r*w[2] - r**3*w[2] - w[-1])/r
+  free: [h0[2], w[-1], w[2]]
+polar solutions: 1
+  H0(r) = 0
+  H2(r) = 0
+  a(r) = 0
+  free: []
+--- polar, no gauge fixing (b = c = 0) ---
+polar solutions: 1
+  H0(r) = 2*(-K[2]*M**2*q*r**5 + K[2]*q**3*r**5 - 48*M**6*a[1]*r - 24*M**5*a[0]*r + 48*M**5*a[1]*q**2 - 24*M**5*a[1]*r**2 - 12*M**4*a[-1]*r + 24*M**4*a[0]*q**2 - 12*M**4*a[0]*r**2 + 60*M**4*a[1]*q**2*r - 12*M**4*a[1]*r**3 + 12*M**3*a[-1]*q**2 - 6*M**3*a[-1]*r**2 - 6*M**3*a[-2]*r + 24*M**3*a[0]*q**2*r - 6*M**3*a[0]*r**3 - 36*M**3*a[1]*q**4 + 24*M**3*a[1]*q**2*r**2 - 6*M**3*a[1]*r**4 + 9*M**2*a[-1]*q**2*r - 3*M**2*a[-1]*r**3 + 6*M**2*a[-2]*q**2 - 3*M**2*a[-2]*r**2 - 3*M**2*a[-3]*r - 12*M**2*a[0]*q**4 + 9*M**2*a[0]*q**2*r**2 - 3*M**2*a[0]*r**4 - 15*M**2*a[1]*q**4*r + 9*M**2*a[1]*q**2*r**3 - 3*M*a[-1]*q**4 + 3*M*a[-1]*q**2*r**2 + 3*M*a[-2]*q**2*r + 3*M*a[-3]*q**2 - 3*M*a[0]*q**4*r + 3*M*a[0]*q**2*r**3 + 3*M*a[1]*q**6 - 3*M*a[1]*q**4*r**2 + 3*M*a[1]*q**2*r**4 - 3*a[1]*q**2*r**5)/(3*M*q*r**4)
+  H2(r) = -2*(5*K[2]*M**2*q*r**5 - 3*K[2]*M*q**3*r**4 - 3*K[2]*M*q*r**6 + K[2]*q**3*r**5 - 144*M**6*a[1]*r - 72*M**5*a[0]*r + 96*M**5*a[1]*q**2 + 24*M**5*a[1]*r**2 - 36*M**4*a[-1]*r + 48*M**4*a[0]*q**2 + 12*M**4*a[0]*r**2 + 132*M**4*a[1]*q**2*r + 12*M**4*a[1]*r**3 + 24*M**3*a[-1]*q**2 + 6*M**3*a[-1]*r**2 - 18*M**3*a[-2]*r + 48*M**3*a[0]*q**2*r + 6*M**3*a[0]*r**3 - 72*M**3*a[1]*q**4 - 24*M**3*a[1]*q**2*r**2 + 6*M**3*a[1]*r**4 + 15*M**2*a[-1]*q**2*r + 3*M**2*a[-1]*r**3 + 12*M**2*a[-2]*q**2 + 3*M**2*a[-2]*r**2 - 9*M**2*a[-3]*r - 24*M**2*a[0]*q**4 - 9*M**2*a[0]*q**2*r**2 + 3*M**2*a[0]*r**4 - 21*M**2*a[1]*q**4*r - 9*M**2*a[1]*q**2*r**3 - 12*M**2*a[1]*r**5 - 6*M*a[-1]*q**4 - 3*M*a[-1]*q**2*r**2 - 3*M*a[-1]*r**4 + 3*M*a[-2]*q**2*r + 6*M*a[-3]*q**2 + 3*M*a[-3]*r**2 - 3*M*a[0]*q**4*r - 3*M*a[0]*q**2*r**3 - 6*M*a[0]*r**5 + 6*M*a[1]*q**6 + 3*M*a[1]*q**4*r**2 + 6*M*a[1]*q**2*r**4 - 3*a[1]*q**2*r**5)/(3*M*q*r**4)
+  K(r) = (30*K[0]*M*q*r**5 - 40*K[2]*M**2*q*r**6 + 30*K[2]*M*q*r**7 - 20*K[2]*q**3*r**6 - 1920*M**6*a[1]*r**2 - 960*M**5*a[0]*r**2 + 960*M**5*a[1]*q**2*r - 480*M**5*a[1]*r**3 - 480*M**4*a[-1]*r**2 + 480*M**4*a[0]*q**2*r - 240*M**4*a[0]*r**3 + 1920*M**4*a[1]*q**2*r**2 - 480*M**4*a[1]*r**4 + 240*M**3*a[-1]*q**2*r - 120*M**3*a[-1]*r**3 - 240*M**3*a[-2]*r**2 + 720*M**3*a[0]*q**2*r**2 - 240*M**3*a[0]*r**4 - 720*M**3*a[1]*q**4*r + 360*M**3*a[1]*q**2*r**3 + 240*M**2*a[-1]*q**2*r**2 - 120*M**2*a[-1]*r**4 + 120*M**2*a[-2]*q**2*r - 60*M**2*a[-2]*r**3 - 120*M**2*a[-3]*r**2 - 240*M**2*a[0]*q**4*r + 120*M**2*a[0]*q**2*r**3 - 360*M**2*a[1]*q**4*r**2 + 240*M**2*a[1]*q**2*r**4 + 240*M**2*a[1]*r**6 - 60*M*a[-1]*q**4*r + 30*M*a[-1]*q**2*r**3 + 60*M*a[-2]*q**2*r**2 + 60*M*a[-3]*q**2*r + 30*M*a[-3]*r**3 - 60*M*a[0]*q**4*r**2 + 60*M*a[0]*q**2*r**4 + 120*M*a[0]*r**6 + 60*M*a[1]*q**6*r - 30*M*a[1]*q**4*r**3 + 30*M*h1[-1]*q*r**3 + 20*M*h1[-2]*q*r**2 + 15*M*h1[-3]*q*r + 12*M*h1[-4]*q + 60*M*h1[0]*q*r**4 - 60*M*h1[2]*q*r**6 + 60*a[1]*q**2*r**6)/(30*M*q*r**5)
+  h1(r) = -(-4*M**2*a[1]*r**5 - 2*M*a[0]*r**5 - a[-1]*r**5 + a[1]*q**2*r**5 - h1[-1]*q*r**3 - h1[-2]*q*r**2 - h1[-3]*q*r - h1[-4]*q - h1[0]*q*r**4 - h1[2]*q*r**6)/(q*r**4)
+  a(r) = (-2*M*r + q**2 + r**2)*(16*M**4*a[1] + 8*M**3*a[0] + 8*M**3*a[1]*r + 4*M**2*a[-1] + 4*M**2*a[0]*r - 12*M**2*a[1]*q**2 + 4*M**2*a[1]*r**2 + 2*M*a[-1]*r + 2*M*a[-2] - 4*M*a[0]*q**2 + 2*M*a[0]*r**2 - 4*M*a[1]*q**2*r + 2*M*a[1]*r**3 - a[-1]*q**2 + a[-1]*r**2 + a[-2]*r + a[-3] - a[0]*q**2*r + a[0]*r**3 + a[1]*q**4 - a[1]*q**2*r**2 + a[1]*r**4)/r**5
+  free: [K[0], K[2], a[-1], a[-2], a[-3], a[0], a[1], h1[-1], h1[-2], h1[-3], h1[-4], h1[0], h1[2]]
+=================== l1_gauge.py
+dH0 = 2*(-M*r + q**2)*X(r)/(r*(-2*M*r + q**2 + r**2))
+dH2 = 2*(r*(-2*M*r + q**2 + r**2)*Derivative(X(r), r) - (M*r - q**2)*X(r))/(r*(-2*M*r + q**2 + r**2))
+dK = 2*(r*X(r) - Y(r))/r**2  (33 check: 0 )
+dh1 = (r**3*X(r) + (r*Derivative(Y(r), r) - 2*Y(r))*(-2*M*r + q**2 + r**2))/(r*(-2*M*r + q**2 + r**2))
+da = q*X(r)/r**2
+other comps: [0, 0, 0, 0, 0] [0, 0, 0]
+I1 = 2*r*(-M + q)*(M + q)*(K[2]*q - 3*a[1])/(3*M*q)
+I2 = -2*(K[2]*q - 3*a[1])*(5*M**2*r - 3*M*q**2 - 3*M*r**2 + q**2*r)/(3*M*q)
+I3 = -r**2*(K[2]*q - 3*a[1])*(2*M**2 - 3*M*r + q**2)/(3*M*q)
+surviving free parameters: [K[2], a[1]]
+=================== l1_decaying.py
+(4*M*q**2*r**2 - 4*M*r**4 - 2*q**4*r + 2*r**5)*H0(r) + (-8*M**2*r**2 + 12*M*q**2*r + 4*M*r**3 - 4*q**4 - 4*q**2*r**2)*h1(r) + (2*M**2*r**4 - 3*M*q**2*r**3 - M*r**5 + q**4*r**2 + q**2*r**4)*Derivative(H2(r), r) + (-2*M**2*r**4 - M*q**2*r**3 + 5*M*r**5 + q**4*r**2 - q**2*r**4 - 2*r**6)*Derivative(H0(r), r) + (-4*M**2*r**5 + 4*M*q**2*r**4 + 4*M*r**6 - q**4*r**3 - 2*q**2*r**5 - r**7)*Derivative(H0(r), (r, 2))
+---
+2*q**2*r*H0(r) + 2*r**3*H2(r) + (-4*M*r + 4*q**2)*h1(r) + (3*M*r**3 - 3*q**2*r**2)*Derivative(H0(r), r) + (8*M*r**2 - 4*q**2*r - 4*r**3)*Derivative(h1(r), r) + (-3*M*r**3 + q**2*r**2 + 2*r**4)*Derivative(H2(r), r) + (-2*M*r**4 + q**2*r**3 + r**5)*Derivative(H0(r), (r, 2))
+---
+(sqrt(3)*M*r**2 - sqrt(3)*r**3)*H2(r) + (-4*sqrt(3)*M*r + 2*sqrt(3)*q**2 + 2*sqrt(3)*r**2)*h1(r) + (-3*sqrt(3)*M*r**2 + 2*sqrt(3)*q**2*r + sqrt(3)*r**3)*H0(r) + (2*sqrt(3)*M*r**3 - sqrt(3)*q**2*r**2 - sqrt(3)*r**4)*Derivative(H0(r), r)
+---
+3*r**2*H2(r) + (4*M - 4*r)*h1(r) + (-2*q**2 - r**2)*H0(r) + (4*M*r - 2*q**2 - 2*r**2)*Derivative(h1(r), r) + (-2*M*r**2 + q**2*r + r**3)*Derivative(H0(r), r) + (-2*M*r**2 + q**2*r + r**3)*Derivative(H2(r), r)
+---
+9*r**2*H2(r) + (12*M - 12*r)*h1(r) + (-6*q**2 - 3*r**2)*H0(r) + (12*M*r - 6*q**2 - 6*r**2)*Derivative(h1(r), r) + (-6*M*r**2 + 3*q**2*r + 3*r**3)*Derivative(H0(r), r) + (-6*M*r**2 + 3*q**2*r + 3*r**3)*Derivative(H2(r), r)
+---
+sqrt(3)*q*r**2*Derivative(H0(r), r) - sqrt(3)*q*r**2*Derivative(H2(r), r) + 4*sqrt(3)*q*h1(r)
+---
+eq2 reduced: -r*(-2*M*r**3*upp + q**2*r**2*upp - 2*q**2*r*up + 2*q**2*u + r**4*upp + 2*r**3*up - 2*r**2*u)
+H2 from eq2: []
+=================== ckpt15_l2.py
+conditions: []
+free: [0iEn_2, E_2, nE_2, AEn_2, 0iE_1, E_1, nE_1, AE_1]
+rbar^1 00 2*M
+rbar^0 00 -(E_1*M + 3*M**2 + M*nE_1 + 3*q**2)/2
+rbar^1 0iB 2*M/3
+rbar^0 0iB (-M + q)*(M + q)/6
+rbar^1 0iE 0iE_1
+rbar^0 0iE -2*(0iE_1*M + 0iEn_2)
+rbar^0 0iEn 0iEn_2
+rbar^1 d -(E_1 + 8*M - nE_1)/2
+rbar^0 d -(3*E_1*M + 10*M**2 + M*nE_1 - nE_2)/2
+rbar^1 nn (E_1 + 4*M - nE_1)/2
+rbar^0 nn E_1*M + 4*M**2 + M*nE_1 - nE_2
+rbar^1 E E_1
+rbar^0 E E_2
+rbar^1 nE nE_1
+rbar^0 nE nE_2
+rbar^1 A0 -q/2
+rbar^0 A0 q*(E_1 + 2*M + nE_1)/4
+rbar^1 AB q/6
+rbar^0 AB M*q/3
+rbar^1 AE AE_1
+rbar^0 AE 0iE_1*q - 2*AEn_2
+rbar^0 AEn AEn_2
+check 00_1 in sol: 2*M  0iB_1: 2*M/3  A0_1: -q/2
+n eqs 168 example [26*00_1/9 - 52*M/9, 218*00_1/49 - 436*M/49]
+=================== mass_flux_identity.py
+r^2 G_0r = R*k2 + g1 + k1
+ADM mass = g1/2 + k1/2
+=================== mass_flux_l0.py
+(0, 0, 2) R^0  l0 of n.E_0i: 0   l0 of E_00: -(B_x**2*M**2 + B_y**2*M**2 + B_z**2*M**2 + E_x**2*M**2 + E_x**2*q**2 + E_y**2*M**2 + E_y**2*q**2 + E_z**2*M**2 + E_z**2*q**2)/M**2
+(1, 0, 2) R^-1  l0 of n.E_0i: 0   l0 of E_00: (10*B_x**2*M**2 + 10*B_y**2*M**2 + 10*B_z**2*M**2 + 10*E_x**2*M**2 + 15*E_x**2*q**2 - 3*E_x*hE_1*q + 2*E_x*hF_1*q + 10*E_y**2*M**2 + 15*E_y**2*q**2 - 3*E_y*hE_2*q + 2*E_y*hF_2*q + 10*E_z**2*M**2 + 15*E_z**2*q**2 - 3*E_z*hE_3*q + 2*E_z*hF_3*q)/(3*M)
+done
+=================== ckpt15_l1.py
+order 2: 320 equations, 17s
+order-2 conditions on the data: [-(E_1*q - M*a_1)/M, -(E_2*q - M*a_2)/M, -(E_3*q - M*a_3)/M]
+order-2 free response parameters: [hCg3_1, hCg3_2, hCg3_3, hEg3_1, hEg3_2, hEg3_3, hFg3_1, hFg3_2, hFg3_3, hMijg3_1, hMijg3_2, hMijg3_3, aCg3_1, aCg3_2, aCg3_3, hCg2_1, hCg2_2, hCg2_3, hEg2_1, hEg2_2, hEg2_3, hFg2_1, hFg2_2, hFg2_3, hMijg2_1, hMijg2_2, hMijg2_3, aCg2_1, aCg2_2, aCg2_3, hCg1_1, hCg1_2, hCg1_3, hMg1_1, hMg1_2, hMg1_3, hEg1_1, hEg1_2, hEg1_3, hFg1_1, hFg1_2, hFg1_3, hMijg1_1, hMijg1_2, hMijg1_3, aCg1_1, aCg1_2, aCg1_3]
+a = [E_1*q/M, E_2*q/M, E_3*q/M]
+r^1 hB [hCg1_1, hCg1_2, hCg1_3]
+r^1 hC [hCg1_1, hCg1_2, hCg1_3]
+r^1 hM [hMg1_1, hMg1_2, hMg1_3]
+r^1 hE [hEg1_1, hEg1_2, hEg1_3]
+r^1 hF [hFg1_1, hFg1_2, hFg1_3]
+r^1 hMij [hMijg1_1, hMijg1_2, hMijg1_3]
+r^1 aB [aCg1_1, aCg1_2, aCg1_3]
+r^1 aC [aCg1_1, aCg1_2, aCg1_3]
+r^0 h00 [(10*E_1*q - M*hEg1_1 - M*hFg1_1)/2, (10*E_2*q - M*hEg1_2 - M*hFg1_2)/2, (10*E_3*q - M*hEg1_3 - M*hFg1_3)/2]
+r^0 hB [-2*M*hCg1_1, -2*M*hCg1_2, -2*M*hCg1_3]
+r^0 hC [hCg2_1, hCg2_2, hCg2_3]
+r^0 hM [2*(B_1*q + M*hMg1_1), 2*(B_2*q + M*hMg1_2), 2*(B_3*q + M*hMg1_3)]
+r^0 hD [(2*E_1*q - M*hEg1_1 + 3*M*hFg1_1 - 2*hFg2_1)/2, (2*E_2*q - M*hEg1_2 + 3*M*hFg1_2 - 2*hFg2_2)/2, (2*E_3*q - M*hEg1_3 + 3*M*hFg1_3 - 2*hFg2_3)/2]
+r^0 hE [hEg2_1, hEg2_2, hEg2_3]
+r^0 hF [hFg2_1, hFg2_2, hFg2_3]
+r^0 hMij [hMijg2_1, hMijg2_2, hMijg2_3]
+r^0 a0 [-(4*E_1*M**2 + 2*E_1*q**2 - M*hEg1_1*q - M*hFg1_1*q)/(4*M), -(4*E_2*M**2 + 2*E_2*q**2 - M*hEg1_2*q - M*hFg1_2*q)/(4*M), -(4*E_3*M**2 + 2*E_3*q**2 - M*hEg1_3*q - M*hFg1_3*q)/(4*M)]
+r^0 aB [hCg1_1*q, hCg1_2*q, hCg1_3*q]
+r^0 aC [aCg2_1, aCg2_2, aCg2_3]
+r^0 aM [B_1*M, B_2*M, B_3*M]
+r^-1 h00 [-(13*E_1*M**2*q + 5*E_1*q**3 - 6*M**3*hEg1_1 - 2*M**3*hFg1_1 + 2*M**2*hEg2_1 - M*hEg1_1*q**2 - M*hFg1_1*q**2)/(2*M), -(13*E_2*M**2*q + 5*E_2*q**3 - 6*M**3*hEg1_2 - 2*M**3*hFg1_2 + 2*M**2*hEg2_2 - M*hEg1_2*q**2 - M*hFg1_2*q**2)/(2*M), -(13*E_3*M**2*q + 5*E_3*q**3 - 6*M**3*hEg1_3 - 2*M**3*hFg1_3 + 2*M**2*hEg2_3 - M*hEg1_3*q**2 - M*hFg1_3*q**2)/(2*M)]
+r^-1 hB [-2*M*hCg2_1 + 2*hCg1_1*q**2 - hCg3_1, -2*M*hCg2_2 + 2*hCg1_2*q**2 - hCg3_2, -2*M*hCg2_3 + 2*hCg1_3*q**2 - hCg3_3]
+r^-1 hC [hCg3_1, hCg3_2, hCg3_3]
+r^-1 hM [-(-4*B_1*M*q - 3*M**2*hMg1_1 + hMg1_1*q**2)/2, -(-4*B_2*M*q - 3*M**2*hMg1_2 + hMg1_2*q**2)/2, -(-4*B_3*M*q - 3*M**2*hMg1_3 + hMg1_3*q**2)/2]
+r^-1 hD [-(-4*E_1*M**2*q + 4*E_1*q**3 - 7*M**3*hEg1_1 + 3*M**3*hFg1_1 + 4*M**2*hEg2_1 - 4*M**2*hFg2_1 - M*hEg1_1*q**2 + M*hFg1_1*q**2 + 4*M*hFg3_1)/(2*M), -(-4*E_2*M**2*q + 4*E_2*q**3 - 7*M**3*hEg1_2 + 3*M**3*hFg1_2 + 4*M**2*hEg2_2 - 4*M**2*hFg2_2 - M*hEg1_2*q**2 + M*hFg1_2*q**2 + 4*M*hFg3_2)/(2*M), -(-4*E_3*M**2*q + 4*E_3*q**3 - 7*M**3*hEg1_3 + 3*M**3*hFg1_3 + 4*M**2*hEg2_3 - 4*M**2*hFg2_3 - M*hEg1_3*q**2 + M*hFg1_3*q**2 + 4*M*hFg3_3)/(2*M)]
+r^-1 hE [hEg3_1, hEg3_2, hEg3_3]
+r^-1 hF [hFg3_1, hFg3_2, hFg3_3]
+r^-1 hMij [hMijg3_1, hMijg3_2, hMijg3_3]
+r^-1 a0 [(E_1*M**2 + 7*E_1*q**2 - 6*M*hEg1_1*q - 2*M*hFg1_1*q + 2*hEg2_1*q)/4, (E_2*M**2 + 7*E_2*q**2 - 6*M*hEg1_2*q - 2*M*hFg1_2*q + 2*hEg2_2*q)/4, (E_3*M**2 + 7*E_3*q**2 - 6*M*hEg1_3*q - 2*M*hFg1_3*q + 2*hEg2_3*q)/4]
+r^-1 aB [-aCg3_1 + hCg2_1*q, -aCg3_2 + hCg2_2*q, -aCg3_3 + hCg2_3*q]
+r^-1 aC [aCg3_1, aCg3_2, aCg3_3]
+r^-1 aM [-B_1*(-3*M**2 + 7*q**2)/4, -B_2*(-3*M**2 + 7*q**2)/4, -B_3*(-3*M**2 + 7*q**2)/4]
+=================== ckpt15_analyse3.py
+--- V1 as responses: conditions [(2*M*hMijg1_1d - hMijg2_1d)/(2*M), (2*M*hMijg1_2d - hMijg2_2d)/(2*M), (2*M*hMijg1_3d - hMijg2_3d)/(2*M)]
+--- V1 as data: conditions on the data:
+   (6*A2_1*M - 6*F2_1*q - M**2*hEk1_1 - 2*M**2*hFk1_1 + 6*M*hCg2_1d + 6*aCg2_1d*q + hEk1_1*q**2 + 2*hFk1_1*q**2)/(6*M)
+   (6*A2_2*M - 6*F2_2*q - M**2*hEk1_2 - 2*M**2*hFk1_2 + 6*M*hCg2_2d + 6*aCg2_2d*q + hEk1_2*q**2 + 2*hFk1_2*q**2)/(6*M)
+   (6*A2_3*M - 6*F2_3*q - M**2*hEk1_3 - 2*M**2*hFk1_3 + 6*M*hCg2_3d + 6*aCg2_3d*q + hEk1_3*q**2 + 2*hFk1_3*q**2)/(6*M)
+   h00k1_1 - 2*hCg1_1d
+   h00k1_2 - 2*hCg1_2d
+   h00k1_3 - 2*hCg1_3d
+   (2*hBk1_1 - 4*hCk1_1 + hEg1_1d - 2*hFg1_1d)/2
+   (2*hBk1_2 - 4*hCk1_2 + hEg1_2d - 2*hFg1_2d)/2
+   (2*hBk1_3 - 4*hCk1_3 + hEg1_3d - 2*hFg1_3d)/2
+   (4*M*hMk1_1 - hMijg2_1d)/(4*M)
+   (4*M*hMk1_2 - hMijg2_2d)/(4*M)
+   (4*M*hMk1_3 - hMijg2_3d)/(4*M)
+   hDk1_1 - hFk1_1
+   hDk1_2 - hFk1_2
+   hDk1_3 - hFk1_3
+   a0k1_1 - aCg1_1d
+   a0k1_2 - aCg1_2d
+   a0k1_3 - aCg1_3d
+   -(E_1d - 2*aBk1_1 + 4*aCk1_1)/2
+   -(E_2d - 2*aBk1_2 + 4*aCk1_2)/2
+   -(E_3d - 2*aBk1_3 + 4*aCk1_3)/2
+   aMk1_1
+   aMk1_2
+   aMk1_3
+   (2*M*hMijg1_1d - hMijg2_1d)/(2*M)
+   (2*M*hMijg1_2d - hMijg2_2d)/(2*M)
+   (2*M*hMijg1_3d - hMijg2_3d)/(2*M)
+free responses: [hCk3_1, hCk3_2, hCk3_3, hEk3_1, hEk3_2, hEk3_3, hFk3_1, hFk3_2, hFk3_3, hMijk3_1, hMijk3_2, hMijk3_3, aCk3_1, aCk3_2, aCk3_3, hCk2_1, hCk2_2, hCk2_3, hMk2_1, hMk2_2, hMk2_3, hEk2_1, hEk2_2, hEk2_3, hFk2_1, hFk2_2, hFk2_3, hMijk2_1, hMijk2_2, hMijk2_3, aCk2_1, aCk2_2, aCk2_3]
