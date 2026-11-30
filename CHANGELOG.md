@@ -6,6 +6,12 @@
 
 ## 2026-11-27
 
+### 阶段 4 完成：Codex 复查 S1–S12，依赖图升级
+
+- Codex 复查：`check.sh`、`numeric_check.py` 通过，两个生成脚本复跑无差异，S12 前提确取自盲算方程；S1–S5、S8、S11、S12 的陈述与条件式结论相符，S9、S10 暂不做的理由成立。
+- 按其意见：S7 改为接到自旋解（陈述中验证 `h₀`、`w` 满足 `eq:dip-mag`，由其 $1/r$ 系数读出 $J$ 与 $\mu$，得 $g=2$）；S6 注明不证 $I_2,I_3$ 的方程组，`dipsol` 节点的陈述相应收窄；`lean/README.md` 更新第 5 节的覆盖与不覆盖。
+- 依赖图：`dipsol`、`ck15alg`、`massalg`、`crosscert` 升为 ✅。计划进度表：阶段 4 完成。
+
 ### 阶段 4：Lean S1–S8、S11、S12
 
 - 新文件：`Laurent.lean`（Laurent 多项式与逐项求导，`LP.hasDerivAt` 证明逐项求导就是通常的导数）、`Second.lean`（S1–S8、S11）、`CrossCert.lean`（S12 证书，由 `lean_gen_s12.py` 从盲算第二轮的方程文件生成）。

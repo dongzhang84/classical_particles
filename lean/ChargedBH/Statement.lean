@@ -218,20 +218,24 @@ theorem S5d (M q r : ℝ) (hD : r ^ 2 - 2 * M * r + q ^ 2 ≠ 0) :
     HasDerivAt (fun x => 1 / (x ^ 2 - 2 * M * x + q ^ 2) ^ 2)
       (-2 * (2 * r - 2 * M) / (r ^ 2 - 2 * M * r + q ^ 2) ^ 3) r := S5d' M q r hD
 
-/-- S6：`I₁` 满足 `eq:dip-ode`；`q = M` 时 `I₁ = 0`，`I₂ = 2κM(r − M)²`，`I₃ = κMr²(r − M)`。 -/
+/-- S6：`I₁` 满足 `eq:dip-ode`；`q = M` 时 `I₁ = 0`，`I₂ = 2κM(r − M)²`，`I₃ = κMr²(r − M)`。
+不证明 `I₂`、`I₃` 满足它们各自的方程组（那需要先给出 `a_t = K = 0` 规范中的完整方程组）。 -/
 theorem S6 (κ M q : ℝ) :
     (∀ r, r ≠ 0 → odeH M q r (I1 κ M q r) (2 / 3 * κ * (q ^ 2 - M ^ 2)) 0 = 0) ∧
     (∀ r, I1 κ M M r = 0) ∧
     (∀ r, I2 κ M M r = 2 * κ * M * (r - M) ^ 2) ∧
     (∀ r, I3 κ M M r = κ * M * r ^ 2 * (r - M)) := S6' κ M q
 
-/-- S7：外场显式解没有 `1/r` 偶极项；自旋解的 `1/r` 系数给出 `μ = qJ/M`，按 `μ = g qJ/(2M)`
-定义的旋磁比为 `g = 2`。物理上的 `χ = 0` 还需要解的完备性与视界条件，不在此证明。 -/
+/-- S7：外场显式解没有 `1/r` 偶极项。自旋解（S4 中满足 `eq:dip-mag` 的那个解）由 `h₀` 的 `1/r` 系数
+读出自旋 `J`（`h₀ → −2J/r`），由 `w` 的 `1/r` 系数读出磁矩 `μ`，按 `μ = g qJ/(2M)` 定义的旋磁比为 `g = 2`。
+物理上的 `χ = 0` 还需要解的完备性与视界条件，不在此证明。 -/
 theorem S7 (M q B J : ℝ) (hM : M ≠ 0) (hq : q ≠ 0) (hJ : J ≠ 0) :
     (∀ p ∈ ([(2, B / 2), (0, -3 * q ^ 2 * B / 2)] : LP), p.1 ≠ -1) ∧
-    (let μ := q * J / M
-     let g := 2 * M * μ / (q * J)
-     g = 2) := S7' M q B J hM hq hJ
+    (let h0 : LP := [(-1, -2 * J), (-2, q ^ 2 * J / M)]
+     let w : LP := [(-1, q * J / M)]
+     let Jread := -(1 / 2) * h0.coef (-1)
+     let μ := w.coef (-1)
+     magSolves M q h0 w ∧ Jread = J ∧ 2 * M * μ / (q * Jread) = 2) := S7' M q B J hM hq hJ
 
 /-- S8：极端情形（`q = M`，用 `s = r − M`）衰减解 `H₀ = −r/[3(r − M)³]` 满足 `eq:dip-ode`。 -/
 theorem S8 (M s : ℝ) (hs : s ≠ 0) :

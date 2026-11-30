@@ -131,16 +131,23 @@ theorem S6' (κ M q : ℝ) :
 
 /-! ## S7：`dmag` 的代数部分 -/
 
+/-- Laurent 多项式中 `rᵏ` 的系数。 -/
+def LP.coef (L : LP) (k : ℤ) : ℝ := ((L.filter fun p => p.1 = k).map Prod.snd).sum
+
 theorem S7' (M q B J : ℝ) (hM : M ≠ 0) (hq : q ≠ 0) (hJ : J ≠ 0) :
     (∀ p ∈ ([(2, B / 2), (0, -3 * q ^ 2 * B / 2)] : LP), p.1 ≠ -1) ∧
-    (let μ := q * J / M
-     let g := 2 * M * μ / (q * J)
-     g = 2) := by
+    (let h0 : LP := [(-1, -2 * J), (-2, q ^ 2 * J / M)]
+     let w : LP := [(-1, q * J / M)]
+     let Jread := -(1 / 2) * h0.coef (-1)
+     let μ := w.coef (-1)
+     magSolves M q h0 w ∧ Jread = J ∧ 2 * M * μ / (q * Jread) = 2) := by
   refine ⟨?_, ?_⟩
   · intro p hp
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
     rcases hp with rfl | rfl <;> norm_num
-  · simp only; field_simp
+  · refine ⟨S4spin' M q J hM, ?_, ?_⟩
+    · simp [LP.coef]
+    · simp [LP.coef]; field_simp
 
 /-! ## S11：质量通量的系数代数 -/
 
