@@ -52,11 +52,11 @@ check.sh                  编译零警告、无自定义公理、#print axioms
 | L2 | `L2a`（线性无关）、`L2b`（张成） | §3.3，等价于 rank U = 5 | `null` |
 | L3 | `L3` | `eq:master` 左边 | `master` |
 | L4 | `L4` | §3.3 恒等式、Maxwell 行无约束 | `mxfree` |
-| L5 | `L5_table5_*`（4 条）、`L5_blind_generator_*`（7 条） | §3.4、附录 A 表 5；盲算 B4 | `gauge3` |
+| L5 | `L5_table5_*`（4 条）、`L5_blind_generator_*`（7 条；第 2、3 组输入全为零，是平凡恒等式，其余 9 条为非零检验） | §3.4、附录 A 表 5；盲算 B4 | `gauge3` |
 | L6 | `L6` | 零阶 $Ma=qE$ | `lor0` |
 | L7 | `L7` | `eq:w1s` 的相消 | `w1s`（只此相消一步） |
-| L8 | `L8` | 附录 C.1 表 7 | `GWcorr` |
+| L8 | `L8`（两行残差为 $M$、$M/2$）、`L8nz`（$M\ne0$ 时非零）、`L8coef`（五个印值与本文矩阵各不相同） | 附录 C.1 表 7 | `GWcorr`（代数部分） |
 | L9 | `L9` | 附录 C.2 系数比较 | `Gcoef` |
 | L10 | `L10` | `eq:DAC`、`eq:e2`、`eq:cconst`、`eq:w1s` 代入 `eq:master` 与 `eq:eom1` 等价 | `eom1alg` |
 
-共 21 条定理，`./check.sh` 全部通过：编译零错误零警告，每条只依赖 `propext`、`Classical.choice`、`Quot.sound`。`python3 numeric_check.py` 通过。
+共 23 条定理，`./check.sh` 全部通过：编译零错误零警告，每条只依赖 `propext`、`Classical.choice`、`Quot.sound`。`python3 numeric_check.py` 通过。

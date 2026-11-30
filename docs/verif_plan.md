@@ -11,7 +11,7 @@
 |---|---|---|
 | 1 依赖图 | 完成（2026-11-29，Codex 两轮复查） | `docs/verif_blueprint.md`、`docs/verif_blueprint.pdf` |
 | 2 盲重算 | **完成，验收通过**（2026-11-29）。Maxima ctensor 独立实现与我们的程序逐元一致：B0 RN 展开、B1 矩阵 135 元、B2 近区一阶解、B3 源项九行与 $w_1Q$；B5 与 `eq:dip-ode` 一致。依赖图 7 个节点升为 🔵 | `docs/verif_blind_spec.md`、`docs/verif_blind_report.md`、`derivations/p1/code/blind_compare.py` |
-| 3 Lean | L1–L10 已证（21 条定理，`check.sh` 通过，`numeric_check.py` 通过）。**待 Codex 复查陈述**，复查后升级依赖图 | `lean/README.md`、`lean/ChargedBH/Statement.lean` |
+| 3 Lean | **完成**（2026-11-29）。L1–L10 共 23 条定理，`check.sh` 通过（零警告，只依赖三条标准公理），`numeric_check.py` 通过，Codex 复查陈述通过。依赖图 8 个节点升为 ✅，`eom1` 上游不再有 🟡 | `lean/README.md`、`lean/ChargedBH/Statement.lean` |
 | 4 系数 1/5 | 未开始 | — |
 | 5 Lean（v2） | 未开始 | — |
 

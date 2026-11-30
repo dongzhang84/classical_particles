@@ -9,7 +9,9 @@ public import ChargedBH.Literature
 
 论文：D. Zhang, *The Motion of a Small Charged Black Hole in Electrovacuum*。
 计划：`docs/verif_plan.md` 第 3 节。本文件只放陈述，证明在 `Matrix.lean`、`Motion.lean`、
-`Literature.lean`。矩阵与规范输入在 `Data.lean`（由 `lean_gen.py` 从阶段 2 的结果生成）。
+`Literature.lean`。数据在 `Data.lean`，由 `lean_gen.py` 生成：系数矩阵与盲算 B4 的七组规范输入
+取自阶段 2 的 `blind_results.json`；附录 A 表 5 的四组规范输入、§3.3 的左零向量 `w₁ … w₄`、
+附录 C 的文献印值由生成器按论文写入（来源在 `lean_gen.py` 中注明）。
 
 记号：`lmul w B` 是行向量左乘，`rmul B v` 是矩阵乘列向量（见 `Defs.lean`）。
 `AD M q` 是数据块（9×6），`U` 是未知块（9×9），行序 `R^A…R^F, R^X, R^Y, R^Z`。
@@ -45,7 +47,10 @@ theorem L3 (M q : ℚ) : lmul w₁ (AD M q) = ![2 * M, -4 * M, 0, 0, 4 * q, -4 *
 theorem L4 (M q : ℚ) :
     lmul w₂ (AD M q) = 0 ∧ lmul w₃ (AD M q) = 0 ∧ lmul w₄ (AD M q) = 0 := L4' M q
 
-/-! ## L5：纯规范输入在零空间中（§3.4，附录 A 表 5；盲算 B4 的七组） -/
+/-! ## L5：纯规范输入在零空间中（§3.4，附录 A 表 5；盲算 B4 的七组）
+
+共 11 条。盲算第 2、3 组（`ζⁱ = cⁱ`、`ζⁱ = t cⁱ`）在这个 ℓ=1 块中的输入全为零，
+对应的两条是平凡恒等式；其余 9 条提供非零输入的检验。 -/
 
 /-- L5：纯规范输入 `table5_xi0` 满足 `A_D d + U u = 0`。 -/
 theorem L5_table5_xi0 (M q : ℚ) :
@@ -139,6 +144,18 @@ theorem L10 (M q hR00 : ℚ) (dh00 dthi0 fR a E ζ ζd ζdd : Fin 3 → ℚ)
 theorem L8 (M q : ℚ) :
     (rmul (ADgw M q) (gd_table5_xi0 M q) + rmul U (gu_table5_xi0 M q)) 0 = M ∧
     (rmul (ADgw M q) (gd_table5_xi0 M q) + rmul U (gu_table5_xi0 M q)) 5 = M / 2 := L8' M q
+
+/-- L8（续）：`M ≠ 0` 时上面两行残差不为零，所以 GW 原印值通不过纯规范检验。 -/
+theorem L8nz (M q : ℚ) (hM : M ≠ 0) :
+    (rmul (ADgw M q) (gd_table5_xi0 M q) + rmul U (gu_table5_xi0 M q)) 0 ≠ 0 ∧
+    (rmul (ADgw M q) (gd_table5_xi0 M q) + rmul U (gu_table5_xi0 M q)) 5 ≠ 0 :=
+  L8nz' M q hM
+
+/-- L8（表 7 逐项）：`M ≠ 0` 时，GW 原印的五个系数与本文矩阵的对应元素各不相同
+（`R^A` 行 `D^C` 列；`R^F` 行 `D^A, D^C, D^E, D^F` 列）。 -/
+theorem L8coef (M q : ℚ) (hM : M ≠ 0) :
+    ADgw M q 0 1 ≠ AD M q 0 1 ∧ ADgw M q 5 0 ≠ AD M q 5 0 ∧ ADgw M q 5 1 ≠ AD M q 5 1 ∧
+    ADgw M q 5 2 ≠ AD M q 5 2 ∧ ADgw M q 5 3 ≠ AD M q 5 3 := L8coef' M q hM
 
 /-- L9（附录 C.2，只此代数比较）：Gralla 2012 印出的 `c = −3, d = 10/3, (e, f, g, k) = (−6, −1, 8, 0)`
 不满足由方程定出的 `c = 1/2, d = −1/6, e = 1 + k/2, f = −k`。 -/
