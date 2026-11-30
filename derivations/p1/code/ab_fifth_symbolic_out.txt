@@ -1,0 +1,66 @@
+=== ts_q1_2
+[    2.9s] balance: m1 = 2*l/(4*l + 3) + ...
+[  451.5s] x2^2 done
+[  455.0s] Dt lead l + 1
+[  602.6s] H, Phi done; H lead (4*l**2 - 3)/(4*(l + 1)**2)
+[  776.0s] psi done
+[  777.3s] projections done
+[  832.4s] T series done
+[  834.5s] T/eps (should vanish): 0
+[  834.5s] Delta' = 9*(16*l**2 - 4*l - 15)/(5*(256*l**5 + 576*l**4 + 240*l**3 - 324*l**2 - 324*l - 81))
+[  834.5s] series in lam = 1/R: 9*lam**3/80 + 9*lam**4/160 + O(lam**5)
+=== ts_q5_4
+[    4.4s] balance: m1 = 20*l/(16*l - 9) + ...
+[  425.9s] x2^2 done
+[  429.4s] Dt lead l + 1
+[  569.0s] H, Phi done; H lead (16*l**2 + 9)/(16*(l + 1)**2)
+[  734.6s] psi done
+[  735.9s] projections done
+[ 1008.6s] T series done
+[ 1071.8s] T/eps (should vanish): 0
+[ 1071.8s] Delta' = 324*(64*l**2 - 16*l + 45)/(5*(65536*l**5 - 110592*l**4 + 99072*l**3 - 73872*l**2 + 34992*l - 6561))
+[ 1071.8s] series in lam = 1/R: 81*lam**3/1280 + 5751*lam**4/20480 + O(lam**5)
+=== ts_q32
+[    4.0s] balance: m1 = 6*l/(4*l - 5) + ...
+[  434.2s] x2^2 done
+[  437.7s] Dt lead l + 1
+[  577.9s] H, Phi done; H lead (4*l**2 + 5)/(4*(l + 1)**2)
+[  753.4s] psi done
+[  754.7s] projections done
+[ 1064.7s] T series done
+[ 1126.9s] T/eps (should vanish): 0
+[ 1126.9s] Delta' = 5*(16*l**2 - 4*l + 25)/(256*l**5 - 960*l**4 + 1520*l**3 - 1700*l**2 + 1500*l - 625)
+[ 1126.9s] series in lam = 1/R: 5*lam**3/16 + 65*lam**4/32 + O(lam**5)
+=== ts_q7_4
+[    4.4s] balance: m1 = 28*l/(16*l - 33) + ...
+[  533.5s] x2^2 done
+[  537.2s] Dt lead l + 1
+[  686.5s] H, Phi done; H lead (16*l**2 + 33)/(16*(l + 1)**2)
+[  862.7s] psi done
+[  864.0s] projections done
+[ 1179.7s] T series done
+[ 1242.9s] T/eps (should vanish): 0
+[ 1242.9s] Delta' = 4356*(64*l**2 - 16*l + 165)/(5*(65536*l**5 - 405504*l**4 + 971520*l**3 - 1411344*l**2 + 1724976*l - 1185921))
+[ 1243.0s] series in lam = 1/R: 1089*lam**3/1280 + 155727*lam**4/20480 + O(lam**5)
+=== ts_q2
+[    1.7s] balance: m1 = 2*l/(l - 3) + ...
+[  356.0s] x2^2 done
+[  359.3s] Dt lead l + 1
+[  488.0s] H, Phi done; H lead (l**2 + 3)/(l + 1)**2
+[  646.5s] psi done
+[  647.7s] projections done
+[  932.4s] T series done
+[ 1002.4s] T/eps (should vanish): 0
+[ 1002.4s] Delta' = 9*(4*l**2 - l + 15)/(20*(l**5 - 9*l**4 + 30*l**3 - 54*l**2 + 81*l - 81))
+[ 1002.5s] series in lam = 1/R: 9*lam**3/5 + 423*lam**4/20 + O(lam**5)
+=== ts_q3
+[    1.8s] balance: m1 = 3*l/(l - 8) + ...
+[  422.1s] x2^2 done
+[  425.4s] Dt lead l + 1
+[  570.5s] H, Phi done; H lead (l**2 + 8)/(l + 1)**2
+[  741.6s] psi done
+[  742.8s] projections done
+[ 1041.9s] T series done
+[ 1105.5s] T/eps (should vanish): 0
+[ 1105.5s] Delta' = 16*(4*l**2 - l + 40)/(5*(l**5 - 24*l**4 + 200*l**3 - 704*l**2 + 1536*l - 4096))
+[ 1105.6s] series in lam = 1/R: 64*lam**3/5 + 1712*lam**4/5 + O(lam**5)
