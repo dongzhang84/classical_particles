@@ -31,6 +31,8 @@
 
 ## 2. V2：完整 RN 背景上的静态响应（不按 $M$、$q$ 截断）
 
+“完整”指不对 $M$、$q$ 做展开。2.2 中规范不变量的构造要求 $q\neq0$；$q=0$（Schwarzschild）单独处理：给出电宇称的通解与外场解，说明是否有 $1/r^2$ 衰减的偶极项，不要求构造不变量。
+
 ### 2.1 $\ell=1$ 磁宇称 [§5.1，附录 B.2]
 
 扰动取 $h_{t\phi}=h_0(r)\sin^2\theta$，$\delta A_\phi=w(r)\sin^2\theta$，其余为零。
@@ -61,7 +63,7 @@ $$h_{tt}=f\,H_0(r)\cos\theta,\quad h_{rr}=\frac{H_2(r)\cos\theta}f,\quad h_{AB}=
   其中 $\mathcal E_{ij}$、$\mathcal B_{ij}$ 是常对称无迹矩阵，$\mathcal E_{nn}=\mathcal E_{ij}n^in^j$，$\mathcal B_{(n)i}=\epsilon_{ijk}n^j\mathcal B^k{}_ln^l$。势没有 $\bar r^2$ 的数据。请先确认这组数据在平直背景上满足真空方程。
 - 未知量：$\varepsilon\bar r$ 和 $\varepsilon^2\bar r^0$ 两个幂次上最一般的静态 $\ell=2$ 度规项和势项。
 - 背景：RN 的各向同性形式，展开到 $\varepsilon^2$。
-- 任务：把度规和势代入完整的场方程，取到 $\varepsilon^2$，求通解。报告：方程是否对数据施加约束；通解（含全部规范自由参数），用 $\mathcal E_{nn}$、$\mathcal B_{(n)i}$、$\mathcal E_{ij}n^j$、$n_i\mathcal E_{nn}$ 等结构表示，至少包括 $\bar g_{00}$、$\bar g_{0i}$、$\bar A_0$、$\bar A_i$ 的 $\varepsilon\bar r$ 与 $\varepsilon^2\bar r^0$ 系数（作为自由参数的函数）。
+- 任务：把度规和势代入完整的场方程，取到 $\varepsilon^2$，求通解。报告：方程是否对数据施加约束；通解（含全部规范自由参数），用 $\mathcal E_{nn}$、$\mathcal B_{(n)i}$、$\mathcal E_{ij}n^j$、$n_i\mathcal E_{nn}$ 等结构表示，至少包括 $\bar g_{ij}$ 以及 $\bar g_{00}$、$\bar g_{0i}$、$\bar A_0$、$\bar A_i$ 的 $\varepsilon\bar r$ 与 $\varepsilon^2\bar r^0$ 系数（作为自由参数的函数）。
 
 ---
 
@@ -81,8 +83,10 @@ $$h_{00}=t\,\alpha(r),\qquad h_{0i}=n_i\,\beta(r),\qquad h_{ij}=t\,\big(\gamma(r
 ### 3.2 一阶场乘积的 $\ell=0$ 源
 
 - 一阶近区外场部分 $G_2=(h_2,a_2)$：先按下面的设定自行求出。在 RN 的线性阶背景（$M$、$q$ 的一次）上，外场数据为 $h_{00}=-2\boldsymbol a\cdot\bar{\boldsymbol x}$、$a_0=\boldsymbol E\cdot\bar{\boldsymbol x}$、$a_i=\tfrac12(\boldsymbol B\times\bar{\boldsymbol x})_i$，加速度 $\boldsymbol a$ 当未知量；在 $\bar r^0$ 阶取最一般的 $\ell=1$ 响应（两种宇称），由大 $\bar r$ 处 $1/\bar r^2$ 阶的方程定出能定的系数，其余保留为自由符号。不加视界条件。[§4.2]
+- 这里只取 P 规范中的一阶外场部分 $G_2$：不包括常数度规场 $c_{\alpha\beta}$ 及其响应，也不包括单极修正 $\delta M/\bar r$、$\delta q/\bar r$。
+- 先由 $1/\bar r^2$ 阶的方程独立求出加速度 $\boldsymbol a$（用 $\boldsymbol E$ 等表示），代入 $G_2$。
 - 把度规 $\bar g^{(0)}+\mu h_2$、势 $\bar A^{(0)}+\mu a_2$ 代入完整（非线性）场方程，取 $\mu^2$ 的系数，再取 $M$、$q$ 的零次与一次项。
-- 任务：对 $(0i)$ 分量求 $n^iE_{0i}$ 的 $\ell=0$ 部分（球面平均），在 $\bar r$ 的每个出现的幂次上报告结果（含自由符号）。同时报告 $E_{00}$ 的 $\ell=0$ 部分，作为参考。
+- 任务：对 $(0i)$ 分量求 $n^iE_{0i}$ 的 $\ell=0$ 部分（球面平均），在 $\bar r$ 的每个出现的幂次上报告结果（含自由符号）。同时报告代入 $\boldsymbol a$ 之前（$\boldsymbol a$ 保留为符号）的同一结果。同时报告 $E_{00}$ 的 $\ell=0$ 部分，作为参考。
 
 ---
 
@@ -101,6 +105,8 @@ $$h_{00}=t\,\alpha(r),\qquad h_{0i}=n_i\,\beta(r),\qquad h_{ij}=t\,\big(\gamma(r
   - $\varepsilon^1\bar r^2$：最一般的 $\ell=1$ 项（这是远区一阶场的 $\bar r^2$ 项，在三阶中作为数据处理）。
   - $\varepsilon^2\bar r$：二阶数据 $h_{00}=-2\boldsymbol a_2\cdot\bar{\boldsymbol x}$、$A_0=\boldsymbol E_2\cdot\bar{\boldsymbol x}$、$A_i=\tfrac12(\boldsymbol B_2\times\bar{\boldsymbol x})_i$，以及这个幂次上其余最一般的 $\ell=1$ 项（作为未知）。
   - $\varepsilon^3\bar r^0$：最一般的 $\ell=1$ 项（作为未知）。
+- **数据与未知量互斥**：在同一个 $\varepsilon^k\bar r^p$ 上，指定的数据分量替换通用拟设中的相应系数，不再作为自由未知量。按 4.2 的命名：$\varepsilon^1\bar r$ 上 `A_1_1` $=-2\boldsymbol a_1$，`P0_1_1` $=\boldsymbol f$，`MP_1_1` $=\tfrac12\boldsymbol b$；$\varepsilon^2\bar r$ 上 `A_2_1` $=-2\boldsymbol a_2$，`P0_2_1` $=\boldsymbol E_2$，`MP_2_1` $=\tfrac12\boldsymbol B_2$；同一幂次的其余 9 个系数才是未知量。
+- **时间导数**：只对独立的数据（$\boldsymbol a_1,\boldsymbol f,\boldsymbol b$）和 $m=2$ 解中保持自由的参数引入新的导数符号。已由 $m=2$ 方程解出的系数，按它的解（用数据和自由参数表示）求导。$m=2$ 得到的数据条件对 $t_0$ 求导后同样成立，在 $m=3$ 中一并施加。
 - **方程**：把度规和势代入完整的 Einstein–Maxwell 方程，在 $m=2$ 和 $m=3$ 两阶上计算全部分量。不要固定规范：所有未由方程定出的系数保留为符号。
 
 ### 4.2 命名约定（比对需要，请严格遵守）
@@ -124,7 +130,8 @@ $$h_{00}=t\,\alpha(r),\qquad h_{0i}=n_i\,\beta(r),\qquad h_{ij}=t\,\big(\gamma(r
 
 1. $m=2$：消去全部未知量后，报告数据必须满足的全部条件。
 2. $m=3$：把 $m=2$ 的解代入，消去 $\varepsilon^3\bar r^0$ 和 $\varepsilon^2\bar r$ 中的未知量（数据 $\boldsymbol a_2,\boldsymbol E_2,\boldsymbol B_2$ 除外），把 $\varepsilon^1\bar r^2$ 的系数、$t_0$ 导数符号和 $\boldsymbol a_2,\boldsymbol E_2,\boldsymbol B_2$ 当作数据。报告数据必须满足的全部条件。特别指出：哪一条（或哪几条）条件含 $\boldsymbol a_2$，它的完整形式。
-3. 对含 $\boldsymbol a_2$ 的条件，检验它在下面的规范变换下是否不变：$\varepsilon^1$ 阶、$\bar r^3$ 的平直规范矢量 $\xi_i=\bar r^3\,(c_1v_i+c_2\,n_i\,n\cdot v)$（$v$ 为常矢量），作用在 RN 背景和平直背景上。报告该变换使哪些数据平移多少。
+3. **保存方程组以供比对**：不同的消元顺序会给出不同但等价的条件。请另外交付 $m=2$ 与 $m=3$ 的原始线性方程（文件 `V1_m2_eqs.txt`、`V1_m3_eqs.txt`，每行一个方程，Maxima 线性格式）、变量顺序、数据列与未知列的划分，以及消元后的系数矩阵（行最简形，数据列放在最后），供按行空间比较。
+4. 对含 $\boldsymbol a_2$ 的条件，检验它在下面的规范变换下是否不变：$\varepsilon^1$ 阶、$\bar r^3$ 的平直规范矢量 $\xi_i=\bar r^3\,(c_1v_i+c_2\,n_i\,n\cdot v)$（$v$ 为常矢量），作用在 RN 背景和平直背景上。报告该变换使哪些数据平移多少。
 
 ---
 
@@ -158,6 +165,7 @@ $$h_{00}=t\,\alpha(r),\qquad h_{0i}=n_i\,\beta(r),\qquad h_{ij}=t\,\big(\gamma(r
   "V3": {"flux": {"r2_n_G0i_average": {"r^1": "...", "r^0": "...", "...": "..."}, "ADM_mass": "...", "relation": "..."},
          "source": {"n_E0i_l0": {"order eps^0, r^p": "...", "...": "..."}, "E00_l0": {"...": "..."}}},
   "V1": {"m2_conditions": ["..."], "m3_conditions": ["..."], "a2_condition": "...",
+         "files": {"m2_equations": "V1_m2_eqs.txt", "m3_equations": "V1_m3_eqs.txt", "variable_order": "...", "data_columns": ["..."], "unknown_columns": ["..."], "rref": "V1_m3_rref.txt"},
          "gauge_check": {"shifts": {"...": "..."}, "a2_condition_invariant": "true/false"}},
   "selfchecks": {"...": "..."},
   "notes": "规格中没有说清、你自行决定的地方"
