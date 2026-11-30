@@ -5,6 +5,18 @@
 
 ---
 
+## 进度（随时更新）
+
+| 阶段 | 状态 | 文档 |
+|---|---|---|
+| 1 依赖图 | 完成（2026-11-29，Codex 两轮复查） | `docs/verif_blueprint.md`、`docs/verif_blueprint.pdf` |
+| 2 盲重算 | 第 1–5 步完成：Maxima 安装试跑、规格（Codex 审查）、盲算、访问审计、我们一方导出。**第 6 步 Codex 比对未做**，报告第 4、5 节待填 | `docs/verif_blind_spec.md`、`docs/verif_blind_report.md` |
+| 3 Lean | 未开始 | — |
+| 4 系数 1/5 | 未开始 | — |
+| 5 Lean（v2） | 未开始 | — |
+
+每一步的经过记在仓库根目录的 `CHANGELOG.md`。
+
 ## 0. 目标与原则
 
 **目标**：放上 dongxiv 之前加固这篇论文，回应“AI 算出来的东西是否可信”。不是把整篇论文搬进证明助手。

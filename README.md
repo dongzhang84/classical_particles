@@ -18,6 +18,8 @@
 | [`docs/problem.md`](docs/problem.md) | 问题陈述与新颖性核查 |
 | [`CHANGELOG.md`](CHANGELOG.md) | 每一步做了什么、得到什么、还欠什么 |
 
+形式化验证（进行中）：计划与进度见 [`docs/verif_plan.md`](docs/verif_plan.md)，结论依赖图见 [`docs/verif_blueprint.md`](docs/verif_blueprint.md)，盲重算的规格与比对报告见 [`docs/verif_blind_spec.md`](docs/verif_blind_spec.md)、[`docs/verif_blind_report.md`](docs/verif_blind_report.md)。
+
 审阅：中文版第 1–7 节和附录经 Codex 逐节复核、订正；英文版由 Codex 翻译，逐节与中文对照过公式、表格、标号和引用。
 
 尚未做的（可选）：公开代码（附录 D 末句届时改为公开地址，公开前先确认）。
