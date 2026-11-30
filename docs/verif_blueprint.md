@@ -16,14 +16,14 @@
 
 共 81 个节点。⚠️ 假设 5 个，📖 文献 9 个，📝 文中论证 28 个，🟡 我们的程序 38 个，🔵 独立复算 1 个。
 
-**`eom1` 的上游**共 34 个节点（含自身）：⚠️ 假设 3，📖 文献 4，📝 文中论证 16，🟡 我们的程序 10，🔵 独立复算 1。
+**`eom1` 的上游**共 33 个节点（含自身）：⚠️ 假设 3，📖 文献 3，📝 文中论证 16，🟡 我们的程序 10，🔵 独立复算 1。
 其中 🟡 节点 10 个，计划升级的：`RN`、`mat_Dg`、`mat_De`、`mat_U`、`mat_Mx`、`master`、`lor0`、`near1`、`w1s`、`eom1alg`。不升级的：无。
 
-**`eom2vac` 的上游**共 32 个节点（含自身）：⚠️ 假设 3，📖 文献 2，📝 文中论证 12，🟡 我们的程序 14，🔵 独立复算 1。
-其中 🟡 节点 14 个，计划升级的：`RN`、`mat_Dg`、`mat_De`、`mat_U`、`mat_Mx`、`master`、`lor0`、`near1`、`dipsol`。不升级的：`dmag`、`dinv`、`ddecay`、`mass`、`ck15`。
+**`eom2vac` 的上游**共 31 个节点（含自身）：⚠️ 假设 3，📖 文献 1，📝 文中论证 12，🟡 我们的程序 14，🔵 独立复算 1。
+其中 🟡 节点 14 个，计划升级的：`RN`、`mat_Dg`、`mat_De`、`mat_U`、`mat_Mx`、`master`、`lor0`、`near1`、`dipsol`（v2，可选）。不升级的：`dmag`、`dinv`、`ddecay`、`mass`、`ck15`。
 
-**`eom2ev` 的上游**共 37 个节点（含自身）：⚠️ 假设 5，📖 文献 2，📝 文中论证 12，🟡 我们的程序 17，🔵 独立复算 1。
-其中 🟡 节点 17 个，计划升级的：`RN`、`mat_Dg`、`mat_De`、`mat_U`、`mat_Mx`、`master`、`lor0`、`near1`、`dipsol`。不升级的：`dmag`、`dinv`、`ddecay`、`mass`、`ck15`、`cross0`、`bgX`、`mpX`。
+**`eom2ev` 的上游**共 36 个节点（含自身）：⚠️ 假设 5，📖 文献 1，📝 文中论证 12，🟡 我们的程序 17，🔵 独立复算 1。
+其中 🟡 节点 17 个，计划升级的：`RN`、`mat_Dg`、`mat_De`、`mat_U`、`mat_Mx`、`master`、`lor0`、`near1`、`dipsol`（v2，可选）。不升级的：`dmag`、`dinv`、`ddecay`、`mass`、`ck15`、`cross0`、`bgX`、`mpX`。
 
 ## 节点表
 
@@ -33,7 +33,7 @@
 |---|---|---|---|---|---|---|---|
 | `A_GW` | GW 型三条极限假设 (i)–(iii)，以 $(g,A)$ 表述，含电磁规范光滑性与零磁荷 | §2.3 | — | F | ⚠️ | ⚠️ | — |
 | `A_fam` | 解族存在且光滑，远区各阶扰动存在，匹配渐近展开成立 | §2.2–2.3 | — | F | ⚠️ | ⚠️ | — |
-| `A_H` | 假设 (H)：近区零阶为严格次极端 KN，取 $\bar a=0$ 即 RN | §2.5 | `L_KN` | F | ⚠️ | ⚠️ | — |
+| `A_H` | 假设 (H)：近区零阶为严格次极端 KN，取 $\bar a=0$ 即 RN | §2.5 | — | F | ⚠️ | ⚠️ | 动机：KN 唯一性（`L_KN`），文献不能推出 (H) |
 | `A_Prule` | 二阶只含背景的局部项归入奇异场（P 规范归属原则） | §5.2、§5.5 | — | F | ⚠️ | ⚠️ | — |
 | `A_ext` | 磁场、含时背景中的只含背景项按同一原则推断 | §5.5、表 2 | `A_Prule` | F | ⚠️ | ⚠️ | — |
 
@@ -107,7 +107,7 @@
 | `data2` | 近区二阶的远区数据 `eq:DAC`、`eq:e2`，奇异场不进入 | §4.3 | `far1`、`Sr0`、`L_ZPhad`、`sector` | E | 📝 | 📝 | — |
 | `mono` | 单极修正只重定义 $M$、$q$ | §4.4 | `master` | E | 📝 | 📝 | — |
 | `w1s` | 源项 `eq:w1s`：$w_1s=2q\,c_{00}\boldsymbol E$（经规范矢量 `eq:xic`） | §4.4，附录 B.1 | `Qid`、`cconst`、`near1`、`master`、`dimpar`、`mono` | C | 🟡 | 🔵 | level4_Q.py、level4_checks.py（恒等式与直接计算两法）；Codex 复跑；Lean L7 检验相消一步 |
-| `eom1alg` | 代数引理：把 `eq:DAC`、`eq:e2`、`eq:cconst`、`eq:w1s` 代入 `eq:master` 恰好化成 `eq:eom1` | §4.5 | `master` | A | 🟡 | ✅ | Codex 复得；Lean L10 只证这一步代入 |
+| `eom1alg` | 代数引理：把 `eq:DAC`、`eq:e2`、`eq:cconst`、`eq:w1s` 代入 `eq:master` 恰好化成 `eq:eom1` | §4.5 | `master`、`data2`、`cconst`、`w1s`、`lor0` | A | 🟡 | ✅ | Codex 复得；Lean L10 只证这一步代入 |
 | `eom1` | 一阶运动方程 `eq:eom1`（主结果，物理推导） | §4.5 | `eom1alg`、`data2`、`cconst`、`w1s`、`testbody`、`lor0` | E | 📝 | 📝 | 由上游节点组合而成，本身不做机器检验 |
 | `gcov1` | 一阶方程的规范协变 | §4.6 | `eom1` | C | 🟡 | 🟡 | level4_gauge.py（改系数即失败） |
 | `nolocal` | ZP 局部力全部来自正则场（无自旋带电黑洞） | §4.7 | `dimpar`、`eom1`、`L_ZPloc` | E | 📝 | 📝 | — |
@@ -117,7 +117,7 @@
 
 | id | 陈述 | 位置 | 依赖 | 类别 | 当前 | 目标 | 依据 |
 |---|---|---|---|---|---|---|---|
-| `dipsol` | 代数引理：所列显式解（磁型三解、$I_1,I_2,I_3$、衰减解 $H_0=r\int D^{-2}$ 的闭式）满足各自的常微分方程 | §5.1，附录 B.2 | `RN` | B | 🟡 | ✅ | Codex 代入残差为零；v2 Lean 只证代入 |
+| `dipsol` | 代数引理：所列显式解（磁型三解、$I_1,I_2,I_3$、衰减解 $H_0=r\int D^{-2}$ 的闭式）满足各自的常微分方程 | §5.1，附录 B.2 | `RN` | B | 🟡 | ✅ | Codex 代入残差为零；Lean 检验只证代入，属阶段 5（v2，可选），v1 发布时仍为 🟡 |
 | `dmag` | 磁型扇区只有三个视界正则解，$\chi=0$，$g=2$ `eq:dip-mag`（含完备性与视界条件） | §5.1，附录 B.2 | `dipsol`、`RN` | C | 🟡 | 🟡 | l1_response.py、l1_solve.py |
 | `dinv` | 电型规范不变量 $I_1,I_2,I_3$ 为有限多项式 | §5.1，附录 B.2 | `dipsol`、`RN` | C | 🟡 | 🟡 | l1_gauge.py；Codex 代入残差为零 |
 | `ddecay` | 衰减解 $H_0=r\int D^{-2}$ 在视界发散 `eq:dip-ode` | §5.1，附录 B.2 | `dipsol`、`RN` | E | 🟡 | 🟡 | l1_decaying.py；Codex 检验；视界发散是解析判断 |
