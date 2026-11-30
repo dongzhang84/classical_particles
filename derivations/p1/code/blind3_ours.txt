@@ -1,0 +1,336 @@
+=== solb (free parameters set to zero) ===
+a0bg1_1 = -Eb_1*(2*M**2 + q**2)/(2*M)
+a0bg1_2 = -Eb_2*(2*M**2 + q**2)/(2*M)
+a0bg1_3 = -Eb_3*(2*M**2 + q**2)/(2*M)
+a0bg2_1 = Eb_1*(M**2 + 7*q**2)/4
+a0bg2_2 = Eb_2*(M**2 + 7*q**2)/4
+a0bg2_3 = Eb_3*(M**2 + 7*q**2)/4
+a0bg3_1 = 0
+a0bg3_2 = 0
+a0bg3_3 = 0
+aBbg0_1 = 0
+aBbg0_2 = 0
+aBbg0_3 = 0
+aBbg1_1 = 0
+aBbg1_2 = 0
+aBbg1_3 = 0
+aBbg2_1 = 0
+aBbg2_2 = 0
+aBbg2_3 = 0
+aBbg3_1 = 0
+aBbg3_2 = 0
+aBbg3_3 = 0
+aCbg0_1 = 0
+aCbg0_2 = 0
+aCbg0_3 = 0
+aCbg1_1 = 0
+aCbg1_2 = 0
+aCbg1_3 = 0
+aCbg2_1 = 0
+aCbg2_2 = 0
+aCbg2_3 = 0
+aCbg3_1 = 0
+aCbg3_2 = 0
+aCbg3_3 = 0
+aMbg1_1 = Bb_1*M
+aMbg1_2 = Bb_2*M
+aMbg1_3 = Bb_3*M
+aMbg2_1 = -Bb_1*(-3*M**2 + 7*q**2)/4
+aMbg2_2 = -Bb_2*(-3*M**2 + 7*q**2)/4
+aMbg2_3 = -Bb_3*(-3*M**2 + 7*q**2)/4
+aMbg3_1 = 0
+aMbg3_2 = 0
+aMbg3_3 = 0
+ab_1 = Eb_1*q/M
+ab_2 = Eb_2*q/M
+ab_3 = Eb_3*q/M
+h00bg1_1 = 5*Eb_1*q
+h00bg1_2 = 5*Eb_2*q
+h00bg1_3 = 5*Eb_3*q
+h00bg2_1 = -Eb_1*q*(13*M**2 + 5*q**2)/(2*M)
+h00bg2_2 = -Eb_2*q*(13*M**2 + 5*q**2)/(2*M)
+h00bg2_3 = -Eb_3*q*(13*M**2 + 5*q**2)/(2*M)
+h00bg3_1 = Eb_1*q*(11*M**2 + 17*q**2)/2
+h00bg3_2 = Eb_2*q*(11*M**2 + 17*q**2)/2
+h00bg3_3 = Eb_3*q*(11*M**2 + 17*q**2)/2
+hBbg0_1 = 0
+hBbg0_2 = 0
+hBbg0_3 = 0
+hBbg1_1 = 0
+hBbg1_2 = 0
+hBbg1_3 = 0
+hBbg2_1 = 0
+hBbg2_2 = 0
+hBbg2_3 = 0
+hBbg3_1 = 0
+hBbg3_2 = 0
+hBbg3_3 = 0
+hCbg0_1 = 0
+hCbg0_2 = 0
+hCbg0_3 = 0
+hCbg1_1 = 0
+hCbg1_2 = 0
+hCbg1_3 = 0
+hCbg2_1 = 0
+hCbg2_2 = 0
+hCbg2_3 = 0
+hCbg3_1 = 0
+hCbg3_2 = 0
+hCbg3_3 = 0
+hDbg0_1 = 0
+hDbg0_2 = 0
+hDbg0_3 = 0
+hDbg1_1 = Eb_1*q
+hDbg1_2 = Eb_2*q
+hDbg1_3 = Eb_3*q
+hDbg2_1 = -2*Eb_1*q*(-M + q)*(M + q)/M
+hDbg2_2 = -2*Eb_2*q*(-M + q)*(M + q)/M
+hDbg2_3 = -2*Eb_3*q*(-M + q)*(M + q)/M
+hDbg3_1 = 0
+hDbg3_2 = 0
+hDbg3_3 = 0
+hEbg0_1 = 0
+hEbg0_2 = 0
+hEbg0_3 = 0
+hEbg1_1 = 0
+hEbg1_2 = 0
+hEbg1_3 = 0
+hEbg2_1 = Eb_1*q**3/M
+hEbg2_2 = Eb_2*q**3/M
+hEbg2_3 = Eb_3*q**3/M
+hEbg3_1 = 0
+hEbg3_2 = 0
+hEbg3_3 = 0
+hFbg0_1 = 0
+hFbg0_2 = 0
+hFbg0_3 = 0
+hFbg1_1 = 0
+hFbg1_2 = 0
+hFbg1_3 = 0
+hFbg2_1 = 0
+hFbg2_2 = 0
+hFbg2_3 = 0
+hFbg3_1 = 0
+hFbg3_2 = 0
+hFbg3_3 = 0
+hMbg0_1 = 0
+hMbg0_2 = 0
+hMbg0_3 = 0
+hMbg1_1 = 2*Bb_1*q
+hMbg1_2 = 2*Bb_2*q
+hMbg1_3 = 2*Bb_3*q
+hMbg2_1 = 2*Bb_1*M*q
+hMbg2_2 = 2*Bb_2*M*q
+hMbg2_3 = 2*Bb_3*M*q
+hMbg3_1 = 0
+hMbg3_2 = 0
+hMbg3_3 = 0
+hMijbg0_1 = 0
+hMijbg0_2 = 0
+hMijbg0_3 = 0
+hMijbg1_1 = 0
+hMijbg1_2 = 0
+hMijbg1_3 = 0
+hMijbg2_1 = 0
+hMijbg2_2 = 0
+hMijbg2_3 = 0
+hMijbg3_1 = 0
+hMijbg3_2 = 0
+hMijbg3_3 = 0
+=== sol1 (free parameters set to zero) ===
+a0fo2_1 = -f_1*(2*M**2 + q**2)/(2*M)
+a0fo2_2 = -f_2*(2*M**2 + q**2)/(2*M)
+a0fo2_3 = -f_3*(2*M**2 + q**2)/(2*M)
+a0fo3_1 = f_1*(M**2 + 7*q**2)/4
+a0fo3_2 = f_2*(M**2 + 7*q**2)/4
+a0fo3_3 = f_3*(M**2 + 7*q**2)/4
+aBfo1_1 = 0
+aBfo1_2 = 0
+aBfo1_3 = 0
+aBfo2_1 = 0
+aBfo2_2 = 0
+aBfo2_3 = 0
+aBfo3_1 = 0
+aBfo3_2 = 0
+aBfo3_3 = 0
+aCfo1_1 = 0
+aCfo1_2 = 0
+aCfo1_3 = 0
+aCfo2_1 = 0
+aCfo2_2 = 0
+aCfo2_3 = 0
+aCfo3_1 = 0
+aCfo3_2 = 0
+aCfo3_3 = 0
+aMfo2_1 = M*b_1
+aMfo2_2 = M*b_2
+aMfo2_3 = M*b_3
+aMfo3_1 = -b_1*(-3*M**2 + 7*q**2)/4
+aMfo3_2 = -b_2*(-3*M**2 + 7*q**2)/4
+aMfo3_3 = -b_3*(-3*M**2 + 7*q**2)/4
+aa_1 = f_1*q/M
+aa_2 = f_2*q/M
+aa_3 = f_3*q/M
+h00fo2_1 = 5*f_1*q
+h00fo2_2 = 5*f_2*q
+h00fo2_3 = 5*f_3*q
+h00fo3_1 = -f_1*q*(13*M**2 + 5*q**2)/(2*M)
+h00fo3_2 = -f_2*q*(13*M**2 + 5*q**2)/(2*M)
+h00fo3_3 = -f_3*q*(13*M**2 + 5*q**2)/(2*M)
+hBfo1_1 = 0
+hBfo1_2 = 0
+hBfo1_3 = 0
+hBfo2_1 = 0
+hBfo2_2 = 0
+hBfo2_3 = 0
+hBfo3_1 = 0
+hBfo3_2 = 0
+hBfo3_3 = 0
+hCfo1_1 = 0
+hCfo1_2 = 0
+hCfo1_3 = 0
+hCfo2_1 = 0
+hCfo2_2 = 0
+hCfo2_3 = 0
+hCfo3_1 = 0
+hCfo3_2 = 0
+hCfo3_3 = 0
+hDfo1_1 = 0
+hDfo1_2 = 0
+hDfo1_3 = 0
+hDfo2_1 = f_1*q
+hDfo2_2 = f_2*q
+hDfo2_3 = f_3*q
+hDfo3_1 = -2*f_1*q*(-M + q)*(M + q)/M
+hDfo3_2 = -2*f_2*q*(-M + q)*(M + q)/M
+hDfo3_3 = -2*f_3*q*(-M + q)*(M + q)/M
+hEfo1_1 = 0
+hEfo1_2 = 0
+hEfo1_3 = 0
+hEfo2_1 = 0
+hEfo2_2 = 0
+hEfo2_3 = 0
+hEfo3_1 = 0
+hEfo3_2 = 0
+hEfo3_3 = 0
+hFfo1_1 = 0
+hFfo1_2 = 0
+hFfo1_3 = 0
+hFfo2_1 = 0
+hFfo2_2 = 0
+hFfo2_3 = 0
+hFfo3_1 = 0
+hFfo3_2 = 0
+hFfo3_3 = 0
+hMfo1_1 = 0
+hMfo1_2 = 0
+hMfo1_3 = 0
+hMfo2_1 = 2*b_1*q
+hMfo2_2 = 2*b_2*q
+hMfo2_3 = 2*b_3*q
+hMfo3_1 = 2*M*b_1*q
+hMfo3_2 = 2*M*b_2*q
+hMfo3_3 = 2*M*b_3*q
+hMijfo1_1 = 0
+hMijfo1_2 = 0
+hMijfo1_3 = 0
+hMijfo2_1 = 0
+hMijfo2_2 = 0
+hMijfo2_3 = 0
+hMijfo3_1 = 0
+hMijfo3_2 = 0
+hMijfo3_3 = 0
+=== order-3 bilinear equations: 90 ===
+-2*h00k1_1
+-2*h00k1_2
+-2*h00k1_3
+4*a0k1_1
+4*a0k1_2
+4*a0k1_3
+-2*Bb_2*f_3 + 2*Bb_3*f_2 + 2*Eb_2*b_3 - 2*Eb_3*b_2 + hBk1_1 - 2*hCk1_1
+2*Bb_1*f_3 - 2*Bb_3*f_1 - 2*Eb_1*b_3 + 2*Eb_3*b_1 + hBk1_2 - 2*hCk1_2
+-2*Bb_1*f_2 + 2*Bb_2*f_1 + 2*Eb_1*b_2 - 2*Eb_2*b_1 + hBk1_3 - 2*hCk1_3
+-2*hMk1_1
+-2*hMk1_2
+-2*hMk1_3
+-Bb_2*f_3*q/M + Bb_3*f_2*q/M + Eb_2*b_3*q/M - Eb_3*b_2*q/M + 2*aBk1_1 - 4*aCk1_1
+Bb_1*f_3*q/M - Bb_3*f_1*q/M - Eb_1*b_3*q/M + Eb_3*b_1*q/M + 2*aBk1_2 - 4*aCk1_2
+-Bb_1*f_2*q/M + Bb_2*f_1*q/M + Eb_1*b_2*q/M - Eb_2*b_1*q/M + 2*aBk1_3 - 4*aCk1_3
+-4*aMk1_1
+-4*aMk1_2
+-4*aMk1_3
+-h00k1_1/2 - hDk1_1/2 + hFk1_1/2
+-h00k1_2/2 - hDk1_2/2 + hFk1_2/2
+-h00k1_3/2 - hDk1_3/2 + hFk1_3/2
+h00k1_1 + hDk1_1 - hFk1_1
+h00k1_2 + hDk1_2 - hFk1_2
+h00k1_3 + hDk1_3 - hFk1_3
+h00k1_1/2 + 5*hDk1_1/2 - 5*hFk1_1/2
+h00k1_2/2 + 5*hDk1_2/2 - 5*hFk1_2/2
+h00k1_3/2 + 5*hDk1_3/2 - 5*hFk1_3/2
+7*M*h00k1_1 - M*hDk1_1 + M*hFk1_1 - 4*a0k1_1*q
+7*M*h00k1_2 - M*hDk1_2 + M*hFk1_2 - 4*a0k1_2*q
+7*M*h00k1_3 - M*hDk1_3 + M*hFk1_3 - 4*a0k1_3*q
+4*M*a0k1_1 + h00k1_1*q - hDk1_1*q + hFk1_1*q
+4*M*a0k1_2 + h00k1_2*q - hDk1_2*q + hFk1_2*q
+4*M*a0k1_3 + h00k1_3*q - hDk1_3*q + hFk1_3*q
+2*Bb_2*M*f_3 + 2*Bb_2*f_3*q**2/M - 2*Bb_3*M*f_2 - 2*Bb_3*f_2*q**2/M - 2*Eb_2*M*b_3 - 2*Eb_2*b_3*q**2/M + 2*Eb_3*M*b_2 + 2*Eb_3*b_2*q**2/M - M*hBk1_1 + 3*M*hCk1_1 - 2*aBk1_1*q + 4*aCk1_1*q + hBk2_1/2 - hCk2_1/2
+-2*Bb_1*M*f_3 - 2*Bb_1*f_3*q**2/M + 2*Bb_3*M*f_1 + 2*Bb_3*f_1*q**2/M + 2*Eb_1*M*b_3 + 2*Eb_1*b_3*q**2/M - 2*Eb_3*M*b_1 - 2*Eb_3*b_1*q**2/M - M*hBk1_2 + 3*M*hCk1_2 - 2*aBk1_2*q + 4*aCk1_2*q + hBk2_2/2 - hCk2_2/2
+2*Bb_1*M*f_2 + 2*Bb_1*f_2*q**2/M - 2*Bb_2*M*f_1 - 2*Bb_2*f_1*q**2/M - 2*Eb_1*M*b_2 - 2*Eb_1*b_2*q**2/M + 2*Eb_2*M*b_1 + 2*Eb_2*b_1*q**2/M - M*hBk1_3 + 3*M*hCk1_3 - 2*aBk1_3*q + 4*aCk1_3*q + hBk2_3/2 - hCk2_3/2
+2*Bb_2*M*f_3 - 2*Bb_3*M*f_2 - 2*Eb_2*M*b_3 + 2*Eb_3*M*b_2 - M*hBk1_1 + 3*M*hCk1_1 + 2*aBk1_1*q - 4*aCk1_1*q + hBk2_1/2 - hCk2_1/2
+-2*Bb_1*M*f_3 + 2*Bb_3*M*f_1 + 2*Eb_1*M*b_3 - 2*Eb_3*M*b_1 - M*hBk1_2 + 3*M*hCk1_2 + 2*aBk1_2*q - 4*aCk1_2*q + hBk2_2/2 - hCk2_2/2
+2*Bb_1*M*f_2 - 2*Bb_2*M*f_1 - 2*Eb_1*M*b_2 + 2*Eb_2*M*b_1 - M*hBk1_3 + 3*M*hCk1_3 + 2*aBk1_3*q - 4*aCk1_3*q + hBk2_3/2 - hCk2_3/2
+2*M*hMk1_1 - 6*aMk1_1*q
+2*M*hMk1_2 - 6*aMk1_2*q
+2*M*hMk1_3 - 6*aMk1_3*q
+-2*M*aBk1_1 + 4*M*aCk1_1 + aBk2_1 - aCk2_1 - hCk1_1*q
+-2*M*aBk1_2 + 4*M*aCk1_2 + aBk2_2 - aCk2_2 - hCk1_2*q
+-2*M*aBk1_3 + 4*M*aCk1_3 + aBk2_3 - aCk2_3 - hCk1_3*q
+-2*M*aBk1_1 + 4*M*aCk1_1 + aBk2_1 - aCk2_1 - hCk1_1*q
+-2*M*aBk1_2 + 4*M*aCk1_2 + aBk2_2 - aCk2_2 - hCk1_2*q
+-2*M*aBk1_3 + 4*M*aCk1_3 + aBk2_3 - aCk2_3 - hCk1_3*q
+2*M*aMk1_1 - hMk1_1*q
+2*M*aMk1_2 - hMk1_2*q
+2*M*aMk1_3 - hMk1_3*q
+2*M*h00k1_1 + 2*M*hDk1_1 + 4*a0k1_1*q - hDk2_1
+2*M*h00k1_2 + 2*M*hDk1_2 + 4*a0k1_2*q - hDk2_2
+2*M*h00k1_3 + 2*M*hDk1_3 + 4*a0k1_3*q - hDk2_3
+2*M*h00k1_1 - 2*M*hDk1_1 + 4*a0k1_1*q + hDk2_1
+2*M*h00k1_2 - 2*M*hDk1_2 + 4*a0k1_2*q + hDk2_2
+2*M*h00k1_3 - 2*M*hDk1_3 + 4*a0k1_3*q + hDk2_3
+-M*h00k1_1 - 5*M*hDk1_1 + M*hFk1_1 - 4*a0k1_1*q + 2*hDk2_1
+-M*h00k1_2 - 5*M*hDk1_2 + M*hFk1_2 - 4*a0k1_2*q + 2*hDk2_2
+-M*h00k1_3 - 5*M*hDk1_3 + M*hFk1_3 - 4*a0k1_3*q + 2*hDk2_3
+-3*A2_1*M - 2*F2_1*q - 25*M**2*h00k1_1/2 + 5*M**2*hDk1_1 - M**2*hEk1_1 - 5*M**2*hFk1_1 + 16*M*a0k1_1*q - M*hDk2_1/2 + M*hEk2_1/2 + M*hFk2_1/2 - 7*h00k1_1*q**2/2 + h00k3_1 + hDk1_1*q**2 - hFk1_1*q**2
+-3*A2_2*M - 2*F2_2*q - 25*M**2*h00k1_2/2 + 5*M**2*hDk1_2 - M**2*hEk1_2 - 5*M**2*hFk1_2 + 16*M*a0k1_2*q - M*hDk2_2/2 + M*hEk2_2/2 + M*hFk2_2/2 - 7*h00k1_2*q**2/2 + h00k3_2 + hDk1_2*q**2 - hFk1_2*q**2
+-3*A2_3*M - 2*F2_3*q - 25*M**2*h00k1_3/2 + 5*M**2*hDk1_3 - M**2*hEk1_3 - 5*M**2*hFk1_3 + 16*M*a0k1_3*q - M*hDk2_3/2 + M*hEk2_3/2 + M*hFk2_3/2 - 7*h00k1_3*q**2/2 + h00k3_3 + hDk1_3*q**2 - hFk1_3*q**2
+-A2_1*q - 2*F2_1*M + M*h00k1_1*q + M*hDk1_1*q - M*hEk1_1*q - M*hFk1_1*q - 2*a0k3_1 - hDk2_1*q/2 + hEk2_1*q/2 + hFk2_1*q/2
+-A2_2*q - 2*F2_2*M + M*h00k1_2*q + M*hDk1_2*q - M*hEk1_2*q - M*hFk1_2*q - 2*a0k3_2 - hDk2_2*q/2 + hEk2_2*q/2 + hFk2_2*q/2
+-A2_3*q - 2*F2_3*M + M*h00k1_3*q + M*hDk1_3*q - M*hEk1_3*q - M*hFk1_3*q - 2*a0k3_3 - hDk2_3*q/2 + hEk2_3*q/2 + hFk2_3*q/2
+-3*Bb_2*M**2*f_3 - 9*Bb_2*f_3*q**2 + 3*Bb_3*M**2*f_2 + 9*Bb_3*f_2*q**2 + 3*Eb_2*M**2*b_3 + 9*Eb_2*b_3*q**2 - 3*Eb_3*M**2*b_2 - 9*Eb_3*b_2*q**2 + 9*M**2*hBk1_1/4 - 17*M**2*hCk1_1/2 + 8*M*aBk1_1*q - 16*M*aCk1_1*q - 2*M*hBk2_1 + 4*M*hCk2_1 - 2*aBk2_1*q + 2*aCk2_1*q + 3*hBk1_1*q**2/4 + hBk3_1 - 3*hCk1_1*q**2/2
+3*Bb_1*M**2*f_3 + 9*Bb_1*f_3*q**2 - 3*Bb_3*M**2*f_1 - 9*Bb_3*f_1*q**2 - 3*Eb_1*M**2*b_3 - 9*Eb_1*b_3*q**2 + 3*Eb_3*M**2*b_1 + 9*Eb_3*b_1*q**2 + 9*M**2*hBk1_2/4 - 17*M**2*hCk1_2/2 + 8*M*aBk1_2*q - 16*M*aCk1_2*q - 2*M*hBk2_2 + 4*M*hCk2_2 - 2*aBk2_2*q + 2*aCk2_2*q + 3*hBk1_2*q**2/4 + hBk3_2 - 3*hCk1_2*q**2/2
+-3*Bb_1*M**2*f_2 - 9*Bb_1*f_2*q**2 + 3*Bb_2*M**2*f_1 + 9*Bb_2*f_1*q**2 + 3*Eb_1*M**2*b_2 + 9*Eb_1*b_2*q**2 - 3*Eb_2*M**2*b_1 - 9*Eb_2*b_1*q**2 + 9*M**2*hBk1_3/4 - 17*M**2*hCk1_3/2 + 8*M*aBk1_3*q - 16*M*aCk1_3*q - 2*M*hBk2_3 + 4*M*hCk2_3 - 2*aBk2_3*q + 2*aCk2_3*q + 3*hBk1_3*q**2/4 + hBk3_3 - 3*hCk1_3*q**2/2
+-Bb_2*M**2*f_3/2 + 5*Bb_2*f_3*q**2/2 + Bb_3*M**2*f_2/2 - 5*Bb_3*f_2*q**2/2 + Eb_2*M**2*b_3/2 - 5*Eb_2*b_3*q**2/2 - Eb_3*M**2*b_2/2 + 5*Eb_3*b_2*q**2/2 + M**2*hBk1_1/4 - M**2*hCk1_1/2 - 8*M*aBk1_1*q + 16*M*aCk1_1*q + 2*aBk2_1*q - 2*aCk2_1*q - hBk1_1*q**2/4 - 3*hCk1_1*q**2/2
+Bb_1*M**2*f_3/2 - 5*Bb_1*f_3*q**2/2 - Bb_3*M**2*f_1/2 + 5*Bb_3*f_1*q**2/2 - Eb_1*M**2*b_3/2 + 5*Eb_1*b_3*q**2/2 + Eb_3*M**2*b_1/2 - 5*Eb_3*b_1*q**2/2 + M**2*hBk1_2/4 - M**2*hCk1_2/2 - 8*M*aBk1_2*q + 16*M*aCk1_2*q + 2*aBk2_2*q - 2*aCk2_2*q - hBk1_2*q**2/4 - 3*hCk1_2*q**2/2
+-Bb_1*M**2*f_2/2 + 5*Bb_1*f_2*q**2/2 + Bb_2*M**2*f_1/2 - 5*Bb_2*f_1*q**2/2 + Eb_1*M**2*b_2/2 - 5*Eb_1*b_2*q**2/2 - Eb_2*M**2*b_1/2 + 5*Eb_2*b_1*q**2/2 + M**2*hBk1_3/4 - M**2*hCk1_3/2 - 8*M*aBk1_3*q + 16*M*aCk1_3*q + 2*aBk2_3*q - 2*aCk2_3*q - hBk1_3*q**2/4 - 3*hCk1_3*q**2/2
+-2*C2_1*q + 7*M**2*hMk1_1/4 + 24*M*aMk1_1*q - 2*M*hMk2_1 - 3*hMk1_1*q**2/4 + hMk3_1
+-2*C2_2*q + 7*M**2*hMk1_2/4 + 24*M*aMk1_2*q - 2*M*hMk2_2 - 3*hMk1_2*q**2/4 + hMk3_2
+-2*C2_3*q + 7*M**2*hMk1_3/4 + 24*M*aMk1_3*q - 2*M*hMk2_3 - 3*hMk1_3*q**2/4 + hMk3_3
+-7*Bb_2*M*f_3*q/2 + 7*Bb_3*M*f_2*q/2 + 7*Eb_2*M*b_3*q/2 - Eb_2*b_3*q**3/M - 7*Eb_3*M*b_2*q/2 + Eb_3*b_2*q**3/M + 9*M**2*aBk1_1/2 - 9*M**2*aCk1_1 - 4*M*aBk2_1 + 4*M*aCk2_1 + 4*M*hCk1_1*q + 3*aBk1_1*q**2/2 + 2*aBk3_1 - 3*aCk1_1*q**2 - 2*hCk2_1*q
+7*Bb_1*M*f_3*q/2 - 7*Bb_3*M*f_1*q/2 - 7*Eb_1*M*b_3*q/2 + Eb_1*b_3*q**3/M + 7*Eb_3*M*b_1*q/2 - Eb_3*b_1*q**3/M + 9*M**2*aBk1_2/2 - 9*M**2*aCk1_2 - 4*M*aBk2_2 + 4*M*aCk2_2 + 4*M*hCk1_2*q + 3*aBk1_2*q**2/2 + 2*aBk3_2 - 3*aCk1_2*q**2 - 2*hCk2_2*q
+-7*Bb_1*M*f_2*q/2 + 7*Bb_2*M*f_1*q/2 + 7*Eb_1*M*b_2*q/2 - Eb_1*b_2*q**3/M - 7*Eb_2*M*b_1*q/2 + Eb_2*b_1*q**3/M + 9*M**2*aBk1_3/2 - 9*M**2*aCk1_3 - 4*M*aBk2_3 + 4*M*aCk2_3 + 4*M*hCk1_3*q + 3*aBk1_3*q**2/2 + 2*aBk3_3 - 3*aCk1_3*q**2 - 2*hCk2_3*q
+-2*C2_1*M + 9*M**2*aMk1_1/2 + 3*aMk1_1*q**2/2 + 2*aMk3_1
+-2*C2_2*M + 9*M**2*aMk1_2/2 + 3*aMk1_2*q**2/2 + 2*aMk3_2
+-2*C2_3*M + 9*M**2*aMk1_3/2 + 3*aMk1_3*q**2/2 + 2*aMk3_3
+-6*A2_1*M + 5*M**2*h00k1_1/2 - 15*M**2*hDk1_1/4 + M**2*hEk1_1/4 - 13*M**2*hFk1_1/4 + 3*M*hDk2_1 + 3*M*hFk2_1 - h00k1_1*q**2 + 3*h00k3_1/2 - 3*hDk1_1*q**2/4 - 3*hDk3_1/2 - hEk1_1*q**2/4 - 5*hFk1_1*q**2/4 - 3*hFk3_1/2
+-6*A2_2*M + 5*M**2*h00k1_2/2 - 15*M**2*hDk1_2/4 + M**2*hEk1_2/4 - 13*M**2*hFk1_2/4 + 3*M*hDk2_2 + 3*M*hFk2_2 - h00k1_2*q**2 + 3*h00k3_2/2 - 3*hDk1_2*q**2/4 - 3*hDk3_2/2 - hEk1_2*q**2/4 - 5*hFk1_2*q**2/4 - 3*hFk3_2/2
+-6*A2_3*M + 5*M**2*h00k1_3/2 - 15*M**2*hDk1_3/4 + M**2*hEk1_3/4 - 13*M**2*hFk1_3/4 + 3*M*hDk2_3 + 3*M*hFk2_3 - h00k1_3*q**2 + 3*h00k3_3/2 - 3*hDk1_3*q**2/4 - 3*hDk3_3/2 - hEk1_3*q**2/4 - 5*hFk1_3*q**2/4 - 3*hFk3_3/2
+4*F2_1*q + 3*M**2*h00k1_1/2 + 3*M**2*hDk1_1 + M**2*hEk1_1/2 + 3*M**2*hFk1_1 - 2*M*hDk2_1 - 2*M*hFk2_1 - h00k1_1*q**2/2 - h00k3_1 + hDk3_1 - hEk1_1*q**2/2 + hFk3_1
+4*F2_2*q + 3*M**2*h00k1_2/2 + 3*M**2*hDk1_2 + M**2*hEk1_2/2 + 3*M**2*hFk1_2 - 2*M*hDk2_2 - 2*M*hFk2_2 - h00k1_2*q**2/2 - h00k3_2 + hDk3_2 - hEk1_2*q**2/2 + hFk3_2
+4*F2_3*q + 3*M**2*h00k1_3/2 + 3*M**2*hDk1_3 + M**2*hEk1_3/2 + 3*M**2*hFk1_3 - 2*M*hDk2_3 - 2*M*hFk2_3 - h00k1_3*q**2/2 - h00k3_3 + hDk3_3 - hEk1_3*q**2/2 + hFk3_3
+3*A2_1*M - 2*F2_1*q - 3*M**2*h00k1_1/2 + 21*M**2*hDk1_1/4 - 5*M**2*hEk1_1/4 + 7*M**2*hFk1_1/4 - 7*M*hDk2_1/2 + M*hEk2_1/2 - 5*M*hFk2_1/2 - h00k3_1/2 + 5*hDk1_1*q**2/4 + 3*hDk3_1/2 + hEk1_1*q**2/4 + 3*hFk1_1*q**2/4 + 3*hFk3_1/2
+3*A2_2*M - 2*F2_2*q - 3*M**2*h00k1_2/2 + 21*M**2*hDk1_2/4 - 5*M**2*hEk1_2/4 + 7*M**2*hFk1_2/4 - 7*M*hDk2_2/2 + M*hEk2_2/2 - 5*M*hFk2_2/2 - h00k3_2/2 + 5*hDk1_2*q**2/4 + 3*hDk3_2/2 + hEk1_2*q**2/4 + 3*hFk1_2*q**2/4 + 3*hFk3_2/2
+3*A2_3*M - 2*F2_3*q - 3*M**2*h00k1_3/2 + 21*M**2*hDk1_3/4 - 5*M**2*hEk1_3/4 + 7*M**2*hFk1_3/4 - 7*M*hDk2_3/2 + M*hEk2_3/2 - 5*M*hFk2_3/2 - h00k3_3/2 + 5*hDk1_3*q**2/4 + 3*hDk3_3/2 + hEk1_3*q**2/4 + 3*hFk1_3*q**2/4 + 3*hFk3_3/2
+=== conditions on the data (row reduction, data columns last) ===
+=== free order-3 responses ===
+[hCk3_1, hCk3_2, hCk3_3, hEk3_1, hEk3_2, hEk3_3, hFk3_1, hFk3_2, hFk3_3, hMijk3_1, hMijk3_2, hMijk3_3, aCk3_1, aCk3_2, aCk3_3, hCk2_1, hCk2_2, hCk2_3, hMk2_1, hMk2_2, hMk2_3, hEk2_1, hEk2_2, hEk2_3, hFk2_1, hFk2_2, hFk2_3, hMijk2_1, hMijk2_2, hMijk2_3, aCk2_1, aCk2_2, aCk2_3, hCk1_1, hCk1_2, hCk1_3, hFk1_1, hFk1_2, hFk1_3, hMijk1_1, hMijk1_2, hMijk1_3, aCk1_1, aCk1_2, aCk1_3]
