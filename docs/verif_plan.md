@@ -12,7 +12,7 @@
 | 1 依赖图 | 完成（2026-11-29，Codex 两轮复查） | `docs/verif_blueprint.md`、`docs/verif_blueprint.pdf` |
 | 2 盲重算 | **完成，验收通过**（2026-11-29）。Maxima ctensor 独立实现与我们的程序逐元一致：B0 RN 展开、B1 矩阵 135 元、B2 近区一阶解、B3 源项九行与 $w_1Q$；B5 与 `eq:dip-ode` 一致。依赖图 7 个节点升为 🔵 | `docs/verif_blind_spec.md`、`docs/verif_blind_report.md`、`derivations/p1/code/blind_compare.py` |
 | 3 Lean | **完成**（2026-11-29）。L1–L10 共 23 条定理，`check.sh` 通过（零警告，只依赖三条标准公理），`numeric_check.py` 通过，Codex 复查陈述通过。依赖图 8 个节点升为 ✅，`eom1` 上游不再有 🟡 | `lean/README.md`、`lean/ChargedBH/Statement.lean` |
-| 4 第 5 节（二阶） | 进行中：第一轮（V1–V3）比对通过（V1 限 $q\neq0$），`ck15`、`dmag`、`dinv`、`mass`、`l2tid` 升为 🔵；第二轮 V4 盲算完成、审计干净，待 Codex 比对；待做：Lean S1–S12、V1 的 $q=0$ | `docs/verif_blind2_*.md`、`docs/verif_blind3_*.md` |
+| 4 第 5 节（二阶） | 进行中：独立复算两轮完成。第一轮（V1–V3）通过（V1 限 $q\neq0$）；第二轮（V4）运动条件通过、无额外双线性源，三条 Maxwell 辅助条件待规范映射。依赖图 `ck15`、`dmag`、`dinv`、`mass`、`l2tid`、`cross0` 升为 🔵。待做：Lean S1–S12 | `docs/verif_blind2_*.md`、`docs/verif_blind3_*.md` |
 | 5 系数 1/5 | 未开始 | — |
 | 6 Lean（v2） | 未开始 | — |
 
@@ -431,6 +431,8 @@ P 规范的存在、协变论证 `eq:eom2`、诱导偶极为零中关于视界�
 3. 依赖图和 Lean 项目最终是否公开，随代码一起还是单独。
 
 ## 问题记录
+
+- 2026-11-30：V4 中三条 Maxwell 辅助条件（$PB_{1,2}-2PC_{1,2}$ 加交叉源）两边系数不同，原因是低阶场的代表（自由参数置零的基）不同，尚未写出两种代表间的规范变换来比较。它们约束远区一阶场的 $r^2$ 系数，不进入二阶运动。附录 B.4 正文给出的 $2a_B-4a_C$ 关系是我们这一代表下的形式，宜注明“在我们的规范代表下”。
 
 - 2026-11-30：第一轮比对发现 V1 的盲算消元以 $q\neq0$ 为前提，$q=0$（Schwarzschild 中的中性物体）需要单独消元才能称为被独立覆盖。纯引力情形的二阶运动已有 Pound、Gralla 的文献结果。
 
