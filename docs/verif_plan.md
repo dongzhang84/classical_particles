@@ -11,7 +11,7 @@
 |---|---|---|
 | 1 依赖图 | 完成（2026-11-29，Codex 两轮复查） | `docs/verif_blueprint.md`、`docs/verif_blueprint.pdf` |
 | 2 盲重算 | **完成，验收通过**（2026-11-29）。Maxima ctensor 独立实现与我们的程序逐元一致：B0 RN 展开、B1 矩阵 135 元、B2 近区一阶解、B3 源项九行与 $w_1Q$；B5 与 `eq:dip-ode` 一致。依赖图 7 个节点升为 🔵 | `docs/verif_blind_spec.md`、`docs/verif_blind_report.md`、`derivations/p1/code/blind_compare.py` |
-| 3 Lean | 未开始 | — |
+| 3 Lean | 进行中：`lean/` 已搭建，冒烟测试通过 | `lean/README.md` |
 | 4 系数 1/5 | 未开始 | — |
 | 5 Lean（v2） | 未开始 | — |
 
@@ -212,15 +212,16 @@ B0–B3 是比对对象。B4 和 B5 不直接比对：B4 是盲算方的自检�
 
 ### 3.2 环境与版本
 
-- 本机已有 elan，尚无工具链。安装 Lean 4 工具链，新建 Lake 项目并依赖 Mathlib，用 `lake exe cache get` 取预编译缓存（约 5 GB）。
-- 项目位置：开工前与作者确认，候选 `derivations/p1/lean/`。
-- 版本：安装时把 `lean-toolchain` 中的 Lean 版本和 `lake-manifest.json` 中 Mathlib 的提交号记入本节，之后不随意升级。
+- 项目位置：仓库根目录 `lean/`，库名 `ChargedBH`（作者确认，2026-11-29）。
+- 版本：与 `geometry-research/lean` 相同，Lean `leanprover/lean4:v4.37.0-rc1`，Mathlib tag `v4.37.0-rc1`、提交 `31ce06eaadf4`。工具链已在 `~/.elan`，不另装。之后不随意升级。
+- Mathlib 缓存：用 APFS 克隆（`cp -c -R`）从 `geometry-research/lean/.lake/packages` 复制，约 19 秒，不重新下载、不占额外磁盘。`.lake/` 不进仓库。
+- 搭建已完成：冒烟测试 `ChargedBH/Smoke.lean` 编译通过（`lake build` 约 45 秒）。
 
 ### 3.3 输入如何进入 Lean
 
 一切数值输入由脚本自动生成，不手抄：
 
-- 生成脚本 `derivations/p1/code/lean_gen.py` 读取 `derivations/p1/code/blind_results.json`（阶段 2 中与我们一方逐元一致的结果），写出 Lean 文件 `Data.lean`，其中包括：
+- 生成脚本 `lean/lean_gen.py` 读取 `derivations/p1/code/blind_results.json`（阶段 2 中与我们一方逐元一致的结果），写出 Lean 文件 `Data.lean`，其中包括：
   - 9×15 矩阵，拆成数据块 $A_D$（9×6，元素是 $M$、$q$ 的一次式）和未知块 $U$（9×9，元素是有理数）；行序 $R^A,\dots,R^Z$，列序同规格第 4 节；
   - 纯规范输入（见 3.5 L5）；
   - 附录 C 的印刷值（见 L8、L9）。
@@ -253,14 +254,22 @@ L1、L2、L4、L5 合起来，就是“规范变换在右零空间、Bianchi 型
 
 ### 3.6 项目结构
 
+照 `geometry-research/lean` 的做法，陈述与证明分开：
+
 ```
-<项目目录>/
-  lakefile.toml, lean-toolchain, lake-manifest.json
-  PaperVerif/Data.lean      -- 由 lean_gen.py 生成，勿手改
-  PaperVerif/Matrix.lean    -- L1–L5
-  PaperVerif/Motion.lean    -- L6、L7、L10
-  PaperVerif/Literature.lean -- L8、L9
-  README.md                 -- 定理与论文标签的对照表、复现命令
+lean/
+  lakefile.toml, lean-toolchain, lake-manifest.json, .gitignore
+  ChargedBH.lean                 库入口
+  ChargedBH/Smoke.lean           冒烟测试
+  ChargedBH/Data.lean            由 lean_gen.py 生成，勿手改
+  ChargedBH/Statement.lean       L1–L10 的形式陈述（Codex 复查只看这个文件）
+  ChargedBH/Matrix.lean          L1–L5 的证明
+  ChargedBH/Motion.lean          L6、L7、L10 的证明
+  ChargedBH/Literature.lean      L8、L9 的证明
+  lean_gen.py                    读 blind_results.json，生成 Data.lean
+  numeric_check.py               证明之前用随机有理数核对每条陈述
+  check.sh                       编译（零错误零警告）、搜自定义公理、#print axioms
+  README.md                      版本、搭建命令、定理—论文标签—依赖图节点对照表
 ```
 
 ### 3.7 复查
@@ -274,7 +283,8 @@ L1、L2、L4、L5 合起来，就是“规范变换在右零空间、Bianchi 型
 
 ### 3.8 交付与验收
 
-- `lake build` 无错误；全项目没有 `sorry`、没有 `native_decide`、没有新增 `axiom`（用 `#print axioms` 检查每条定理只依赖 Lean 的标准公理）。
+- `./check.sh` 全部通过：编译零错误零警告；没有自定义公理、`unsafe`、`implemented_by`；`Statement.lean` 每条定理的 `#print axioms` 只依赖 `propext`、`Classical.choice`、`Quot.sound`（`sorry`、`native_decide` 会在这一步暴露）。
+- `numeric_check.py` 在证明之前通过。
 - README 的对照表列出 L1–L10 各自的 Lean 定理名、论文标签和依赖图节点。
 - 复查通过后，依赖图中 `null`、`master`、`mxfree`、`lor0`、`gauge3`、`GWcorr`、`eom1alg`、`Gcoef` 升为 ✅，进度表与 CHANGELOG 更新。
 
@@ -282,7 +292,7 @@ L1、L2、L4、L5 合起来，就是“规范变换在右零空间、Bianchi 型
 
 | 步骤 | 内容 | 预计 |
 |---|---|---|
-| 1 | 确认项目位置；安装工具链与 Mathlib 缓存；记下版本 | 半天（主要是下载） |
+| 1 | 搭建 `lean/`（已完成：沿用工具链，克隆缓存，冒烟测试通过） | 已完成 |
 | 2 | 写 `lean_gen.py`，生成 `Data.lean` | 半天 |
 | 3 | L1–L5 | 1 天 |
 | 4 | L6–L10 | 半天 |

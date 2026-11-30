@@ -6,6 +6,12 @@
 
 ## 2026-11-27
 
+### 阶段 3 第 1 步：搭建 lean/
+
+- 在仓库根目录建 `lean/`，库名 `ChargedBH`，照 `geometry-research/lean` 的配置：Lean 与 Mathlib 均为 `v4.37.0-rc1`（Mathlib 提交 `31ce06e`），沿用已装的工具链；Mathlib 缓存用 APFS 克隆复制（约 19 秒，不重新下载），`.lake/` 不进仓库。
+- 冒烟测试 `ChargedBH/Smoke.lean`（由 $-4Ma+4qE=0$ 推 $Ma=qE$）编译通过。
+- 计划第 3 节改为 `lean/` 的位置、版本与结构（陈述与证明分开的 `Statement.lean`、`numeric_check.py`、`check.sh`）。
+
 ### 阶段 3（Lean）的计划写细
 
 - 重写 docs/verif_plan.md 阶段 3：目标与边界；环境与版本（安装时记下 Lean 与 Mathlib 版本）；输入由 `lean_gen.py` 从 `blind_results.json` 自动生成；只用标准自动化；L1–L10 的精确陈述；项目结构；Codex 复查定理陈述；`#print axioms` 验收；步骤与风险。
