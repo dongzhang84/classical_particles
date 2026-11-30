@@ -12,7 +12,7 @@
 | 1 依赖图 | 完成（2026-11-29，Codex 两轮复查） | `docs/verif_blueprint.md`、`docs/verif_blueprint.pdf` |
 | 2 盲重算 | **完成，验收通过**（2026-11-29）。Maxima ctensor 独立实现与我们的程序逐元一致：B0 RN 展开、B1 矩阵 135 元、B2 近区一阶解、B3 源项九行与 $w_1Q$；B5 与 `eq:dip-ode` 一致。依赖图 7 个节点升为 🔵 | `docs/verif_blind_spec.md`、`docs/verif_blind_report.md`、`derivations/p1/code/blind_compare.py` |
 | 3 Lean | **完成**（2026-11-29）。L1–L10 共 23 条定理，`check.sh` 通过（零警告，只依赖三条标准公理），`numeric_check.py` 通过，Codex 复查陈述通过。依赖图 8 个节点升为 ✅，`eom1` 上游不再有 🟡 | `lean/README.md`、`lean/ChargedBH/Statement.lean` |
-| 4 第 5 节（二阶） | 进行中：第一轮盲算（V1–V3）完成，访问审计干净，待 Codex 比对 | `docs/verif_blind2_spec.md`、`docs/verif_blind2_report.md` |
+| 4 第 5 节（二阶） | 进行中：第一轮（V1–V3）比对通过（V1 限 $q\neq0$），依赖图 `ck15`、`dmag`、`dinv`、`mass`、`l2tid` 升为 🔵；待做：第二轮 V4、Lean S1–S12、V1 的 $q=0$ 单独消元 | `docs/verif_blind2_spec.md`、`docs/verif_blind2_report.md` |
 | 5 系数 1/5 | 未开始 | — |
 | 6 Lean（v2） | 未开始 | — |
 
@@ -431,5 +431,7 @@ P 规范的存在、协变论证 `eq:eom2`、诱导偶极为零中关于视界�
 3. 依赖图和 Lean 项目最终是否公开，随代码一起还是单独。
 
 ## 问题记录
+
+- 2026-11-30：第一轮比对发现 V1 的盲算消元以 $q\neq0$ 为前提，$q=0$（Schwarzschild 中的中性物体）需要单独消元才能称为被独立覆盖。纯引力情形的二阶运动已有 Pound、Gralla 的文献结果。
 
 （验证中发现、但不在主线上的问题记在这里，不展开。）
