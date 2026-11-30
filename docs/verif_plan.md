@@ -199,36 +199,101 @@ B0–B3 是比对对象。B4 和 B5 不直接比对：B4 是盲算方的自检�
 
 ## 阶段 3：Lean 检验有限代数（类别 A）
 
-**负责**：CC。
+**负责**：CC 写 Lean 项目与生成脚本；Codex 复查“定理陈述是否与论文一致”。
+**前提**：阶段 2 已完成，矩阵 `eq:matrix` 已由两套独立实现逐元一致。
 
-### 3.0 环境
-本机已装 elan，但还没有工具链。Lean 项目本身必须是一个独立目录（`lake` 的要求），放在哪里开工前再与作者确认，候选是 `derivations/p1/lean/`。用 Lean 4 + Mathlib，`lake exe cache get` 取预编译缓存。
+### 3.1 目标与边界
 
-### 3.1 做法
-证书式：Python 输出矩阵、零向量和子式，Lean 只做检验，不做搜索。矩阵元素写成 `M q : ℚ` 的显式表达式（未知块是有理数，数据块是 $M$、$q$ 的一次式）。
+阶段 3 证明的是：**给定矩阵 `eq:matrix` 之后**，从它到一阶运动方程的每一步有限代数都成立。
 
-### 3.2 定理清单
-设数据块 $A_D$ 为 9×6，未知块 $U$ 为 9×9。
+- **在 Lean 里**：左零空间的结构、主关系的左边、规范列的零化、零阶 Lorentz 力、源项中的相消、最后一步代入，以及附录 C 中两处可以写成代数比较的订正。
+- **不在 Lean 里**：矩阵本身的计算（阶段 2 已独立复算）；张量微积分；文中的分析论证与假设（`dimpar`、引理 B 等）；附录 C.2 中规范矢量缺因子 $M$ 的量纲判断。
+- **状态的含义**：节点升为 ✅，只表示该节点写明的代数陈述在 Lean 中检验过，并以上游节点（矩阵、数据式）为前提。物理结论节点 `eom1`、`Gcorr` 等不因此升级。
 
-| 编号 | 定理 | 证明方式 |
+### 3.2 环境与版本
+
+- 本机已有 elan，尚无工具链。安装 Lean 4 工具链，新建 Lake 项目并依赖 Mathlib，用 `lake exe cache get` 取预编译缓存（约 5 GB）。
+- 项目位置：开工前与作者确认，候选 `derivations/p1/lean/`。
+- 版本：安装时把 `lean-toolchain` 中的 Lean 版本和 `lake-manifest.json` 中 Mathlib 的提交号记入本节，之后不随意升级。
+
+### 3.3 输入如何进入 Lean
+
+一切数值输入由脚本自动生成，不手抄：
+
+- 生成脚本 `derivations/p1/code/lean_gen.py` 读取 `derivations/p1/code/blind_results.json`（阶段 2 中与我们一方逐元一致的结果），写出 Lean 文件 `Data.lean`，其中包括：
+  - 9×15 矩阵，拆成数据块 $A_D$（9×6，元素是 $M$、$q$ 的一次式）和未知块 $U$（9×9，元素是有理数）；行序 $R^A,\dots,R^Z$，列序同规格第 4 节；
+  - 纯规范输入（见 3.5 L5）；
+  - 附录 C 的印刷值（见 L8、L9）。
+- $M$、$q$ 用有理数变量表示，矩阵定义成以 $(M,q)$ 为参数的函数，定理写成“对所有 $M,q\in\mathbb Q$ 成立”。
+- 零向量 $w_1,\dots,w_4$ 取正文 §3.3 给出的形式：$w_1=-\tfrac23(B)+\tfrac23(D)+(E)$，$w_2=-(A)-\tfrac23(B)+(D)+(F)$，$w_3=(B)+3(C)$，$w_4=(Y)+3(Z)$。
+- Python 只负责生成文件，不参与证明。Lean 只做检验，不做搜索（证书式）。
+
+### 3.4 证明工具
+
+只用 Mathlib 的标准自动化：`norm_num`、`ring`、`linear_combination`、`simp`（展开矩阵乘法和有限求和）、`decide`。不引入新公理，不用 `sorry`、`native_decide`。
+
+### 3.5 定理清单（精确陈述）
+
+记 $\mathsf A=(A_D\;|\;U)$ 为 9×15 矩阵，行向量左乘。数据矢量的列序为 $(D^A,D^C,D^E,D^F,E^0,E^C)$。
+
+| 编号 | 精确陈述 | 证明方式 | 对应 |
+|---|---|---|---|
+| L1 | 对 $k=1,\dots,4$，$w_kU=0$ | 展开后 `norm_num` | §3.3 |
+| L2 | (a) $w_1,\dots,w_4$ 线性无关：若 $\sum_k\lambda_kw_k=0$ 则所有 $\lambda_k=0$。(b) 张成：任一 $w\in\mathbb Q^9$ 若满足 $wU=0$，则 $w=\sum_k\lambda_kw_k$，其中 $\lambda_k$ 由 $w$ 的分量显式给出（例如 $\lambda_1=w_E$ 等，由生成脚本给出公式）。合起来即“$U$ 的左零空间恰好是这 4 个向量张成的 4 维空间”，等价于 $\operatorname{rank}U=5$ | (a) 比较分量，`linarith`；(b) 由 $wU=0$ 的 9 个分量方程，用 `linear_combination` 推出每个分量 | §3.3 |
+| L3 | 对所有 $M,q$：$w_1A_D=(2M,\,-4M,\,0,\,0,\,4q,\,-4q)$；因此对任意数据 $d$，$w_1A_Dd=2MD^A-4MD^C+4q(E^0-E^C)$，即 `eq:master` 的左边 | `simp` 展开后 `ring` | `eq:master` |
+| L4 | 对所有 $M,q$ 与 $k=2,3,4$：$w_kA_D=0$，即这三个组合给出的关系是恒等式，Maxwell 行不提供额外约束 | 同上 | §3.3 |
+| L5 | 对每个纯规范输入 $(d,u)$，对所有 $M,q$ 与常矢量分量，$A_Dd+Uu=0$（9 行全为零）。输入共两组：附录 A 表 5 的 4 个生成元；盲算 B4 的 7 组完整 15 列输入（取自 `blind_results.json`） | `ring` | §3.4，表 5 |
+| L6 | 对所有 $M,q,\boldsymbol a,\boldsymbol E$：取 $d=(-2\boldsymbol a,\,0,\,0,\,0,\,\boldsymbol E,\,0)$、源 $s=0$，则 `eq:master` 等价于 $M\boldsymbol a=q\boldsymbol E$ | 由 L3 得 $-4M\boldsymbol a+4q\boldsymbol E=0$，`linear_combination` | `lor0` |
+| L7 | 对所有 $M,q$、所有 3×3 对称矩阵 $c_{ij}$、常数 $c_{00}$ 与矢量 $\boldsymbol a,\boldsymbol E$：若 $M\boldsymbol a=q\boldsymbol E$，令 $D^{A\prime}=2c_{00}\boldsymbol a-c\,\boldsymbol a$、$e'=\tfrac12c\,\boldsymbol E-\tfrac12c_{00}\boldsymbol E$，则 $2MD^{A\prime}+4q\,e'=2q\,c_{00}\boldsymbol E$ | `linear_combination`（用前提 $M\boldsymbol a=q\boldsymbol E$ 的倍数） | `eq:w1s` |
+| L8 | 把 $A_D$ 中表 7 的五个元素换成 GW 原印值（$R^A$ 行 $D^C$ 列为 $0$；$R^F$ 行的 $D^A,D^C,D^E,D^F$ 列为 $0,-\tfrac32M,\tfrac32M,-\tfrac92M$），得到矩阵 $\mathsf A_{\rm GW}$。对表 5 第一个生成元 $\xi_0=t\,(c\cdot x)$ 的输入，$\mathsf A_{\rm GW}$ 的 $R^A$ 行残差等于 $Mc$，$R^F$ 行残差等于 $\tfrac12Mc$，对 $M\ne0$、$c\ne0$ 不为零；而本文矩阵的残差为零（L5） | `ring` 算出残差，再由 $M\ne0$、$c\ne0$ 得非零 | 附录 C.1 |
+| L9 | Gralla 2012 印出的值 $c=-3$、$d=\tfrac{10}3$、$(e,f,g,k)=(-6,-1,8,0)$ 不满足由方程定出的 $c=\tfrac12$、$d=-\tfrac16$、$e=1+\tfrac k2$、$f=-k$（逐条给出不等式） | `norm_num` | 附录 C.2（只此代数比较） |
+| L10 | 把 `eq:DAC`、`eq:e2`、`eq:cconst`、`eq:w1s` 代入 `eq:master`，在 $M\boldsymbol a=q\boldsymbol E$ 下化成 `eq:eom1`。其中正则场的取值与导数（$h^{\rm R}_{00}$、$h^{\rm R}_{00,i}$、$h^{\rm R}_{i0,0}$、$f^{\rm R}_{i0}$）、$R_{0i0j}$、$F_{ij}$、$\partial_kF_{i0}$、$\zeta,\dot\zeta,\ddot\zeta$ 都当作独立的有理数变量（每个分量一个），等式对它们恒成立 | `linear_combination` | `eom1alg` |
+
+L1、L2、L4、L5 合起来，就是“规范变换在右零空间、Bianchi 型恒等式在左零空间”这条结构的机器证明。
+
+### 3.6 项目结构
+
+```
+<项目目录>/
+  lakefile.toml, lean-toolchain, lake-manifest.json
+  PaperVerif/Data.lean      -- 由 lean_gen.py 生成，勿手改
+  PaperVerif/Matrix.lean    -- L1–L5
+  PaperVerif/Motion.lean    -- L6、L7、L10
+  PaperVerif/Literature.lean -- L8、L9
+  README.md                 -- 定理与论文标签的对照表、复现命令
+```
+
+### 3.7 复查
+
+交 Codex 复查一件事：**每条 Lean 定理的陈述是否恰好是论文对应的结论**。重点看：
+- 前提有没有多写或少写（例如 L7 是否只用了 $M\boldsymbol a=q\boldsymbol E$）；
+- 变量的取值范围（“对所有 $M,q$”还是只在 $M\ne0$ 时）；
+- `Data.lean` 是否确由脚本从 `blind_results.json` 生成（复跑脚本，比较文件）。
+
+证明本身由 Lean 内核检验，不需要人工复查。
+
+### 3.8 交付与验收
+
+- `lake build` 无错误；全项目没有 `sorry`、没有 `native_decide`、没有新增 `axiom`（用 `#print axioms` 检查每条定理只依赖 Lean 的标准公理）。
+- README 的对照表列出 L1–L10 各自的 Lean 定理名、论文标签和依赖图节点。
+- 复查通过后，依赖图中 `null`、`master`、`mxfree`、`lor0`、`gauge3`、`GWcorr`、`eom1alg`、`Gcoef` 升为 ✅，进度表与 CHANGELOG 更新。
+
+### 3.9 步骤与时间
+
+| 步骤 | 内容 | 预计 |
 |---|---|---|
-| L1 | $\operatorname{rank}U=5$ | 一个非零 5×5 子式（`norm_num`），配合 L2 的 4 个独立左零向量与秩–零化度定理 |
-| L2 | 左零空间 4 维，基为 $w_1\dots w_4$ | 逐个验证 $w_kU=0$，再用一个非零 4×4 子式证明线性无关 |
-| L3 | $w_1A_D=(2M,-4M,0,0,4q,-4q)$，即 `eq:master` 的左边是 $2MD^A-4MD^C+4q\,e$ | `∀ M q`，`simp [Matrix.vecMul, Fin.sum_univ_succ]; ring` |
-| L4 | $w_2,w_3,w_4$ 作用在 $A_D$ 上为零，对应的关系是恒等式 | 同上 |
-| L5 | §3.4 与附录 A 表 5 的每个纯规范生成元给出完整的输入（数据部分 $d$ 与未知部分 $u$），满足 $\mathsf A d+\mathsf U u=0$ | `ring` |
-| L6 | 零阶：代入 $D^A=-2a$、$E^0=E$，其余为零，得 $Ma=qE$ | `linear_combination` |
-| L7 | `eq:w1s` 中 $c\,a$ 与 $c\,E$ 相消，余 $2q\,c_{00}E$ | `ring` |
-| L8 | 附录 C.1：GW 印刷值在生成元 $\xi_0=\bar t\,(\boldsymbol c\cdot\bar{\boldsymbol x})$ 下 L5 不成立，我们的值成立 | `norm_num` |
-| L9 | 附录 C.2：Gralla 2012 印刷的 $\ell=2$ 系数 $c=-3$、$d=\tfrac{10}3$ 等不满足由方程定出的 $c=\tfrac12$、$d=-\tfrac16$、$e=1+\tfrac k2$、$f=-k$（只证这一代数比较；原始张量计算与规范矢量的量纲判断不在 Lean 内） | `norm_num` |
-| L10 | 一阶主结果的最后一步：把 `eq:DAC`、`eq:e2`、`eq:cconst`、`eq:w1s` 代入 `eq:master`，化成 `eq:eom1`（阶段 1 依赖图提出的增补；只证这一步代入，不代表整条物理推导） | `linear_combination` / `ring` |
+| 1 | 确认项目位置；安装工具链与 Mathlib 缓存；记下版本 | 半天（主要是下载） |
+| 2 | 写 `lean_gen.py`，生成 `Data.lean` | 半天 |
+| 3 | L1–L5 | 1 天 |
+| 4 | L6–L10 | 半天 |
+| 5 | `#print axioms` 检查、README、交 Codex 复查 | 半天 |
+| 6 | 更新依赖图、进度表、CHANGELOG | 1 小时 |
 
-L2、L4、L5 合起来就是“规范变换在右零空间、Bianchi 恒等式在左零空间”这条 Noether 关系的机器证明，可以直接回应关于矩阵对称性的质疑。
+### 3.10 风险
 
-### 3.3 输入来源
-L1–L7、L10 用阶段 2 比对一致后的矩阵。阶段 2 未完成时可以先用现有矩阵写好代码，但节点要等比对一致后才能标 ✅。
-
-**交付**：Lean 项目（位置见 3.0），`lake build` 无错，无 `sorry`，无新增 `axiom`。README 列出每个定理对应的论文标签。
+- **矩阵运算在 Lean 中展开很慢**：9×9 的显式矩阵乘法用 `simp` 展开可能很重。缓解办法是把向量写成显式的 9 元组，按分量逐条陈述（9 个标量等式），避免一般的矩阵 API。
+- **定理陈述写偏**：这是最大的风险，由 3.7 的复查专门处理。
+- **Mathlib 版本变动导致策略名变化**：版本一经记下就固定。
 
 ---
 
@@ -276,7 +341,7 @@ L1–L7、L10 用阶段 2 比对一致后的矩阵。阶段 2 未完成时可以
 |---|---|---|---|
 | 1 | 依赖图 | 无 | 1 天 |
 | 2 | 盲重算三项 | 规格（CC 写，审阅者核对） | 1–2 天 |
-| 3 | Lean L1–L10 | 阶段 2 的比对 | 2–3 天 |
+| 3 | Lean L1–L10 | 阶段 2 的比对 | 3 天 |
 | — | **放上 dongxiv（v1）** | 1–3 完成 | |
 | 4 | 1/5 的解析推导 | 无 | 视难度 |
 | 5 | 类别 B 的 Lean 检验 | 阶段 2 | v2 |
