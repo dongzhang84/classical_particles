@@ -6,6 +6,15 @@
 
 ## 2026-11-27
 
+### 依赖图按 Codex 复查修订
+
+- 二阶拆成两条条件路径：`eom2vac`（真空，近区计算直接确立）与 `eom2ev`（一般电真空，以归属原则为前提），`eom2` 只是汇总。
+- “Lean 已证”限定到代数引理：新增 `eom1alg`（L10 只证最后一步代入）、`Gcoef`（L9 只证系数比较）、`dipsol`（显式解满足方程）三个引理节点。`eom1`、`Gcorr`、`dmag`、`dinv`、`ddecay` 作为物理结论不因 Lean 升级。图例写明 ✅ 的含义。
+- `RN`：计划改为盲 agent 独立给出完整的 `eq:RN` 与 `eq:bgOM`，规格中不给展开结果。
+- `mxfree` 补上对数据列 `mat_Dg`、`mat_De` 的依赖。计划 L5 改为检验完整列组合 $\mathsf A d+\mathsf U u=0$。
+- 位置订正：`A_H`、`L_KN`、`ordH` 在 §2.5，`conseq`、`ordmatch` 在 §2.4，`l0mass` 在附录 B.5。
+- 现为 81 个节点。
+
 ### 依赖图改用 Graphviz 竖排
 
 - Mermaid 图太小看不清，改用 Graphviz（brew 安装）生成竖排的 `docs/verif_blueprint.pdf`（矢量）和 `docs/verif_blueprint.png`（预览），Markdown 里嵌入预览、链接 PDF。
