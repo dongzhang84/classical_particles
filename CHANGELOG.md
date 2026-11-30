@@ -6,6 +6,11 @@
 
 ## 2026-11-27
 
+### 形式化验证计划（verification/PLAN.md）
+
+- 在 Claude Console 初稿基础上写成正式计划，分五个阶段：0 冻结版本并从干净环境复跑全部脚本（新增）；1 结论依赖图；2 盲重算（矩阵、近区一阶解的 $\bar r^0$ 系数、源项 $w_1s$）；3 Lean 4 检验有限代数（L1–L9）；4 系数 1/5 的解析推导；5（v2）显式解的 Lean 检验。
+- 相对初稿的修订：改正 L3 的陈述，L9 按附录 C.2 实际内容重写，按本机工具选定 Maxima+ctensor 作为独立工具链，盲 agent 的独立性用隔离目录加访问审计保证。
+
 ### Claude Console 最后意见
 
 - 英文摘要：交叉耦合一句改为 “rules out any cross coupling of the body's own field with the background electric field, magnetic field, or acceleration”。
