@@ -20,10 +20,10 @@
 其中 🟡 节点 0 个，计划升级的：无。不升级的：无。
 
 **`eom2vac` 的上游**共 31 个节点（含自身）：⚠️ 假设 3，📖 文献 1，📝 文中论证 12，🟡 我们的程序 6，🔵 独立复算 6，✅ Lean 3。
-其中 🟡 节点 6 个，计划升级的：`dipsol`、`dmag`、`dinv`、`ddecay`、`mass`、`ck15`。不升级的：无。
+其中 🟡 节点 6 个，计划升级的：`dipsol`、`dmag`、`dinv`、`mass`、`ck15`。不升级的：`ddecay`。
 
 **`eom2ev` 的上游**共 36 个节点（含自身）：⚠️ 假设 5，📖 文献 1，📝 文中论证 12，🟡 我们的程序 9，🔵 独立复算 6，✅ Lean 3。
-其中 🟡 节点 9 个，计划升级的：`dipsol`、`dmag`、`dinv`、`ddecay`、`mass`、`ck15`、`cross0`。不升级的：`bgX`、`mpX`。
+其中 🟡 节点 9 个，计划升级的：`dipsol`、`dmag`、`dinv`、`mass`、`ck15`、`cross0`。不升级的：`ddecay`、`bgX`、`mpX`。
 
 ## 节点表
 
@@ -120,7 +120,7 @@
 | `dipsol` | 代数引理：所列显式解（磁型三解、$I_1,I_2,I_3$、衰减解 $H_0=r\int D^{-2}$ 的闭式）满足各自的常微分方程 | §5.1，附录 B.2 | `RN` | B | 🟡 | ✅ | Codex 代入残差为零；Lean 检验只证代入，属阶段 4 的 S4–S6 |
 | `dmag` | 磁型扇区只有三个视界正则解，$\chi=0$，$g=2$ `eq:dip-mag`（含完备性与视界条件） | §5.1，附录 B.2 | `dipsol`、`RN` | C | 🟡 | 🔵 | l1_response.py、l1_solve.py；阶段 4 独立复算 |
 | `dinv` | 电型规范不变量 $I_1,I_2,I_3$ 为有限多项式 | §5.1，附录 B.2 | `dipsol`、`RN` | C | 🟡 | 🔵 | l1_gauge.py；Codex 代入残差为零；阶段 4 独立复算 |
-| `ddecay` | 衰减解 $H_0=r\int D^{-2}$ 在视界发散 `eq:dip-ode` | §5.1，附录 B.2 | `dipsol`、`RN` | E | 🟡 | 🔵 | l1_decaying.py；Codex 检验；视界发散是解析判断；方程 `eq:dip-ode` 本身已由盲算方从完整 RN 背景独立推出（$q\neq0$），见 `docs/verif_blind_report.md`；阶段 4 独立复算 |
+| `ddecay` | 衰减解 $H_0=r\int D^{-2}$ 在视界发散 `eq:dip-ode` | §5.1，附录 B.2 | `dipsol`、`RN` | E | 🟡 | 🟡 | l1_decaying.py；Codex 检验；视界发散是解析判断；方程 `eq:dip-ode` 本身已由盲算方从完整 RN 背景独立推出（$q\neq0$），见 `docs/verif_blind_report.md`；方程与解由阶段 4 独立复算，但本节点是视界发散的解析判断，不因此升级 |
 | `dip0` | 诱导电偶极与磁偶极严格为零（含极端，MP 解释） | §5.1 | `dmag`、`dinv`、`ddecay`、`lor0` | E | 📝 | 📝 | — |
 | `Pg` | 电真空中 P 规范存在 | §5.2 | `dip0`、`master`、`L_G12` | E | 📝 | 📝 | — |
 | `Rdef` | 二阶正则场定义 `eq:Rdef` | §5.2 | `Pg` | E | 📝 | 📝 | — |
