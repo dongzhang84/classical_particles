@@ -6,6 +6,12 @@
 
 ## 2026-11-27
 
+### 式 (34)(35) 进 Lean；paper-notes 补 N6
+
+- `data2` 拆为 `dataalg`（✅）与 `data2`（📝，只剩“奇异场不进入”）。Lean（`FirstOrder.lean`）：`data_DA`（$D^A$）、`pullback_i0` 与 `data_DC`（$D^C$）、`pullback_F` 与 `data_e`（$e$ 由场强 $\bar F_{i0}$ 的张量变换读出，与背景势的规范无关）。共 69 条定理，`check.sh` 通过。
+- `paper/paper-notes.tex` 新增 N6：近区坐标的 Jacobian 与张量变换、$D^A$、$D^C$、$e$ 的逐项读出、势的读法中两半的来源、奇异场为什么不进入。`notes_check.py` 加 N6：一般二次背景势加任意二次规范函数，由势直接算出 $E^0-E^C=\zeta^k\partial_kF_{i0}+F_{ij}\dot\zeta^j$。这两个文件按现状不入库。
+- 依赖图：共 94 个节点，Lean 28 个，`eom1` 上游 41 个。附录 D（中英）：第四组 13 条，补写远区数据的五条定理，数字更新。
+
 ### 近区一阶解的两式编号
 
 - §4.2（中英）：电宇称部分的解 $H^A$、$H^D+H^F$、$H'$ 编为 `eq:near1`（现为 (31)），与远区奇异场对照的 $h_{00}$、$h_{ij}$、$a_0$ 编为 `eq:near1-S`（现为 (32)）。其后式号整体后移两位（如 `eq:eom1` 由 (36) 变为 (38)），两版一致。

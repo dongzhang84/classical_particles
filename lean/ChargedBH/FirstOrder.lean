@@ -168,4 +168,67 @@ theorem lie_A {n : ℕ} (ξ A : Fin n → ℝ) (dξ dA : Fin n → Fin n → ℝ
   refine sum_congr rfl fun b _ => ?_
   ring
 
+
+/-! ## `eq:DAC`、`eq:e2`：近区二阶的远区数据
+
+近区坐标 `x = λ(x̄ + ζ(t))`、`t = t₀ + λt̄` 的 Jacobian：`∂xʲ/∂x̄ⁱ = λδᵢʲ`、`∂t/∂x̄ⁱ = 0`、`∂xʲ/∂t̄ = λ²ζ̇ʲ`、
+`∂t/∂t̄ = λ`。近区场 `ḡ = λ⁻²g`、`Ā = λ⁻¹A` 的分量按张量变换给出（场强 `F̄ = λ⁻¹F` 同理）。
+下面先写出变换后的分量，再代入远区场在 `γ` 附近的展开，读出 `eq:block-input` 中的系数。
+远区一阶场只取正则场（奇异场不进入是另一件事，属于文中论证）。 -/
+
+/-- `ḡ₀₀ = g₀₀(x) + λh₀₀(x)` 在 `x = λ(x̄ + ζ)` 处：`λ²` 项中对 `x̄` 线性的系数是 `D^A`
+（`eq:DAC`），这里写成 `dh i - 2aᵢ(a·ζ) - Σⱼ(Rᵢⱼ + Rⱼᵢ)ζʲ`，`R` 对称时即 `-2R_{0i0j}ζʲ`。
+`g₀₀ = -(1 + a·x)² - R_{0i0j}xⁱxʲ`（`eq:fermiacc`），`h₀₀(x) = h₀ + dh·x`；`ḡ₀₀` 中来自 `ζ̇` 的项
+（`2λζ̇ʲg₀ⱼ`、`λ²ζ̇²`）不含 `x̄`，不影响 `D^A`。 -/
+theorem data_DA (l h0 : ℝ) (a xb ζ dh : Fin 3 → ℝ) (R : Fin 3 → Fin 3 → ℝ) :
+    -(1 + l * (dot a xb + dot a ζ)) ^ 2
+        - l ^ 2 * ∑ i, ∑ j, R i j * (xb i + ζ i) * (xb j + ζ j)
+        + l * h0 + l ^ 2 * ∑ i, dh i * (xb i + ζ i)
+      = -1 + l * (-2 * dot a xb - 2 * dot a ζ + h0)
+        + l ^ 2 * (∑ i, (dh i - 2 * a i * dot a ζ - ∑ j, (R i j + R j i) * ζ j) * xb i)
+        + l ^ 2 * (-(dot a xb) ^ 2 - ∑ i, ∑ j, R i j * xb i * xb j)
+        + l ^ 2 * (-(dot a ζ) ^ 2 - ∑ i, ∑ j, R i j * ζ i * ζ j + dot dh ζ) := by
+  simp only [dot, Fin.sum_univ_three]
+  ring
+
+/-- 张量变换：`ḡ_{i0̄} = λ⁻²Σⱼ(λδᵢʲ)(λg_{j0} + λ²Σₖζ̇ᵏg_{jk}) = g_{i0} + λΣₖζ̇ᵏg_{ik}`。 -/
+theorem pullback_i0 (l : ℝ) (hl : l ≠ 0) (gj0 ζd : Fin 3 → ℝ) (gs : Fin 3 → Fin 3 → ℝ)
+    (i : Fin 3) :
+    (l ^ 2)⁻¹ * ∑ j, (if j = i then l else 0) * (l * gj0 j + ∑ k, l ^ 2 * ζd k * gs j k)
+      = gj0 i + l * ∑ k, ζd k * gs i k := by
+  simp only [ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
+    Fin.sum_univ_three]
+  field_simp
+
+/-- `eq:DAC` 的 `D^C`：代入 `g_{j0} = λ(h_{j0} + λt̄ḣ_{j0})`（一阶正则场在 `t₀ + λt̄` 处）、
+`g_{jk} = δⱼₖ + λh_{jk}`、`ζ̇(t₀ + λt̄) = ζ̇ + λt̄ζ̈`，`λ²t̄` 的系数是 `ḣ_{i0} + ζ̈ᵢ`。 -/
+theorem data_DC (l tb : ℝ) (h hd ζd ζdd : Fin 3 → ℝ) (hs : Fin 3 → Fin 3 → ℝ) (i : Fin 3) :
+    l * (h i + l * tb * hd i)
+        + l * ∑ k, (ζd k + l * tb * ζdd k) * ((if i = k then 1 else 0) + l * hs i k)
+      = l * (h i + ζd i) + l ^ 2 * tb * (hd i + ζdd i) + l ^ 2 * ∑ k, ζd k * hs i k
+        + l ^ 3 * tb * ∑ k, ζdd k * hs i k := by
+  simp only [Fin.sum_univ_three, Fin.isValue]
+  fin_cases i <;> simp <;> ring
+
+/-- 场强的张量变换：`F̄_{i0̄} = λ⁻¹Σⱼ(λδᵢʲ)(λF_{j0} + λ²Σₖζ̇ᵏF_{jk}) = λF_{i0} + λ²Σₖ F_{ik}ζ̇ᵏ`。
+`F̄` 与规范无关，所以下面的 `e` 不依赖背景势在 `O(x²)` 上的规范选取。 -/
+theorem pullback_F (l : ℝ) (hl : l ≠ 0) (Fj0 ζd : Fin 3 → ℝ) (Fs : Fin 3 → Fin 3 → ℝ)
+    (i : Fin 3) :
+    l⁻¹ * ∑ j, (if j = i then l else 0) * (l * Fj0 j + ∑ k, l ^ 2 * ζd k * Fs j k)
+      = l * Fj0 i + l ^ 2 * ∑ k, Fs i k * ζd k := by
+  simp only [ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
+    Fin.sum_univ_three]
+  field_simp
+
+/-- `eq:e2`：`F_{j0}(x) = Eⱼ + xᵏ∂ₖF_{j0} + λf_{j0}`（背景场的 Taylor 展开加一阶正则场）在
+`x = λ(x̄ + ζ)` 处代入 `pullback_F`，`λ²` 项中不含 `x̄` 的部分是
+`e = f_{i0} + ζᵏ∂ₖF_{i0} + F_{ij}ζ̇ʲ`。近区的均匀电场就是 `F̄_{i0}` 的这一项，按 `eq:block-input` 它等于
+`E⁰ - E^C`，即论文所说的两半之和。 -/
+theorem data_e (l : ℝ) (E f xb ζ ζd : Fin 3 → ℝ) (dF Fs : Fin 3 → Fin 3 → ℝ) (i : Fin 3) :
+    l * (E i + l * ∑ k, (xb k + ζ k) * dF k i + l * f i) + l ^ 2 * ∑ k, Fs i k * ζd k
+      = l * E i + l ^ 2 * ∑ k, xb k * dF k i
+        + l ^ 2 * (f i + ∑ k, ζ k * dF k i + ∑ k, Fs i k * ζd k) := by
+  simp only [Fin.sum_univ_three]
+  ring
+
 end ChargedBH.FirstOrder

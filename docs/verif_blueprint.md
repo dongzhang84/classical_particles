@@ -26,9 +26,9 @@
 
 ## 统计
 
-共 93 个节点。🏁 出发点 5 个，⚠️ 假设 5 个，📖 文献 9 个，📝 文中论证 20 个，🟡 我们的程序 11 个，🔵 独立复算 16 个，✅ Lean 27 个。
+共 94 个节点。🏁 出发点 5 个，⚠️ 假设 5 个，📖 文献 9 个，📝 文中论证 20 个，🟡 我们的程序 11 个，🔵 独立复算 16 个，✅ Lean 28 个。
 
-**`eom1` 的上游**共 40 个节点（含自身）：🏁 出发点 4，⚠️ 假设 3，📖 文献 3，📝 文中论证 10，🔵 独立复算 8，✅ Lean 12。
+**`eom1` 的上游**共 41 个节点（含自身）：🏁 出发点 4，⚠️ 假设 3，📖 文献 3，📝 文中论证 10，🔵 独立复算 8，✅ Lean 13。
 其中 🟡 节点 0 个，计划升级的：无。不升级的：无。
 
 **`eom2vac` 的上游**共 37 个节点（含自身）：🏁 出发点 4，⚠️ 假设 3，📖 文献 1，📝 文中论证 9，🔵 独立复算 11，✅ Lean 9。
@@ -124,7 +124,8 @@
 | `near1` | 近区一阶解的 $\bar r^0$ 系数 `eq:near1`（$H^A=5q\boldsymbol E$ 等，含磁型） | §4.2 `eq:near1` | `mat_Dg`、`mat_De`、`mat_U`、`mat_Mx`、`lor0` | C | 🔵 | 🔵 | level4_l1.py；Maxima ctensor 独立实现，逐元一致，见 `docs/verif_blind_report.md` |
 | `match1` | 近区一阶解与远区奇异场逐项一致：`eq:Sr0` 的电型部分按调和基 `eq:harm` 分解，系数等于近区解的 $H^A$、$H^D+H^F$、$H\prime$；磁型部分按 $(\boldsymbol B\times n)_i$ 的系数对照，$2q$、$M$ 等于近区解的磁宇称系数 | §4.2 `eq:near1-S` | `near1`、`Sr0` | A | ✅ | ✅ | Lean `sr0_harm`（电型）、`sr0_mag`（磁型）（`lean/ChargedBH/FirstOrder.lean`）；两侧的数值（近区解已独立重算，`eq:Sr0` 为手算）作为输入；level4_l1.py |
 | `cconst` | 近区一阶场的常数度规 `eq:cconst`：$g_{00}=-(1+a\cdot x)^2$ 在位移点的展开与 $dx^i$ 的变换给出 $-2a\cdot\zeta$、$\dot\zeta_i$ | §4.2 | `near1`、`L_Fermi` | A | ✅ | ✅ | Lean `cconst`（`lean/ChargedBH/FirstOrder.lean`）；近区一阶场分成四部分的说明留在文中 |
-| `data2` | 近区二阶的远区数据 `eq:DAC`、`eq:e2`，奇异场不进入 | §4.3 | `far1`、`Sr0`、`L_ZPhad`、`sector` | E | 📝 | 📝 | — |
+| `dataalg` | 代数引理：近区坐标的张量变换与远区场在 $\gamma$ 附近的展开，读出 `eq:DAC` 的 $D^A$、$D^C$ 与 `eq:e2` 的 $e$（$e$ 由场强 $\bar F_{i0}$ 读出，与背景势的规范无关） | §4.3 | `L_Fermi`、`cconst` | A | ✅ | ✅ | Lean `data_DA`、`pullback_i0`、`data_DC`、`pullback_F`、`data_e`（`lean/ChargedBH/FirstOrder.lean`）；推导见 paper-notes N6。远区场的展开形式（`eq:fermiacc`、正则场的 Taylor 展开）是输入 |
+| `data2` | 近区二阶的远区数据只含正则场：奇异场不进入决定运动的那一块 | §4.3 | `far1`、`Sr0`、`L_ZPhad`、`sector`、`dataalg` | E | 📝 | 📝 | 依据 ZP 的 Hadamard 表示：奇异场的 $O(r)$ 项只有 $x^ix^j/s$ 型与 $s$ 乘常数型，在 $h_{00}$、$h_{ij}$、$a_0$ 中为偶，在 $h_{0i}$、$a_i$ 中静态，再由 (18)–(20) 的宇称与时间反演分类排除 |
 | `mono` | 单极修正只重定义 $M$、$q$ | §4.4 | `master` | E | 📝 | 📝 | — |
 | `w1s` | 源项 `eq:w1s`：$w_1s=2q\,c_{00}\boldsymbol E$（经规范矢量 `eq:xic`） | §4.4，附录 B.1 | `Qid`、`cconst`、`near1`、`master`、`dimpar`、`mono` | C | 🔵 | 🔵 | level4_Q.py、level4_checks.py（恒等式与直接计算两法）；Codex 复跑；Lean L7 检验相消一步；Maxima ctensor 独立实现，逐元一致，见 `docs/verif_blind_report.md` |
 | `eom1alg` | 代数引理：把 `eq:DAC`、`eq:e2`、`eq:cconst`、`eq:w1s` 代入 `eq:master` 恰好化成 `eq:eom1` | §4.5 | `master`、`data2`、`cconst`、`w1s`、`lor0` | A | ✅ | ✅ | Codex 复得；Lean L10 只证这一步代入；Lean 已证（`lean/ChargedBH/Statement.lean`，Codex 复查通过）：L10 |
@@ -243,7 +244,8 @@ eq0$），视界发散的判断也由阶段 4 第一轮盲算方独立分析非 
 | `near1` | 🟦 独立复算 | 近区一阶解的 $\bar r^0$ 系数 式 (31)（$H^A=5q\boldsymbol E$ 等，含磁型） | 4.2 近区一阶解 | (31) `eq:near1` | 19 / 20 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。已独立重算 |
 | `match1` | 🟩 Lean 已证 | 近区一阶解与远区奇异场逐项一致：式 (29) 的电型部分按调和基 式 (18) 分解，系数等于近区解的 $H^A$、$H^D+H^F$、$H\prime$；磁型部分按 $(\boldsymbol B\times n)_i$ 的系数对照，$2q$、$M$ 等于近区解的磁宇称系数 | 4.2 近区一阶解 | (32) `eq:near1-S`、(29) `eq:Sr0`、(18) `eq:harm` | 19 / 20 | 已证 |
 | `cconst` | 🟩 Lean 已证 | 近区一阶场的常数度规 式 (33)：$g_{00}=-(1+a\cdot x)^2$ 在位移点的展开与 $dx^i$ 的变换给出 $-2a\cdot\zeta$、$\dot\zeta_i$ | 4.2 近区一阶解 | (33) `eq:cconst` | 19 / 20 | 已证 |
-| `data2` | 🟨 文中论证 | 近区二阶的远区数据 式 (34)、式 (35)，奇异场不进入 | 4.3 近区二阶的远区数据 | (34) `eq:DAC`、(35) `eq:e2` | 20 / 21 | 否：远区解的结构与奇异场不进入的论证 |
+| `dataalg` | 🟩 Lean 已证 | 代数引理：近区坐标的张量变换与远区场在 $\gamma$ 附近的展开，读出 式 (34) 的 $D^A$、$D^C$ 与 式 (35) 的 $e$（$e$ 由场强 $\bar F_{i0}$ 读出，与背景势的规范无关） | 4.3 近区二阶的远区数据 | (34) `eq:DAC`、(35) `eq:e2` | 20 / 21 | 已证 |
+| `data2` | 🟨 文中论证 | 近区二阶的远区数据只含正则场：奇异场不进入决定运动的那一块 | 4.3 近区二阶的远区数据 | — | 20 / 21 | 否：依据 ZP 的 Hadamard 表示的结构与对称性分类的论证；读出数据的代数在 `dataalg` 中证明 |
 | `mono` | 🟨 文中论证 | 单极修正只重定义 $M$、$q$ | 4.4 源项 | — | 20 / 22 | 否：论证 |
 | `w1s` | 🟦 独立复算 | 源项 式 (37)：$w_1s=2q\,c_{00}\boldsymbol E$（经规范矢量 式 (36)） | 4.4 源项；B.1 一阶源项的直接计算 | (37) `eq:w1s`、(36) `eq:xic` | 20 / 22 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。已独立重算 |
 | `eom1alg` | 🟩 Lean 已证 | 代数引理：把 式 (34)、式 (35)、式 (33)、式 (37) 代入 式 (26) 恰好化成 式 (38) | 4.5 运动方程 | (34) `eq:DAC`、(35) `eq:e2`、(33) `eq:cconst`、(37) `eq:w1s`、(26) `eq:master`、(38) `eq:eom1` | 21 / 23 | 已证 |

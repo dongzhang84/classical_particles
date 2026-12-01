@@ -527,4 +527,55 @@ theorem lie_A {n : ℕ} (ξ A : Fin n → ℝ) (dξ dA : Fin n → Fin n → ℝ
       = ∑ b, ξ b * (dA b a - dA a b) + ∑ b, (A b * dξ a b + ξ b * dA a b) :=
   FirstOrder.lie_A ξ A dξ dA a
 
+
+/-! ## 第 4 节：近区二阶的远区数据 `eq:DAC`、`eq:e2`（`FirstOrder.lean`） -/
+
+/-- `ḡ₀₀ = g₀₀(x) + λh₀₀(x)` 在 `x = λ(x̄ + ζ)` 处：`λ²` 项中对 `x̄` 线性的系数是 `D^A`
+（`eq:DAC`），这里写成 `dh i - 2aᵢ(a·ζ) - Σⱼ(Rᵢⱼ + Rⱼᵢ)ζʲ`，`R` 对称时即 `-2R_{0i0j}ζʲ`。
+`g₀₀ = -(1 + a·x)² - R_{0i0j}xⁱxʲ`（`eq:fermiacc`），`h₀₀(x) = h₀ + dh·x`；`ḡ₀₀` 中来自 `ζ̇` 的项
+（`2λζ̇ʲg₀ⱼ`、`λ²ζ̇²`）不含 `x̄`，不影响 `D^A`。 -/
+theorem data_DA (l h0 : ℝ) (a xb ζ dh : Fin 3 → ℝ) (R : Fin 3 → Fin 3 → ℝ) :
+    -(1 + l * (FirstOrder.dot a xb + FirstOrder.dot a ζ)) ^ 2
+        - l ^ 2 * ∑ i, ∑ j, R i j * (xb i + ζ i) * (xb j + ζ j)
+        + l * h0 + l ^ 2 * ∑ i, dh i * (xb i + ζ i)
+      = -1 + l * (-2 * FirstOrder.dot a xb - 2 * FirstOrder.dot a ζ + h0)
+        + l ^ 2 * (∑ i, (dh i - 2 * a i * FirstOrder.dot a ζ - ∑ j, (R i j + R j i) * ζ j) * xb i)
+        + l ^ 2 * (-(FirstOrder.dot a xb) ^ 2 - ∑ i, ∑ j, R i j * xb i * xb j)
+        + l ^ 2 * (-(FirstOrder.dot a ζ) ^ 2 - ∑ i, ∑ j, R i j * ζ i * ζ j + FirstOrder.dot dh ζ) :=
+  FirstOrder.data_DA l h0 a xb ζ dh R
+
+/-- 张量变换：`ḡ_{i0̄} = λ⁻²Σⱼ(λδᵢʲ)(λg_{j0} + λ²Σₖζ̇ᵏg_{jk}) = g_{i0} + λΣₖζ̇ᵏg_{ik}`。 -/
+theorem pullback_i0 (l : ℝ) (hl : l ≠ 0) (gj0 ζd : Fin 3 → ℝ) (gs : Fin 3 → Fin 3 → ℝ)
+    (i : Fin 3) :
+    (l ^ 2)⁻¹ * ∑ j, (if j = i then l else 0) * (l * gj0 j + ∑ k, l ^ 2 * ζd k * gs j k)
+      = gj0 i + l * ∑ k, ζd k * gs i k :=
+  FirstOrder.pullback_i0 l hl gj0 ζd gs i
+
+/-- `eq:DAC` 的 `D^C`：代入 `g_{j0} = λ(h_{j0} + λt̄ḣ_{j0})`（一阶正则场在 `t₀ + λt̄` 处）、
+`g_{jk} = δⱼₖ + λh_{jk}`、`ζ̇(t₀ + λt̄) = ζ̇ + λt̄ζ̈`，`λ²t̄` 的系数是 `ḣ_{i0} + ζ̈ᵢ`。 -/
+theorem data_DC (l tb : ℝ) (h hd ζd ζdd : Fin 3 → ℝ) (hs : Fin 3 → Fin 3 → ℝ) (i : Fin 3) :
+    l * (h i + l * tb * hd i)
+        + l * ∑ k, (ζd k + l * tb * ζdd k) * ((if i = k then 1 else 0) + l * hs i k)
+      = l * (h i + ζd i) + l ^ 2 * tb * (hd i + ζdd i) + l ^ 2 * ∑ k, ζd k * hs i k
+        + l ^ 3 * tb * ∑ k, ζdd k * hs i k :=
+  FirstOrder.data_DC l tb h hd ζd ζdd hs i
+
+/-- 场强的张量变换：`F̄_{i0̄} = λ⁻¹Σⱼ(λδᵢʲ)(λF_{j0} + λ²Σₖζ̇ᵏF_{jk}) = λF_{i0} + λ²Σₖ F_{ik}ζ̇ᵏ`。
+`F̄` 与规范无关，所以下面的 `e` 不依赖背景势在 `O(x²)` 上的规范选取。 -/
+theorem pullback_F (l : ℝ) (hl : l ≠ 0) (Fj0 ζd : Fin 3 → ℝ) (Fs : Fin 3 → Fin 3 → ℝ)
+    (i : Fin 3) :
+    l⁻¹ * ∑ j, (if j = i then l else 0) * (l * Fj0 j + ∑ k, l ^ 2 * ζd k * Fs j k)
+      = l * Fj0 i + l ^ 2 * ∑ k, Fs i k * ζd k :=
+  FirstOrder.pullback_F l hl Fj0 ζd Fs i
+
+/-- `eq:e2`：`F_{j0}(x) = Eⱼ + xᵏ∂ₖF_{j0} + λf_{j0}`（背景场的 Taylor 展开加一阶正则场）在
+`x = λ(x̄ + ζ)` 处代入 `pullback_F`，`λ²` 项中不含 `x̄` 的部分是
+`e = f_{i0} + ζᵏ∂ₖF_{i0} + F_{ij}ζ̇ʲ`。近区的均匀电场就是 `F̄_{i0}` 的这一项，按 `eq:block-input` 它等于
+`E⁰ - E^C`，即论文所说的两半之和。 -/
+theorem data_e (l : ℝ) (E f xb ζ ζd : Fin 3 → ℝ) (dF Fs : Fin 3 → Fin 3 → ℝ) (i : Fin 3) :
+    l * (E i + l * ∑ k, (xb k + ζ k) * dF k i + l * f i) + l ^ 2 * ∑ k, Fs i k * ζd k
+      = l * E i + l ^ 2 * ∑ k, xb k * dF k i
+        + l ^ 2 * (f i + ∑ k, ζ k * dF k i + ∑ k, Fs i k * ζd k) :=
+  FirstOrder.data_e l E f xb ζ ζd dF Fs i
+
 end ChargedBH

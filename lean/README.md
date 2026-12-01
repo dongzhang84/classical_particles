@@ -4,11 +4,11 @@
 
 ## 形式化了什么、没有形式化什么
 
-**已在 Lean 中证明**：64 条定理，陈述全部在 `ChargedBH/Statement.lean`。按论文的节分组：
+**已在 Lean 中证明**：69 条定理，陈述全部在 `ChargedBH/Statement.lean`。按论文的节分组：
 
 - **第 2 节（7 条）**：标度对称 `eq:scaling-sym`，在坐标 jet 层面证明联络、Ricci 张量、Einstein 张量、$4\pi T$ 在 $(g,A)\to(c^2g,cA)$ 下不变，$\nabla_bF^{ab}$ 乘 $c^{-3}$，故场方程逐点保持；`eq:scaled-comp` 的分量缩放；远近区阶次对应中 `eq:double-exp` 到 `eq:double-near` 的代入（有限截断）。
 - **第 3 节（3 条 + 23 条）**：逐阶近区方程 `eq:hier` 的系数归并（含因子 2）与渐近展开的唯一性；各向同性 RN 闭式展开到 $1/\bar r^2$ 即 `eq:RN`。给定系数矩阵 `eq:matrix` 之后，从矩阵出发、经主关系到一阶运动方程 `eq:eom1` 的有限代数（L1–L10）：左零空间恰由 $w_1,\dots,w_4$ 张成，主关系的左边，另外三个零向量只给出恒等式，纯规范输入落在零空间，零阶 Lorentz 力，`eq:w1s` 中的相消，代入后与 `eq:eom1` 等价；附录 C 两处文献订正的代数部分。
-- **第 3、4 节的手写代数（8 条）**：规范变换 `eq:gauge1` 中势的李导数 $\mathcal L_\xi A=\xi\cdot F+\mathrm d(\xi\cdot A)$；检验体 Lorentz 力方程在 Fermi 坐标中的线性化 `eq:testbody`；常数度规 `eq:cconst`；表 1 各极限；微分同胚恒等式 `eq:Qident` 中 $\mu_1\mu_2$ 系数的读出（协变性是前提）；`eq:Sr0` 在调和基下的电型、磁型系数与近区一阶解的对照。
+- **第 3、4 节的手写代数（13 条）**：近区二阶的远区数据 `eq:DAC`、`eq:e2`（近区坐标的张量变换与远区场展开读出 $D^A$、$D^C$，$e$ 由场强读出，与规范无关）；规范变换 `eq:gauge1` 中势的李导数 $\mathcal L_\xi A=\xi\cdot F+\mathrm d(\xi\cdot A)$；检验体 Lorentz 力方程在 Fermi 坐标中的线性化 `eq:testbody`；常数度规 `eq:cconst`；表 1 各极限；微分同胚恒等式 `eq:Qident` 中 $\mu_1\mu_2$ 系数的读出（协变性是前提）；`eq:Sr0` 在调和基下的电型、磁型系数与近区一阶解的对照。
 - **第 5 节（15 条，S1–S8、S11、S12）**：`eq:ck15` 的规范依赖抵消并化为主关系；磁型三个解满足 `eq:dip-mag`，自旋解给出 $g=2$，外场解没有 $1/r$ 偶极项；$H_0=r$、降阶方程与 $v'=D^{-2}$、极端闭式满足 `eq:dip-ode`；$I_1$ 与 $q=M$ 时的不变量；质量通量的系数代数；盲算三阶双线性方程组中五条不含双线性源的方程组合出 $a_2$ 条件（证书）。
 - **第 6 节（8 条）**：AB 解小黑洞视界上的表面引力为常数（给定棒上 $\kappa_1$ 的公式，在平衡条件下、分母不为零的范围内对任意 $\varepsilon$ 精确成立，多项式证书）与棒中点 $\sigma_1/\kappa_1$ 化为 $r_+^2$ 的表达式（面积关系是前提）；AB 解的检验体极限 $B=1$（`eq:Bexp` 零阶）与 $B_1$ 闭式 `eq:ABB1`（有理参数化；各量的一阶系数按求导规则写成定义，Lean 检验由定义导出的有理恒等式，求导规则及其应用未形式化）；近极端检验体拉氏量 `eq:r2L`，即拉氏量在 $\eta=\delta=v^2=0$ 处的值与三个一阶偏导数。
 
@@ -52,7 +52,7 @@ lake build                                # 约 45 秒
 | `ChargedBH.lean` | 库入口，导入下面各文件（`Statement.lean` 再导入其余全部），`lake build` 从这里编译整个库。 |
 | `ChargedBH/Smoke.lean` | 冒烟测试：一条一行的 `linear_combination` 例子，确认 `lake build` 真的在检查证明，而不是跳过。 |
 | `ChargedBH/Defs.lean` | 记号。`lmul w B` 是行向量左乘矩阵 $(wB)_j=\sum_i w_iB_{ij}$，`rmul B v` 是矩阵乘列向量 $(Bv)_i=\sum_j B_{ij}v_j$，都在 $\mathbb Q$ 上。 |
-| `ChargedBH/Statement.lean` | **全部 64 条定理的形式陈述**，按论文的节分组，每条附中文注释说明它对应论文的哪一式、前提是什么、不包括什么。证明不在这里，每条陈述只引用其他文件中带撇号（如 `L1'`）的证明。**复查只需看这个文件。** |
+| `ChargedBH/Statement.lean` | **全部 69 条定理的形式陈述**，按论文的节分组，每条附中文注释说明它对应论文的哪一式、前提是什么、不包括什么。证明不在这里，每条陈述只引用其他文件中带撇号（如 `L1'`）的证明。**复查只需看这个文件。** |
 
 ### 数据（生成文件，勿手改）
 
@@ -75,7 +75,7 @@ lake build                                # 约 45 秒
 
 | 文件 | 内容 |
 |---|---|
-| `ChargedBH/FirstOrder.lean` | `dot` 是三维点积。`lorentzRHS` 按文中列出的成分写出线性化之前的 Lorentz 力方程右边（`ε` 标记一阶小量），`testbody` 证明在零阶方程 $Ma=qE$ 下一次项即 `eq:testbody`、其余为 $\varepsilon^2$ 项。`cconst`：$-(1+a\cdot x)^2$ 在 $x=\lambda(\bar x+\zeta)$ 处与 $dx^i=\lambda(d\bar x^i+\dot\zeta^idt)$ 给出 `eq:cconst` 的 $-2a\cdot\zeta$、$\dot\zeta_i$。`selfForce`、`limits`：表 1 各极限。`qident_coeff`、`qident`：`eq:Qident` 中 $\mu_1\mu_2$ 的系数（因子 2 来自 $\mathcal Q$ 的对称性）。`lie_A`：`eq:gauge1` 中势的李导数（坐标 jet 层面）。`sr0_harm`、`sr0_mag`：`eq:Sr0` 写成调和基 `eq:harm` 后的电型系数、磁型系数（`cross` 为叉积）与近区一阶解对照。 |
+| `ChargedBH/FirstOrder.lean` | `dot` 是三维点积。`lorentzRHS` 按文中列出的成分写出线性化之前的 Lorentz 力方程右边（`ε` 标记一阶小量），`testbody` 证明在零阶方程 $Ma=qE$ 下一次项即 `eq:testbody`、其余为 $\varepsilon^2$ 项。`cconst`：$-(1+a\cdot x)^2$ 在 $x=\lambda(\bar x+\zeta)$ 处与 $dx^i=\lambda(d\bar x^i+\dot\zeta^idt)$ 给出 `eq:cconst` 的 $-2a\cdot\zeta$、$\dot\zeta_i$。`selfForce`、`limits`：表 1 各极限。`qident_coeff`、`qident`：`eq:Qident` 中 $\mu_1\mu_2$ 的系数（因子 2 来自 $\mathcal Q$ 的对称性）。`lie_A`：`eq:gauge1` 中势的李导数（坐标 jet 层面）。`data_DA`、`pullback_i0`、`data_DC`、`pullback_F`、`data_e`：近区坐标 $x=\lambda(\bar x+\zeta(t))$、$t=t_0+\lambda\bar t$ 下的张量变换与远区场展开，读出 `eq:DAC`、`eq:e2`。`sr0_harm`、`sr0_mag`：`eq:Sr0` 写成调和基 `eq:harm` 后的电型系数、磁型系数（`cross` 为叉积）与近区一阶解对照。 |
 | `ChargedBH/ABExact.lean` | **AB 精确解（第 6 节）**。用 `ab_closed2.py` 的有理参数化（`v, d > 0`，覆盖 $e_2>m_2$、间距大于零力半径），使所有平方根成为有理式。`Q`、`L`、`a₁`、`g₁` 等是平衡条件 `eq:AB` 的一阶解，`σ`、`W`、`r₁`、`μ₁`、`N₀`、`R₀` 是各量的首项（平方根用 `Real.sqrt`，`*_eq` 引理证明它们等于参数化下的有理式）；`bonnor_limit` 证明 $B_0=1$。`a₂`、`g₂`、`S₃`、`σ'`、`W'`、`r₁'`、`μ₁'`、`N₁`、`sq₀`、`sq₁`、`R₁`、`B₁` 是按一阶求导规则写出的一阶系数，`B₁_eq`、`B₁_closed` 证明 $B_1$ 等于 `eq:ABB1`。`ab_nz` 宏列出参数化下所有为正的因子。中间量的闭式由 SymPy 生成（生成步骤见 CHANGELOG 2026-12-01 的条目）。 |
 | `ChargedBH/ABHorizon.lean` | **AB 解的视界**。`γ`、`D`、`N`、`κ₁` 是棒上 $c$ 处的量与表面引力（公式取自 `ab_invariants.py`，由 AB 度规函数取极限，是前提）；`DK`、`NK` 是去分母后的形式。`cert` 是多项式证书 $(N(c)D(0)^2-N(0)D(c)^2)K^3=A\,h_1+B\,\mathrm{bal}$，乘子 $A$、$B$ 由 SymPy 求出（对 $\sigma_1$ 作多项式除法，余项再被平衡多项式整除），`linear_combination` 检验，编译约 2 分钟。`kappa_const`：$\kappa_1(c)=\kappa_1(0)$。`rplus_sq`：棒中点的 $\sigma_1/\kappa_1$ 即正文的 $r_+^2$。 |
 | `ChargedBH/NearExtremal.lean` | `lag` 是带电检验体在 RN$(m,m(1+\eta))$ 中的拉氏量（变量 $\eta,\delta,w=v^2$）。`lag_zero`、`lag_dw`、`lag_dδ`、`lag_dη` 用 `HasDerivAt` 证明它在原点的值与三个一阶偏导数，合起来即 `eq:r2L`。 |
@@ -120,6 +120,7 @@ python3 numeric_check.py           # 陈述的随机数值核对
 | — | `testbody` | §4.1 `eq:testbody` | `testbody` |
 | — | `sr0_harm`、`sr0_mag` | §4.2 `eq:Sr0` 与近区解（电型、磁型） | `match1` |
 | — | `cconst` | §4.2 `eq:cconst` | `cconst` |
+| — | `data_DA`、`pullback_i0`、`data_DC`、`pullback_F`、`data_e` | §4.3 `eq:DAC`、`eq:e2` | `dataalg` |
 | — | `limits` | §4.5 表 1 | `limits` |
 | — | `ab_kappa_const`、`ab_rplus` | §6.1 视界上 $\kappa_1$ 为常数、$r_+^2$ | `ABinvalg` |
 | — | `bonnor_limit` | §6.1 `eq:Bexp` 零阶 | `Bon0` |
@@ -143,4 +144,4 @@ python3 numeric_check.py           # 陈述的随机数值核对
 
 S1–S12 都是“给定某个条件或方程之后”的代数验证，前提见 `Statement.lean` 第 5 节的说明。S9（$\ell=2$ 潮汐解）与 S10（MP 检验的三个分数）没有写：前者需要先导出 $\ell=2$ 的显式方程组，后者我们的程序只给出每个 $L$ 的数值、没有 $X$ 的闭式，单独检验三个分数不为零没有意义。
 
-共 64 条定理，`./check.sh` 全部通过：编译零错误零警告，每条只依赖 `propext`、`Classical.choice`、`Quot.sound`。`python3 numeric_check.py` 通过（抽查 L1–L10 与 S1–S12 中的部分陈述）。
+共 69 条定理，`./check.sh` 全部通过：编译零错误零警告，每条只依赖 `propext`、`Classical.choice`、`Quot.sound`。`python3 numeric_check.py` 通过（抽查 L1–L10 与 S1–S12 中的部分陈述）。
