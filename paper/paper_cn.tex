@@ -1278,9 +1278,9 @@ c=-3,\qquad d=\tfrac{10}3,\qquad (e,f,g,k)=(-6,-1,8,0),
 
 完成下面几小节的核验以后，84 个节点中有 5 条假设、9 条文献结果、28 条文中论证、16 条只经我们的程序计算、14 条经独立实现重算、12 条在 Lean 中证明。一阶运动方程 \eqref{eq:eom1} 的上游共 33 个节点，其中凡属计算或代数的，都已经独立重算或在 Lean 中证明，没有只经我们的程序计算的节点（图~\ref{fig:verif-chain}）。二阶运动方程的上游在真空中还剩一个这样的节点，即衰减解在视界发散的判断。在电真空中另有两个，都是只含背景场的局部项的数值，不影响 \S\ref{sec:second-ev} 关于交叉项的结论。
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
 \centering
-\includegraphics[width=0.8\textwidth]{figures/verif_chain_cn.pdf}
+\includegraphics[width=0.6\textwidth]{figures/verif_chain_cn.pdf}
 \caption{一阶运动方程 \eqref{eq:eom1} 的依赖链（由完整依赖图压缩而成）。箭头从被依赖的陈述指向依赖它的陈述，颜色表示证据的种类。计算（蓝）都经独立实现重算，从计算到结论的代数（绿）都在 Lean 中证明，其余是假设、文献结果和文中的分析论证。}
 \label{fig:verif-chain}
 \end{figure}
