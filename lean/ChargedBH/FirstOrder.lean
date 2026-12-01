@@ -155,4 +155,17 @@ theorem sr0_mag (M q W U : ℝ) (B n : Fin 3 → ℝ) (hW : W = 2 * q) (hU : U =
     2 * q * cross B n i = W * cross B n i ∧ M * cross B n i = U * cross B n i := by
   subst hW hU; exact ⟨rfl, rfl⟩
 
+
+/-! ## `eq:gauge1` 中势的李导数 -/
+
+/-- `𝓛_ξA = ξ·F + d(ξ·A)`（坐标 jet 层面，一点处）：`(𝓛_ξA)_a = ξᵇ∂_bA_a + A_b∂_aξᵇ`，
+`F_{ba} = ∂_bA_a - ∂_aA_b`，`∂_a(ξᵇA_b) = A_b∂_aξᵇ + ξᵇ∂_aA_b`。记号：`dA b a = ∂_bA_a`，
+`dξ a b = ∂_aξᵇ`。 -/
+theorem lie_A {n : ℕ} (ξ A : Fin n → ℝ) (dξ dA : Fin n → Fin n → ℝ) (a : Fin n) :
+    ∑ b, (ξ b * dA b a + A b * dξ a b)
+      = ∑ b, ξ b * (dA b a - dA a b) + ∑ b, (A b * dξ a b + ξ b * dA a b) := by
+  rw [← sum_add_distrib]
+  refine sum_congr rfl fun b _ => ?_
+  ring
+
 end ChargedBH.FirstOrder

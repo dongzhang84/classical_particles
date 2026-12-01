@@ -520,4 +520,11 @@ theorem sr0_mag (M q W U : ℝ) (B n : Fin 3 → ℝ) (hW : W = 2 * q) (hU : U =
     M * FirstOrder.cross B n i = U * FirstOrder.cross B n i :=
   FirstOrder.sr0_mag M q W U B n hW hU i
 
+
+/-- `eq:gauge1` 中势的李导数：`(𝓛_ξA)_a = (ξ·F)_a + ∂_a(ξ·A)`（坐标 jet 层面）。规范变换本身是定义。 -/
+theorem lie_A {n : ℕ} (ξ A : Fin n → ℝ) (dξ dA : Fin n → Fin n → ℝ) (a : Fin n) :
+    ∑ b, (ξ b * dA b a + A b * dξ a b)
+      = ∑ b, ξ b * (dA b a - dA a b) + ∑ b, (A b * dξ a b + ξ b * dA a b) :=
+  FirstOrder.lie_A ξ A dξ dA a
+
 end ChargedBH
