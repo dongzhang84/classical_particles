@@ -4,11 +4,13 @@
 
 ## 形式化了什么、没有形式化什么
 
-**已在 Lean 中证明**：48 条定理，陈述全部在 `ChargedBH/Statement.lean`。按论文的节分组：
+**已在 Lean 中证明**：58 条定理，陈述全部在 `ChargedBH/Statement.lean`。按论文的节分组：
 
 - **第 2 节（7 条）**：标度对称 `eq:scaling-sym`，在坐标 jet 层面证明联络、Ricci 张量、Einstein 张量、$4\pi T$ 在 $(g,A)\to(c^2g,cA)$ 下不变，$\nabla_bF^{ab}$ 乘 $c^{-3}$，故场方程逐点保持；`eq:scaled-comp` 的分量缩放；远近区阶次对应中 `eq:double-exp` 到 `eq:double-near` 的代入（有限截断）。
 - **第 3 节（3 条 + 23 条）**：逐阶近区方程 `eq:hier` 的系数归并（含因子 2）与渐近展开的唯一性；各向同性 RN 闭式展开到 $1/\bar r^2$ 即 `eq:RN`。给定系数矩阵 `eq:matrix` 之后，从矩阵出发、经主关系到一阶运动方程 `eq:eom1` 的有限代数（L1–L10）：左零空间恰由 $w_1,\dots,w_4$ 张成，主关系的左边，另外三个零向量只给出恒等式，纯规范输入落在零空间，零阶 Lorentz 力，`eq:w1s` 中的相消，代入后与 `eq:eom1` 等价；附录 C 两处文献订正的代数部分。
+- **第 3、4 节的手写代数（6 条）**：检验体 Lorentz 力方程在 Fermi 坐标中的线性化 `eq:testbody`；常数度规 `eq:cconst`；表 1 各极限；微分同胚恒等式 `eq:Qident` 中 $\mu_1\mu_2$ 系数的读出（协变性是前提）；`eq:Sr0` 在调和基下的系数与近区一阶解的对照。
 - **第 5 节（15 条，S1–S8、S11、S12）**：`eq:ck15` 的规范依赖抵消并化为主关系；磁型三个解满足 `eq:dip-mag`，自旋解给出 $g=2$，外场解没有 $1/r$ 偶极项；$H_0=r$、降阶方程与 $v'=D^{-2}$、极端闭式满足 `eq:dip-ode`；$I_1$ 与 $q=M$ 时的不变量；质量通量的系数代数；盲算三阶双线性方程组中五条不含双线性源的方程组合出 $a_2$ 条件（证书）。
+- **第 6 节（4 条）**：近极端检验体拉氏量 `eq:r2L`，即拉氏量在 $\eta=\delta=v^2=0$ 处的值与三个一阶偏导数。
 
 涉及计算结果的定理都写成“给定某个计算结果或方程之后的代数结论”，前提写在陈述里。
 
@@ -50,7 +52,7 @@ lake build                                # 约 45 秒
 | `ChargedBH.lean` | 库入口，导入下面各文件（`Statement.lean` 再导入其余全部），`lake build` 从这里编译整个库。 |
 | `ChargedBH/Smoke.lean` | 冒烟测试：一条一行的 `linear_combination` 例子，确认 `lake build` 真的在检查证明，而不是跳过。 |
 | `ChargedBH/Defs.lean` | 记号。`lmul w B` 是行向量左乘矩阵 $(wB)_j=\sum_i w_iB_{ij}$，`rmul B v` 是矩阵乘列向量 $(Bv)_i=\sum_j B_{ij}v_j$，都在 $\mathbb Q$ 上。 |
-| `ChargedBH/Statement.lean` | **全部 48 条定理的形式陈述**，按论文的节分组，每条附中文注释说明它对应论文的哪一式、前提是什么、不包括什么。证明不在这里，每条陈述只引用其他文件中带撇号（如 `L1'`）的证明。**复查只需看这个文件。** |
+| `ChargedBH/Statement.lean` | **全部 58 条定理的形式陈述**，按论文的节分组，每条附中文注释说明它对应论文的哪一式、前提是什么、不包括什么。证明不在这里，每条陈述只引用其他文件中带撇号（如 `L1'`）的证明。**复查只需看这个文件。** |
 
 ### 数据（生成文件，勿手改）
 
@@ -68,6 +70,13 @@ lake build                                # 约 45 秒
 | `ChargedBH/Matrix.lean` | **L1–L5 的证明**：四个左零向量确实在零空间中（L1），它们线性无关且张成整个左零空间（L2a、L2b，等价于秩为 5），$w_1$ 作用在数据块上给出主关系的左边（L3），另外三个零向量作用在数据块上为零（L4），纯规范输入落在零空间中（L5）。证明方式是把有限和展开后 `norm_num`、`ring`。 |
 | `ChargedBH/Motion.lean` | **L6、L7、L10 的证明**。`masterLHS` 是主关系左边对数据的作用。L6：零阶时主关系等价于 $Ma=qE$。L7：源项 `eq:w1s` 中的相消。L10：把远区数据 `eq:DAC`、`eq:e2`、常数度规 `eq:cconst` 和源项代入主关系，与一阶运动方程 `eq:eom1` 等价。 |
 | `ChargedBH/Literature.lean` | **L8、L9 的证明（附录 C）**。L8：GW 印出的矩阵两行对纯规范输入的残差为 $M$、$M/2$，$M\ne0$ 时非零，且五个印值与本文矩阵各不相同。L9：Gralla 2012 的印值不满足由方程定出的关系。 |
+
+### 第 3、4 节的手写代数与第 6 节
+
+| 文件 | 内容 |
+|---|---|
+| `ChargedBH/FirstOrder.lean` | `dot` 是三维点积。`lorentzRHS` 按文中列出的成分写出线性化之前的 Lorentz 力方程右边（`ε` 标记一阶小量），`testbody` 证明在零阶方程 $Ma=qE$ 下一次项即 `eq:testbody`、其余为 $\varepsilon^2$ 项。`cconst`：$-(1+a\cdot x)^2$ 在 $x=\lambda(\bar x+\zeta)$ 处与 $dx^i=\lambda(d\bar x^i+\dot\zeta^idt)$ 给出 `eq:cconst` 的 $-2a\cdot\zeta$、$\dot\zeta_i$。`selfForce`、`limits`：表 1 各极限。`qident_coeff`、`qident`：`eq:Qident` 中 $\mu_1\mu_2$ 的系数（因子 2 来自 $\mathcal Q$ 的对称性）。`sr0_harm`：`eq:Sr0` 写成调和基 `eq:harm` 后的系数与近区一阶解对照。 |
+| `ChargedBH/NearExtremal.lean` | `lag` 是带电检验体在 RN$(m,m(1+\eta))$ 中的拉氏量（变量 $\eta,\delta,w=v^2$）。`lag_zero`、`lag_dw`、`lag_dδ`、`lag_dη` 用 `HasDerivAt` 证明它在原点的值与三个一阶偏导数，合起来即 `eq:r2L`。 |
 
 ### 第 5 节
 
@@ -104,6 +113,12 @@ python3 numeric_check.py           # 陈述的随机数值核对
 | — | `hier` | §3.1 `eq:hier` 的系数 | `hieralg` |
 | — | `hier_unique` | §3.1 `eq:hier` 各阶系数为零 | `hier` |
 | — | `rn_iso` | §3.1 `eq:RN` | `RNalg` |
+| — | `qident_coeff`、`qident` | §3.6 `eq:Qident` | `Qid` |
+| — | `testbody` | §4.1 `eq:testbody` | `testbody` |
+| — | `sr0_harm` | §4.2 `eq:Sr0` 与近区解 | `match1` |
+| — | `cconst` | §4.2 `eq:cconst` | `cconst` |
+| — | `limits` | §4.5 表 1 | `limits` |
+| — | `r2L_zero`、`r2L_kinetic`、`r2L_delta`、`r2L_eta` | §6.4 `eq:r2L` | `r2L` |
 | L1 | `L1` | §3.3 左零向量 | `null` |
 | L2 | `L2a`（线性无关）、`L2b`（张成） | §3.3，等价于 rank U = 5 | `null` |
 | L3 | `L3` | `eq:master` 左边 | `master` |
@@ -122,4 +137,4 @@ python3 numeric_check.py           # 陈述的随机数值核对
 
 S1–S12 都是“给定某个条件或方程之后”的代数验证，前提见 `Statement.lean` 第 5 节的说明。S9（$\ell=2$ 潮汐解）与 S10（MP 检验的三个分数）没有写：前者需要先导出 $\ell=2$ 的显式方程组，后者我们的程序只给出每个 $L$ 的数值、没有 $X$ 的闭式，单独检验三个分数不为零没有意义。
 
-共 48 条定理，`./check.sh` 全部通过：编译零错误零警告，每条只依赖 `propext`、`Classical.choice`、`Quot.sound`。`python3 numeric_check.py` 通过（L1–L10 与 S1–S12）。
+共 58 条定理，`./check.sh` 全部通过：编译零错误零警告，每条只依赖 `propext`、`Classical.choice`、`Quot.sound`。`python3 numeric_check.py` 通过（L1–L10 与 S1–S12）。

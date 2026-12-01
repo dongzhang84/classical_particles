@@ -7,6 +7,8 @@ public import ChargedBH.Second
 public import ChargedBH.CrossCert
 public import ChargedBH.Scaling
 public import ChargedBH.Hierarchy
+public import ChargedBH.FirstOrder
+public import ChargedBH.NearExtremal
 
 /-!
 # 形式陈述 L1–L10
@@ -373,5 +375,101 @@ theorem hier_unique {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
       =O[nhds 0] (fun l : ℝ => l ^ 4)) :
     E₁ G₁ = 0 ∧ E₁ G₂ + Q G₁ G₁ = 0 ∧ E₁ G₃ + (2 : ℝ) • Q G₁ G₂ + C G₁ G₁ G₁ = 0 :=
   Hierarchy.hier_unique E₁ Q C hQ G₁ G₂ G₃ h
+
+
+/-! ## 第 3、4 节的几步手写代数（`FirstOrder.lean`）：`eq:testbody`、`eq:cconst`、表 1、`eq:Qident`、`eq:Sr0` 的对照 -/
+
+/-- `eq:testbody`：在零阶方程 `M a = q E` 下，零阶项与 `a·ζ`、`h_{ij}aⱼ` 项相消，`ε` 的一次项正是
+`eq:testbody` 的右边，其余为 `ε²` 项（显式写出）。 -/
+theorem testbody (ε M q h00 : ℝ) (a E ζ ζd f dh dh00 : Fin 3 → ℝ)
+    (R dF Fm h : Fin 3 → Fin 3 → ℝ) (hz : ∀ j, M * a j = q * E j) (i : Fin 3) :
+    FirstOrder.lorentzRHS ε M q h00 a E ζ ζd f dh dh00 R dF Fm h i
+      = ε * (-M * ∑ j, R i j * ζ j + q * (∑ k, ζ k * dF k i + ∑ j, Fm i j * ζd j)
+              + q * f i - q * h00 * E i / 2 - M * dh i + M * dh00 i / 2)
+        + ε ^ 2 * (q * (FirstOrder.dot a ζ - h00 / 2)
+              * (∑ k, ζ k * dF k i + ∑ j, Fm i j * ζd j + f i - ∑ j, h i j * E j)) :=
+  FirstOrder.testbody ε M q h00 a E ζ ζd f dh dh00 R dF Fm h hz i
+
+/-- `eq:cconst`：(1) `g₀₀ = -(1 + a·x)²` 在 `x = λ(x̄ + ζ)` 处，`λ` 的一次项中不含 `x̄` 的部分是
+`-2a·ζ`；(2) `dxⁱ = λ(dx̄ⁱ + ζ̇ⁱ dt̄)` 使 `δᵢⱼ dxⁱdxʲ / λ²` 中 `dt̄ dx̄ⁱ` 的系数为 `2λζ̇ᵢ`，即
+`c_{0i}` 中的 `ζ̇ᵢ`。加上正则场在 `γ` 上的值即得 `eq:cconst`。 -/
+theorem cconst (l : ℝ) (a xb ζ X v : Fin 3 → ℝ) (T : ℝ) :
+    -(1 + l * (FirstOrder.dot a xb + FirstOrder.dot a ζ)) ^ 2
+        = -1 - 2 * l * FirstOrder.dot a xb - 2 * l * FirstOrder.dot a ζ - l ^ 2 * (FirstOrder.dot 
+a xb + FirstOrder.dot a ζ) ^ 2 ∧
+    ∑ k, (X k + l * v k * T) ^ 2
+        = ∑ k, X k ^ 2 + 2 * l * T * FirstOrder.dot v X + l ^ 2 * T ^ 2 * FirstOrder.dot v v :=
+  FirstOrder.cconst l a xb ζ X v T
+
+/-- 表 1：不带电（`q = 0`）只剩引力自力；`E = 0`（真空背景）时没有耦合项，电磁与引力两部分
+相加；把度规扰动写成 `G ĥ`，`G → 0` 时只剩 `q f`。哪些场是尾场、局部项是否消失，属于文中论证。 -/
+theorem limits (M q f h00 E dh dh00 G hh00 hdh hdh00 : ℝ) :
+    FirstOrder.selfForce M 0 f h00 E dh dh00 = -M * dh + M * dh00 / 2 ∧
+    FirstOrder.selfForce M q f h00 0 dh dh00 = q * f + (-M * dh + M * dh00 / 2) ∧
+    FirstOrder.selfForce M q f (0 * hh00) E (0 * hdh) (0 * hdh00) = q * f ∧
+    FirstOrder.selfForce M q f (G * hh00) E (G * hdh) (G * hdh00)
+      = q * f + G * (-q * hh00 * E / 2 - M * hdh + M * hdh00 / 2) :=
+  FirstOrder.limits M q f h00 E dh dh00 G hh00 hdh hdh00
+
+/-- `eq:Qident`：`φ*G = G₀ + μ₁X + μ₂G₂ + μ₁μ₂Y`（`X = 𝓛_ξG₀`，`Y = 𝓛_ξG₂`），代入
+`𝓔⁽¹⁾ + 𝓠 + 𝓒`，`μ₁μ₂` 的系数是 `𝓔⁽¹⁾[Y] + 2𝓠[X, G₂]`（因子 2 来自 `𝓠` 的对称性），其余项的
+`(μ₁, μ₂)` 次数不是 `(1, 1)`（显式写出）。由场方程的微分同胚协变，这个系数等于 `𝓛_ξ 𝓔⁽¹⁾[G₂] = 0`，
+从而得 `eq:Qident`；协变性本身不在此形式化。 -/
+theorem qident_coeff {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
+    (E₁ : V →ₗ[ℝ] W) (Q : V →ₗ[ℝ] V →ₗ[ℝ] W) (C : V →ₗ[ℝ] V →ₗ[ℝ] V →ₗ[ℝ] W)
+    (hQ : ∀ a b, Q a b = Q b a) (X G₂ Y : V) (μ₁ μ₂ : ℝ) :
+    let δ := μ₁ • X + μ₂ • G₂ + (μ₁ * μ₂) • Y
+    E₁ δ + Q δ δ + C δ δ δ
+      = μ₁ • E₁ X + μ₂ • E₁ G₂ + μ₁ ^ 2 • Q X X + μ₂ ^ 2 • Q G₂ G₂
+        + (μ₁ * μ₂) • (E₁ Y + (2 : ℝ) • Q X G₂)
+        + ((μ₁ ^ 2 * μ₂) • (Q X Y + Q Y X) + (μ₁ * μ₂ ^ 2) • (Q G₂ Y + Q Y G₂)
+           + (μ₁ ^ 2 * μ₂ ^ 2) • Q Y Y + C δ δ δ) :=
+  FirstOrder.qident_coeff E₁ Q C hQ X G₂ Y μ₁ μ₂
+
+/-- `eq:Qident` 本身：若 `μ₁μ₂` 系数为零（来自协变性与 `𝓔⁽¹⁾[G₂] = 0`），则 `2𝓠[X, G₂] = -𝓔⁽¹⁾[Y]`。 -/
+theorem qident {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
+    (E₁ : V →ₗ[ℝ] W) (Q : V →ₗ[ℝ] V →ₗ[ℝ] W) (X G₂ Y : V)
+    (h : E₁ Y + (2 : ℝ) • Q X G₂ = 0) : (2 : ℝ) • Q X G₂ = -E₁ Y :=
+  FirstOrder.qident E₁ Q X G₂ Y h
+
+/-- `eq:Sr0` 的度规空间分量 `h_{ij} = q(-4E_{(i}n_{j)} + δᵢⱼ E·n)` 写成调和基 `eq:harm`
+`X^D·n nᵢnⱼ + X^E_{(i}nⱼ₎ + X^F·n δᵢⱼ` 时，`X^D = 0`、`X^E = -4qE`、`X^F = qE`，
+故 `X^D + X^F = qE`，与近区一阶解的 `H^D + H^F = qE` 相同；`h₀₀`、`a₀` 的系数 `5qE`、
+`-(M + q²/2M)E` 分别就是 `H^A`、`H'`。近区一侧的数值（已独立重算）作为输入。 -/
+theorem sr0_harm (M q : ℝ) (E n : Fin 3 → ℝ) (HA HD HF HP : Fin 3 → ℝ)
+    (hA : HA = fun k => 5 * q * E k) (hDF : ∀ k, HD k + HF k = q * E k)
+    (hP : HP = fun k => -(M + q ^ 2 / (2 * M)) * E k) (i j : Fin 3) :
+    let XD : Fin 3 → ℝ := 0
+    let XE : Fin 3 → ℝ := fun k => -4 * q * E k
+    let XF : Fin 3 → ℝ := fun k => q * E k
+    (q * (-4 * ((E i * n j + E j * n i) / 2) + (if i = j then 1 else 0) * FirstOrder.dot E n)
+        = FirstOrder.dot XD n * n i * n j + (XE i * n j + XE j * n i) / 2
+          + FirstOrder.dot XF n * (if i = j then 1 else 0)) ∧
+    (∀ k, XD k + XF k = HD k + HF k) ∧
+    5 * q * FirstOrder.dot E n = FirstOrder.dot HA n ∧
+    -(M + q ^ 2 / (2 * M)) * FirstOrder.dot E n = FirstOrder.dot HP n :=
+  FirstOrder.sr0_harm M q E n HA HD HF HP hA hDF hP i j
+
+
+/-! ## 第 6 节：近极端的检验体拉氏量 `eq:r2L`（`NearExtremal.lean`）
+
+`L = -μ√(f - U²v²) - e e₂/r`，`e₂ = m(1 + η)`，`e = μ(1 - δ)`，`r = ρ + m`，`U = 1 + m/ρ`。四条定理给出
+`L` 在 `η = δ = v² = 0` 处的值与三个一阶偏导数，合起来即 `eq:r2L`。拉氏量的形式是出发点，
+二阶余项不在此估计。 -/
+
+theorem r2L_zero (μ m ρ : ℝ) (hm : 0 < m) (hρ : 0 < ρ) : NearExtremal.lag μ m ρ 0 0 0 = -μ :=
+  NearExtremal.lag_zero μ m ρ hm hρ
+
+theorem r2L_kinetic (μ m ρ : ℝ) (hm : 0 < m) (hρ : 0 < ρ) :
+    HasDerivAt (fun w => NearExtremal.lag μ m ρ 0 0 w) (μ / 2 * (1 + m / ρ) ^ 3) 0 :=
+  NearExtremal.lag_dw μ m ρ hm hρ
+
+theorem r2L_delta (μ m ρ : ℝ) (hm : 0 < m) (hρ : 0 < ρ) :
+    HasDerivAt (fun δ => NearExtremal.lag μ m ρ 0 δ 0) (μ * m / (ρ + m)) 0 :=
+  NearExtremal.lag_dδ μ m ρ hm hρ
+
+theorem r2L_eta (μ m ρ : ℝ) (hm : 0 < m) (hρ : 0 < ρ) :
+    HasDerivAt (fun η => NearExtremal.lag μ m ρ η 0 0) (-(μ * m * (m + ρ)) / (ρ * (ρ + m))) 0 :=
+  NearExtremal.lag_dη μ m ρ hm hρ
 
 end ChargedBH

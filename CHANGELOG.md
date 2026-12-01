@@ -6,6 +6,15 @@
 
 ## 2026-11-27
 
+### 剩余的手写代数与近极端拉氏量进 Lean（共 58 条）
+
+- `lean/README.md` 重写：逐个文件详细说明内容、按论文的节列出覆盖范围。
+- `FirstOrder.lean`：`testbody`（`eq:testbody`，给定文中列出的联络、红移与场强）、`cconst`、`limits`（表 1）、`qident_coeff`、`qident`（`eq:Qident` 的系数，协变性是前提）、`sr0_harm`（`eq:Sr0` 与近区一阶解在调和基下对照）。
+- `NearExtremal.lean`：`eq:r2L`，检验体拉氏量在 $\eta=\delta=v^2=0$ 处的值与三个一阶偏导数（`HasDerivAt`）。
+- 依赖图：`testbody`、`cconst`、`limits`、`Qid`、`match1`、`r2L` 升为 ✅，依据写明各自的前提。共 90 个节点：出发点 4、假设 5、文献 9、文中论证 21、我们的程序 13、独立复算 15、Lean 23。
+- 附录 D（中英）：Lean 分六组，新增“第 3、4 节的手写代数”与“近极端拉氏量”两组，数字更新；“手写代数留在文中”一句改为“也都在 Lean 中证明”。
+- 剩下标“原则上可以”的：AB 精确解的 `ABinv`、`Bon0`、`B1`。
+
 ### 渐近展开的唯一性进 Lean
 
 - `Hierarchy.lean`：`coeff_zero`（若 $\lambda^k(a+\lambda r(\lambda))=O(\lambda^{k+1})$ 且 $r$ 在 0 附近有界，则 $a=0$）、`pow_isBigO_pow`、`hier_unique`（截断到三阶的近区场使 $\mathcal E^{(1)}+\mathcal Q+\mathcal C$ 为 $O(\lambda^4)$，则 `eq:hier` 三行成立）。用 Mathlib 的 `IsBigO`。前提 $O(\lambda^4)$ 来自场方程与展开的余项，不在 Lean 中。共 48 条，`check.sh` 通过。
