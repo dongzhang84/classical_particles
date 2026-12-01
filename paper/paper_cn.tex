@@ -414,19 +414,23 @@ M\ddot\zeta_i=-M R_{0i0j}\zeta^j+q\big(\zeta^k\partial_kF_{i0}+F_{ij}\dot\zeta^j
 \S\ref{sec:struct-matrix} 在 $m=1$ 时只用了左零向量 $w_1$，读出了 $M\boldsymbol a=q\boldsymbol E$。源项 $w_1s$ 需要近区一阶场的完整形式，即带电黑洞在均匀电场、磁场和加速度中的响应，所以先用矩阵 \eqref{eq:matrix} 的其余各行把 $m=1$ 的方程解完。
 
 \paragraph{电宇称部分。}$m=1$ 时这一块的数据是 $D^A=-2\boldsymbol a$、$E^0=\boldsymbol E$，其余数据为零，未知项只有静态的 $H^A,H^D,H^E,H^F,H'$。(A)、(D)、(X) 三行分别给出 $-3M\boldsymbol a+H^A-2q\boldsymbol E=0$、$-6M\boldsymbol a+\tfrac32(H^A-H^D-H^F)=0$ 和 $-q\boldsymbol a-2M\boldsymbol E-2H'=0$。利用 $M\boldsymbol a=q\boldsymbol E$，解为
-\begin{align*}
+\begin{equation}
+\begin{aligned}
 H^A&=3M\boldsymbol a+2q\boldsymbol E=5q\boldsymbol E,\\
 H^D+H^F&=q\boldsymbol E,\\
 H'&=-M\boldsymbol E-\tfrac12q\boldsymbol a=-\Big(M+\frac{q^2}{2M}\Big)\boldsymbol E.
-\end{align*}
+\end{aligned}
+\label{eq:near1}
+\end{equation}
 代入后 (E)、(F) 两行自动成立，(F) 化为 $3M\boldsymbol a-3q\boldsymbol E=0$。$H^E$ 和 $H^D-H^F$ 不受约束，它们是平直时空中的规范自由度。
 
 \paragraph{磁宇称部分。}背景磁场给出 $a_i=\tfrac12(\boldsymbol B\times\bar{\boldsymbol x})_i$，属于磁宇称，与上面不混合。它在 $O(M)$ 背景中的响应是 $a_i=M(\boldsymbol B\times n)_i$。它与 Coulomb 场的交叉应力 $8\pi T_{0i}=2q(\boldsymbol B\times n)_i/\bar r^2$ 驱动度规：对 $h_{0i}=W(\boldsymbol B\times n)_i$，平直算子给出 $R_{0i}=W(\boldsymbol B\times n)_i/\bar r^2$，所以 $W=2q$。这是带电黑洞在磁场中获得的场角动量引起的参考系拖曳。
 
 \paragraph{与远区奇异场的对照。}由 \S\ref{sec:consequences} 的阶次对应，近区 $m=1$ 中 $\bar r^0$ 的项来自远区一阶场在 $\gamma$ 附近的 $r^0$ 项。远区一阶场是奇异场加正则场；正则场在 $\gamma$ 上光滑，它的 $r^0$ 项只是常数，没有 $\ell=1$ 的角度依赖。所以近区解中 $\ell=1$ 的 $\bar r^0$ 项必须全部来自奇异场。取 $H^D=0$、$H^E=-4q\boldsymbol E$、$H^F=q\boldsymbol E$，近区解给出
-\begin{equation*}
+\begin{equation}
 h_{00}=5q\,\boldsymbol E\cdot n,\qquad h_{ij}=q\big(-4E_{(i}n_{j)}+\delta_{ij}\boldsymbol E\cdot n\big),\qquad a_0=-\Big(M+\frac{q^2}{2M}\Big)\boldsymbol E\cdot n,
-\end{equation*}
+\label{eq:near1-S}
+\end{equation}
 以及 $h_{0i}=2q(\boldsymbol B\times n)_i$、$a_i=M(\boldsymbol B\times n)_i$，与 \eqref{eq:Sr0} 逐项相同。这里要分清哪些是选取的，哪些是检验。$H^E$ 和 $H^D-H^F$ 是规范自由度，上面的取值只是为了对应远区所用的 Lorenz 规范，它们的一致不是检验。真正非平凡的一致是由方程确定的那些量：$H^A=5q\boldsymbol E$、$H^D+H^F=q\boldsymbol E$、$H'=-(M+q^2/2M)\boldsymbol E$，以及磁宇称部分的系数 $2q$ 和 $M$。这两组结果来源完全不同：\eqref{eq:Sr0} 来自远区推迟 Green 函数的 Hadamard 展开，这里的结果来自近区 RN 背景上的线性化方程。它们一致，是匹配本身的一个非平凡检验，也检验了矩阵 \eqref{eq:matrix} 中的电磁列和 Maxwell 行。\emph{这一对照是本文新做的}：它要求近区一阶场不为零，而这只在电真空中出现。
 
 \paragraph{近区一阶场的组成。}综上，近区一阶场由四部分组成。第一部分是常数度规 $c_{\alpha\beta}$，即正则场在 $\gamma$ 上的值加上平移产生的项，
