@@ -38,8 +38,8 @@ for lang, font in (('cn', 'Hiragino Sans GB'), ('en', 'Helvetica')):
     num = eqn(lang)
     sub = {'(14)': f"({num['eq:RN']})", '(21)': f"({num['eq:matrix']})", '(32)': f"({num['eq:w1s']})",
            '(26)': f"({num['eq:master']})", '(36)': f"({num['eq:eom1']})"}
-    L = ['digraph G {', 'rankdir=TB; nodesep=0.25; ranksep=0.35;',
-         f'node [shape=box, style="rounded,filled", fontname="{font}", fontsize=11, margin="0.10,0.05", penwidth=1.2];',
+    L = ['digraph G {', 'rankdir=TB; nodesep=0.18; ranksep=0.28;',
+         f'node [shape=box, style="rounded,filled", fontname="{font}", fontsize=17, margin="0.10,0.04", penwidth=1.2];',
          'edge [color="#7f7f7f", arrowsize=0.6, penwidth=0.9];',
          '{rank=same; fam; H; lit;}']
     for k, (st, cn, en) in NODES.items():
@@ -49,11 +49,6 @@ for lang, font in (('cn', 'Hiragino Sans GB'), ('en', 'Helvetica')):
         pw = ', penwidth=2.2' if k == 'eom1' else ''
         L.append(f'"{k}" [label="{lab}", fillcolor="{f}", color="{c}"{pw}];')
     L += [f'"{a}" -> "{b}";' for a, b in EDGES]
-    for st, nm in LEG[lang].items():
-        f, c = COL[st]; L.append(f'"leg{st}" [label="{nm}", fillcolor="{f}", color="{c}", fontsize=10];')
-    L.append(' '.join(f'"leg{a}" -> "leg{b}" [style=invis];' for a, b in zip('FGEB', 'GEBV')))
-    L.append('{rank=same; legF; legG; legE; legB; legV;}')
-    L.append('"eom1" -> "legF" [style=invis];')
     L.append('}')
     out = here.parent / 'figures' / f'verif_chain_{lang}.pdf'
     subprocess.run(['dot', '-Tpdf', '-o', str(out)], input='\n'.join(L).encode(), check=True)
