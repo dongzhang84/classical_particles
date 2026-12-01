@@ -26,10 +26,10 @@
 
 ## 统计
 
-共 93 个节点。🏁 出发点 5 个，⚠️ 假设 5 个，📖 文献 9 个，📝 文中论证 20 个，🟡 我们的程序 12 个，🔵 独立复算 15 个，✅ Lean 27 个。
+共 93 个节点。🏁 出发点 5 个，⚠️ 假设 5 个，📖 文献 9 个，📝 文中论证 20 个，🟡 我们的程序 11 个，🔵 独立复算 16 个，✅ Lean 27 个。
 
-**`eom1` 的上游**共 40 个节点（含自身）：🏁 出发点 4，⚠️ 假设 3，📖 文献 3，📝 文中论证 10，🟡 我们的程序 1，🔵 独立复算 7，✅ Lean 12。
-其中 🟡 节点 1 个，计划升级的：`Sr0`。不升级的：无。
+**`eom1` 的上游**共 40 个节点（含自身）：🏁 出发点 4，⚠️ 假设 3，📖 文献 3，📝 文中论证 10，🔵 独立复算 8，✅ Lean 12。
+其中 🟡 节点 0 个，计划升级的：无。不升级的：无。
 
 **`eom2vac` 的上游**共 37 个节点（含自身）：🏁 出发点 4，⚠️ 假设 3，📖 文献 1，📝 文中论证 9，🔵 独立复算 11，✅ Lean 9。
 其中 🟡 节点 0 个，计划升级的：无。不升级的：无。
@@ -119,7 +119,7 @@
 | `gaugedef` | 两种规范变换 `eq:gauge1` 的定义：$h\to h-\mathcal L_\xi g$，$a\to a-\mathcal L_\xi A-\mathrm d\chi$ | §4.1 | — | O | 🏁 | 🏁 | 出发点：定义（2026-12-01 由 `far1` 拆出） |
 | `LieA` | 代数引理：$\mathcal L_\xi A=\xi\cdot F+\mathrm d(\xi\cdot A)$（坐标 jet 层面） | §4.1 | `gaugedef` | A | ✅ | ✅ | Lean `lie_A`（`lean/ChargedBH/FirstOrder.lean`）；paper-notes N5(a) 的 SymPy 验算 |
 | `far1` | 远区一阶场为点源分布解，等于推迟解加光滑场（引理 B） | §4.1 | `conseq`、`lor0`、`L_micro`、`gaugedef` | E | 📝 | 📝 | — |
-| `Sr0` | 远区奇异场的 $r^0$ 项 `eq:Sr0` | §4.1 | `far1`、`L_ZPhad`、`L_Fermi` | C | 🟡 | 🔵 | 由 Hadamard 展开手算。交叉检验：由方程定出的系数（$5q\boldsymbol E$、$H^D+H^F=q\boldsymbol E$、$-(M+q^2/2M)\boldsymbol E$、磁型 $2q$、$M$）与独立重算的近区一阶解逐项一致（`match1`，Lean 已证），规范部分（$H^E$、$H^D-H^F$）为对应 Lorenz 规范而选取，不受此检验。这是两种计算的相互印证，不是 Hadamard 展开本身的独立重算，所以仍为 🟡；计划请 Codex 与 ZP 公布的奇异场展开逐项对照 |
+| `Sr0` | 远区奇异场的 $r^0$ 项 `eq:Sr0` | §4.1 | `far1`、`L_ZPhad`、`L_Fermi` | C | 🔵 | 🔵 | 由 Hadamard 展开手算。独立核对（2026-12-01，Codex，`docs/verif_sr0_check.md`）：以 ZP 公布的奇异势通式 (6.19) 与电真空 Hadamard 系数 (8.4) 为输入，在 Fermi 同时面独立取出 $r^0$ 阶、降指标、迹反转，五项均一致，含 Lorenz 规范下 $h_{ij}$ 两种结构的分配；ZP 的 Hadamard 系数本身未重新推导。另有交叉检验：由方程定出的系数与独立重算的近区一阶解逐项一致（`match1`） |
 | `testbody` | 检验体 Lorentz 力方程的线性化 `eq:testbody`：给定文中列出的联络、红移与场强（含扰动），在零阶方程下一次项即 `eq:testbody` | §4.1 | `L_Fermi` | A | ✅ | ✅ | Lean `testbody`（`lean/ChargedBH/FirstOrder.lean`）。成分本身（Fermi 坐标中的联络与红移、扰动的修正）取自文献与文中，不在 Lean 中 |
 | `near1` | 近区一阶解的 $\bar r^0$ 系数（$H^A=5q\boldsymbol E$ 等，含磁型） | §4.2 | `mat_Dg`、`mat_De`、`mat_U`、`mat_Mx`、`lor0` | C | 🔵 | 🔵 | level4_l1.py；Maxima ctensor 独立实现，逐元一致，见 `docs/verif_blind_report.md` |
 | `match1` | 近区一阶解与远区奇异场逐项一致：`eq:Sr0` 的电型部分按调和基 `eq:harm` 分解，系数等于近区解的 $H^A$、$H^D+H^F$、$H\prime$；磁型部分按 $(\boldsymbol B\times n)_i$ 的系数对照，$2q$、$M$ 等于近区解的磁宇称系数 | §4.2 | `near1`、`Sr0` | A | ✅ | ✅ | Lean `sr0_harm`（电型）、`sr0_mag`（磁型）（`lean/ChargedBH/FirstOrder.lean`）；两侧的数值（近区解已独立重算，`eq:Sr0` 为手算）作为输入；level4_l1.py |
@@ -238,7 +238,7 @@ eq0$），视界发散的判断也由阶段 4 第一轮盲算方独立分析非 
 | `gaugedef` | 🟪 出发点 | 两种规范变换 式 (28) 的定义：$h\to h-\mathcal L_\xi g$，$a\to a-\mathcal L_\xi A-\mathrm d\chi$ | 4.1 远区一阶场与检验体的答案 | (28) `eq:gauge1` | 17 / 18 | 不需要：定义或约定 |
 | `LieA` | 🟩 Lean 已证 | 代数引理：$\mathcal L_\xi A=\xi\cdot F+\mathrm d(\xi\cdot A)$（坐标 jet 层面） | 4.1 远区一阶场与检验体的答案 | — | 17 / 18 | 已证 |
 | `far1` | 🟨 文中论证 | 远区一阶场为点源分布解，等于推迟解加光滑场（引理 B） | 4.1 远区一阶场与检验体的答案 | — | 17 / 18 | 否：微局部分析（引理 B） |
-| `Sr0` | 🟧 只有我们的程序算过 | 远区奇异场的 $r^0$ 项 式 (29) | 4.1 远区一阶场与检验体的答案 | (29) `eq:Sr0` | 17 / 18 | 否：Hadamard 展开的手算，是计算而非代数，应独立核对（与 ZP 对照，或盲算）而非进 Lean |
+| `Sr0` | 🟦 独立复算 | 远区奇异场的 $r^0$ 项 式 (29) | 4.1 远区一阶场与检验体的答案 | (29) `eq:Sr0` | 17 / 18 | 否：Hadamard 展开的手算，是计算而非代数，应独立核对（与 ZP 对照，或盲算）而非进 Lean |
 | `testbody` | 🟩 Lean 已证 | 检验体 Lorentz 力方程的线性化 式 (30)：给定文中列出的联络、红移与场强（含扰动），在零阶方程下一次项即 式 (30) | 4.1 远区一阶场与检验体的答案 | (30) `eq:testbody` | 17 / 18 | 已证 |
 | `near1` | 🟦 独立复算 | 近区一阶解的 $\bar r^0$ 系数（$H^A=5q\boldsymbol E$ 等，含磁型） | 4.2 近区一阶解 | — | 19 / 20 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。已独立重算 |
 | `match1` | 🟩 Lean 已证 | 近区一阶解与远区奇异场逐项一致：式 (29) 的电型部分按调和基 式 (18) 分解，系数等于近区解的 $H^A$、$H^D+H^F$、$H\prime$；磁型部分按 $(\boldsymbol B\times n)_i$ 的系数对照，$2q$、$M$ 等于近区解的磁宇称系数 | 4.2 近区一阶解 | (29) `eq:Sr0`、(18) `eq:harm` | 19 / 20 | 已证 |
