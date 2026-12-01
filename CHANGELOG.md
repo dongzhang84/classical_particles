@@ -6,6 +6,12 @@
 
 ## 2026-11-27
 
+### 英文附录 D、E（Codex 翻译）检查；中文附录 E 恢复为无表格版本
+
+- Codex 把附录 D、E 译入 `paper_en.tex`，并去掉了程序对照表（提交 7c007c3、376c52a、69ea1d4）。核对译文与中文版一致，两处小改：`Colours` 改为美式拼写，`a proposed solution of an equation` 改为 `an explicit solution satisfying an equation`。
+- 中文版附录 E“计算的实现”按英文版恢复为只有文字、没有程序表的版本，`paper/drafts/app_code_cn.tex` 删除。
+- 两版编译无 Overfull、无未定义引用。
+
 ### 附录 D 按 Codex 复查订正；`ddecay` 升为 🔵
 
 - “对每条定理做随机核对”改为“对部分陈述”（`numeric_check.py` 只抽查代表性陈述）。
