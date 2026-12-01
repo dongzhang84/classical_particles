@@ -5,6 +5,7 @@ public import ChargedBH.Motion
 public import ChargedBH.Literature
 public import ChargedBH.Second
 public import ChargedBH.CrossCert
+public import ChargedBH.Scaling
 
 /-!
 # 形式陈述 L1–L10
@@ -265,5 +266,49 @@ theorem S12 (M q A_1_2_x A_3_0_x D_1_2_x D_2_1_x D_3_0_x E2_x E_1_2_x E_2_1_x F_
     M * a2_x - q * E2_x + (q^2 - M^2) / 6 * (E_1_2_x + 2 * F_1_2_x) = 0 :=
   S12' M q A_1_2_x A_3_0_x D_1_2_x D_2_1_x D_3_0_x E2_x E_1_2_x E_2_1_x F_1_2_x F_2_1_x F_3_0_x
     a2_x h0 h6 h58 h60 h62
+
+
+/-! ## 第 2 节：标度对称 `eq:scaling-sym` 与近区分量 `eq:scaled-comp`（坐标 jet 层面）
+
+Mathlib 没有洛伦兹几何，这里不在流形上陈述“解映为解”。一点处的度规、逆度规及其一二阶偏导数、
+场强及其一阶偏导数作为数组给出（`Scaling.MJet`、`Scaling.FJet`），联络、Ricci、Einstein 张量、
+`4πT`、`∇_b F^{ab}` 写成它们的有理式（定义在 `Scaling.lean`，`scaling_defs_check.py` 用同样的式子
+验证 RN 满足方程）。从 jet 回到场只需 `∂(c²g) = c²∂g`、`∂(cF) = c∂F`，不在此形式化。 -/
+
+/-- 标度：缩放后的逆度规确是缩放后度规的逆。 -/
+theorem scale_inverse (c : ℝ) (hc : c ≠ 0) {n : ℕ} (J : Scaling.MJet n)
+    (h : ∀ a b, ∑ d, J.gi a d * J.g d b = if a = b then 1 else 0) (a b : Fin n) :
+    ∑ d, (J.scale c).gi a d * (J.scale c).g d b = if a = b then 1 else 0 :=
+  Scaling.inv_scale c hc J h a b
+
+/-- 标度：Einstein 张量在 `g → c²g` 下不变（联络、Ricci 张量不变，标量曲率乘 `c⁻²`）。 -/
+theorem scale_einstein (c : ℝ) (hc : c ≠ 0) {n : ℕ} (J : Scaling.MJet n) :
+    Scaling.ein (J.scale c) = Scaling.ein J :=
+  Scaling.ein_scale c hc J
+
+/-- 标度：`4πT_{ab}` 在 `(g, A) → (c²g, cA)` 下不变。 -/
+theorem scale_stress (c : ℝ) (hc : c ≠ 0) {n : ℕ} (J : Scaling.MJet n) (K : Scaling.FJet n) :
+    Scaling.T4pi (J.scale c) (K.scale c) = Scaling.T4pi J K :=
+  Scaling.T4pi_scale c hc J K
+
+/-- 标度：`∇_b F^{ab}` 乘 `c⁻³`。 -/
+theorem scale_maxwell (c : ℝ) (hc : c ≠ 0) {n : ℕ} (J : Scaling.MJet n) (K : Scaling.FJet n)
+    (a : Fin n) :
+    Scaling.maxw (J.scale c) (K.scale c) a = (c ^ 3)⁻¹ * Scaling.maxw J K a :=
+  Scaling.maxw_scale c hc J K a
+
+/-- `eq:scaling-sym`：在一点上满足 `G_{ab} - 8πT_{ab} = 0` 与 `∇_b F^{ab} = 0`，则 `(c²g, cA)` 也满足。 -/
+theorem scale_solution (c : ℝ) (hc : c ≠ 0) {n : ℕ} (J : Scaling.MJet n) (K : Scaling.FJet n)
+    (hE : ∀ a b, Scaling.einEq J K a b = 0) (hM : ∀ a, Scaling.maxw J K a = 0) :
+    (∀ a b, Scaling.einEq (J.scale c) (K.scale c) a b = 0) ∧
+    (∀ a, Scaling.maxw (J.scale c) (K.scale c) a = 0) :=
+  Scaling.solution_scale c hc J K hE hM
+
+/-- `eq:scaled-comp`：`x = x₀ + λx̄` 下，`ḡ = λ⁻²g`、`Ā = λ⁻¹A` 的分量等于原分量。 -/
+theorem scaled_components (l : ℝ) (hl : l ≠ 0) {n : ℕ} (g : Fin n → Fin n → ℝ) (A : Fin n → ℝ)
+    (m k : Fin n) :
+    l⁻¹ ^ 2 * (∑ μ, ∑ ν, g μ ν * (if μ = m then l else 0) * (if ν = k then l else 0)) = g m k ∧
+    l⁻¹ * (∑ μ, A μ * (if μ = m then l else 0)) = A m :=
+  Scaling.scaled_comp l hl g A m k
 
 end ChargedBH

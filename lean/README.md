@@ -4,7 +4,7 @@
 
 ## 形式化了什么、没有形式化什么
 
-**已在 Lean 中证明**（38 条定理，见 `ChargedBH/Statement.lean`）。一阶（L1–L10，23 条）：给定系数矩阵 `eq:matrix` 之后，从它到一阶运动方程的全部有限代数。
+**已在 Lean 中证明**（44 条定理，见 `ChargedBH/Statement.lean`）。第 2 节（6 条）：标度对称 `eq:scaling-sym` 与近区分量 `eq:scaled-comp`，在坐标 jet 层面证明联络、Ricci、Einstein 张量与 $4\pi T$ 在 $(g,A)\to(c^2g,cA)$ 下不变、$\nabla_bF^{ab}$ 乘 $c^{-3}$，故场方程逐点保持（Mathlib 没有洛伦兹几何，不在流形上陈述；定义由 `scaling_defs_check.py` 在 RN 上核对）。一阶（L1–L10，23 条）：给定系数矩阵 `eq:matrix` 之后，从它到一阶运动方程的全部有限代数。
 
 - 未知块的左零空间恰由 $w_1,\dots,w_4$ 张成（等价于秩为 5）；
 - 主关系 `eq:master` 的左边为 $2MD^A-4MD^C+4q\,e$，另外三个零向量只给出恒等式（Maxwell 行不提供额外约束）；
@@ -64,6 +64,8 @@ ChargedBH/Motion.lean     L6、L7、L10 的证明
 ChargedBH/Literature.lean L8、L9 的证明
 ChargedBH/Laurent.lean    Laurent 多项式与逐项求导（含导数正确性的证明）
 ChargedBH/Second.lean     S1–S8、S11 的证明
+ChargedBH/Scaling.lean    标度对称（坐标 jet 层面）的定义与证明
+scaling_defs_check.py     用同样的式子验证 RN 满足方程（定义的核对）
 ChargedBH/CrossCert.lean  S12 的证书（由 lean_gen_s12.py 生成）
 lean_gen.py               生成 Data.lean
 numeric_check.py          用随机有理数核对 L1–L10 的陈述（与 Lean 无关）
