@@ -6,6 +6,13 @@
 
 ## 2026-11-27
 
+### 式 (9)→(10) 的代入进 Lean；对应表加“能否进 Lean”一栏
+
+- Lean `double_near`（`Scaling.lean`）：代入 $\alpha=\lambda\bar r$、$\beta=1/\bar r$ 后 $\lambda^j r^{i-j}$ 化为 $\lambda^i\bar r^{i-j}$，对有限截断的双重和成立。共 45 条，`check.sh` 通过。
+- 依赖图：`ordmatch` 拆为 `ordalg`（✅）与 `ordmatch`（📝，展开的存在由假设 (iii) 给出）。共 87 个节点，Lean 14 个。
+- “节点与论文的对应”表新增“能否进 Lean”一栏：每个节点写明能或不能的理由。式 (7)–(9) 注明为分析（光滑性推出带余项的展开、极限读出稳态性），Mathlib 只有一元 Taylor 定理，代价大、风险低。仍可进 Lean 而未做的 5 个：`hier`、`Qid`（读系数一步）、`limits`、`testbody`、`cconst`。
+- 附录 D（中英）：数字更新（87 个节点、45 条定理、一阶上游 36 个），Lean 第一组改为 7 条并说明代入一条的范围。
+
 ### 按 Codex 复查订正（标度对称一轮）
 
 - §2.2（中文）：“任意常数 $c$”改为“任意非零常数”，与 Lean 和英文版一致。

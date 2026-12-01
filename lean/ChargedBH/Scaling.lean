@@ -239,4 +239,21 @@ theorem scaled_comp (l : ℝ) (hl : l ≠ 0) (g : Fin n → Fin n → ℝ) (A : 
   · simp only [mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     field_simp
 
+
+/-! ## `eq:double-exp` → `eq:double-near`：远近区阶次对应中的代入 -/
+
+/-- 单项：`α = λ r̄`、`β = 1/r̄` 时 `αⁱ βʲ = λʲ r^{i-j}` 化为 `λⁱ r̄^{i-j}`（`r = λ r̄`）。 -/
+theorem double_near_term (l rb : ℝ) (hl : l ≠ 0) (i j : ℕ) :
+    l ^ j * (l * rb) ^ ((i : ℤ) - j) = l ^ i * rb ^ ((i : ℤ) - j) := by
+  rw [mul_zpow, ← mul_assoc, ← zpow_natCast l j, ← zpow_add₀ hl, ← zpow_natCast l i]
+  ring_nf
+
+/-- 有限截断的双重和：`Σ λʲ r^{i-j} g^{[ij]}`（`r = λ r̄`）等于 `Σ λⁱ r̄^{i-j} g^{[ij]}`。
+展开本身的存在（假设 (iii) 的联合光滑性给出的渐近展开）不在此形式化。 -/
+theorem double_near (l rb : ℝ) (hl : l ≠ 0) (N : ℕ) (G : ℕ → ℕ → ℝ) :
+    ∑ i ∈ Finset.range N, ∑ j ∈ Finset.range N, l ^ j * (l * rb) ^ ((i : ℤ) - j) * G i j
+      = ∑ i ∈ Finset.range N, ∑ j ∈ Finset.range N, l ^ i * rb ^ ((i : ℤ) - j) * G i j := by
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+  rw [double_near_term l rb hl i j]
+
 end ChargedBH.Scaling

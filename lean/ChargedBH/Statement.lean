@@ -313,4 +313,12 @@ theorem scaled_components (l : ℝ) (hl : l ≠ 0) {n : ℕ} (g : Fin n → Fin 
     l⁻¹ * (∑ μ, A μ * (if μ = m then l else 0)) = A m :=
   Scaling.scaled_comp l hl g A m k
 
+
+/-- `eq:double-exp` → `eq:double-near`：代入 `α = λr̄`、`β = 1/r̄` 后 `λʲ r^{i-j}`（`r = λr̄`）化为
+`λⁱ r̄^{i-j}`，对有限截断的双重和成立。展开本身的存在（假设 (iii) 给出的渐近展开）不在此形式化。 -/
+theorem double_near (l rb : ℝ) (hl : l ≠ 0) (N : ℕ) (G : ℕ → ℕ → ℝ) :
+    ∑ i ∈ Finset.range N, ∑ j ∈ Finset.range N, l ^ j * (l * rb) ^ ((i : ℤ) - j) * G i j
+      = ∑ i ∈ Finset.range N, ∑ j ∈ Finset.range N, l ^ i * rb ^ ((i : ℤ) - j) * G i j :=
+  Scaling.double_near l rb hl N G
+
 end ChargedBH

@@ -4,7 +4,7 @@
 
 ## 形式化了什么、没有形式化什么
 
-**已在 Lean 中证明**（44 条定理，见 `ChargedBH/Statement.lean`）。第 2 节（6 条）：标度对称 `eq:scaling-sym` 与近区分量 `eq:scaled-comp`，在坐标 jet 层面证明联络、Ricci、Einstein 张量与 $4\pi T$ 在 $(g,A)\to(c^2g,cA)$ 下不变、$\nabla_bF^{ab}$ 乘 $c^{-3}$，故场方程逐点保持。Mathlib 已有黎曼流形上的 Levi-Civita 联络，但缺少可直接用于洛伦兹时空 Einstein–Maxwell 方程的整套形式化，所以不在流形上陈述；`eq:scaled-comp` 只证分量缩放（坐标变换的 $\lambda$ 因子与场的缩放相消），场的取值点对应与从一点回到整个场不在此形式化；定义由 `scaling_defs_check.py` 在 RN、Schwarzschild 上核对，这只能抓住这些背景上会暴露的符号与因子错误。一阶（L1–L10，23 条）：给定系数矩阵 `eq:matrix` 之后，从矩阵出发、经主关系到一阶运动方程 `eq:eom1` 的有限代数（Lorentz 力方程的线性化、逐阶方程的读出等手写推导不在其中）。
+**已在 Lean 中证明**（45 条定理，见 `ChargedBH/Statement.lean`）。第 2 节（7 条）：远近区阶次对应中 `eq:double-exp` 到 `eq:double-near` 的代入（有限截断，展开的存在不在其中）；标度对称 `eq:scaling-sym` 与近区分量 `eq:scaled-comp`，在坐标 jet 层面证明联络、Ricci、Einstein 张量与 $4\pi T$ 在 $(g,A)\to(c^2g,cA)$ 下不变、$\nabla_bF^{ab}$ 乘 $c^{-3}$，故场方程逐点保持。Mathlib 已有黎曼流形上的 Levi-Civita 联络，但缺少可直接用于洛伦兹时空 Einstein–Maxwell 方程的整套形式化，所以不在流形上陈述；`eq:scaled-comp` 只证分量缩放（坐标变换的 $\lambda$ 因子与场的缩放相消），场的取值点对应与从一点回到整个场不在此形式化；定义由 `scaling_defs_check.py` 在 RN、Schwarzschild 上核对，这只能抓住这些背景上会暴露的符号与因子错误。一阶（L1–L10，23 条）：给定系数矩阵 `eq:matrix` 之后，从矩阵出发、经主关系到一阶运动方程 `eq:eom1` 的有限代数（Lorentz 力方程的线性化、逐阶方程的读出等手写推导不在其中）。
 
 - 未知块的左零空间恰由 $w_1,\dots,w_4$ 张成（等价于秩为 5）；
 - 主关系 `eq:master` 的左边为 $2MD^A-4MD^C+4q\,e$，另外三个零向量只给出恒等式（Maxwell 行不提供额外约束）；
@@ -58,7 +58,7 @@ ChargedBH.lean            库入口
 ChargedBH/Smoke.lean      冒烟测试
 ChargedBH/Defs.lean       记号：lmul（行向量左乘）、rmul（矩阵乘列向量）
 ChargedBH/Data.lean       由 lean_gen.py 从 blind_results.json 生成，勿手改
-ChargedBH/Statement.lean  全部 44 条定理的形式陈述（L1–L10、S1–S12、标度对称；复查只需看这个文件）
+ChargedBH/Statement.lean  全部 45 条定理的形式陈述（L1–L10、S1–S12、标度对称；复查只需看这个文件）
 ChargedBH/Matrix.lean     L1–L5 的证明
 ChargedBH/Motion.lean     L6、L7、L10 的证明
 ChargedBH/Literature.lean L8、L9 的证明
@@ -100,4 +100,4 @@ check.sh                  编译零警告、无自定义公理、#print axioms
 
 S1–S12 都是“给定某个条件或方程之后”的代数验证，前提见 `Statement.lean` 第 5 节的说明。S9（$\ell=2$ 潮汐解）与 S10（MP 检验的三个分数）没有写：前者需要先导出 $\ell=2$ 的显式方程组，后者我们的程序只给出每个 $L$ 的数值、没有 $X$ 的闭式，单独检验三个分数不为零没有意义。
 
-共 44 条定理，`./check.sh` 全部通过：编译零错误零警告，每条只依赖 `propext`、`Classical.choice`、`Quot.sound`。`python3 numeric_check.py` 通过（L1–L10 与 S1–S12）。
+共 45 条定理，`./check.sh` 全部通过：编译零错误零警告，每条只依赖 `propext`、`Classical.choice`、`Quot.sound`。`python3 numeric_check.py` 通过（L1–L10 与 S1–S12）。
