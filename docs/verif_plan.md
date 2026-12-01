@@ -13,7 +13,7 @@
 | 2 盲重算 | **完成，验收通过**（2026-11-29）。Maxima ctensor 独立实现与我们的程序逐元一致：B0 RN 展开、B1 矩阵 135 元、B2 近区一阶解、B3 源项九行与 $w_1Q$；B5 与 `eq:dip-ode` 一致。依赖图 7 个节点升为 🔵 | `docs/verif_blind_spec.md`、`docs/verif_blind_report.md`、`derivations/p1/code/blind_compare.py` |
 | 3 Lean | **完成**（2026-11-29）。L1–L10 共 23 条定理，`check.sh` 通过（零警告，只依赖三条标准公理），`numeric_check.py` 通过，Codex 复查陈述通过。依赖图 8 个节点升为 ✅，`eom1` 上游不再有 🟡 | `lean/README.md`、`lean/ChargedBH/Statement.lean` |
 | 4 第 5 节（二阶） | **完成**（2026-11-30）。独立复算两轮：V1–V3 通过（V1 限 $q\neq0$），V4 运动条件通过（三条辅助条件不做规范映射，见问题记录）。Lean S1–S8、S11、S12 经 Codex 复查通过（共 38 条定理）；S6 不含 $I_2,I_3$ 的方程组；S9、S10 暂不做 | `docs/verif_blind2_*.md`、`docs/verif_blind3_*.md`、`lean/ChargedBH/Statement.lean` |
-| 5 系数 1/5 | **完成**（2026-11-30）。$R^{-3}$ 系数在六个有理 $Q$ 下精确为 $(Q^2-1)^2/5$，并得到 $\Delta'$ 的闭式；正文 §6.3 待你决定是否改写 | `derivations/p1/code/ab_fifth_*` |
+| 5 系数 1/5 | **完成**（2026-11-30）。$R^{-3}$ 系数在六个有理 $Q$ 下精确为 $(Q^2-1)^2/5$，并得到 $\Delta'$ 的闭式；正文 §6.3（中英）已写入闭式 `eq:Deltapfull` | `derivations/p1/code/ab_fifth_*` |
 | 6 Lean（v2） | 未开始 | — |
 
 每一步的经过记在仓库根目录的 `CHANGELOG.md`。

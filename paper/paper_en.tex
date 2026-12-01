@@ -741,11 +741,17 @@ A second-order test requires a prescription for the regular field, fixed before 
 
 Under these rules, the test-body equation does not close at second order. After adding the second-order regular field, $T/\varepsilon^2$ tends to a nonzero value $\Delta=0.0110$, which falls as $1/R^3$ at large distance. To interpret it, we take the MP limit, in which both the large source and the small black hole become extremal. The MP solution is a linear superposition of harmonic functions, and a test body is in exact equilibrium at every position. Any correct split must therefore give $\Delta=0$; the invariants $B_1$ and $B_2$ do indeed tend to zero in this limit. The rules above instead give $\Delta\to0.0049$. The reason is visible directly: in MP, $H=U^{-2}$ with $U=1+m_2/r_2+\mu/r_1$. Expanding to second order in $\varepsilon$ produces products of $(\mu/r)^2$ with background Taylor terms. Some look smooth but belong to the singular field. This is the same issue found in the near-zone calculation of Sec.~\ref{sec:second-ev}: the naive rule that assigns every smooth term to the regular field misassigns products of the singular field with background Taylor terms.
 
-The appropriate split in MP takes smooth parts in the linear variables $\psi_1=1/\sqrt H$ and $\psi_2=\Phi/\sqrt H$, both of which are linear superpositions of harmonic functions at extremality. Replace the third rule by this one, calibrated only against MP and without using the nonextremal balance result, while leaving the other two rules unchanged. The test-body equation then closes exactly in the MP limit, and near it the residual $\Delta'$ of this split falls as $(e_2-m_2)^2$. Away from extremality the residual is much smaller but remains nonzero: at $e_2=1.5$ and $R=11$, it is $4.6\times10^{-4}$, compared with $0.011$ under the original rule. Figure~\ref{fig:mp} compares the two splits near the MP limit at fixed distance. A high-precision numerical extrapolation, using several values of $e_2$ and radii up to $R=2400$, finds that the leading large-distance term agrees with
+The appropriate split in MP takes smooth parts in the linear variables $\psi_1=1/\sqrt H$ and $\psi_2=\Phi/\sqrt H$, both of which are linear superpositions of harmonic functions at extremality. Replace the third rule by this one, calibrated only against MP and without using the nonextremal balance result, while leaving the other two rules unchanged. The test-body equation then closes exactly in the MP limit, and near it the residual $\Delta'$ of this split falls as $(e_2-m_2)^2$. Away from extremality the residual is much smaller but remains nonzero: at $e_2=1.5$ and $R=11$, it is $4.6\times10^{-4}$, compared with $0.011$ under the original rule. Figure~\ref{fig:mp} compares the two splits near the MP limit at fixed distance. For $m_2=e=1$ the residual can be obtained in closed form. We expand the fields near the small hole as a double series in $\varepsilon$ and $r$ with exact rational coefficients, keeping $R$ symbolic, for six rational values of $e_2$ on both sides of extremality. For each of them the result is
 \begin{equation}
-\lim_{R\to\infty}R^3\Delta'=\frac{(e_2^2-m_2^2)^2}{5}\qquad(m_2=e=1).
+\Delta'=\frac{(e_2^2-1)^2\,(4R^2-9R+5e_2^2)}{20\,(R-e_2^2)^3\,(R^2-2R+e_2^2)}\qquad(m_2=e=1).
+\label{eq:Deltapfull}
+\end{equation}
+The dependence on $R$ is derived for each $e_2$. The dependence on $e_2$ is read off from these values and checked exactly at further points, and \eqref{eq:Deltapfull} reproduces the value $4.6\times10^{-4}$ quoted above. Its leading large-distance term is
+\begin{equation}
+\lim_{R\to\infty}R^3\Delta'=\frac{(e_2^2-m_2^2)^2}{5}\qquad(m_2=e=1),
 \label{eq:Deltap}
 \end{equation}
+in agreement with an earlier high-precision numerical extrapolation to $R=2400$.
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.62\textwidth]{figures/mp_check.pdf}
