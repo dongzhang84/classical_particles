@@ -26,7 +26,7 @@
 
 ## 统计
 
-共 94 个节点。🏁 出发点 5 个，⚠️ 假设 5 个，📖 文献 9 个，📝 文中论证 20 个，🟡 我们的程序 11 个，🔵 独立复算 16 个，✅ Lean 28 个。
+共 94 个节点。🏁 出发点 5 个，⚠️ 假设 5 个，📖 文献 9 个，📝 文中论证 20 个，🟡 我们的程序 9 个，🔵 独立复算 16 个，✅ Lean 30 个。
 
 **`eom1` 的上游**共 41 个节点（含自身）：🏁 出发点 4，⚠️ 假设 3，📖 文献 3，📝 文中论证 10，🔵 独立复算 8，✅ Lean 13。
 其中 🟡 节点 0 个，计划升级的：无。不升级的：无。
@@ -130,7 +130,7 @@
 | `w1s` | 源项 `eq:w1s`：$w_1s=2q\,c_{00}\boldsymbol E$（经规范矢量 `eq:xic`） | §4.4，附录 B.1 | `Qid`、`cconst`、`near1`、`master`、`dimpar`、`mono` | C | 🔵 | 🔵 | level4_Q.py、level4_checks.py（恒等式与直接计算两法）；Codex 复跑；Lean L7 检验相消一步；Maxima ctensor 独立实现，逐元一致，见 `docs/verif_blind_report.md` |
 | `eom1alg` | 代数引理：把 `eq:DAC`、`eq:e2`、`eq:cconst`、`eq:w1s` 代入 `eq:master` 恰好化成 `eq:eom1` | §4.5 | `master`、`data2`、`cconst`、`w1s`、`lor0` | A | ✅ | ✅ | Codex 复得；Lean L10 只证这一步代入；Lean 已证（`lean/ChargedBH/Statement.lean`，Codex 复查通过）：L10 |
 | `eom1` | 一阶运动方程 `eq:eom1`（主结果，物理推导） | §4.5 | `eom1alg`、`data2`、`cconst`、`w1s`、`testbody`、`lor0` | E | 📝 | 📝 | 由上游节点组合而成，本身不做机器检验 |
-| `gcov1` | 一阶方程的规范协变 | §4.6 | `eom1` | C | 🟡 | 🟡 | level4_gauge.py（改系数即失败） |
+| `gcov1` | 一阶方程的规范协变 | §4.6 | `eom1` | A | ✅ | ✅ | Lean `gauge_cov`（规范模式满足 `eq:eom1` 的齐次方程，jet 层面，背景取 Fermi 坐标在 $\gamma$ 上的值）与 `gauge_cov_coeff`（耦合项系数换成 $c$ 时残差为 $(c+\tfrac12)qE_i(\mathcal L_\xi g)_{00}$，故只有 $-\tfrac12$ 协变）（`lean/ChargedBH/GaugeCov.lean`）；level4_gauge.py |
 | `nolocal` | ZP 局部力全部来自正则场（无自旋带电黑洞） | §4.7 | `dimpar`、`eom1`、`L_ZPloc` | E | 📝 | 📝 | — |
 | `limits` | 表 1：各极限下自力部分的形式（$q=0$、$E=0$、度规扰动乘 $G\to0$） | §4.5 | `eom1` | A | ✅ | ✅ | Lean `limits`（`lean/ChargedBH/FirstOrder.lean`）；哪些场是尾场、局部项是否消失属于文中论证 |
 
@@ -160,7 +160,7 @@ eq0$），视界发散的判断也由阶段 4 第一轮盲算方独立分析非 
 | `bgX` | 只含背景项 $X\neq0$（静态轴对称纯电），12 个规范生成元下不变 | §5.5，附录 B.4 | `dip0`、`ck15` | C | 🟡 | 🟡 | ckpt2_axi.py --light、ck2iii_struct.py、ck2iii_gauge.py |
 | `mpX` | MP 检验：朴素约定下 $X\neq0$，$X$ 依赖约定 | §5.5，附录 B.4 | `bgX` | C | 🟡 | 🟡 | ck2iii_mp.py；Codex 复现三个分数 |
 | `evprem` | 一般电真空中前提成立（依赖归属原则） | §5.5，表 2 | `cross0`、`bgX`、`mpX`、`A_Prule`、`A_ext` | E | 📝 | 📝 | — |
-| `gdiff` | 与 Gralla 正则场定义之差 `eq:ck2C` | §5.6 | `eom2`、`L_G12` | C | 🟡 | 🟡 | ck2_corrections.py |
+| `gdiff` | 与 Gralla 正则场定义之差 `eq:ck2C` | §5.6 | `eom2`、`L_G12` | A | ✅ | ✅ | Lean `gralla_diff`（`lean/ChargedBH/GaugeCov.lean`）：jet 层面，$\xi$ 的各阶导数任意，H 场取 P 规范在 $\gamma$ 附近的形式，只用 $M\boldsymbol a_1=q\boldsymbol f$ 及其时间导数；ck2_corrections.py |
 | `l0mass` | 近区二阶 $\ell=0$ 响应：有效质量解释不成立 | 附录 B.5 | `dip0` | C | 🟡 | 🟡 | mass2_*.py；Codex 复现四个常数项 |
 
 ### §6 精确解
@@ -250,7 +250,7 @@ eq0$），视界发散的判断也由阶段 4 第一轮盲算方独立分析非 
 | `w1s` | 🟦 独立复算 | 源项 式 (37)：$w_1s=2q\,c_{00}\boldsymbol E$（经规范矢量 式 (36)） | 4.4 源项；B.1 一阶源项的直接计算 | (37) `eq:w1s`、(36) `eq:xic` | 20 / 22 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。已独立重算 |
 | `eom1alg` | 🟩 Lean 已证 | 代数引理：把 式 (34)、式 (35)、式 (33)、式 (37) 代入 式 (26) 恰好化成 式 (38) | 4.5 运动方程 | (34) `eq:DAC`、(35) `eq:e2`、(33) `eq:cconst`、(37) `eq:w1s`、(26) `eq:master`、(38) `eq:eom1` | 21 / 23 | 已证 |
 | `eom1` | 🟨 文中论证 | 一阶运动方程 式 (38)（主结果，物理推导） | 4.5 运动方程 | (38) `eq:eom1` | 21 / 23 | 汇总节点，由上游组合而成 |
-| `gcov1` | 🟧 只有我们的程序算过 | 一阶方程的规范协变 | 4.6 规范协变的检验 | — | 22 / 23 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。尚未独立重算 |
+| `gcov1` | 🟩 Lean 已证 | 一阶方程的规范协变 | 4.6 规范协变的检验 | — | 22 / 23 | 已证 |
 | `nolocal` | 🟨 文中论证 | ZP 局部力全部来自正则场（无自旋带电黑洞） | 4.7 与 ZP、LFW 的比较；近区不产生局部力 | — | 23 / 24 | 否：论证 |
 | `limits` | 🟩 Lean 已证 | 表 1：各极限下自力部分的形式（$q=0$、$E=0$、度规扰动乘 $G\to0$） | 4.5 运动方程 | — | 21 / 23 | 已证 |
 | `dipsol` | 🟩 Lean 已证 | 代数引理：磁型三个解满足 式 (39)，$H_0=r$ 与降阶第二解（及极端闭式）满足 式 (40)，$I_1$ 满足该方程，$q=M$ 时三个不变量的形式；不含 $I_2,I_3$ 各自的方程组 | 5.1 近区一阶解对 M、q 精确：诱导偶极为零；B.2 诱导偶极 | (39) `eq:dip-mag`、(40) `eq:dip-ode` | 24 / 26 | 已证 |
@@ -274,10 +274,10 @@ eq0$），视界发散的判断也由阶段 4 第一轮盲算方独立分析非 
 | `bgX` | 🟧 只有我们的程序算过 | 只含背景项 $X\neq0$（静态轴对称纯电），12 个规范生成元下不变 | 5.5 一般电真空：近区验证与它的范围；B.4 一般电真空中的二阶近区计算 | — | 28 / 30 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。尚未独立重算 |
 | `mpX` | 🟧 只有我们的程序算过 | MP 检验：朴素约定下 $X\neq0$，$X$ 依赖约定 | 5.5 一般电真空：近区验证与它的范围；B.4 一般电真空中的二阶近区计算 | — | 28 / 30 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。尚未独立重算 |
 | `evprem` | 🟨 文中论证 | 一般电真空中前提成立（依赖归属原则） | 5.5 一般电真空：近区验证与它的范围 | — | 28 / 30 | 否：论证 |
-| `gdiff` | 🟧 只有我们的程序算过 | 与 Gralla 正则场定义之差 式 (45) | 5.6 与 Gralla 的正则场定义的关系 | (45) `eq:ck2C` | 29 / 31 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。尚未独立重算 |
+| `gdiff` | 🟩 Lean 已证 | 与 Gralla 正则场定义之差 式 (45) | 5.6 与 Gralla 的正则场定义的关系 | (45) `eq:ck2C` | 29 / 31 | 已证 |
 | `l0mass` | 🟧 只有我们的程序算过 | 近区二阶 $\ell=0$ 响应：有效质量解释不成立 | B.5 近区二阶的 l=0 响应 | — | 44 / 48 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。尚未独立重算 |
 | `Gcoef` | 🟩 Lean 已证 | 代数引理：Gralla 2012 印出的潮汐系数不满足由方程定出的关系 | C.2 Gralla (2012) 中的几处系数 | — | 46 / 50 | 已证 |
-| `Gcorr` | 🟧 只有我们的程序算过 | Gralla 2012 的三处订正（潮汐系数、规范矢量因子 $M$、$a_{22}$），含原始张量计算与量纲判断 | C.2 Gralla (2012) 中的几处系数 | — | 46 / 50 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。尚未独立重算 |
+| `Gcorr` | 🟧 只有我们的程序算过 | Gralla 2012 的三处订正（潮汐系数、规范矢量因子 $M$、$a_{22}$），含原始张量计算与量纲判断 | C.2 Gralla (2012) 中的几处系数 | — | 46 / 50 | 部分已证：比较印值的代数在 `Gcoef` 中证明（L9）；把印出的式子代入线性化真空方程是张量计算（未独立重算），规范矢量缺因子 $M$ 是量纲判断 |
 | `ABinvalg` | 🟩 Lean 已证 | 代数引理：给定棒上 $\kappa_1(c)$ 的公式，在平衡条件与 $\sigma_1^2$ 关系下 $\kappa_1(c)=\kappa_1(0)$（在分母不为零的参数范围内，对任意 $\varepsilon$ 精确）；棒中点 $\sigma_1/\kappa_1$ 化为正文的 $D^2/(\ell^2-\sigma_2^2+\gamma^2)$ | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | — | 30 / 33 | 已证 |
 | `ABinv` | 🟧 只有我们的程序算过 | AB 解的不变量表述：棒上 $\kappa_1$ 的公式（由度规函数取极限）、$\kappa_1A_1=4\pi\sigma_1$、$r_+$、$\mu$、$N$ 的定义；$\kappa_1$ 沿视界为常数 | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | — | 30 / 33 | 部分已证：“沿视界为常数”与 $r_+^2$ 的代数在 `ABinvalg` 中证明。棒上 $\kappa_1$ 的公式由 AB 度规函数取极限，原则上也可形式化，但需要完整的度规函数，未做 |
 | `Bon0` | 🟩 Lean 已证 | 检验体极限回到 Bonnor 条件（式 (47) 零阶 $B=1$） | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | (47) `eq:Bexp` | 30 / 33 | 已证 |

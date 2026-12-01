@@ -11,6 +11,7 @@ public import ChargedBH.FirstOrder
 public import ChargedBH.NearExtremal
 public import ChargedBH.ABExact
 public import ChargedBH.ABHorizon
+public import ChargedBH.GaugeCov
 
 /-!
 # 形式陈述 L1–L10
@@ -577,5 +578,100 @@ theorem data_e (l : ℝ) (E f xb ζ ζd : Fin 3 → ℝ) (dF Fs : Fin 3 → Fin 
       = l * E i + l ^ 2 * ∑ k, xb k * dF k i
         + l ^ 2 * (f i + ∑ k, ζ k * dF k i + ∑ k, Fs i k * ζd k) :=
   FirstOrder.data_e l E f xb ζ ζd dF Fs i
+
+
+/-! ## §4.6：一阶运动方程的规范协变（`GaugeCov.lean`） -/
+
+/-- 规范协变：规范模式满足 `eq:eom1` 的齐次方程。背景（加速 Fermi 坐标在 `γ` 上）：`g = η`；
+`∂ᵢg₀₀ = -2aᵢ`，其余一阶导数为零；`∂ᵢ∂ₜg₀₀ = -2ȧᵢ`，`∂ᵢ∂ₖg₀₀ = -2aᵢaₖ - 2R_{0i0k}`，
+`∂ₜ∂_ρg_{i0} = 0`（`g₀ᵢ = O(x²)`）；`F_{i0} = Eᵢ`、`F_{ij}`，`∂ₜF_{i0} = Ėᵢ`，`∂ₖF_{i0} = dE i k`。
+空间指标 `i : Fin 3` 对应四维指标 `i.succ`。 -/
+theorem gauge_cov (M q : ℝ) (a ad E Ed : Fin 3 → ℝ) (R dE Fs : Fin 3 → Fin 3 → ℝ)
+    (ξ : Fin 4 → ℝ) (dξ : Fin 4 → Fin 4 → ℝ) (ddξ : Fin 4 → Fin 4 → Fin 4 → ℝ)
+    (g : Fin 4 → Fin 4 → ℝ) (dg : Fin 4 → Fin 4 → Fin 4 → ℝ)
+    (ddg : Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ) (F : Fin 4 → Fin 4 → ℝ)
+    (dF : Fin 4 → Fin 4 → Fin 4 → ℝ)
+    (hz : ∀ i, M * a i = q * E i) (hzd : ∀ i, M * ad i = q * Ed i)
+    (hsym : ∀ σ ν ρ, ddξ σ ν ρ = ddξ ν σ ρ)
+    (hg00 : g 0 0 = -1) (hg0i : ∀ i : Fin 3, g 0 i.succ = 0) (hgi0 : ∀ i : Fin 3, g i.succ 0 = 0)
+    (hgij : ∀ i j : Fin 3, g i.succ j.succ = if i = j then 1 else 0)
+    (hdg0 : ∀ μ ν, dg 0 μ ν = 0) (hdgk00 : ∀ k : Fin 3, dg k.succ 0 0 = -2 * a k)
+    (hdgk0j : ∀ k j : Fin 3, dg k.succ 0 j.succ = 0) (hdgkj : ∀ (k j : Fin 3) ν, dg k.succ
+      j.succ ν = 0)
+    (hddg1' : ∀ i : Fin 3, ddg i.succ 0 0 0 = -2 * ad i)
+    (hddg2 : ∀ i k : Fin 3, ddg i.succ k.succ 0 0 = -2 * a i * a k - 2 * R i k)
+    (hddg3 : ∀ (ρ : Fin 4) (i : Fin 3), ddg 0 ρ i.succ 0 = 0)
+    (hF00 : F 0 0 = 0) (hFi0 : ∀ i : Fin 3, F i.succ 0 = E i)
+    (hFij : ∀ i j : Fin 3, F i.succ j.succ = Fs i j)
+    (hdF0 : ∀ i : Fin 3, dF 0 i.succ 0 = Ed i)
+    (hdFk : ∀ i k : Fin 3, dF k.succ i.succ 0 = dE i k)
+    (i : Fin 3) :
+    GaugeCov.eomRes M q E R dE Fs (fun j => -ξ j.succ) (fun j => -dξ 0 j.succ) (fun j => -ddξ 0
+        0 j.succ)
+      (fun j => GaugeCov.LF ξ dξ F dF j.succ 0) (fun j => GaugeCov.dLg ξ dξ ddξ g dg ddg 0 j.succ 0)
+      (fun j => GaugeCov.dLg ξ dξ ddξ g dg ddg j.succ 0 0) (GaugeCov.Lg ξ dξ g dg 0 0) i = 0 :=
+  GaugeCov.gauge_cov M q a ad E Ed R dE Fs ξ dξ ddξ g dg ddg F dF hz hzd hsym hg00 hg0i hgi0
+      hgij hdg0 hdgk00 hdgk0j hdgkj hddg1' hddg2 hddg3 hF00 hFi0 hFij hdF0 hdFk i
+
+/-- 系数由规范协变定出：换成 `c` 以后，同一个规范模式的残差是 `(c + ½) q Eᵢ (𝓛_ξg)₀₀`，而在 Fermi
+背景上 `(𝓛_ξg)₀₀ = -2a·ξ - 2∂ₜξ⁰` 对一般的 `ξ` 不为零。所以 `qEᵢ ≠ 0` 时只有 `c = -½` 协变
+（如 `c = -⅓` 不协变）。 -/
+theorem gauge_cov_coeff (c M q : ℝ) (a E : Fin 3 → ℝ) (R dE Fs : Fin 3 → Fin 3 → ℝ)
+    (ξ : Fin 4 → ℝ) (dξ : Fin 4 → Fin 4 → ℝ) (ddξ : Fin 4 → Fin 4 → Fin 4 → ℝ)
+    (g : Fin 4 → Fin 4 → ℝ) (dg : Fin 4 → Fin 4 → Fin 4 → ℝ)
+    (ddg : Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ) (F : Fin 4 → Fin 4 → ℝ)
+    (dF : Fin 4 → Fin 4 → Fin 4 → ℝ)
+    (hg00 : g 0 0 = -1) (hg0i : ∀ i : Fin 3, g 0 i.succ = 0) (hgi0 : ∀ i : Fin 3, g i.succ 0 = 0)
+    (hdg0 : ∀ μ ν, dg 0 μ ν = 0) (hdgk00 : ∀ k : Fin 3, dg k.succ 0 0 = -2 * a k)
+    (i : Fin 3) :
+    GaugeCov.eomResC c M q E R dE Fs (fun j => -ξ j.succ) (fun j => -dξ 0 j.succ)
+        (fun j => -ddξ 0 0 j.succ) (fun j => GaugeCov.LF ξ dξ F dF j.succ 0)
+        (fun j => GaugeCov.dLg ξ dξ ddξ g dg ddg 0 j.succ 0) (fun j => GaugeCov.dLg ξ dξ ddξ g
+          dg ddg j.succ 0 0)
+        (GaugeCov.Lg ξ dξ g dg 0 0) i
+      = GaugeCov.eomRes M q E R dE Fs (fun j => -ξ j.succ) (fun j => -dξ 0 j.succ)
+          (fun j => -ddξ 0 0 j.succ) (fun j => GaugeCov.LF ξ dξ F dF j.succ 0)
+          (fun j => GaugeCov.dLg ξ dξ ddξ g dg ddg 0 j.succ 0) (fun j => GaugeCov.dLg ξ dξ ddξ
+            g dg ddg j.succ 0 0)
+          (GaugeCov.Lg ξ dξ g dg 0 0) i
+        + (c + 1 / 2) * q * E i * (GaugeCov.Lg ξ dξ g dg 0 0) ∧
+    GaugeCov.Lg ξ dξ g dg 0 0 = -2 * (a 0 * ξ 1 + a 1 * ξ 2 + a 2 * ξ 3) - 2 * dξ 0 0 :=
+  GaugeCov.gauge_cov_coeff c M q a E R dE Fs ξ dξ ddξ g dg ddg F dF hg00 hg0i hgi0 hdg0 hdgk00 i
+
+/-- 式 (45)：两种正则场定义之差 `δj = -𝓛_ξh^H`、`δA = -𝓛_ξA^H` 进入二阶扰动 Lorentz 方程
+`½∂ᵢδj₀₀ - ∂₀δj₀ᵢ - ½a₀ᵢδj₀₀ + (q/M)δF_{i0}`（在 `γ` 上），结果只依赖 `ξ` 在 `γ` 上的值 `Zᵏ = ξᵏ`
+与 `Ż = ∂ₜξ`，所有更高的导数都消去：
+`δE_{ik}Zᵏ + a₁ᵢŻ⁰ - a₀ᵢ(a₁·Z) - (q/M)[ZᵏG_{ik} + F^H_{ik}Żᵏ]`。
+一阶 H 场（P 规范，在 `γ` 附近）：`h^H₀₀ = -2a₁·x - δE_{kl}xᵏxˡ`，`h^H` 的其余分量为 `O(x²)`（且不依赖
+时间到所需阶），`A^H₀ = f·x + ½G_{kl}xᵏxˡ`，`A^Hᵢ` 对 `x` 线性、不依赖时间（`Ab k i = ∂ₖA^Hᵢ`），
+`Ma₁ = qf`。`ξ` 的各阶导数任意。 -/
+theorem gralla_diff (M q : ℝ) (hM : M ≠ 0) (a0 a1 a1d f fd : Fin 3 → ℝ)
+    (dE G Ab : Fin 3 → Fin 3 → ℝ)
+    (ξ : Fin 4 → ℝ) (dξ : Fin 4 → Fin 4 → ℝ) (ddξ : Fin 4 → Fin 4 → Fin 4 → ℝ)
+    (h : Fin 4 → Fin 4 → ℝ) (dh : Fin 4 → Fin 4 → Fin 4 → ℝ)
+    (ddh : Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ)
+    (A : Fin 4 → ℝ) (dA : Fin 4 → Fin 4 → ℝ) (ddA : Fin 4 → Fin 4 → Fin 4 → ℝ)
+    (hz : ∀ k, M * a1 k = q * f k) (hzd : ∀ k, M * a1d k = q * fd k)
+    (hh : ∀ μ ν, h μ ν = 0)
+    (hdh0 : ∀ μ ν, dh 0 μ ν = 0) (hdhk00 : ∀ k : Fin 3, dh k.succ 0 0 = -2 * a1 k)
+    (hdhk0j : ∀ k j : Fin 3, dh k.succ 0 j.succ = 0)
+    (hdhkj : ∀ (k j : Fin 3) ν, dh k.succ j.succ ν = 0)
+    (hddh1 : ∀ i : Fin 3, ddh i.succ 0 0 0 = -2 * a1d i)
+    (hddh2 : ∀ i k : Fin 3, ddh i.succ k.succ 0 0 = -2 * dE i k)
+    (hddh3 : ∀ (ρ : Fin 4) (i : Fin 3), ddh 0 ρ 0 i.succ = 0)
+    (hA : ∀ ν, A ν = 0) (hdA0 : ∀ ν, dA 0 ν = 0) (hdAk0 : ∀ k : Fin 3, dA k.succ 0 = f k)
+    (hdAkj : ∀ k j : Fin 3, dA k.succ j.succ = Ab k j)
+    (hddA1 : ∀ i : Fin 3, ddA i.succ 0 0 = fd i)
+    (hddA2 : ∀ i k : Fin 3, ddA i.succ k.succ 0 = G i k)
+    (hddA3 : ∀ (ρ : Fin 4) (i : Fin 3), ddA 0 ρ i.succ = 0)
+    (i : Fin 3) :
+    -(1 / 2) * GaugeCov.dLg ξ dξ ddξ h dh ddh i.succ 0 0 + GaugeCov.dLg ξ dξ ddξ h dh ddh 0 0 i.succ
+        + (1 / 2) * a0 i * GaugeCov.Lg ξ dξ h dh 0 0
+        - q / M * (GaugeCov.dLA ξ dξ ddξ A dA ddA i.succ 0 - GaugeCov.dLA ξ dξ ddξ A dA ddA 0
+            i.succ)
+      = ∑ k, dE i k * ξ k.succ + a1 i * dξ 0 0 - a0 i * ∑ k, a1 k * ξ k.succ
+        - q / M * (∑ k, ξ k.succ * G i k + ∑ k, (Ab i k - Ab k i) * dξ 0 k.succ) :=
+  GaugeCov.gralla_diff M q hM a0 a1 a1d f fd dE G Ab ξ dξ ddξ h dh ddh A dA ddA hz hzd hh hdh0
+      hdhk00 hdhk0j hdhkj hddh1 hddh2 hddh3 hA hdA0 hdAk0 hdAkj hddA1 hddA2 hddA3 i
 
 end ChargedBH

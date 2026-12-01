@@ -6,6 +6,12 @@
 
 ## 2026-11-27
 
+### §4.6 规范协变与式 (45) 进 Lean；🟡 节点理由逐个核对
+
+- 用户指出 `gcov1` 的“能否进 Lean”理由不对。它不是张量计算，是李导数代入 `eq:eom1` 的有限代数。新文件 `lean/ChargedBH/GaugeCov.lean`：`Lg`、`dLg`、`LF`、`dLA`（李导数及其导数的 Leibniz 公式，jet 层面）；`gauge_cov`（规范模式满足齐次方程，只用 $Ma=qE$、$M\dot a=q\dot E$、混合偏导可交换）；`gauge_cov_coeff`（系数换成 $c$ 时残差为 $(c+\tfrac12)qE_i(\mathcal L_\xi g)_{00}$，系数由协变唯一确定）。
+- 逐个核对 🟡 节点的理由：`gdiff`（`eq:ck2C`）同样是有限代数，做成 `gralla_diff`（$\xi$ 的各阶导数任意，只用 $M\boldsymbol a_1=q\boldsymbol f$ 及其时间导数）；`Gcorr` 的理由细化为“代数部分已在 L9 证明，代入是张量计算，缺因子 $M$ 是量纲判断”；其余（`bgX`、`mpX`、`l0mass` 为张量计算，`B2`、`T1`、`naive`、`psi` 为数值，`ABinv` 部分已证）属实。
+- 共 72 条定理，`check.sh` 通过。依赖图：`gcov1`、`gdiff` 升为 ✅，共 94 个节点，我们的程序 9、Lean 30。附录 D（中英）：第四组 15 条、第五组 16 条，补写这三条定理。README 新增 `GaugeCov.lean` 的说明。
+
 ### 式 (34)(35) 进 Lean；paper-notes 补 N6
 
 - `data2` 拆为 `dataalg`（✅）与 `data2`（📝，只剩“奇异场不进入”）。Lean（`FirstOrder.lean`）：`data_DA`（$D^A$）、`pullback_i0` 与 `data_DC`（$D^C$）、`pullback_F` 与 `data_e`（$e$ 由场强 $\bar F_{i0}$ 的张量变换读出，与背景势的规范无关）。共 69 条定理，`check.sh` 通过。
