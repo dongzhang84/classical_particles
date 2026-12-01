@@ -144,4 +144,15 @@ theorem sr0_harm (M q : ℝ) (E n : Fin 3 → ℝ) (HA HD HF HP : Fin 3 → ℝ)
   · subst hA; simp only [dot, mul_sum]; refine sum_congr rfl fun k _ => ?_; ring
   · subst hP; simp only [dot, mul_sum]; refine sum_congr rfl fun k _ => ?_; ring
 
+
+/-- 叉积。 -/
+def cross (a b : Fin 3 → ℝ) : Fin 3 → ℝ :=
+  ![a 1 * b 2 - a 2 * b 1, a 2 * b 0 - a 0 * b 2, a 0 * b 1 - a 1 * b 0]
+
+/-- `eq:Sr0` 的磁型部分：`h₀ᵢ = 2q(B×n)ᵢ`、`aᵢ = M(B×n)ᵢ` 的系数，等于近区一阶解磁宇称部分的
+`W = 2q`、`U = M`（近区一侧的数值作为输入）。 -/
+theorem sr0_mag (M q W U : ℝ) (B n : Fin 3 → ℝ) (hW : W = 2 * q) (hU : U = M) (i : Fin 3) :
+    2 * q * cross B n i = W * cross B n i ∧ M * cross B n i = U * cross B n i := by
+  subst hW hU; exact ⟨rfl, rfl⟩
+
 end ChargedBH.FirstOrder

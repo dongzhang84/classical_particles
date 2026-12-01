@@ -397,7 +397,7 @@ theorem testbody (ε M q h00 : ℝ) (a E ζ ζd f dh dh00 : Fin 3 → ℝ)
 `c_{0i}` 中的 `ζ̇ᵢ`。加上正则场在 `γ` 上的值即得 `eq:cconst`。 -/
 theorem cconst (l : ℝ) (a xb ζ X v : Fin 3 → ℝ) (T : ℝ) :
     -(1 + l * (FirstOrder.dot a xb + FirstOrder.dot a ζ)) ^ 2
-        = -1 - 2 * l * FirstOrder.dot a xb - 2 * l * FirstOrder.dot a ζ - l ^ 2 * (FirstOrder.dot 
+        = -1 - 2 * l * FirstOrder.dot a xb - 2 * l * FirstOrder.dot a ζ - l ^ 2 * (FirstOrder.dot
 a xb + FirstOrder.dot a ζ) ^ 2 ∧
     ∑ k, (X k + l * v k * T) ^ 2
         = ∑ k, X k ^ 2 + 2 * l * T * FirstOrder.dot v X + l ^ 2 * T ^ 2 * FirstOrder.dot v v :=
@@ -485,9 +485,10 @@ theorem bonnor_limit (v d e : ℝ) (hv : 0 < v) (hd : 0 < d) (he : 0 < e) :
   ABExact.bonnor_limit hv hd he
 
 
-/-- `eq:ABB1`（`m₂ = e₂` 的单位取 `m₂ = 1`）：`B` 的一阶系数为 `B₁ = e R²(Q² - 1)(R - 1)/(Q(Q² - R)³)`，
-`R = L + 1`。各量的一阶系数按积、商与 `√x` 的一阶求导规则写出（定义见 `ABExact.lean`），平衡条件
-`eq:AB` 解到二阶。规则本身是初等微积分，AB 解与不变量的定义不在此形式化。 -/
+/-- `eq:ABB1`（取 `m₂ = 1`，`e₂ = Q > 1`）：`B` 的一阶系数为 `B₁ = e R²(Q² - 1)(R - 1)/(Q(Q² - R)³)`，
+`R = L + 1`。各量的一阶系数按积、商与 `√x` 的一阶求导规则写成定义（见 `ABExact.lean`），平衡条件
+`eq:AB` 解到二阶。Lean 检验的是由这些定义导出的有理恒等式；求导规则及其应用（这些定义确是 AB 解各量
+关于 `ε` 的导数）、AB 解与不变量的定义都没有形式化。 -/
 theorem ab_B1 (v d e : ℝ) (hv : 0 < v) (hd : 0 < d) (he : 0 < e) :
     ABExact.B₁ v d e = e * (ABExact.L v d + 1) ^ 2 * (ABExact.Q v ^ 2 - 1) * (ABExact.L v d + 1 - 1)
       / (ABExact.Q v * (ABExact.Q v ^ 2 - (ABExact.L v d + 1)) ^ 3) :=
@@ -511,5 +512,12 @@ theorem ab_rplus (m₁ m₂ e₁ e₂ l σ₁ : ℝ) (hσ : σ₁ ≠ 0)
       / (l ^ 2 - (m₂ ^ 2 - e₂ ^ 2 - 2 * e₂ * ABHorizon.γ m₁ m₂ e₁ e₂ l)
         + ABHorizon.γ m₁ m₂ e₁ e₂ l ^ 2) :=
   ABHorizon.rplus_sq m₁ m₂ e₁ e₂ l σ₁ hσ hD
+
+
+/-- `eq:Sr0` 的磁型部分与近区一阶解磁宇称部分的系数对照（`W = 2q`、`U = M`）。 -/
+theorem sr0_mag (M q W U : ℝ) (B n : Fin 3 → ℝ) (hW : W = 2 * q) (hU : U = M) (i : Fin 3) :
+    2 * q * FirstOrder.cross B n i = W * FirstOrder.cross B n i ∧
+    M * FirstOrder.cross B n i = U * FirstOrder.cross B n i :=
+  FirstOrder.sr0_mag M q W U B n hW hU i
 
 end ChargedBH
