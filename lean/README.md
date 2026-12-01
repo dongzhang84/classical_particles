@@ -4,7 +4,7 @@
 
 ## 形式化了什么、没有形式化什么
 
-**已在 Lean 中证明**（44 条定理，见 `ChargedBH/Statement.lean`）。第 2 节（6 条）：标度对称 `eq:scaling-sym` 与近区分量 `eq:scaled-comp`，在坐标 jet 层面证明联络、Ricci、Einstein 张量与 $4\pi T$ 在 $(g,A)\to(c^2g,cA)$ 下不变、$\nabla_bF^{ab}$ 乘 $c^{-3}$，故场方程逐点保持（Mathlib 没有洛伦兹几何，不在流形上陈述；定义由 `scaling_defs_check.py` 在 RN 上核对）。一阶（L1–L10，23 条）：给定系数矩阵 `eq:matrix` 之后，从它到一阶运动方程的全部有限代数。
+**已在 Lean 中证明**（44 条定理，见 `ChargedBH/Statement.lean`）。第 2 节（6 条）：标度对称 `eq:scaling-sym` 与近区分量 `eq:scaled-comp`，在坐标 jet 层面证明联络、Ricci、Einstein 张量与 $4\pi T$ 在 $(g,A)\to(c^2g,cA)$ 下不变、$\nabla_bF^{ab}$ 乘 $c^{-3}$，故场方程逐点保持Mathlib 已有黎曼流形上的 Levi-Civita 联络，但缺少可直接用于洛伦兹时空 Einstein–Maxwell 方程的整套形式化，所以不在流形上陈述；`eq:scaled-comp` 只证分量缩放（坐标变换的 $\lambda$ 因子与场的缩放相消），场的取值点对应与从一点回到整个场不在此形式化；定义由 `scaling_defs_check.py` 在 RN、Schwarzschild 上核对，这只能抓住这些背景上会暴露的符号与因子错误。一阶（L1–L10，23 条）：给定系数矩阵 `eq:matrix` 之后，从矩阵出发、经主关系到一阶运动方程 `eq:eom1` 的有限代数（Lorentz 力方程的线性化、逐阶方程的读出等手写推导不在其中）。
 
 - 未知块的左零空间恰由 $w_1,\dots,w_4$ 张成（等价于秩为 5）；
 - 主关系 `eq:master` 的左边为 $2MD^A-4MD^C+4q\,e$，另外三个零向量只给出恒等式（Maxwell 行不提供额外约束）；
@@ -29,7 +29,7 @@
 - **精确解部分**（第 6 节），以及正则场局部项的系数（取自 ZP）。
 - 附录 C.2 中规范矢量缺因子 $M$ 的量纲判断。
 
-**写论文时的准确措辞**：系数矩阵由一个独立实现重算，逐元一致；此后从矩阵到一阶运动方程的全部有限代数已在 Lean 4 中机器检验。第 5 节的关键计算（三阶可解条件、偶极方程、交叉项）也由独立实现重算，以它们为前提的代数步骤在 Lean 4 中检验。不宜说“论文已被形式化证明”。
+**写论文时的准确措辞**：系数矩阵由一个独立实现重算，逐元一致；此后从矩阵出发、经主关系到一阶运动方程的有限代数已在 Lean 4 中机器检验（另有几步手写代数推导留在文中）。第 5 节的关键计算（三阶可解条件、偶极方程、交叉项）也由独立实现重算，以它们为前提的代数步骤在 Lean 4 中检验。不宜说“论文已被形式化证明”。
 
 ## 环境
 
@@ -58,7 +58,7 @@ ChargedBH.lean            库入口
 ChargedBH/Smoke.lean      冒烟测试
 ChargedBH/Defs.lean       记号：lmul（行向量左乘）、rmul（矩阵乘列向量）
 ChargedBH/Data.lean       由 lean_gen.py 从 blind_results.json 生成，勿手改
-ChargedBH/Statement.lean  L1–L10 的形式陈述（复查只需看这个文件）
+ChargedBH/Statement.lean  全部 44 条定理的形式陈述（L1–L10、S1–S12、标度对称；复查只需看这个文件）
 ChargedBH/Matrix.lean     L1–L5 的证明
 ChargedBH/Motion.lean     L6、L7、L10 的证明
 ChargedBH/Literature.lean L8、L9 的证明
@@ -100,4 +100,4 @@ check.sh                  编译零警告、无自定义公理、#print axioms
 
 S1–S12 都是“给定某个条件或方程之后”的代数验证，前提见 `Statement.lean` 第 5 节的说明。S9（$\ell=2$ 潮汐解）与 S10（MP 检验的三个分数）没有写：前者需要先导出 $\ell=2$ 的显式方程组，后者我们的程序只给出每个 $L$ 的数值、没有 $X$ 的闭式，单独检验三个分数不为零没有意义。
 
-共 38 条定理，`./check.sh` 全部通过：编译零错误零警告，每条只依赖 `propext`、`Classical.choice`、`Quot.sound`。`python3 numeric_check.py` 通过（L1–L10 与 S1–S12）。
+共 44 条定理，`./check.sh` 全部通过：编译零错误零警告，每条只依赖 `propext`、`Classical.choice`、`Quot.sound`。`python3 numeric_check.py` 通过（L1–L10 与 S1–S12）。

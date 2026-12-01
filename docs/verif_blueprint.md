@@ -6,7 +6,7 @@
 
 物理论文不能像数学定理那样整篇形式化，原因在工具，也在内容。
 
-**工具**：Lean 的数学库 Mathlib 目前没有洛伦兹几何的基础设施，流形上的 Levi-Civita 联络、Riemann 与 Ricci 张量、Einstein 张量、外微分形式上的 Maxwell 方程都没有现成的定义。要在 Lean 里正式陈述“$(g,A)$ 是 Einstein–Maxwell 方程的解”，得先把这一整套搭起来，这是一个很大的工程。所以本计划不在 Lean 里从头定义曲率，也不做线性化计算。
+**工具**：Lean 的数学库 Mathlib 已有黎曼流形上的 Levi-Civita 联络，但还缺少可以直接用于本文的洛伦兹时空 Einstein–Maxwell 论证的一整套现成形式化：洛伦兹度规下的曲率张量、Einstein 张量、Maxwell 方程，以及它们之间的关系。要在 Lean 里正式陈述“$(g,A)$ 是 Einstein–Maxwell 方程的解”，得先把这一整套搭起来，这是一个很大的工程。所以本计划不在 Lean 里从头定义曲率，也不做线性化计算。
 
 **变通**：把几何量写成坐标分量的代数式。度规及其一、二阶导数在一点的取值当作数组（“jet”），联络、Ricci、Einstein 张量、能动张量、Maxwell 散度写成这些数组的有理式。这样可以检验“某个代数关系对一切取值成立”，例如常数标度下各量的齐次性（节点 `scalealg`）。它不涉及流形、光滑性和解的存在。
 
@@ -69,7 +69,7 @@
 |---|---|---|---|---|---|---|---|
 | `conv` | 场方程与约定 `eq:T`、`eq:EMdef`、`eq:EM` | §2.1 | — | O | 🏁 | 🏁 | 出发点：Einstein–Maxwell 场方程本身及符号、单位约定，不是推导。可检查的只有约定的一致性：Codex 验算 $4\pi$ 因子；三次盲算按同一约定从度规和势直接算曲率与 Maxwell 方程，RN 展开与矩阵 135 元逐元一致 |
 | `scaled` | 近区场的定义 `eq:scaled` | §2.2 | — | O | 🏁 | 🏁 | 出发点：定义，不是推导（2026-11-30 由 `scaling` 拆出） |
-| `scalealg` | 代数引理：在 $(g,A)\to(c^2g,cA)$ 下联络、Ricci、Einstein 张量与 $4\pi T$ 不变，$\nabla_bF^{ab}$ 乘 $c^{-3}$，故场方程在每一点被保持；近区分量关系 `eq:scaled-comp`（坐标 jet 层面） | §2.2 | `conv` | A | ✅ | ✅ | Lean `scale_inverse`、`scale_einstein`、`scale_stress`、`scale_maxwell`、`scale_solution`、`scaled_components`（`lean/ChargedBH/Scaling.lean`）；`lean/scaling_defs_check.py` 用同样的式子验证 RN 满足方程、Schwarzschild 的 Ricci 为零，去掉 Coulomb 场的反例不满足；Codex 验算 $c^{-3}$ |
+| `scalealg` | 代数引理：在 $(g,A)\to(c^2g,cA)$ 下联络、Ricci、Einstein 张量与 $4\pi T$ 不变，$\nabla_bF^{ab}$ 乘 $c^{-3}$，故场方程在每一点被保持；`eq:scaled-comp` 中的分量缩放（坐标变换的 $\lambda$ 因子与场的缩放相消）。均在坐标 jet 层面，场的取值点对应与从一点回到整个场留在文中 | §2.2 | `conv` | A | ✅ | ✅ | Lean `scale_inverse`、`scale_einstein`、`scale_stress`、`scale_maxwell`、`scale_solution`、`scaled_components`（`lean/ChargedBH/Scaling.lean`）；`lean/scaling_defs_check.py` 用同样的式子验证 RN 满足方程、Schwarzschild 的 Ricci 为零，去掉 Coulomb 场的反例不满足；Codex 验算 $c^{-3}$ |
 | `scaling` | 常数标度对称把解映为解 `eq:scaling-sym`，近区场仍满足场方程 | §2.2 | `conv`、`scalealg`、`scaled` | E | 📝 | 📝 | 逐点的代数在 `scalealg` 中由 Lean 证明；从 jet 回到场只需 $\partial(c^2g)=c^2\partial g$，留在文中 |
 | `conseq` | 直接推论：背景光滑，一阶远区至多 $1/r$，近区零阶稳态渐近平直 `eq:beta-exp`、`eq:nearzone-bg` | §2.4 | `A_GW`、`scaling` | E | 📝 | 📝 | — |
 | `ordmatch` | 远近区阶次对应 `eq:double-exp`、`eq:double-near` | §2.4 | `A_GW` | E | 📝 | 📝 | Codex 核对 |
@@ -134,7 +134,8 @@
 | `dipsol` | 代数引理：磁型三个解满足 `eq:dip-mag`，$H_0=r$ 与降阶第二解（及极端闭式）满足 `eq:dip-ode`，$I_1$ 满足该方程，$q=M$ 时三个不变量的形式；不含 $I_2,I_3$ 各自的方程组 | §5.1，附录 B.2 | `RN` | B | ✅ | ✅ | Codex 代入残差为零；Lean S4–S8（S4 三个磁型解、S5 H₀ 方程与降阶、S6 不变量、S7 代数部分、S8 极端闭式）已写成，待 Codex 复查陈述；Lean 已证（Codex 复查通过）：S4–S8 |
 | `dmag` | 磁型扇区只有三个视界正则解，$\chi=0$，$g=2$ `eq:dip-mag`（含完备性与视界条件） | §5.1，附录 B.2 | `dipsol`、`RN` | C | 🔵 | 🔵 | l1_response.py、l1_solve.py；阶段 4 独立复算；Maxima ctensor 独立实现（阶段 4 第一轮），方程与三个解一致，见 `docs/verif_blind2_report.md` |
 | `dinv` | 电型规范不变量 $I_1,I_2,I_3$ 为有限多项式 | §5.1，附录 B.2 | `dipsol`、`RN` | C | 🔵 | 🔵 | l1_gauge.py；Codex 代入残差为零；阶段 4 独立复算；Maxima ctensor 独立实现（阶段 4 第一轮），不变量与通解一致，见 `docs/verif_blind2_report.md` |
-| `ddecay` | 衰减解 $H_0=r\int D^{-2}$ 在视界发散 `eq:dip-ode` | §5.1，附录 B.2 | `dipsol`、`RN` | E | 🔵 | 🔵 | l1_decaying.py；Codex 检验；视界发散是解析判断；方程 `eq:dip-ode` 本身已由盲算方从完整 RN 背景独立推出（$q\neq0$），见 `docs/verif_blind_report.md`；方程与解由阶段 4 独立复算，但本节点是视界发散的解析判断，不因此升级；方程由 Einstein 与 Maxwell 方程的组合得到（正文已订正措辞）；2026-11-30 升为 🔵：阶段 4 第一轮盲算方独立分析了非 Laurent 解在非极端与极端情形的视界奇性，结论与正文一致（`docs/verif_blind2_report.md` V2），视界发散的判断因此有了独立的第二方 |
+| `ddecay` | 衰减解 $H_0=r\int D^{-2}$ 在视界发散 `eq:dip-ode` | §5.1，附录 B.2 | `dipsol`、`RN` | E | 🔵 | 🔵 | l1_decaying.py；Codex 检验。方程 `eq:dip-ode` 由盲算方从完整 RN 背景独立推出（$q
+eq0$），视界发散的判断也由阶段 4 第一轮盲算方独立分析非 Laurent 解在非极端与极端情形的视界奇性得到，结论与正文一致（`docs/verif_blind2_report.md` V2），2026-11-30 升为 🔵。方程由 Einstein 与 Maxwell 方程的组合得到（正文已订正措辞） |
 | `dip0` | 诱导电偶极与磁偶极严格为零（含极端，MP 解释） | §5.1 | `dmag`、`dinv`、`ddecay`、`lor0` | E | 📝 | 📝 | — |
 | `Pg` | 电真空中 P 规范存在 | §5.2 | `dip0`、`master`、`L_G12` | E | 📝 | 📝 | — |
 | `Rdef` | 二阶正则场定义 `eq:Rdef` | §5.2 | `Pg` | O | 🏁 | 🏁 | 出发点：定义（2026-11-30 由文中论证改归） |
@@ -200,7 +201,7 @@
 | `L_FE` | ⬜ 文献 | 两极端黑洞的模空间度规 | 6.4 近极端极限 | — | 33 / 36 |
 | `conv` | 🟪 出发点 | 场方程与约定 式 (1)、式 (2)、式 (3) | 2.1 约定与场方程 | (1) `eq:T`、(2) `eq:EMdef`、(3) `eq:EM` | 6 / 7 |
 | `scaled` | 🟪 出发点 | 近区场的定义 式 (5) | 2.2 解族与标度 | (5) `eq:scaled` | 7 / 7 |
-| `scalealg` | 🟩 Lean 已证 | 代数引理：在 $(g,A)\to(c^2g,cA)$ 下联络、Ricci、Einstein 张量与 $4\pi T$ 不变，$\nabla_bF^{ab}$ 乘 $c^{-3}$，故场方程在每一点被保持；近区分量关系 式 (6)（坐标 jet 层面） | 2.2 解族与标度 | (6) `eq:scaled-comp` | 7 / 7 |
+| `scalealg` | 🟩 Lean 已证 | 代数引理：在 $(g,A)\to(c^2g,cA)$ 下联络、Ricci、Einstein 张量与 $4\pi T$ 不变，$\nabla_bF^{ab}$ 乘 $c^{-3}$，故场方程在每一点被保持；式 (6) 中的分量缩放（坐标变换的 $\lambda$ 因子与场的缩放相消）。均在坐标 jet 层面，场的取值点对应与从一点回到整个场留在文中 | 2.2 解族与标度 | (6) `eq:scaled-comp` | 7 / 7 |
 | `scaling` | 🟨 文中论证 | 常数标度对称把解映为解 式 (4)，近区场仍满足场方程 | 2.2 解族与标度 | (4) `eq:scaling-sym` | 7 / 7 |
 | `conseq` | 🟨 文中论证 | 直接推论：背景光滑，一阶远区至多 $1/r$，近区零阶稳态渐近平直 式 (7)、式 (8) | 2.4 直接推论 | (7) `eq:beta-exp`、(8) `eq:nearzone-bg` | 9 / 9 |
 | `ordmatch` | 🟨 文中论证 | 远近区阶次对应 式 (9)、式 (10) | 2.4 直接推论 | (9) `eq:double-exp`、(10) `eq:double-near` | 9 / 9 |
@@ -224,9 +225,9 @@
 | `far1` | 🟨 文中论证 | 远区一阶场为点源分布解，等于推迟解加光滑场（引理 B），两种规范变换 式 (28) | 4.1 远区一阶场与检验体的答案 | (28) `eq:gauge1` | 17 / 18 |
 | `Sr0` | 🟨 文中论证 | 远区奇异场的 $r^0$ 项 式 (29) | 4.1 远区一阶场与检验体的答案 | (29) `eq:Sr0` | 17 / 18 |
 | `testbody` | 🟨 文中论证 | 检验体 Lorentz 力方程的线性化 式 (30) | 4.1 远区一阶场与检验体的答案 | (30) `eq:testbody` | 17 / 18 |
-| `near1` | 🟦 独立复算 | 近区一阶解的 $\bar r^0$ 系数（$H^A=5q\boldsymbol E$ 等，含磁型） | 4.2 近区一阶解 | — | 18 / 20 |
-| `match1` | 🟧 只有我们的程序算过 | 近区一阶解与远区奇异场逐项一致 | 4.2 近区一阶解 | — | 18 / 20 |
-| `cconst` | 🟨 文中论证 | 近区一阶场的组成与 式 (31) | 4.2 近区一阶解 | (31) `eq:cconst` | 18 / 20 |
+| `near1` | 🟦 独立复算 | 近区一阶解的 $\bar r^0$ 系数（$H^A=5q\boldsymbol E$ 等，含磁型） | 4.2 近区一阶解 | — | 19 / 20 |
+| `match1` | 🟧 只有我们的程序算过 | 近区一阶解与远区奇异场逐项一致 | 4.2 近区一阶解 | — | 19 / 20 |
+| `cconst` | 🟨 文中论证 | 近区一阶场的组成与 式 (31) | 4.2 近区一阶解 | (31) `eq:cconst` | 19 / 20 |
 | `data2` | 🟨 文中论证 | 近区二阶的远区数据 式 (32)、式 (33)，奇异场不进入 | 4.3 近区二阶的远区数据 | (32) `eq:DAC`、(33) `eq:e2` | 20 / 21 |
 | `mono` | 🟨 文中论证 | 单极修正只重定义 $M$、$q$ | 4.4 源项 | — | 20 / 22 |
 | `w1s` | 🟦 独立复算 | 源项 式 (35)：$w_1s=2q\,c_{00}\boldsymbol E$（经规范矢量 式 (34)） | 4.4 源项；B.1 一阶源项的直接计算 | (35) `eq:w1s`、(34) `eq:xic` | 20 / 22 |
@@ -276,6 +277,6 @@
 1. 矩阵 `eq:matrix` 按四块列为四个节点，盲重算和 Lean 检验按块对应。附录 A 的中间式子不单列。
 2. 状态只按现有记录定。Codex 复跑我们的程序算 🟡，只有它另行核算的左零空间算 🔵。我们自己的内部检验（两种算法互核、纯规范检验、$q=0$ 极限、与文献闭式解一致）写在“依据”一栏，不用来升级状态。
 3. 📝 节点是文中的人工论证，本计划不做机器检验。它们之中最关键的是 `dimpar`、`Qid`、`data2`、`eom2`、`dip0`。
-4. 第 5 节的计算节点由阶段 4 独立复算：`ck15`、`dmag`、`dinv`、`mass`、`l2tid`（第一轮）与 `cross0`（第二轮），`ddecay` 的视界判断不升级。只含背景的项 `bgX`、`mpX` 与 `gdiff` 为可选，精确解的数值节点保持 🟡。
+4. 第 5 节的计算节点由阶段 4 独立复算：`ck15`、`dmag`、`dinv`、`mass`、`l2tid`（第一轮）与 `cross0`（第二轮），`ddecay` 的视界判断也有第一轮盲算方的独立分析，2026-11-30 升为 🔵。只含背景的项 `bgX`、`mpX` 与 `gdiff` 为可选，精确解的数值节点保持 🟡。
 5. 对计划的增补：`RN` 由阶段 2 的盲 agent 独立给出完整的 `eq:RN` 与 `eq:bgOM`；阶段 3 增加 Lean 定理 L10，只检验 `eom1alg` 这一步代入。这样 `eom1` 上游的 🟡 节点全部有升级计划，`eom1` 本身作为物理推导仍是 📝。
 6. 二阶分成两条路径：`eom2vac`（真空，由近区计算直接确立）和 `eom2ev`（一般电真空，依赖假设 `A_Prule`、`A_ext`），`eom2` 只是汇总，两条路径各自成立，不是缺一不可。

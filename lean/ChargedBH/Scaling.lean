@@ -5,8 +5,8 @@ public import Mathlib
 /-!
 # 标度对称 `eq:scaling-sym` 与近区分量 `eq:scaled-comp`（坐标 jet 层面）
 
-Mathlib 没有洛伦兹几何（流形上的联络、曲率、Einstein 张量），所以这里不在流形上陈述
-“解映为解”。我们把一点处的度规、逆度规及其一、二阶偏导数，势的场强及其一阶偏导数当作数组
+Mathlib 已有黎曼流形上的 Levi-Civita 联络，但缺少可直接用于洛伦兹时空 Einstein–Maxwell
+方程的整套形式化，所以这里不在流形上陈述“解映为解”。我们把一点处的度规、逆度规及其一、二阶偏导数，势的场强及其一阶偏导数当作数组
 （jet），把 Christoffel 符号、Ricci 张量、标量曲率、Einstein 张量、能动张量和 Maxwell 散度
 写成这些数组的有理式，然后证明在 `(g, A) → (c²g, cA)` 下：联络与 Ricci 张量不变，
 标量曲率乘 `c⁻²`，Einstein 张量与 `4πT` 不变，Maxwell 散度 `∇_b F^{ab}` 乘 `c⁻³`。

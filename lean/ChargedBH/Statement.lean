@@ -270,7 +270,8 @@ theorem S12 (M q A_1_2_x A_3_0_x D_1_2_x D_2_1_x D_3_0_x E2_x E_1_2_x E_2_1_x F_
 
 /-! ## 第 2 节：标度对称 `eq:scaling-sym` 与近区分量 `eq:scaled-comp`（坐标 jet 层面）
 
-Mathlib 没有洛伦兹几何，这里不在流形上陈述“解映为解”。一点处的度规、逆度规及其一二阶偏导数、
+Mathlib 已有黎曼流形上的 Levi-Civita 联络，但缺少可直接用于洛伦兹时空 Einstein–Maxwell 方程的
+整套形式化，这里不在流形上陈述“解映为解”。一点处的度规、逆度规及其一二阶偏导数、
 场强及其一阶偏导数作为数组给出（`Scaling.MJet`、`Scaling.FJet`），联络、Ricci、Einstein 张量、
 `4πT`、`∇_b F^{ab}` 写成它们的有理式（定义在 `Scaling.lean`，`scaling_defs_check.py` 用同样的式子
 验证 RN 满足方程）。从 jet 回到场只需 `∂(c²g) = c²∂g`、`∂(cF) = c∂F`，不在此形式化。 -/
@@ -304,7 +305,8 @@ theorem scale_solution (c : ℝ) (hc : c ≠ 0) {n : ℕ} (J : Scaling.MJet n) (
     (∀ a, Scaling.maxw (J.scale c) (K.scale c) a = 0) :=
   Scaling.solution_scale c hc J K hE hM
 
-/-- `eq:scaled-comp`：`x = x₀ + λx̄` 下，`ḡ = λ⁻²g`、`Ā = λ⁻¹A` 的分量等于原分量。 -/
+/-- `eq:scaled-comp` 的分量缩放：`x = x₀ + λx̄` 下，`ḡ = λ⁻²g`、`Ā = λ⁻¹A` 的分量中坐标变换的 `λ`
+因子与场的缩放相消，等于原分量（在对应点处）。坐标映射、场作为函数的复合与 `t₀` 的代入不在此形式化。 -/
 theorem scaled_components (l : ℝ) (hl : l ≠ 0) {n : ℕ} (g : Fin n → Fin n → ℝ) (A : Fin n → ℝ)
     (m k : Fin n) :
     l⁻¹ ^ 2 * (∑ μ, ∑ ν, g μ ν * (if μ = m then l else 0) * (if ν = k then l else 0)) = g m k ∧
