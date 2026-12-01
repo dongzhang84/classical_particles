@@ -152,7 +152,7 @@
 | `T1` | 一阶检验：检验体在正则场中静止（静态） | §6.2 | `ABinv`、`eom1` | D | 🟡 | 🟡 | ab_first_num.py；Codex 复现残差 |
 | `naive` | 朴素切分：$\Delta\to0.0049$，MP 检验失败 | §6.3 | `ABinv` | D | 🟡 | 🟡 | ab_second_num.py |
 | `psi` | $\psi$ 切分：MP 极限严格闭合，非极端残余 | §6.3、图 3 | `ABinv` | D | 🟡 | 🟡 | ab_rule3p.py、ab_mp_limit.py；Codex 复现趋势 |
-| `fifth` | 剩余量大距离首项系数 1/5 `eq:Deltap` | §6.3 | `psi` | D | 🔵 | 🔵 | ab_rule3p_asym.py（数值外推）；阶段 5 符号推导 ab_fifth_symbolic.py（截断级数，精确有理运算，CC 自写，非盲算）：六个有理 $Q$ 下 $l$ 取符号得精确闭式，$R^{-3}$ 系数均为 $(Q^2-1)^2/5$；在 $Q=3/2,R=11$ 与数值程序 18 位一致；一般 $Q$ 的闭式由点值归纳，另在三个新点精确检验（ab_fifth_check.py） |
+| `fifth` | 剩余量的闭式 `eq:Deltapfull` 与大距离首项系数 1/5 `eq:Deltap`（🔵 限六个有理 $e_2$，$R$ 依赖精确推出；一般 $e_2$ 的闭式是归纳，尚无符号 $e_2$ 推导） | §6.3 | `psi` | D | 🔵 | 🔵 | ab_rule3p_asym.py（数值外推）；阶段 5 符号推导 ab_fifth_symbolic.py（截断级数，精确有理运算，CC 自写，非盲算）：六个有理 $Q$ 下 $l$ 取符号得精确闭式，$R^{-3}$ 系数均为 $(Q^2-1)^2/5$；在 $Q=3/2,R=11$ 与数值程序 18 位一致；一般 $Q$ 的闭式由点值归纳，另在三个新点精确检验（ab_fifth_check.py） |
 | `r2L` | 近极端检验体拉氏量 `eq:r2L` | §6.4 | `L_FE`、`L_Bonnor` | B | 🟡 | 🟡 | r2_testbody.py；Codex 独立展开验证势能项 |
 | `nearext` | 近极端无新主导阶结构（静态检验体近似） | §6.4 | `B1`、`B2`、`r2L` | E | 📝 | 📝 | — |
 
