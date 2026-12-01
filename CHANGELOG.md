@@ -6,6 +6,12 @@
 
 ## 2026-11-27
 
+### 引言指向附录 D；附录 D 加“首次”的限定表述
+
+- 引言（中英）结构段：附录 A–C 的内容单列，新增一句说明附录 D 的核验（独立实现重算主要计算，从计算到结论的代数在 Lean 中机器检验），附录 E 记录计算的实现。
+- 附录 D 导言（中英）：引 PhysLean（Tooby-Smith 2025）作背景，并写“就我们所知，在自力和小天体运动的问题中，这是第一次用定理证明器检验推导中的代数步骤”。检索未见此领域的先例（PhysLean 系列为一般物理形式化）。
+- `refs.bib` 新增 `ToobySmith2025HepLean`。两版文献各 67 篇。
+
 ### 英文附录 D、E（Codex 翻译）检查；中文附录 E 恢复为无表格版本
 
 - Codex 把附录 D、E 译入 `paper_en.tex`，并去掉了程序对照表（提交 7c007c3、376c52a、69ea1d4）。核对译文与中文版一致，两处小改：`Colours` 改为美式拼写，`a proposed solution of an equation` 改为 `an explicit solution satisfying an equation`。
