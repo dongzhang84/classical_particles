@@ -407,7 +407,7 @@ P 规范的存在、协变论证 `eq:eom2`、诱导偶极为零中关于视界�
 **一、纯代数，可以写成 Lean 定理（7 个）**。形式上是手写的推理，内容是有限代数，可以按“给定前提之后的代数”写进 Lean。
 - `scaling`：式 (4) 的标度对称（联络、Ricci、Einstein 张量、能动张量、Maxwell 散度在 $(g,A)\to(c^2g,cA)$ 下的齐次性，坐标 jet 层面）与式 (6) 的分量关系（坐标变换中 $\lambda$ 相消）。**已完成**（`lean/ChargedBH/Scaling.lean`，6 条定理，Lean 共 44 条；节点拆为 `scaled`（🏁）、`scalealg`（✅）、`scaling`（📝，只剩从 jet 到场一步））。
 - `ordmatch`：式 (9)→(10) 的重新编号，$\lambda^j(\lambda\bar r)^{i-j}=\lambda^i\bar r^{i-j}$。展开本身的存在属于假设 (iii)。**已完成**（Lean `double_near`，节点拆为 `ordalg`（✅）与 `ordmatch`（📝，展开的存在））。
-- `hier`：式 (16) 由 (13)、(15) 逐阶读系数，含 $2\mathcal Q$ 因子（形式幂级数与对称多线性映射的代数）。**已完成**（Lean `hier`；节点拆为 `nearexp`（🏁 定义）、`hieralg`（✅）、`hier`（📝，只剩渐近展开的唯一性，原则上也可进 Lean，待做））。式 (14) 一并完成（Lean `rn_iso`，新节点 `RNalg`）。
+- `hier`：式 (16) 由 (13)、(15) 逐阶读系数，含 $2\mathcal Q$ 因子（形式幂级数与对称多线性映射的代数）。**已完成**（Lean `hier`；节点拆为 `nearexp`（🏁 定义）、`hieralg`（✅）、`hier`（渐近展开的唯一性也已进 Lean，`hier_unique`，✅；前提 $O(\lambda^4)$ 留在 `nearexp`））。式 (14) 一并完成（Lean `rn_iso`，新节点 `RNalg`）。
 - `Qid`：式 (27) 从 $\phi^*\mathcal E[G]=\mathcal E[\phi^*G]$ 的 $\mu_1\mu_2$ 阶读出恒等式的那一步。前提“场方程的微分同胚协变”本身是几何事实，不在 Lean 中。
 - `limits`：表 1 各极限，把 $q=0$、$E=0$ 等代入 \eqref{eq:eom1}。
 - `testbody`：Lorentz 力方程在 Fermi 坐标中对位移和扰动的线性化（截断多项式）。

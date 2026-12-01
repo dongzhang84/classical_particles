@@ -6,6 +6,12 @@
 
 ## 2026-11-27
 
+### 渐近展开的唯一性进 Lean
+
+- `Hierarchy.lean`：`coeff_zero`（若 $\lambda^k(a+\lambda r(\lambda))=O(\lambda^{k+1})$ 且 $r$ 在 0 附近有界，则 $a=0$）、`pow_isBigO_pow`、`hier_unique`（截断到三阶的近区场使 $\mathcal E^{(1)}+\mathcal Q+\mathcal C$ 为 $O(\lambda^4)$，则 `eq:hier` 三行成立）。用 Mathlib 的 `IsBigO`。前提 $O(\lambda^4)$ 来自场方程与展开的余项，不在 Lean 中。共 48 条，`check.sh` 通过。
+- 依赖图：`hier` 升为 ✅（类别 A），依据写明前提来自 `nearexp`。统计：文中论证 25、Lean 17。
+- 附录 D（中英）：第二组改为 3 条并写入唯一性定理，数字更新。
+
 ### 式 (16)、(14) 进 Lean；原则：能进 Lean 的都进
 
 - 用户定下原则：能进 Lean 的都要进 Lean（已记入记忆与计划）。

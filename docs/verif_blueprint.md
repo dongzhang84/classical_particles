@@ -26,15 +26,15 @@
 
 ## 统计
 
-共 90 个节点。🏁 出发点 4 个，⚠️ 假设 5 个，📖 文献 9 个，📝 文中论证 26 个，🟡 我们的程序 15 个，🔵 独立复算 15 个，✅ Lean 16 个。
+共 90 个节点。🏁 出发点 4 个，⚠️ 假设 5 个，📖 文献 9 个，📝 文中论证 25 个，🟡 我们的程序 15 个，🔵 独立复算 15 个，✅ Lean 17 个。
 
-**`eom1` 的上游**共 39 个节点（含自身）：🏁 出发点 3，⚠️ 假设 3，📖 文献 3，📝 文中论证 15，🔵 独立复算 7，✅ Lean 8。
+**`eom1` 的上游**共 39 个节点（含自身）：🏁 出发点 3，⚠️ 假设 3，📖 文献 3，📝 文中论证 14，🔵 独立复算 7，✅ Lean 9。
 其中 🟡 节点 0 个，计划升级的：无。不升级的：无。
 
-**`eom2vac` 的上游**共 37 个节点（含自身）：🏁 出发点 4，⚠️ 假设 3，📖 文献 1，📝 文中论证 10，🔵 独立复算 11，✅ Lean 8。
+**`eom2vac` 的上游**共 37 个节点（含自身）：🏁 出发点 4，⚠️ 假设 3，📖 文献 1，📝 文中论证 9，🔵 独立复算 11，✅ Lean 9。
 其中 🟡 节点 0 个，计划升级的：无。不升级的：无。
 
-**`eom2ev` 的上游**共 42 个节点（含自身）：🏁 出发点 4，⚠️ 假设 5，📖 文献 1，📝 文中论证 10，🟡 我们的程序 2，🔵 独立复算 12，✅ Lean 8。
+**`eom2ev` 的上游**共 42 个节点（含自身）：🏁 出发点 4，⚠️ 假设 5，📖 文献 1，📝 文中论证 9，🟡 我们的程序 2，🔵 独立复算 12，✅ Lean 9。
 其中 🟡 节点 2 个，计划升级的：无。不升级的：`bgX`、`mpX`。
 
 ## 节点表
@@ -84,7 +84,7 @@
 | `RN` | RN 各向同性展开 `eq:RN` 与线性阶背景 `eq:bgOM` | §3.1 | `A_H`、`RNalg` | B | 🔵 | 🔵 | level2.py；Codex 验算三个系数；阶段 2 盲 agent 独立给出完整的 `eq:RN`（含 $1/\bar r^2$ 系数）和 `eq:bgOM`；Maxima ctensor 独立实现，逐元一致，见 `docs/verif_blind_report.md` |
 | `nearexp` | 近区展开 `eq:nearexp` 的系数 $\bar G^{(m)}$ 与场方程展开 `eq:Eexpand` 中 $\mathcal E^{(1)}$、$\mathcal Q$、$\mathcal C$ 的定义 | §3.1 | — | O | 🏁 | 🏁 | 出发点：定义（2026-11-30 由 `hier` 拆出）。`eq:nearexp` 作为逐有限阶渐近展开的存在依赖假设 (ii)；`eq:Eexpand` 成立是因为场方程是场及其导数的有理式 |
 | `hieralg` | 代数引理：把 $\delta=\lambda G_1+\lambda^2G_2+\lambda^3G_3$ 代入 `eq:Eexpand`，$\lambda$、$\lambda^2$、$\lambda^3$ 的系数即 `eq:hier` 三行（含对称性给出的因子 2），其余为 $\lambda^4$ 乘多项式 | §3.1 | `nearexp` | A | ✅ | ✅ | Lean `hier`（`lean/ChargedBH/Hierarchy.lean`） |
-| `hier` | 逐阶近区方程 `eq:hier` 成立：各阶系数为零 | §3.1 | `conv`、`scaling`、`conseq`、`A_fam`、`nearexp`、`hieralg` | E | 📝 | 📝 | 系数的代数在 `hieralg` 中由 Lean 证明；“各阶系数为零”是渐近展开的唯一性，留在文中 |
+| `hier` | 逐阶近区方程 `eq:hier`：若截断到三阶的近区场使 `eq:Eexpand` 左边为 $O(\lambda^4)$，则各阶系数为零（渐近展开的唯一性） | §3.1 | `conv`、`scaling`、`conseq`、`A_fam`、`nearexp`、`hieralg` | A | ✅ | ✅ | Lean `hier_unique`（`lean/ChargedBH/Hierarchy.lean`）。前提 $O(\lambda^4)$ 来自 $\mathcal E[\bar G]=0$ 与展开的余项（`nearexp`：假设 (ii) 与场方程的有理性），不在 Lean 中 |
 | `classify` | 输入分为远区数据与未知齐次项，可解条件为必要条件 | §3.1 | `ordmatch`、`hier` | E | 📝 | 📝 | — |
 | `sector` | 约化到 $\ell=1$ 电型时间偶块 `eq:harm`、`eq:block-input`、`eq:block-output` | §3.2 | `RN`、`hier` | E | 📝 | 📝 | — |
 | `dimpar` | 对无自旋带电黑洞，决定运动的块中近区不产生不含远区数据的项（量纲、宇称、时间反演） | §3.5 | `sector`、`A_H` | E | 📝 | 📝 | — |
@@ -217,7 +217,7 @@ eq0$），视界发散的判断也由阶段 4 第一轮盲算方独立分析非 
 | `RN` | 🟦 独立复算 | RN 各向同性展开 式 (14) 与线性阶背景 式 (17) | 3.1 近区的逐阶方程 | (14) `eq:RN`、(17) `eq:bgOM` | 11 / 12 | 部分已证：闭式展开到 $1/\bar r^2$ 的代数在 `RNalg` 中证明；闭式本身是已知解，已独立重算 |
 | `nearexp` | 🟪 出发点 | 近区展开 式 (13) 的系数 $\bar G^{(m)}$ 与场方程展开 式 (15) 中 $\mathcal E^{(1)}$、$\mathcal Q$、$\mathcal C$ 的定义 | 3.1 近区的逐阶方程 | (13) `eq:nearexp`、(15) `eq:Eexpand` | 11 / 12 | 不需要：定义或约定 |
 | `hieralg` | 🟩 Lean 已证 | 代数引理：把 $\delta=\lambda G_1+\lambda^2G_2+\lambda^3G_3$ 代入 式 (15)，$\lambda$、$\lambda^2$、$\lambda^3$ 的系数即 式 (16) 三行（含对称性给出的因子 2），其余为 $\lambda^4$ 乘多项式 | 3.1 近区的逐阶方程 | (15) `eq:Eexpand`、(16) `eq:hier` | 11 / 12 | 已证 |
-| `hier` | 🟨 文中论证 | 逐阶近区方程 式 (16) 成立：各阶系数为零 | 3.1 近区的逐阶方程 | (16) `eq:hier` | 11 / 12 | 部分已证：系数归并在 `hieralg` 中证明。原则上可以，待做：渐近展开的唯一性（若 $\lambda a_1+\lambda^2a_2+\lambda^3a_3+O(\lambda^4)=0$ 则各 $a$ 为零），Mathlib 有渐近记号 |
+| `hier` | 🟩 Lean 已证 | 逐阶近区方程 式 (16)：若截断到三阶的近区场使 式 (15) 左边为 $O(\lambda^4)$，则各阶系数为零（渐近展开的唯一性） | 3.1 近区的逐阶方程 | (16) `eq:hier`、(15) `eq:Eexpand` | 11 / 12 | 已证（`hier_unique`），以 $O(\lambda^4)$ 为前提；前提来自展开的存在与余项，属分析（见 `nearexp`） |
 | `classify` | 🟨 文中论证 | 输入分为远区数据与未知齐次项，可解条件为必要条件 | 3.1 近区的逐阶方程 | — | 11 / 12 | 否：依赖解空间结构的论证 |
 | `sector` | 🟨 文中论证 | 约化到 $\ell=1$ 电型时间偶块 式 (18)、式 (19)、式 (20) | 3.2 决定运动的那一块 | (18) `eq:harm`、(19) `eq:block-input`、(20) `eq:block-output` | 13 / 13 | 否：对称性分块需要张量球谐的表示论 |
 | `mat_Dg` | 🟦 独立复算 | 矩阵块一：度规数据列 $D^A,D^C,D^E,D^F$ × Einstein 行 | 3.3 系数矩阵与可解条件 | (21) `eq:matrix` | 14 / 15 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。已独立重算 |

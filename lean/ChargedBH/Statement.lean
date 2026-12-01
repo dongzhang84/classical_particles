@@ -362,4 +362,16 @@ theorem rn_iso (M q x : ℝ) (hψ : 1 + M * x + (M ^ 2 - q ^ 2) / 4 * x ^ 2 ≠ 
         - x ^ 3 * (q * (M ^ 3 * x + 3 * M ^ 2 - M * q ^ 2 * x + q ^ 2) / (4 * ψ))) :=
   Hierarchy.rn_iso M q x hψ
 
+
+/-- `eq:hier` 的各阶方程（渐近展开的唯一性）：若截断到三阶的近区场使
+`𝓔⁽¹⁾[δ] + 𝓠[δ,δ] + 𝓒[δ,δ,δ] = O(λ⁴)`（`λ → 0`），则 `eq:hier` 三行成立。前提 `O(λ⁴)` 由 `𝓔[Ḡ] = 0`
+与展开的余项给出（假设 (ii) 与场方程的有理性），不在此形式化。 -/
+theorem hier_unique {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (E₁ : X →ₗ[ℝ] X) (Q : X →ₗ[ℝ] X →ₗ[ℝ] X) (C : X →ₗ[ℝ] X →ₗ[ℝ] X →ₗ[ℝ] X)
+    (hQ : ∀ a b, Q a b = Q b a) (G₁ G₂ G₃ : X)
+    (h : (fun l : ℝ => let δ := l • G₁ + l ^ 2 • G₂ + l ^ 3 • G₃; E₁ δ + Q δ δ + C δ δ δ)
+      =O[nhds 0] (fun l : ℝ => l ^ 4)) :
+    E₁ G₁ = 0 ∧ E₁ G₂ + Q G₁ G₁ = 0 ∧ E₁ G₃ + (2 : ℝ) • Q G₁ G₂ + C G₁ G₁ G₁ = 0 :=
+  Hierarchy.hier_unique E₁ Q C hQ G₁ G₂ G₃ h
+
 end ChargedBH
