@@ -6,6 +6,7 @@ public import ChargedBH.Literature
 public import ChargedBH.Second
 public import ChargedBH.CrossCert
 public import ChargedBH.Scaling
+public import ChargedBH.Hierarchy
 
 /-!
 # 形式陈述 L1–L10
@@ -322,5 +323,43 @@ theorem double_near (l rb : ℝ) (hl : l ≠ 0) (N : ℕ) (G : ℕ → ℕ → �
     ∑ i ∈ Finset.range N, ∑ j ∈ Finset.range N, l ^ j * (l * rb) ^ ((i : ℤ) - j) * G i j
       = ∑ i ∈ Finset.range N, ∑ j ∈ Finset.range N, l ^ i * rb ^ ((i : ℤ) - j) * G i j :=
   Scaling.double_near l rb hl N G
+
+
+/-! ## 第 3 节：逐阶近区方程 `eq:hier` 与 RN 各向同性展开 `eq:RN` -/
+
+/-- `eq:hier`：把 `δ = λG₁ + λ²G₂ + λ³G₃` 代入 `𝓔⁽¹⁾[δ] + 𝓠[δ,δ] + 𝓒[δ,δ,δ]`，`λ`、`λ²`、`λ³` 的系数
+即 `eq:hier` 三行，其余为 `λ⁴` 乘 `λ` 的多项式；第三阶的因子 2 来自 `𝓠` 的对称性。展开的存在与
+“逐阶系数为零”（渐近展开的唯一性）不在此形式化。 -/
+theorem hier {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
+    (E₁ : V →ₗ[ℝ] W) (Q : V →ₗ[ℝ] V →ₗ[ℝ] W) (C : V →ₗ[ℝ] V →ₗ[ℝ] V →ₗ[ℝ] W)
+    (hQ : ∀ a b, Q a b = Q b a) (G₁ G₂ G₃ : V) (l : ℝ) :
+    let δ := l • G₁ + l ^ 2 • G₂ + l ^ 3 • G₃
+    E₁ δ + Q δ δ + C δ δ δ
+      = l • E₁ G₁ + l ^ 2 • (E₁ G₂ + Q G₁ G₁)
+        + l ^ 3 • (E₁ G₃ + (2 : ℝ) • Q G₁ G₂ + C G₁ G₁ G₁)
+        + l ^ 4 • (l ^ 0 • (Q G₁ G₃ + Q G₂ G₂ + Q G₃ G₁ + C G₁ G₁ G₂ + C G₁ G₂ G₁ + C G₂ G₁ G₁)
+          + l ^ 1 • (Q G₂ G₃ + Q G₃ G₂ + C G₁ G₁ G₃ + C G₁ G₂ G₂ + C G₁ G₃ G₁ + C G₂ G₁ G₂
+          + C G₂ G₂ G₁ + C G₃ G₁ G₁)
+          + l ^ 2 • (Q G₃ G₃ + C G₁ G₂ G₃ + C G₁ G₃ G₂ + C G₂ G₁ G₃ + C G₂ G₂ G₂ + C G₂ G₃ G₁
+          + C G₃ G₁ G₂ + C G₃ G₂ G₁)
+          + l ^ 3 • (C G₁ G₃ G₃ + C G₂ G₂ G₃ + C G₂ G₃ G₂ + C G₃ G₁ G₃ + C G₃ G₂ G₂ + C G₃ G₃ G₁)
+          + l ^ 4 • (C G₂ G₃ G₃ + C G₃ G₂ G₃ + C G₃ G₃ G₂)
+          + l ^ 5 • (C G₃ G₃ G₃)) :=
+  Hierarchy.hier E₁ Q C hQ G₁ G₂ G₃ l
+
+/-- `eq:RN`：各向同性坐标中 RN 闭式（`x = 1/r̄`，`r = r̄ + M + k/r̄`）与 `eq:RN` 的二阶多项式之差
+为 `x³` 乘在 `x = 0` 处正则的有理式。闭式本身是已知解，不在此形式化。 -/
+theorem rn_iso (M q x : ℝ) (hψ : 1 + M * x + (M ^ 2 - q ^ 2) / 4 * x ^ 2 ≠ 0) :
+    let k := (M ^ 2 - q ^ 2) / 4
+    let ψ := 1 + M * x + k * x ^ 2
+    (-((1 - k * x ^ 2) / ψ) ^ 2
+      = (-1 + 2 * M * x - (2 * M ^ 2 + q ^ 2) * x ^ 2)
+        + x ^ 3 * ((2*M^6*x^3 + 14*M^5*x^2 - 3*M^4*q^2*x^3 + 32*M^4*x - 4*M^3*q^2*x^2 + 24*M^3
+          + 24*M^2*q^2*x - 10*M*q^4*x^2 + 40*M*q^2 + q^6*x^3 - 8*q^4*x) / (16 * ψ ^ 2))) ∧
+    (ψ ^ 2 = (1 + 2 * M * x + (3 * M ^ 2 - q ^ 2) / 2 * x ^ 2)
+        + x ^ 3 * ((q - M) * (M + q) * (q ^ 2 * x - M ^ 2 * x - 8 * M) / 16)) ∧
+    (-q * x / ψ = (-q * x + M * q * x ^ 2)
+        - x ^ 3 * (q * (M ^ 3 * x + 3 * M ^ 2 - M * q ^ 2 * x + q ^ 2) / (4 * ψ))) :=
+  Hierarchy.rn_iso M q x hψ
 
 end ChargedBH
