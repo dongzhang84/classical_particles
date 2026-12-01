@@ -10,7 +10,7 @@
 
 - Lean `double_near`（`Scaling.lean`）：代入 $\alpha=\lambda\bar r$、$\beta=1/\bar r$ 后 $\lambda^j r^{i-j}$ 化为 $\lambda^i\bar r^{i-j}$，对有限截断的双重和成立。共 45 条，`check.sh` 通过。
 - 依赖图：`ordmatch` 拆为 `ordalg`（✅）与 `ordmatch`（📝，展开的存在由假设 (iii) 给出）。共 87 个节点，Lean 14 个。
-- “节点与论文的对应”表新增“能否进 Lean”一栏：每个节点写明能或不能的理由。式 (7)–(9) 注明为分析（光滑性推出带余项的展开、极限读出稳态性），Mathlib 只有一元 Taylor 定理，代价大、风险低。仍可进 Lean 而未做的 5 个：`hier`、`Qid`（读系数一步）、`limits`、`testbody`、`cconst`。
+- “节点与论文的对应”表新增“能否进 Lean”一栏：每个节点写明能或不能的理由。式 (7)–(9) 注明为分析（光滑性推出带余项的展开、极限读出稳态性），Mathlib 有一元与多元（积分余项）的 Taylor 公式，但从假设 (iii) 到本文所需的展开与余项估计要自建大量分析，代价大、风险低（原写“只有一元 Taylor 定理”有误，已订正）。仍可进 Lean 而未做的 5 个：`hier`、`Qid`（读系数一步）、`limits`、`testbody`、`cconst`。
 - 附录 D（中英）：数字更新（87 个节点、45 条定理、一阶上游 36 个），Lean 第一组改为 7 条并说明代入一条的范围。
 
 ### 按 Codex 复查订正（标度对称一轮）
