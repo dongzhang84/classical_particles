@@ -9,6 +9,7 @@ public import ChargedBH.Scaling
 public import ChargedBH.Hierarchy
 public import ChargedBH.FirstOrder
 public import ChargedBH.NearExtremal
+public import ChargedBH.ABExact
 
 /-!
 # 形式陈述 L1–L10
@@ -471,5 +472,24 @@ theorem r2L_delta (μ m ρ : ℝ) (hm : 0 < m) (hρ : 0 < ρ) :
 theorem r2L_eta (μ m ρ : ℝ) (hm : 0 < m) (hρ : 0 < ρ) :
     HasDerivAt (fun η => NearExtremal.lag μ m ρ η 0 0) (-(μ * m * (m + ρ)) / (ρ * (ρ + m))) 0 :=
   NearExtremal.lag_dη μ m ρ hm hρ
+
+
+/-! ## 第 6 节：AB 解的检验体极限（`ABExact.lean`） -/
+
+/-- `eq:Bexp` 的零阶 `B = 1`：在 `ab_closed2.py` 的有理参数化下（`v, d > 0`，覆盖 `Q > 1`、`L` 大于零力
+半径），由平衡条件的一阶解与各量的首项（平方根用 `Real.sqrt`）算出的 `B₀` 等于 1，即检验体极限回到
+Bonnor 条件。AB 解本身、不变量的定义与级数首项的读出不在此形式化。 -/
+theorem bonnor_limit (v d e : ℝ) (hv : 0 < v) (hd : 0 < d) (he : 0 < e) :
+    ABExact.B₀ v d e = 1 :=
+  ABExact.bonnor_limit hv hd he
+
+
+/-- `eq:ABB1`（`m₂ = e₂` 的单位取 `m₂ = 1`）：`B` 的一阶系数为 `B₁ = e R²(Q² - 1)(R - 1)/(Q(Q² - R)³)`，
+`R = L + 1`。各量的一阶系数按积、商与 `√x` 的一阶求导规则写出（定义见 `ABExact.lean`），平衡条件
+`eq:AB` 解到二阶。规则本身是初等微积分，AB 解与不变量的定义不在此形式化。 -/
+theorem ab_B1 (v d e : ℝ) (hv : 0 < v) (hd : 0 < d) (he : 0 < e) :
+    ABExact.B₁ v d e = e * (ABExact.L v d + 1) ^ 2 * (ABExact.Q v ^ 2 - 1) * (ABExact.L v d + 1 - 1)
+      / (ABExact.Q v * (ABExact.Q v ^ 2 - (ABExact.L v d + 1)) ^ 3) :=
+  ABExact.B₁_closed hv hd he
 
 end ChargedBH
