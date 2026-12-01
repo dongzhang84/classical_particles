@@ -249,7 +249,9 @@ theorem double_near_term (l rb : ℝ) (hl : l ≠ 0) (i j : ℕ) :
   ring_nf
 
 /-- 有限截断的双重和：`Σ λʲ r^{i-j} g^{[ij]}`（`r = λ r̄`）等于 `Σ λⁱ r̄^{i-j} g^{[ij]}`。
-展开本身的存在（假设 (iii) 的联合光滑性给出的渐近展开）不在此形式化。 -/
+展开本身（假设 (iii) 的联合光滑性给出的、逐有限阶成立的渐近展开）不在此形式化。
+这是整数次幂的恒等式：它对 `rb = 0` 也成立（Lean 中 `0` 的整数次幂有约定值），论文的代入
+`β = 1/r̄` 只在 `r̄ > 0` 上使用，场系数的取值点对应也不在此形式化。 -/
 theorem double_near (l rb : ℝ) (hl : l ≠ 0) (N : ℕ) (G : ℕ → ℕ → ℝ) :
     ∑ i ∈ Finset.range N, ∑ j ∈ Finset.range N, l ^ j * (l * rb) ^ ((i : ℤ) - j) * G i j
       = ∑ i ∈ Finset.range N, ∑ j ∈ Finset.range N, l ^ i * rb ^ ((i : ℤ) - j) * G i j := by
