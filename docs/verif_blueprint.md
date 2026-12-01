@@ -26,7 +26,7 @@
 
 ## 统计
 
-共 90 个节点。🏁 出发点 4 个，⚠️ 假设 5 个，📖 文献 9 个，📝 文中论证 21 个，🟡 我们的程序 11 个，🔵 独立复算 15 个，✅ Lean 25 个。
+共 90 个节点。🏁 出发点 4 个，⚠️ 假设 5 个，📖 文献 9 个，📝 文中论证 21 个，🟡 我们的程序 10 个，🔵 独立复算 15 个，✅ Lean 26 个。
 
 **`eom1` 的上游**共 39 个节点（含自身）：🏁 出发点 3，⚠️ 假设 3，📖 文献 3，📝 文中论证 11，🔵 独立复算 7，✅ Lean 12。
 其中 🟡 节点 0 个，计划升级的：无。不升级的：无。
@@ -164,7 +164,7 @@ eq0$），视界发散的判断也由阶段 4 第一轮盲算方独立分析非 
 
 | id | 陈述 | 位置 | 依赖 | 类别 | 当前 | 目标 | 依据 |
 |---|---|---|---|---|---|---|---|
-| `ABinv` | AB 解的不变量表述：$r_+$、$\mu$、$N$，$\kappa_1$ 沿视界为常数 | §6.1 | `L_AB` | C | 🟡 | 🟡 | ab_numeric.py；Codex 复跑 |
+| `ABinv` | AB 解的不变量表述：$r_+$、$\mu$、$N$；$\kappa_1$ 沿视界为常数（对任意 $\varepsilon$ 精确成立） | §6.1 | `L_AB` | A | ✅ | ✅ | Lean `ab_kappa_const`、`ab_rplus`（`lean/ChargedBH/ABHorizon.lean`）：给定棒上 $\kappa_1(c)$ 的公式，在平衡条件与 $\sigma_1^2$ 关系下 $\kappa_1(c)=\kappa_1(0)$（SymPy 求出的多项式证书），棒中点 $\sigma_1/\kappa_1$ 即正文的 $r_+^2$。棒上 $\kappa_1$ 的公式由 AB 度规函数取极限得到（ab_invariants.py，在 Schwarzschild 上核对），是前提；$\mu$、$N$ 是定义；ab_numeric.py；Codex 复跑 |
 | `Bon0` | 检验体极限回到 Bonnor 条件（`eq:Bexp` 零阶 $B=1$） | §6.1 | `ABinv`、`L_Bonnor` | A | ✅ | ✅ | Lean `bonnor_limit`（`lean/ChargedBH/ABExact.lean`）：在 ab_closed2.py 的有理参数化下，由平衡条件一阶解与各量首项（`Real.sqrt`）算出 $B_0=1$。AB 解本身、不变量定义与首项的读出不在 Lean 中；ab_numeric.py |
 | `B1` | $B_1$ 闭式 `eq:ABB1` | §6.1 | `ABinv` | A | ✅ | ✅ | Lean `ab_B1`（`lean/ChargedBH/ABExact.lean`）：各量的一阶系数按积、商与 $\sqrt x$ 的求导规则写出，平衡条件解到二阶，得 `eq:ABB1`。AB 解与不变量定义不在 Lean 中；ab_closed2.py（解析与 60 位数值一致）；Codex 复现 |
 | `B2` | $B_2$ 数值，MP 处线性消失 | §6.1、§6.4 | `ABinv` | D | 🟡 | 🟡 | ab_B2_mp_slope.py |
@@ -271,7 +271,7 @@ eq0$），视界发散的判断也由阶段 4 第一轮盲算方独立分析非 
 | `l0mass` | 🟧 只有我们的程序算过 | 近区二阶 $\ell=0$ 响应：有效质量解释不成立 | B.5 近区二阶的 l=0 响应 | — | 44 / 48 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。尚未独立重算 |
 | `Gcoef` | 🟩 Lean 已证 | 代数引理：Gralla 2012 印出的潮汐系数不满足由方程定出的关系 | C.2 Gralla (2012) 中的几处系数 | — | 46 / 50 | 已证 |
 | `Gcorr` | 🟧 只有我们的程序算过 | Gralla 2012 的三处订正（潮汐系数、规范矢量因子 $M$、$a_{22}$），含原始张量计算与量纲判断 | C.2 Gralla (2012) 中的几处系数 | — | 46 / 50 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。尚未独立重算 |
-| `ABinv` | 🟧 只有我们的程序算过 | AB 解的不变量表述：$r_+$、$\mu$、$N$，$\kappa_1$ 沿视界为常数 | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | — | 30 / 33 | 原则上可以，不做：视界上 $\kappa_1$ 处处为常数需要 AB 解的完整度规函数沿视界棒计算，估计数天，2026-12-01 决定不做 |
+| `ABinv` | 🟩 Lean 已证 | AB 解的不变量表述：$r_+$、$\mu$、$N$；$\kappa_1$ 沿视界为常数（对任意 $\varepsilon$ 精确成立） | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | — | 30 / 33 | 已证 |
 | `Bon0` | 🟩 Lean 已证 | 检验体极限回到 Bonnor 条件（式 (45) 零阶 $B=1$） | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | (45) `eq:Bexp` | 30 / 33 | 已证 |
 | `B1` | 🟩 Lean 已证 | $B_1$ 闭式 式 (46) | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | (46) `eq:ABB1` | 30 / 33 | 已证 |
 | `B2` | 🟧 只有我们的程序算过 | $B_2$ 数值，MP 处线性消失 | 6.1 Alekseev--Belinski 平衡解与它的不变量表述；6.4 近极端极限 | — | 30 / 33 | 否：高精度数值结果。进 Lean 需要经验证的区间算术，未做 |

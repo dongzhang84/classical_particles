@@ -10,6 +10,7 @@ public import ChargedBH.Hierarchy
 public import ChargedBH.FirstOrder
 public import ChargedBH.NearExtremal
 public import ChargedBH.ABExact
+public import ChargedBH.ABHorizon
 
 /-!
 # 形式陈述 L1–L10
@@ -491,5 +492,24 @@ theorem ab_B1 (v d e : ℝ) (hv : 0 < v) (hd : 0 < d) (he : 0 < e) :
     ABExact.B₁ v d e = e * (ABExact.L v d + 1) ^ 2 * (ABExact.Q v ^ 2 - 1) * (ABExact.L v d + 1 - 1)
       / (ABExact.Q v * (ABExact.Q v ^ 2 - (ABExact.L v d + 1)) ^ 3) :=
   ABExact.B₁_closed hv hd he
+
+
+/-- AB 解：小黑洞视界上的表面引力为常数。给定棒上 `κ₁(c)` 的公式（由 AB 度规函数取极限，前提），
+在平衡条件 `eq:AB` 与 `σ₁² = m₁² - e₁² + 2e₁γ` 下，`κ₁(c) = κ₁(0)` 对一切 `c` 成立（精确，不是逐阶）。
+证明用 SymPy 求出的多项式证书，见 `ABHorizon.lean`。 -/
+theorem ab_kappa_const (m₁ m₂ e₁ e₂ l σ₁ c : ℝ) (hK : l + m₁ + m₂ ≠ 0)
+    (hσ : σ₁ ^ 2 = m₁ ^ 2 - e₁ ^ 2 + 2 * e₁ * ABHorizon.γ m₁ m₂ e₁ e₂ l)
+    (hbal : m₁ * m₂ = (e₁ - ABHorizon.γ m₁ m₂ e₁ e₂ l) * (e₂ + ABHorizon.γ m₁ m₂ e₁ e₂ l))
+    (hDc : ABHorizon.D m₁ m₂ e₁ e₂ l σ₁ c ≠ 0) (hD0 : ABHorizon.D m₁ m₂ e₁ e₂ l σ₁ 0 ≠ 0) :
+    ABHorizon.κ₁ m₁ m₂ e₁ e₂ l σ₁ c = ABHorizon.κ₁ m₁ m₂ e₁ e₂ l σ₁ 0 :=
+  ABHorizon.kappa_const m₁ m₂ e₁ e₂ l σ₁ c hK hσ hbal hDc hD0
+
+/-- AB 解：棒中点的 `σ₁/κ₁` 即正文的 `r₊² = D²/(ℓ² - σ₂² + γ²)`。 -/
+theorem ab_rplus (m₁ m₂ e₁ e₂ l σ₁ : ℝ) (hσ : σ₁ ≠ 0)
+    (hD : ABHorizon.D m₁ m₂ e₁ e₂ l σ₁ 0 ≠ 0) :
+    σ₁ / ABHorizon.κ₁ m₁ m₂ e₁ e₂ l σ₁ 0 = ABHorizon.D m₁ m₂ e₁ e₂ l σ₁ 0 ^ 2
+      / (l ^ 2 - (m₂ ^ 2 - e₂ ^ 2 - 2 * e₂ * ABHorizon.γ m₁ m₂ e₁ e₂ l)
+        + ABHorizon.γ m₁ m₂ e₁ e₂ l ^ 2) :=
+  ABHorizon.rplus_sq m₁ m₂ e₁ e₂ l σ₁ hσ hD
 
 end ChargedBH

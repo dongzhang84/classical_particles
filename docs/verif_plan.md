@@ -419,7 +419,7 @@ P 规范的存在、协变论证 `eq:eom2`、诱导偶极为零中关于视界�
 
 **四、真正的分析论证或汇总（18 个）**：`conseq`（光滑性推论）、`ordH`（多极量级计数）、`classify`、`sector`（对称性分块）、`dimpar`（量纲与宇称）、`far1`（引理 B）、`data2`、`mono`、`nolocal`、`dip0`（完备性与视界正则）、`Pg`（P 规范存在）、`vacprem`、`evprem`、`nearext`，以及汇总节点 `eom1`、`eom2vac`、`eom2ev`、`eom2`。它们涉及极限、光滑性、解的存在或几条结论的组合，留在文中。
 
-顺序：`scaling`（式 (4)–(6)）与 `ordmatch` 的代入已做。2026-11-30 用户定下原则：能进 Lean 的都要进 Lean。`hier` 的系数归并与 (14) 已做。待做清单以依赖图“能否进 Lean”一栏中标“可以”“原则上可以”的节点为准。2026-12-01 又完成 `testbody`、`cconst`、`limits`、`Qid`（系数一步）、`match1`、`r2L`（`FirstOrder.lean`、`NearExtremal.lean`，共 58 条）。随后完成 `Bon0`（`bonnor_limit`）与 `B1`（`ab_B1`），共 60 条。`ABinv`（视界上 $\kappa_1$ 为常数）需完整度规函数，估计数天，2026-12-01 与用户商定不做。依赖图“节点与论文的对应”表新增“能否进 Lean”一栏，逐个写明理由。
+顺序：`scaling`（式 (4)–(6)）与 `ordmatch` 的代入已做。2026-11-30 用户定下原则：能进 Lean 的都要进 Lean。`hier` 的系数归并与 (14) 已做。待做清单以依赖图“能否进 Lean”一栏中标“可以”“原则上可以”的节点为准。2026-12-01 又完成 `testbody`、`cconst`、`limits`、`Qid`（系数一步）、`match1`、`r2L`（`FirstOrder.lean`、`NearExtremal.lean`，共 58 条）。随后完成 `Bon0`（`bonnor_limit`）与 `B1`（`ab_B1`），共 60 条。`ABinv` 原先估计需完整度规函数、数天，与用户商定不做；用户随后让我一试，发现给定棒上 $\kappa_1$ 的公式后，“沿视界为常数”在平衡条件下是精确的多项式恒等式，用 SymPy 证书在 Lean 中完成（`ab_kappa_const`、`ab_rplus`，共 62 条）。至此依赖图中标“可以”“原则上可以”的节点全部进了 Lean。依赖图“节点与论文的对应”表新增“能否进 Lean”一栏，逐个写明理由。
 
 ---
 

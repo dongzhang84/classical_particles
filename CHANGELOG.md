@@ -6,6 +6,13 @@
 
 ## 2026-11-27
 
+### AB 解视界上表面引力为常数进 Lean（共 62 条）
+
+- 原以为需要 AB 解的完整度规函数。实际上 `ab_invariants.py` 已由 $\kappa^2=\lim H/(\rho^2f)$ 得到棒上 $\kappa_1(c)=\sigma_1[(y^2-\sigma_2^2)+\gamma^2(1-c^2)]/D(c)^2$，而“沿视界为常数”在平衡条件与 $\sigma_1^2$ 关系下是精确的多项式恒等式（对任意 $\varepsilon$，原脚本只逐阶检查过）。
+- 证书：三条关系不构成 Gröbner 基，直接约化余项不为零。改为先对 $\sigma_1$ 作多项式除法，余项的两部分再被平衡多项式整除，得 $(N(c)D(0)^2-N(0)D(c)^2)K^3=A\,h_1+B\,\mathrm{bal}$（$K=\ell+m_1+m_2$）。`lean/ChargedBH/ABHorizon.lean` 用 `linear_combination` 检验，编译约 2 分钟。另证棒中点 $\sigma_1/\kappa_1$ 即正文的 $r_+^2$。
+- 依赖图：`ABinv` 升为 ✅，前提写明（棒上 $\kappa_1$ 的公式来自度规函数取极限）。共 90 个节点：我们的程序 10、Lean 26。依赖图中标“可以”“原则上可以”的节点至此全部进了 Lean。
+- 附录 D（中英）：第六组改为 8 条，去掉“视界上表面引力为常数没有做”。README、计划同步。
+
 ### AB 解的检验体极限与 $B_1$ 闭式进 Lean（共 60 条）
 
 - `lean/ChargedBH/ABExact.lean`：用 `ab_closed2.py` 的有理参数化（$v,d>0$）。`bonnor_limit`：平衡条件一阶解与各量首项（`Real.sqrt`，逐个证明等于有理式）给出 $B_0=1$。`ab_B1`：各量一阶系数按积、商、$\sqrt x$ 的求导规则写出，平衡条件解到二阶，$B_1$ 等于 `eq:ABB1`。中间量闭式由 SymPy 生成：同样的一阶链在 SymPy 中先复现 `eq:ABB1`（差为零），再导出 `a₂`、`g₂`、`S₃`、`σ'`、`W'`、`r₁'`、`μ₁'`、`N₁`、`sq₀`、`sq₁`、`R₁`、`B₁` 的因式分解形式写进 Lean，每个都由 `field_simp`、`ring` 检验。
