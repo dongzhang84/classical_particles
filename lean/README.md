@@ -1,35 +1,25 @@
-# Lean 检验（阶段 3）
+# Lean 检验
 
-用 Lean 4 + Mathlib 检验论文中给定系数矩阵之后的有限代数（L1–L10）。计划见 [`../docs/verif_plan.md`](../docs/verif_plan.md) 第 3 节。
+用 Lean 4 + Mathlib 检验论文 *The Motion of a Small Charged Black Hole in Electrovacuum* 中的有限代数。计划见 [`../docs/verif_plan.md`](../docs/verif_plan.md)，结论依赖图见 [`../docs/verif_blueprint.md`](../docs/verif_blueprint.md)（开头一节“Lean 形式化的现状与限制”说明哪些能进 Lean、哪些不能）。
 
 ## 形式化了什么、没有形式化什么
 
-**已在 Lean 中证明**（48 条定理，见 `ChargedBH/Statement.lean`）。第 3 节（3 条）：逐阶近区方程 `eq:hier` 的系数归并（抽象的线性、对称双线性、三线性映射，含因子 2），渐近展开的唯一性（左边为 $O(\lambda^4)$ 则三阶系数都为零；前提 $O(\lambda^4)$ 不在其中），以及各向同性 RN 闭式展开到 $1/\bar r^2$ 即 `eq:RN`。第 2 节（7 条）：远近区阶次对应中 `eq:double-exp` 到 `eq:double-near` 的代入（有限截断，展开的存在不在其中）；标度对称 `eq:scaling-sym` 与近区分量 `eq:scaled-comp`，在坐标 jet 层面证明联络、Ricci、Einstein 张量与 $4\pi T$ 在 $(g,A)\to(c^2g,cA)$ 下不变、$\nabla_bF^{ab}$ 乘 $c^{-3}$，故场方程逐点保持。Mathlib 已有黎曼流形上的 Levi-Civita 联络，但缺少可直接用于洛伦兹时空 Einstein–Maxwell 方程的整套形式化，所以不在流形上陈述；`eq:scaled-comp` 只证分量缩放（坐标变换的 $\lambda$ 因子与场的缩放相消），场的取值点对应与从一点回到整个场不在此形式化；定义由 `scaling_defs_check.py` 在 RN、Schwarzschild 上核对，这只能抓住这些背景上会暴露的符号与因子错误。一阶（L1–L10，23 条）：给定系数矩阵 `eq:matrix` 之后，从矩阵出发、经主关系到一阶运动方程 `eq:eom1` 的有限代数（Lorentz 力方程的线性化、逐阶方程的读出等手写推导不在其中）。
+**已在 Lean 中证明**：48 条定理，陈述全部在 `ChargedBH/Statement.lean`。按论文的节分组：
 
-- 未知块的左零空间恰由 $w_1,\dots,w_4$ 张成（等价于秩为 5）；
-- 主关系 `eq:master` 的左边为 $2MD^A-4MD^C+4q\,e$，另外三个零向量只给出恒等式（Maxwell 行不提供额外约束）；
-- 纯规范输入落在零空间中（附录 A 表 5 的 4 组，盲算的 7 组）；
-- 零阶 Lorentz 力 $M\boldsymbol a=q\boldsymbol E$；
-- 源项 `eq:w1s` 中的相消；
-- 把远区数据和源项代入主关系，与一阶运动方程 `eq:eom1` 等价；
-- 附录 C 两处文献订正的代数部分：GW 的五个印值与本文矩阵不同且通不过纯规范检验；Gralla 2012 的印值不满足由方程定出的关系。
+- **第 2 节（7 条）**：标度对称 `eq:scaling-sym`，在坐标 jet 层面证明联络、Ricci 张量、Einstein 张量、$4\pi T$ 在 $(g,A)\to(c^2g,cA)$ 下不变，$\nabla_bF^{ab}$ 乘 $c^{-3}$，故场方程逐点保持；`eq:scaled-comp` 的分量缩放；远近区阶次对应中 `eq:double-exp` 到 `eq:double-near` 的代入（有限截断）。
+- **第 3 节（3 条 + 23 条）**：逐阶近区方程 `eq:hier` 的系数归并（含因子 2）与渐近展开的唯一性；各向同性 RN 闭式展开到 $1/\bar r^2$ 即 `eq:RN`。给定系数矩阵 `eq:matrix` 之后，从矩阵出发、经主关系到一阶运动方程 `eq:eom1` 的有限代数（L1–L10）：左零空间恰由 $w_1,\dots,w_4$ 张成，主关系的左边，另外三个零向量只给出恒等式，纯规范输入落在零空间，零阶 Lorentz 力，`eq:w1s` 中的相消，代入后与 `eq:eom1` 等价；附录 C 两处文献订正的代数部分。
+- **第 5 节（15 条，S1–S8、S11、S12）**：`eq:ck15` 的规范依赖抵消并化为主关系；磁型三个解满足 `eq:dip-mag`，自旋解给出 $g=2$，外场解没有 $1/r$ 偶极项；$H_0=r$、降阶方程与 $v'=D^{-2}$、极端闭式满足 `eq:dip-ode`；$I_1$ 与 $q=M$ 时的不变量；质量通量的系数代数；盲算三阶双线性方程组中五条不含双线性源的方程组合出 $a_2$ 条件（证书）。
 
-第 5 节（S1–S8、S11、S12，15 条）：给定某个条件或方程之后的代数验证。
-- `eq:ck15` 的规范依赖抵消，化为 `eq:ck15a2`，且 `eq:ck15a2` 就是主关系；
-- 磁型三个解满足 `eq:dip-mag`；自旋解给出 $g=2$；外场解没有 $1/r$ 偶极项；
-- $H_0=r$ 与降阶后的第二个解满足 `eq:dip-ode`，极端情形的闭式也满足；$I_1$ 满足该方程，$q=M$ 时三个不变量的形式（不含 $I_2$、$I_3$ 各自的方程组）；
-- 质量通量的系数代数；
-- 盲算的三阶双线性方程组中，五条不含双线性源的方程组合出 $a_2$ 的运动条件（证书）。
+涉及计算结果的定理都写成“给定某个计算结果或方程之后的代数结论”，前提写在陈述里。
 
 **不在 Lean 中**：
 
-- **矩阵本身的计算**（由度规算线性化 Einstein–Maxwell 方程）。它由阶段 2 的两套独立实现逐元一致支持（Maxima ctensor 与我们的 SymPy 程序，见 `docs/verif_blind_report.md`），Lean 把矩阵当作输入。
-- **文中的分析论证与假设**：GW 型极限假设与 (H)、匹配渐近展开的合法性、引理 B（推迟解）、近区不产生局部力的量纲与宇称论证、远区数据中奇异场不进入等。它们在依赖图 `docs/verif_blueprint.md` 中标为“文中论证”或“假设”。
-- **第 5 节中条件与方程本身的计算**：`eq:ck15`、`eq:dip-mag`、`eq:dip-ode`、三阶双线性方程组都来自大规模计算，由阶段 4 的独立复算支持（`eq:ck15` 限 $q\neq0$），Lean 只检验以它们为前提的代数；解的完备性、视界正则性、二阶的协变论证与归属原则不在 Lean 中。
-- **精确解部分**（第 6 节），以及正则场局部项的系数（取自 ZP）。
-- 附录 C.2 中规范矢量缺因子 $M$ 的量纲判断。
+- **大规模张量计算本身**：系数矩阵、近区解、第 5 节的可解条件与偶极方程、交叉项方程组。Mathlib 已有黎曼流形上的 Levi-Civita 联络，但缺少可直接用于洛伦兹时空 Einstein–Maxwell 方程的整套形式化，这些计算靠独立实现重算（`docs/verif_blind*_report.md`），Lean 把结果当作输入。
+- **分析论证与假设**：解族的极限与光滑性、渐近展开的存在与余项、匹配渐近展开、引理 B（微局部分析）、视界正则性与解的完备性、二阶的协变论证与归属原则、量纲与宇称论证。它们在依赖图中标为“文中论证”或“假设”。
+- **精确解一节（第 6 节）的数值结果**，以及正则场局部项的系数（取自 ZP）。
+- 依赖图“节点与论文的对应”表中标“可以，待做”“原则上可以”的节点，是还没写进 Lean 的代数步骤。
 
-**写论文时的准确措辞**：系数矩阵由一个独立实现重算，逐元一致；此后从矩阵出发、经主关系到一阶运动方程的有限代数已在 Lean 4 中机器检验（另有几步手写代数推导留在文中）。第 5 节的关键计算（三阶可解条件、偶极方程、交叉项）也由独立实现重算，以它们为前提的代数步骤在 Lean 4 中检验。不宜说“论文已被形式化证明”。
+**写论文时的准确措辞**：主要计算由独立实现重算；从这些计算出发的有限代数，以及若干第 2、3 节的代数步骤，在 Lean 4 中机器检验。不宜说“论文已被形式化证明”。
 
 ## 环境
 
@@ -51,38 +41,69 @@ lake build                                # 约 45 秒
 
 没有那个目录时，改用 `lake exe cache get` 下载 Mathlib 缓存（约 8 GB）。`.lake/` 不进仓库。
 
-## 结构
+## 文件说明
 
-```
-ChargedBH.lean            库入口
-ChargedBH/Smoke.lean      冒烟测试
-ChargedBH/Defs.lean       记号：lmul（行向量左乘）、rmul（矩阵乘列向量）
-ChargedBH/Data.lean       由 lean_gen.py 从 blind_results.json 生成，勿手改
-ChargedBH/Statement.lean  全部 48 条定理的形式陈述（L1–L10、S1–S12、标度对称；复查只需看这个文件）
-ChargedBH/Matrix.lean     L1–L5 的证明
-ChargedBH/Motion.lean     L6、L7、L10 的证明
-ChargedBH/Literature.lean L8、L9 的证明
-ChargedBH/Laurent.lean    Laurent 多项式与逐项求导（含导数正确性的证明）
-ChargedBH/Second.lean     S1–S8、S11 的证明
-ChargedBH/Scaling.lean    标度对称（坐标 jet 层面）与 (9)→(10) 代入的证明
-ChargedBH/Hierarchy.lean  逐阶近区方程的系数归并与 RN 各向同性展开的证明
-scaling_defs_check.py     用同样的式子验证 RN 满足方程（定义的核对）
-ChargedBH/CrossCert.lean  S12 的证书（由 lean_gen_s12.py 生成）
-lean_gen.py               生成 Data.lean
-numeric_check.py          用随机有理数核对 L1–L10 的陈述（与 Lean 无关）
-check.sh                  编译零警告、无自定义公理、#print axioms
-```
+### 库入口与基础
+
+| 文件 | 内容 |
+|---|---|
+| `ChargedBH.lean` | 库入口，导入下面各文件（`Statement.lean` 再导入其余全部），`lake build` 从这里编译整个库。 |
+| `ChargedBH/Smoke.lean` | 冒烟测试：一条一行的 `linear_combination` 例子，确认 `lake build` 真的在检查证明，而不是跳过。 |
+| `ChargedBH/Defs.lean` | 记号。`lmul w B` 是行向量左乘矩阵 $(wB)_j=\sum_i w_iB_{ij}$，`rmul B v` 是矩阵乘列向量 $(Bv)_i=\sum_j B_{ij}v_j$，都在 $\mathbb Q$ 上。 |
+| `ChargedBH/Statement.lean` | **全部 48 条定理的形式陈述**，按论文的节分组，每条附中文注释说明它对应论文的哪一式、前提是什么、不包括什么。证明不在这里，每条陈述只引用其他文件中带撇号（如 `L1'`）的证明。**复查只需看这个文件。** |
+
+### 数据（生成文件，勿手改）
+
+| 文件 | 内容 |
+|---|---|
+| `ChargedBH/Data.lean` | 由 `lean_gen.py` 生成。系数矩阵取自第一次盲算的 `blind_results.json`（Maxima ctensor 独立实现，与我们的 SymPy 结果逐元一致）：数据块 `AD M q`（9×6，元素是 $M$、$q$ 的一次式）、未知块 `U`（9×9）；左零向量 `w₁ … w₄`；附录 A 表 5 的四组规范输入和盲算的七组规范输入；附录 C 中 GW 与 Gralla 2012 的印值。行序 $R^A,\dots,R^F,R^X,R^Y,R^Z$，列序见文件开头。 |
+| `ChargedBH/CrossCert.lean` | 由 `lean_gen_s12.py` 生成。S12 的证书：从第二次盲算的三阶双线性方程组 `blind3_V4_m3_eqs.txt` 逐字取出五条方程（第 1、7、59、61、63 行，都不含背景场与一阶数据的乘积），定理 `S12'` 证明它们的一个线性组合正好是 $a_2$ 的运动条件。组合系数由 SymPy 求出，Lean 只检验恒等式。 |
+
+### 第 2、3 节
+
+| 文件 | 内容 |
+|---|---|
+| `ChargedBH/Scaling.lean` | **标度对称（坐标 jet 层面）**。`MJet`、`FJet` 把一点处的度规、逆度规及其一二阶偏导数、场强及其一阶偏导数当作数组；`chr`、`dchr`、`ric`、`scal`、`ein`、`T4pi`、`Fup`、`dFup`、`maxw`、`einEq` 把 Christoffel 符号、Ricci 张量、标量曲率、Einstein 张量、$4\pi T_{ab}$、$F^{ab}$ 及其导数、$\nabla_bF^{ab}$、Einstein 方程左边写成这些数组的有理式。`*_scale` 系列证明各量在 $(g,A)\to(c^2g,cA)$ 下的缩放，`solution_scale` 得出场方程逐点保持；`inv_scale` 证明缩放后的逆度规仍是逆。`scaled_comp` 是 `eq:scaled-comp` 的分量缩放。`double_near_term`、`double_near` 是 `eq:double-exp` 到 `eq:double-near` 的代入（整数次幂的恒等式，有限截断）。 |
+| `ChargedBH/Hierarchy.lean` | **逐阶近区方程与 RN 展开**。`hier`：$\mathcal E^{(1)}$ 线性、$\mathcal Q$ 对称双线性、$\mathcal C$ 三线性，代入 $\delta=\lambda G_1+\lambda^2G_2+\lambda^3G_3$ 后前三阶系数即 `eq:hier`，余项显式写成 $\lambda^4$ 乘多项式。`coeff_zero`、`pow_isBigO_pow`、`hier_unique`：用 Mathlib 的 `IsBigO` 证明渐近展开的唯一性，即左边为 $O(\lambda^4)$ 时三阶系数都为零。`rn_iso`：各向同性 RN 闭式减去 `eq:RN` 的二阶多项式等于 $\bar r^{-3}$ 乘正则有理式（三个分量）。 |
+| `ChargedBH/Matrix.lean` | **L1–L5 的证明**：四个左零向量确实在零空间中（L1），它们线性无关且张成整个左零空间（L2a、L2b，等价于秩为 5），$w_1$ 作用在数据块上给出主关系的左边（L3），另外三个零向量作用在数据块上为零（L4），纯规范输入落在零空间中（L5）。证明方式是把有限和展开后 `norm_num`、`ring`。 |
+| `ChargedBH/Motion.lean` | **L6、L7、L10 的证明**。`masterLHS` 是主关系左边对数据的作用。L6：零阶时主关系等价于 $Ma=qE$。L7：源项 `eq:w1s` 中的相消。L10：把远区数据 `eq:DAC`、`eq:e2`、常数度规 `eq:cconst` 和源项代入主关系，与一阶运动方程 `eq:eom1` 等价。 |
+| `ChargedBH/Literature.lean` | **L8、L9 的证明（附录 C）**。L8：GW 印出的矩阵两行对纯规范输入的残差为 $M$、$M/2$，$M\ne0$ 时非零，且五个印值与本文矩阵各不相同。L9：Gralla 2012 的印值不满足由方程定出的关系。 |
+
+### 第 5 节
+
+| 文件 | 内容 |
+|---|---|
+| `ChargedBH/Laurent.lean` | **Laurent 多项式**。`LP` 是 `(指数, 系数)` 的列表，`LP.eval` 求值，`LP.d` 逐项求导。`LP.hasDerivAt` 证明逐项求导就是通常意义下的导数（$r\ne0$），所以第 5 节用 `LP.d` 写的常微分方程就是论文里的方程。 |
+| `ChargedBH/Second.lean` | **S1–S8、S11 的证明**。`ck15LHS` 是 `eq:ck15` 的左边：S1 规范依赖抵消，S2 化为 `eq:ck15a2`，S3 即主关系。`magODE₁`、`magODE₂`、`magSolves` 是 `eq:dip-mag`：S4 三个磁型解（外场、刚性转动、自旋）满足它。`odeH` 是 `eq:dip-ode`：S5 $H_0=r$ 满足它、降阶公式、$v'=D^{-2}$ 满足降阶方程且 $-2D'/D^3$ 确是其导数；S8 极端闭式满足它。`I1`、`I2`、`I3` 是电型规范不变量：S6 $I_1$ 满足方程及 $q=M$ 时三者的形式（不含 $I_2$、$I_3$ 各自的方程组）。`LP.coef` 取系数：S7 外场解无 $1/r$ 项，自旋解读出 $J$、$\mu$，得 $g=2$。S11 质量通量的系数代数。 |
+
+### 脚本
+
+| 文件 | 内容 |
+|---|---|
+| `check.sh` | 一键检查：`lake build` 零错误零警告；搜索自定义公理、`unsafe`、`implemented_by`；对 `Statement.lean` 中每条定理运行 `#print axioms`，要求只依赖 `propext`、`Classical.choice`、`Quot.sound`（`sorry`、`native_decide` 会在这里暴露）。 |
+| `lean_gen.py` | 从 `blind_results.json` 生成 `Data.lean`；表 5 与文献印值按论文写入，来源在脚本中注明。 |
+| `lean_gen_s12.py` | 从 `blind3_V4_m3_eqs.txt` 生成 `CrossCert.lean`。 |
+| `numeric_check.py` | 与 Lean 无关的独立核对：用随机有理数检验 L1–L10、S1–S12 的陈述，防止陈述本身写错。 |
+| `scaling_defs_check.py` | 核对 `Scaling.lean` 里几何量的定义：用完全相同的指标公式（SymPy），验证 RN 满足 Einstein–Maxwell 方程、Schwarzschild 的 Ricci 为零、去掉 Coulomb 场的反例不满足。只能抓住这些背景上会暴露的符号与因子错误。 |
 
 ## 检查
 
 ```sh
-./check.sh
+./check.sh                         # Lean：编译、公理
+python3 numeric_check.py           # 陈述的随机数值核对
+../.venv/bin/python scaling_defs_check.py   # 几何定义的核对
 ```
 
 ## 定理对照
 
 | 编号 | Lean 定理（`Statement.lean`） | 论文 | 依赖图节点 |
 |---|---|---|---|
+| — | `scale_inverse`、`scale_einstein`、`scale_stress`、`scale_maxwell`、`scale_solution` | §2.2 `eq:scaling-sym` | `scalealg` |
+| — | `scaled_components` | §2.2 `eq:scaled-comp`（分量缩放） | `scalealg` |
+| — | `double_near` | §2.4 `eq:double-exp` → `eq:double-near` | `ordalg` |
+| — | `hier` | §3.1 `eq:hier` 的系数 | `hieralg` |
+| — | `hier_unique` | §3.1 `eq:hier` 各阶系数为零 | `hier` |
+| — | `rn_iso` | §3.1 `eq:RN` | `RNalg` |
 | L1 | `L1` | §3.3 左零向量 | `null` |
 | L2 | `L2a`（线性无关）、`L2b`（张成） | §3.3，等价于 rank U = 5 | `null` |
 | L3 | `L3` | `eq:master` 左边 | `master` |
