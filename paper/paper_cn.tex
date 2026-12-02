@@ -5,6 +5,7 @@
 \usepackage{graphicx}
 \usepackage{amsmath,amssymb}
 \usepackage{array}
+\usepackage{longtable}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{xcolor}
@@ -51,7 +52,7 @@
 
 因此，纯引力情形（GW）和平直时空中的纯电磁情形（GHW）的一阶运动方程都已经从场方程推出，耦合情形则还没有。本文填补了这一空缺：据我们所知，我们第一次从 Einstein--Maxwell 场方程推出了带电小黑洞在一般电真空中的一阶运动方程，使 ZP 和 LFW 所采用的“运动由正则场驱动”在耦合情形下成为场方程的推论，并把同一方法推进到二阶。LFW 在结论中也指出，纯电磁和纯引力情形中基于匹配渐近展开的论证，还没有推广到耦合的场；他们认为几种重整化处方彼此等价，所以预期不会出现意外。这个空缺一直没有补上，一个可能的原因是：自力研究的主要驱动力是极端质量比旋近，而那里的大黑洞不带电。从 ZP 的方程可以直接看出，在不带电的 Schwarzschild 或 Kerr 背景上，问题在一阶上自动解耦：扰动方程中把引力和电磁扰动联系起来的系数来自背景场 $F$，所以 $F=0$ 时两种扰动各自传播；降阶后的局部项（包括混合项）都正比于 $F$ 或 $\nabla F$，此时全部消失；尾巴项中的混合部分也消失。只有在带电背景上，耦合才真正出现，而带电黑洞在通常的天体物理环境中会被中和；暗 $U(1)$ 电荷是一个例外 \citep{Cardoso2016}。
 
-一阶之外还有第二个问题。物体自身的非线性结构，即 Coulomb 场能量的引力、荷质比 $\xi$ 和物体对外场的响应，在二阶才第一次进入运动。纯引力情形，二阶的运动仍是“检验体在有效场中”的形式 \citep{Gralla2012,Pound2012,Pound2017}；对带电物体在电真空中的二阶运动，据我们所知还没有从场方程出发的推导。如果电磁与引力的耦合会让运动方程出现检验体方程以外的项，最可能在这里出现。困难在于，二阶的正则场与奇异场如何切分并不唯一，“多出来的项”可能只是切分约定的反映。要判断它们是否有物理内容，需要与约定无关的量。静态平衡提供了这样的量：\citet{Bonnor1993} 给出了 RN 场中带电检验粒子的平衡条件；\citet{BiniGeralicoRuffini2007} 把粒子的质量和电荷作为线性扰动源，得到的平衡条件与 Bonnor 的检验体条件相同；\citet{AlekseevBelinski2007} 给出了两个 RN 源静止平衡的精确解，并证明两个非极端黑洞不能平衡，所以可用的构型是小黑洞位于一个大的 RN 裸奇点之外。两个极端源处处平衡，就是 Majumdar--Papapetrou 解 \citep{Majumdar1947,Papapetrou1947}。把精确解中的平衡条件按小黑洞的质量展开，其一阶、二阶修正就是规范无关的检验目标。
+一阶之外还有第二个问题。物体自身的非线性结构，即 Coulomb 场能量的引力、荷质比 $|q|/M$ 和物体对外场的响应，在二阶才第一次进入运动。纯引力情形，二阶的运动仍是“检验体在有效场中”的形式 \citep{Gralla2012,Pound2012,Pound2017}；对带电物体在电真空中的二阶运动，据我们所知还没有从场方程出发的推导。如果电磁与引力的耦合会让运动方程出现检验体方程以外的项，最可能在这里出现。困难在于，二阶的正则场与奇异场如何切分并不唯一，“多出来的项”可能只是切分约定的反映。要判断它们是否有物理内容，需要与约定无关的量。静态平衡提供了这样的量：\citet{Bonnor1993} 给出了 RN 场中带电检验粒子的平衡条件；\citet{BiniGeralicoRuffini2007} 把粒子的质量和电荷作为线性扰动源，得到的平衡条件与 Bonnor 的检验体条件相同；\citet{AlekseevBelinski2007} 给出了两个 RN 源静止平衡的精确解，并证明两个非极端黑洞不能平衡，所以可用的构型是小黑洞位于一个大的 RN 裸奇点之外。两个极端源处处平衡，就是 Majumdar--Papapetrou 解 \citep{Majumdar1947,Papapetrou1947}。把精确解中的平衡条件按小黑洞的质量展开，其一阶、二阶修正就是规范无关的检验目标。
 
 要回答这两个问题，点粒子模型本身是不够的。在广义相对论中，点源不能作为非线性场方程的分布源 \citep{GerochTraschen1987}；而且，点粒子模型预先假定物体只通过质量和电荷进入运动，内部结构不起作用。对带电黑洞，这一点并不显然：黑洞中没有物质，“粒子”只能作为场的某种极限出现，它的结构是否进入运动、从哪一阶进入，只有从场方程出发才能判断。
 
@@ -82,11 +83,11 @@ E_{ab}\equiv G_{ab}-8\pi T_{ab},\qquad \M^a\equiv\nabla_bF^{ab},
 E_{ab}=0,\qquad \M^a=0.
 \label{eq:EM}
 \end{equation}
-$E_{ab}$ 和 $\M^a$ 都是 $(g,A)$ 的非线性泛函。后面把场按小参数展开时，要用到它们在给定背景上的线性化算子 $E^{(1)}_{ab}[h,a]$、$\M^{(1)a}[h,a]$ 以及二次部分；两个算子都同时含度规扰动 $h$ 和势扰动 $a$，这正是电真空中两种扰动耦合的来源。有源时 Maxwell 方程为 $\M^a=4\pi j^a$。在这一约定下，Coulomb 势 $A=-(q/r)\,\dd t$ 给出 $\M^t=4\pi q\,\delta^3$；电荷为 $q$、质量为 $M$ 的检验粒子满足 $M\,u^b\nabla_bu^a=q\,F^a{}_bu^b$，同号电荷相斥。
+$E_{ab}$ 和 $\M^a$ 都是 $(g,A)$ 的非线性泛函。后面把场按小参数展开时，要用到它们在给定背景上的线性化算子 $E^{(1)}_{ab}[h,\mathcal A]$、$\M^{(1)a}[h,\mathcal A]$ 以及二次部分；两个算子都同时含度规扰动 $h$ 和势扰动 $\mathcal A$，这正是电真空中两种扰动耦合的来源。有源时 Maxwell 方程为 $\M^a=4\pi j^a$。在这一约定下，Coulomb 势 $A=-(q/r)\,\dd t$ 给出 $\M^t=4\pi q\,\delta^3$；电荷为 $q$、质量为 $M$ 的检验粒子满足 $M\,u^b\nabla_bu^a=q\,F^a{}_bu^b$，同号电荷相斥。
 
 \subsection{解族与标度}\label{sec:family}
 
-用一族解来描述“越来越小的物体”，这一思路来自 \citet{GerochJang1975}。\citet{EhlersGeroch2004} 让度规也随 $\lambda$ 变化并满足 Einstein 方程，但他们的条件实际上要求质量比尺寸更快地趋于零，因而得不到自力；GW 改为让尺寸和质量都与 $\lambda$ 成正比，保留了物体的自身引力及其自力效应。我们考虑 Einstein--Maxwell 方程的一族解 $(g_{ab}(\lambda),A_a(\lambda))$，参数 $\lambda\ge0$ 同时控制物体的尺寸、质量和电荷：物体的质量为 $\lambda M$，电荷为 $\lambda q$，荷质比 $\xi=|q|/M$ 在整族解中保持不变。这里的 $M$、$q$ 是近区黑洞（零阶近区解）的质量和电荷参数，不是整个时空的质量。$\lambda\to0$ 时物体缩成一条世界线，留下一个不含物体的背景。
+用一族解来描述“越来越小的物体”，这一思路来自 \citet{GerochJang1975}。\citet{EhlersGeroch2004} 让度规也随 $\lambda$ 变化并满足 Einstein 方程，但他们的条件实际上要求质量比尺寸更快地趋于零，因而得不到自力；GW 改为让尺寸和质量都与 $\lambda$ 成正比，保留了物体的自身引力及其自力效应。我们考虑 Einstein--Maxwell 方程的一族解 $(g_{ab}(\lambda),A_a(\lambda))$，参数 $\lambda\ge0$ 同时控制物体的尺寸、质量和电荷：物体的质量为 $\lambda M$，电荷为 $\lambda q$，荷质比 $|q|/M$ 在整族解中保持不变。这里的 $M$、$q$ 是近区黑洞（零阶近区解）的质量和电荷参数，不是整个时空的质量。$\lambda\to0$ 时物体缩成一条世界线，留下一个不含物体的背景。
 
 近区的标度由 Einstein--Maxwell 方程的一个对称性确定：对任意非零常数 $c$，变换
 \begin{equation}
@@ -136,7 +137,7 @@ g_{\mu\nu}=b_{\mu\nu}(t)+O(r)+\lambda\Big[\frac{c_{\mu\nu}(t,\theta,\phi)}{r}+O(
 \end{equation}
 $A_\mu$ 的展开形式相同，系数记为 $b^{[A]}_\mu$、$c^{[A]}_\mu$。从这个展开读出三个结果。
 
-第一，远区背景 $(g,A)|_{\lambda=0}$ 是一个在 $\gamma$ 上光滑的电真空解，其中的电磁场 $F$ 一般不为零，这就是物体所处的外场。第二，一阶远区扰动 $(h_{ab},a_a)\equiv\partial_\lambda(g_{ab},A_a)|_{\lambda=0}$ 在 $\gamma$ 附近最多像 $1/r$ 那样奇异。第三，近区背景
+第一，远区背景 $(g,A)|_{\lambda=0}$ 是一个在 $\gamma$ 上光滑的电真空解，其中的电磁场 $F$ 一般不为零，这就是物体所处的外场。第二，一阶远区扰动 $(h_{ab},\mathcal A^{(1)}_a)\equiv\partial_\lambda(g_{ab},A_a)|_{\lambda=0}$ 在 $\gamma$ 附近最多像 $1/r$ 那样奇异。第三，近区背景
 \begin{equation}
 \bar g^{(0)}_{\bar\mu\bar\nu}=b_{\mu\nu}(t_0)+\frac{c_{\mu\nu}(t_0,\theta,\phi)}{\bar r}+O(\bar r^{-2}),\qquad
 \bar A^{(0)}_{\bar\mu}=b^{[A]}_\mu(t_0)+\frac{c^{[A]}_\mu(t_0,\theta,\phi)}{\bar r}+O(\bar r^{-2})
@@ -175,9 +176,82 @@ g_{\mu\nu}=\sum_{i,j\ge0}\alpha^i\beta^j\,g^{[ij]}_{\mu\nu}(t,\theta,\phi)=\sum_
 
 和 GW 相比，这里的场从真空中的度规换成了耦合的 $(g,A)$，物体同样可以是任意的，包括黑洞，物体的自身引力同样保留。和 GHW 相比，GHW 处理的是平直时空中的物质物体，不含自身引力，并且直接假设电磁场是物体电流的推迟解加上一个随 $\lambda$ 光滑的外场；这里不做这一假设，推迟解的结构要在一阶远区里推出来（\S\ref{sec:first-far}，以那里的一条引理为前提）。和 \citet{Gralla2010} 相比，三条假设的写法相同，我们补充了三点：电磁规范变换的光滑性要求，零磁荷条件，以及指定物体为黑洞的附加假设 (H)。\citet{Gralla2010} 只推到零阶。\citet{Gralla2012} 的二阶推导使用的是 GW 的同一组假设，另外假设物体的自旋和更高的多极矩可以忽略；在我们这里，这一角色由 (H) 中取 $\bar a=0$ 承担，RN 解的多极结构完全由 $M$、$q$ 决定。所以二阶不需要新的极限假设。
 
-最后要指出，(i)--(iii) 是对固定的 $\xi$ 提出的。常数 $\bar R$，以及 (ii)、(iii) 中“光滑”背后隐含的导数界，都可能依赖 $\xi$。$\xi\to1$ 时它们能否一致地选取，决定了推导在近极端情形是否仍然成立，这一点在第~\ref{sec:o-disc} 节作为开放问题讨论。
+最后要指出，(i)--(iii) 是对固定的荷质比 $|q|/M$ 提出的。常数 $\bar R$，以及 (ii)、(iii) 中“光滑”背后隐含的导数界，都可能依赖 $|q|/M$。$|q|/M\to1$ 时它们能否一致地选取，决定了推导在近极端情形是否仍然成立，这一点在第~\ref{sec:o-disc} 节作为开放问题讨论。
 
 %======================================================================
+\subsection*{记号表}
+
+下表列出跨节使用的记号。只在一个小节内使用的辅助记号在当地定义，不列入。近区的量带横线，附录~\ref{app:matrix} 中省略横线。
+
+{\small
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.5\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}}
+\hline
+记号 & 意义 & 位置\\
+\hline
+\endfirsthead
+\hline
+记号 & 意义 & 位置\\
+\hline
+\endhead
+\hline
+\endfoot
+\multicolumn{3}{l}{\emph{约定与场方程}}\\
+$(-,+,+,+)$，$G=c=1$ & 号差与单位，电磁量用高斯单位 & \S\ref{sec:conv}\\
+$g_{ab}$，$A_a$，$F=\dd A$ & 度规、电磁势、电磁场强 & \S\ref{sec:conv}\\
+$T_{ab}$ & 电磁场的能量--动量张量 & \eqref{eq:T}\\
+$E_{ab}$，$\M^a$ & Einstein 方程与 Maxwell 方程的左边，$E^{(1)}_{ab}$、$\M^{(1)a}$ 是它们的线性化 & \eqref{eq:EMdef}\\
+$G=(g,A)$，$\mathcal E[G]$ & 场与场方程的合写 & \S\ref{sec:struct-hier}\\
+$\mathcal E^{(1)}$，$\mathcal Q$，$\mathcal C$ & $\mathcal E$ 在近区背景附近的线性、二次、三次部分 & \eqref{eq:Eexpand}\\
+\multicolumn{3}{l}{\emph{解族与两区展开}}\\
+$\lambda$ & 解族参数，物体的尺度、质量 $\lambda M$、电荷 $\lambda q$ 都正比于它 & \S\ref{sec:family}\\
+$M$，$q$ & 近区黑洞的质量和电荷参数，荷质比为 $|q|/M$ & \S\ref{sec:family}\\
+$t_0$，$(\bar t,\bar x^i)$，$\bar r$ & 近区所对应的时刻，近区坐标 $\bar t=(t-t_0)/\lambda$、$\bar x^i=x^i/\lambda$ & \eqref{eq:scaled}\\
+$\bar g$，$\bar A$，$\bar G^{(m)}$ & 近区场 $\lambda^{-2}g$、$\lambda^{-1}A$ 及其第 $m$ 阶 & \eqref{eq:scaled}，\eqref{eq:nearexp}\\
+$\alpha$，$\beta$，$g^{[ij]}$ & 双参数展开的变量 $\alpha=r$、$\beta=\lambda/r$ 与展开系数 & \S\ref{sec:conditions}，\eqref{eq:double-exp}\\
+$n^i$ & 单位矢量，远区为 $x^i/r$，近区为 $\bar x^i/\bar r$ & \S\ref{sec:struct-sym}\\
+$\ell$ & 球谐展开的阶数 & \S\ref{sec:struct-sym}\\
+\multicolumn{3}{l}{\emph{背景与世界线}}\\
+$\gamma$ & 零阶世界线 & \S\ref{sec:family}\\
+$(t,x^i)$，$r$ & 沿 $\gamma$ 的不转动 Fermi 坐标，$r=|x|$ & \S\ref{sec:struct-hier}\\
+$\boldsymbol a$，$a_i$ & $\gamma$ 的加速度，$\boldsymbol a_0$、$\boldsymbol a_1$、$\boldsymbol a_2$ 是它的逐阶部分 & \eqref{eq:fermiacc}，\S\ref{sec:second-vac}\\
+$\boldsymbol E$，$\boldsymbol B$ & 物体静止系中的背景电场和磁场，$E_i=F_{i0}$ & \eqref{eq:Abg}\\
+$R_{0i0j}$，$R_{0jik}$，$R_{ikjl}$，$\nabla_kR_{0i0j}$ & 背景 Riemann 张量及其协变导数在 $\gamma$ 上的 Fermi 标架分量 & \eqref{eq:fermiacc}，\eqref{eq:g00cubic}\\
+$\mathcal E_{ij}$，$\mathcal B_{ij}$，$\delta\mathcal E_{ij}$ & 真空中的电型、磁型潮汐张量，以及一阶 H 场的电型潮汐部分 & \S\ref{sec:second-Gralla}，附录~\ref{app:ck15}\\
+\multicolumn{3}{l}{\emph{运动与规范}}\\
+$\zeta^i$ & 近区原点相对 $\gamma$ 的平移 & \S\ref{sec:struct-hier}\\
+$Z^{(1)i}$，$Z^{(2)i}$ & 世界线的一阶、二阶修正。在质量偶极为零的选择下 $Z^{(1)}=\zeta$ & \S\ref{sec:struct-hier}，\S\ref{sec:second-P}\\
+$\xi^\mu$，$\Xi^\mu$，$\chi$ & 一阶、二阶无穷小微分同胚与电磁规范函数，$\mathcal L_\xi$ 是李导数 & \eqref{eq:gauge1}，\S\ref{sec:second-P}\\
+\multicolumn{3}{l}{\emph{场的分解}}\\
+$(h,\mathcal A)$，$f=\dd\mathcal A$ & 一阶远区扰动的度规部分、势部分及其场强，$\mathcal A\equiv\mathcal A^{(1)}$。\S\ref{sec:o-structure} 和附录中 $(h,\mathcal A)$ 也指某一阶的近区扰动 & \S\ref{sec:consequences}，\S\ref{sec:first-far}\\
+$(h^{(n)},\mathcal A^{(n)})$ & 第 $n$ 阶远区扰动 & \S\ref{sec:first-far}\\
+$(j,\mathcal A^{(2)})$，$k=\dd\mathcal A^{(2)}$ & 二阶远区扰动及其场强 & \S\ref{sec:second-P}\\
+上标 S，R & 奇异场、正则场 & \S\ref{sec:first-far}，\eqref{eq:Rdef}\\
+上标 P，H & P 规范中的场，一阶场在 $\gamma$ 附近的光滑部分 & \S\ref{sec:second-P}\\
+\multicolumn{3}{l}{\emph{近区结构}}\\
+$X^A,\dots,X^F$，$V^0,V^B,V^C$ & 对称张量与矢量的 $\ell=1$ 电宇称部分的系数 & \eqref{eq:harm}\\
+$D^A,D^C,D^E,D^F$，$E^0,E^C$ & 远区数据 & \eqref{eq:block-input}\\
+$E^{\rm eff}$，$E^{\rm eff}_2$ & 近区看到的一阶、二阶均匀电场，$E^{\rm eff}=E^0-E^C$ & \S\ref{sec:struct-matrix}，\eqref{eq:e2}，\eqref{eq:ck15}\\
+$H^A,H^D,H^E,H^F$，$\dot K^B,\dot K^C$，$H'$，$\dot K'^B,\dot K'^C$ & 未知齐次项 & \eqref{eq:block-input}\\
+$R^A,\dots,R^F$，$R^X,R^Y,R^Z$ & 场方程 $\ell=1$ 部分的系数，即系数矩阵的行 & \eqref{eq:block-output}\\
+$w_1,\dots,w_4$ & 系数矩阵的左零向量 & \S\ref{sec:struct-matrix}\\
+$s$ & 近区二阶方程的源 & \S\ref{sec:first-source}\\
+\multicolumn{3}{l}{\emph{二阶显式方程}}\\
+$\mathcal K_i$，$\mathcal P_i$ & 一阶偏离算子与一阶扰动场的力 & \eqref{eq:LP}\\
+$\mathcal N^{ZZ}_i$，$\mathcal N^{Zh}_i$，$\mathcal N^{hh}_i$ & 二阶方程中一阶量的三块二次项 & \eqref{eq:NZZ}，\eqref{eq:NZh}，\eqref{eq:Nhh}\\
+\multicolumn{3}{l}{\emph{精确解（第~\ref{sec:o-exact} 节）}}\\
+$m_1,e_1$，$m_2,e_2$ & Alekseev--Belinski 解中小源、大源的质量和电荷参数 & \eqref{eq:AB}\\
+$\ell$，$\varpi$ & 两源中心在 Weyl 坐标中的距离，AB 原文中记作 $\gamma$ 的参数 & \eqref{eq:AB}\\
+$\sigma_1,\sigma_2$，$\mathcal D$，$A_1$，$r_+$，$\kappa_1$ & 解的辅助量，小黑洞的视界面积、面积半径和表面引力 & \S\ref{sec:exact-AB}\\
+$\mu$，$N$ & 小黑洞的局部质量和红移 & \S\ref{sec:exact-AB}\\
+$M_{\rm tot}$，$Q_{\rm tot}$，$R$ & 大源的总质量、总电荷，检验体所在处的半径 & \S\ref{sec:exact-AB}\\
+$\varepsilon$，$e$ & 这一族解的小参数（相当于 $\lambda$），小黑洞电荷 $e_1=\varepsilon e$ & \eqref{eq:Bexp}\\
+$B$，$B_1$，$B_2$ & 由不变量构成的比值及其展开系数 & \eqref{eq:Bexp}，\eqref{eq:ABB1}\\
+$T$ & 检验体在正则场中静止条件的相对偏差 & \S\ref{sec:exact-first}\\
+\end{longtable}\addtocounter{table}{-1}}
+
+下列字母另有用法，可由上下文、指标或字体区分。$E_{ab}$（场方程）、$E_i$（电场）与 $E^0$、$E^C$（数据）由指标区分。$R_{abcd}$（曲率）、$R^A$ 等（矩阵行）、上标 R（正则场）与第~\ref{sec:o-exact} 节的半径 $R$ 由指标、字体和所在节区分。$\ell$ 在第~\ref{sec:o-exact} 节是 Weyl 距离，其余处是球谐阶数。$\mu$ 是张量指标，\S\ref{sec:struct-Q} 中的 $\mu_1$、$\mu_2$ 是单参数族的参数，第~\ref{sec:o-exact} 节的 $\mu$ 是局部质量。$\boldsymbol B$ 是背景磁场，$B$、$B_1$、$B_2$ 是第~\ref{sec:o-exact} 节的比值。上标 H 指 H 场，$H^A$ 等是未知项，第~\ref{sec:o-exact} 节的 $H$ 是 Killing 矢量的模方。$T_{ab}$ 是能量--动量张量，$T$ 是第~\ref{sec:o-exact} 节的偏差。\S\ref{sec:exact-first} 中的 $\xi$ 是静态 Killing 矢量。$\mathcal P_i$ 与 P 规范无关。附录~\ref{app:corr-G12} 中的 $a_{21}$、$a_{22}$ 与 $c,d,e,f$ 沿用 Gralla 原文的记号。
+
 \section{近区方程的结构}\label{sec:o-structure}
 %======================================================================
 
@@ -254,18 +328,18 @@ X_{00}=X^A_in^i,\qquad X_{i0}=X^B_jn^jn_i+X^C_i,\qquad X_{ij}=X^D_kn^kn_in_j+X^E
 \end{equation}
 这是由 $n^i=\bar x^i/\bar r$、$\delta_{ij}$ 和一个常矢量能构造的全部对称张量，系数 $X^A_i,\dots,X^F_i$ 可以依赖 $\bar r$ 和 $\bar t$；矢量 $V_\alpha$（例如电磁势）的对应部分为 $V_0=V^0_in^i$、$V_i=V^B_jn^jn_i+V^C_i$。系数是三维矢量，对应 $\ell=1$ 的三个 $m$ 值。时间反演下 $g_{00}$、$g_{ij}$、$A_0$ 为偶，$g_{0i}$、$A_i$ 为奇，所以在这一块中 $g_{0i}$、$A_i$ 的分量必须是 $\bar t$ 的奇函数。
 
-\paragraph{这一块的输入。}把 \eqref{eq:harm} 用于 $\bar G^{(m)}=(h,a)$，按上一小节的分类和计阶，只保留进入领头非平凡阶的项。远区数据是 $\bar r$、$\bar t$ 的一次项，未知齐次项是 $\bar r^0$ 和 $\bar t/\bar r$ 的项：
+\paragraph{这一块的输入。}把 \eqref{eq:harm} 用于 $\bar G^{(m)}=(h,\mathcal A)$，按上一小节的分类和计阶，只保留进入领头非平凡阶的项。远区数据是 $\bar r$、$\bar t$ 的一次项，未知齐次项是 $\bar r^0$ 和 $\bar t/\bar r$ 的项：
 \begin{equation}
 \begin{aligned}
 h_{00}&=\bar r\,D^A\!\cdot n+H^A\!\cdot n,\qquad
 h_{i0}=\bar t\,D^C_i+\frac{\bar t}{\bar r}\big(\dot K^B\!\cdot n\,n_i+\dot K^C_i\big),\\
 h_{ij}&=\bar r\big(n_{(i}D^E_{j)}+\delta_{ij}\,D^F\!\cdot n\big)+H^D\!\cdot n\,n_in_j+H^E_{(i}n_{j)}+H^F\!\cdot n\,\delta_{ij},\\
-a_0&=\bar r\,E^0\!\cdot n+H'\!\cdot n,\qquad
-a_i=\bar t\,E^C_i+\frac{\bar t}{\bar r}\big(\dot K'^B\!\cdot n\,n_i+\dot K'^C_i\big).
+\mathcal A_0&=\bar r\,E^0\!\cdot n+H'\!\cdot n,\qquad
+\mathcal A_i=\bar t\,E^C_i+\frac{\bar t}{\bar r}\big(\dot K'^B\!\cdot n\,n_i+\dot K'^C_i\big).
 \end{aligned}
 \label{eq:block-input}
 \end{equation}
-$\bar r$ 的一次项必须是 $\bar x$ 的线性函数，\eqref{eq:harm} 中其余的结构（如 $\bar r\,(V\!\cdot n)n_in_j$）不是 $\bar x$ 的多项式，不会出现；静态的 $h_{i0}$、$a_i$ 和含 $\bar t$ 的 $h_{00}$、$h_{ij}$、$a_0$ 又被时间反演排除。所以数据只有 $D^A,D^C,D^E,D^F$ 四个度规矢量和 $E^0,E^C$ 两个电磁矢量。$\bar t\,D^C$ 和 $\bar t\,E^C$ 来自远区场对 $t$ 的导数；平移 $x^i=\lambda(\bar x^i+\zeta^i(t))$ 使 $\dd x^i$ 中多出 $\lambda\dot\zeta^i\dd t$，从而 $h_{i0}$ 中多出 $\dot\zeta_i$，它在 $t_0$ 附近展开的 $\bar t\,\ddot\zeta_i$ 一项就落在 $D^C$ 中。世界线修正正是这样进入数据的。$\dot K$、$\dot K'$ 上的点表示它们是低一阶的 $1/\bar r$ 项对 $t_0$ 的导数。数据的具体表达式在第~\ref{sec:o-first} 节给出。$m=1$ 时这一块只有静态的数据，即加速度和背景电场给出的 $h_{00}=-2\,a\cdot\bar x$、$a_0=\boldsymbol E\cdot\bar x$，相当于 $D^A=-2a$、$E^0=\boldsymbol E$。
+$\bar r$ 的一次项必须是 $\bar x$ 的线性函数，\eqref{eq:harm} 中其余的结构（如 $\bar r\,(V\!\cdot n)n_in_j$）不是 $\bar x$ 的多项式，不会出现；静态的 $h_{i0}$、$\mathcal A_i$ 和含 $\bar t$ 的 $h_{00}$、$h_{ij}$、$\mathcal A_0$ 又被时间反演排除。所以数据只有 $D^A,D^C,D^E,D^F$ 四个度规矢量和 $E^0,E^C$ 两个电磁矢量。$\bar t\,D^C$ 和 $\bar t\,E^C$ 来自远区场对 $t$ 的导数；平移 $x^i=\lambda(\bar x^i+\zeta^i(t))$ 使 $\dd x^i$ 中多出 $\lambda\dot\zeta^i\dd t$，从而 $h_{i0}$ 中多出 $\dot\zeta_i$，它在 $t_0$ 附近展开的 $\bar t\,\ddot\zeta_i$ 一项就落在 $D^C$ 中。世界线修正正是这样进入数据的。$\dot K$、$\dot K'$ 上的点表示它们是低一阶的 $1/\bar r$ 项对 $t_0$ 的导数。数据的具体表达式在第~\ref{sec:o-first} 节给出。$m=1$ 时这一块只有静态的数据，即加速度和背景电场给出的 $h_{00}=-2\,a\cdot\bar x$、$\mathcal A_0=\boldsymbol E\cdot\bar x$，相当于 $D^A=-2a$、$E^0=\boldsymbol E$。
 
 \paragraph{这一块的输出。}电磁应力无迹，所以 $E_{ab}=0$ 等价于 $R_{ab}-8\pi T_{ab}=0$，我们取后者的分量。按 \eqref{eq:harm} 在两个领头阶上写成
 \begin{equation}
@@ -299,7 +373,7 @@ R^Z & 0 & q & 0&0&0&0& 0&0&0&0&0&0&0&-1&-1
 \end{array}
 \label{eq:matrix}
 \end{equation}}
-表中每一行给出 \eqref{eq:block-output} 中一个系数矢量对各列输入的依赖，各列的推导见附录~\ref{app:matrix}。前六行是 Einstein 方程，后三行是 Maxwell 方程。度规列在 Einstein 行中的部分（左上和中上的块）是真空中已有的结果，GW 给出过（其中两行的订正见 \S\ref{sec:struct-gauge}）；电磁列 $E^0$、$E^C$，Maxwell 三行，以及数据列中正比于 $q$ 的项，是电真空中新出现的，由本文算出。各项的来源是：$E^0$、$E^C$ 列在 Einstein 行中是 Coulomb 场与均匀电场的交叉应力，在 Maxwell 行中是均匀电场在 $O(M)$ 背景中的散度；$D$ 列在 Maxwell 行中是 Coulomb 场在被 $D$ 弯曲的度规中的散度。$E^0$、$E^C$ 两列在每一行中都大小相等、符号相反，所以电磁数据只通过均匀电场 $e\equiv E^0-E^C$ 进入，这是电磁规范不变性的直接反映。
+表中每一行给出 \eqref{eq:block-output} 中一个系数矢量对各列输入的依赖，各列的推导见附录~\ref{app:matrix}。前六行是 Einstein 方程，后三行是 Maxwell 方程。度规列在 Einstein 行中的部分（左上和中上的块）是真空中已有的结果，GW 给出过（其中两行的订正见 \S\ref{sec:struct-gauge}）；电磁列 $E^0$、$E^C$，Maxwell 三行，以及数据列中正比于 $q$ 的项，是电真空中新出现的，由本文算出。各项的来源是：$E^0$、$E^C$ 列在 Einstein 行中是 Coulomb 场与均匀电场的交叉应力，在 Maxwell 行中是均匀电场在 $O(M)$ 背景中的散度；$D$ 列在 Maxwell 行中是 Coulomb 场在被 $D$ 弯曲的度规中的散度。$E^0$、$E^C$ 两列在每一行中都大小相等、符号相反，所以电磁数据只通过近区看到的均匀电场 $E^{\rm eff}\equiv E^0-E^C$ 进入。这是电磁规范不变性的直接反映：近区的电磁规范变换 $\chi=\bar t\,(c\cdot\bar x)$ 使 $E^0$、$E^C$ 平移同一个常矢量，$E^{\rm eff}$ 不变。
 
 记远区数据为 $d$，未知齐次项为 $u$，源项（\eqref{eq:hier} 的右边在这一块中的投影）为 $s$，这一块的方程就是
 \begin{equation}
@@ -322,18 +396,18 @@ w_4=(Y)+3(Z),
 \end{gather}
 这里 $(A),\dots,(Z)$ 指 \eqref{eq:matrix} 中 $R^A,\dots,R^Z$ 那一行。例如 $w_1$：(D) 中未知项以 $\tfrac32(H^A-H^D-H^F)+3\dot K^B$ 出现，(E) 中以 $-(H^A-H^D-H^F)-\dot K^B+\dot K^C$ 出现，$\tfrac23$(D)$+$(E) 剩下 $\dot K^B+\dot K^C$，再由 (B) 消去。把它们作用在数据列上，$w_2$、$w_3$、$w_4$ 给出恒为零的结果，是恒等关系；只有 $w_1$ 非平凡，
 \begin{equation}
-2M\,D^A_i-4M\,D^C_i+4q\,e_i=(w_1s)_i .
+2M\,D^A_i-4M\,D^C_i+4q\,E^{\rm eff}_i=(w_1s)_i .
 \label{eq:master}
 \end{equation}
 这就是决定运动的关系。它在每一阶上形式相同，不同阶之间只有数据的含义和源项 $s$ 不同。
 
-在电真空中，这一结构有两个具体的特点，都可以由矩阵直接读出。第一，Maxwell 方程那几行不给出独立的关系：电磁齐次解 $H'$、$\dot K'^B$、$\dot K'^C$ 只出现在 Maxwell 方程中，(Z) 确定 $\dot K'^B+\dot K'^C=qD^C$，(X) 确定 $H'$，(Y) 与 (Z) 成比例，此外不剩任何关系，所以 Maxwell 方程只确定电磁齐次解。第二，Einstein 方程中未知项出现的组合与真空情形相同，所以非平凡的组合本身不变，变化只在于这个组合中多出了电磁源项，即 \eqref{eq:master} 中的 $4q\,e$，它正比于 $q$ 乘电磁远区数据。电磁场对运动的影响因此只通过两条途径进入：Einstein 方程中的电磁应力，以及 RN 背景中的电荷对线性化算子的修正。
+在电真空中，这一结构有两个具体的特点，都可以由矩阵直接读出。第一，Maxwell 方程那几行不给出独立的关系：电磁齐次解 $H'$、$\dot K'^B$、$\dot K'^C$ 只出现在 Maxwell 方程中，(Z) 确定 $\dot K'^B+\dot K'^C=qD^C$，(X) 确定 $H'$，(Y) 与 (Z) 成比例，此外不剩任何关系，所以 Maxwell 方程只确定电磁齐次解。第二，Einstein 方程中未知项出现的组合与真空情形相同，所以非平凡的组合本身不变，变化只在于这个组合中多出了电磁源项，即 \eqref{eq:master} 中的 $4q\,E^{\rm eff}$，它正比于 $q$ 乘电磁远区数据。电磁场对运动的影响因此只通过两条途径进入：Einstein 方程中的电磁应力，以及 RN 背景中的电荷对线性化算子的修正。
 
-\eqref{eq:hier} 的第一式也是这样的问题，而且源为零。代入 $m=1$ 的数据 $D^A=-2a$、$e=\boldsymbol E$、$D^C=0$，\eqref{eq:master} 给出 $-4Ma+4q\boldsymbol E=0$，即 $M\boldsymbol a=q\boldsymbol E$。所以零阶的 Lorentz 力也是近区方程的可解条件。\citet{Gralla2010} 是用场方程的 Bianchi 恒等式作用在一阶的有效点粒子描述上得到这一结果的；这里的推导走的是另一条路，并且它与一阶、二阶的运动方程用的是同一套结构。一阶运动来自 \eqref{eq:hier} 的第二式，这时 $s=-\mathcal Q[\bar G^{(1)},\bar G^{(1)}]$ 不为零；\S\ref{sec:struct-dim}、\S\ref{sec:struct-Q} 说明怎样计算 $w_1s$。
+\eqref{eq:hier} 的第一式也是这样的问题，而且源为零。代入 $m=1$ 的数据 $D^A=-2a$、$E^{\rm eff}=\boldsymbol E$、$D^C=0$，\eqref{eq:master} 给出 $-4Ma+4q\boldsymbol E=0$，即 $M\boldsymbol a=q\boldsymbol E$。所以零阶的 Lorentz 力也是近区方程的可解条件。\citet{Gralla2010} 是用场方程的 Bianchi 恒等式作用在一阶的有效点粒子描述上得到这一结果的；这里的推导走的是另一条路，并且它与一阶、二阶的运动方程用的是同一套结构。一阶运动来自 \eqref{eq:hier} 的第二式，这时 $s=-\mathcal Q[\bar G^{(1)},\bar G^{(1)}]$ 不为零；\S\ref{sec:struct-dim}、\S\ref{sec:struct-Q} 说明怎样计算 $w_1s$。
 
 \subsection{纯规范扰动的检验}\label{sec:struct-gauge}
 
-纯规范扰动，即 $(h,a)=(\mathcal L_\xi g^{(0)},\mathcal L_\xi A^{(0)}+\dd\chi)$，是线性化方程的精确解，所以由场方程推出的任何关系都必须对它成立。取若干个生成元，例如 $\xi_0=\bar t\,(\boldsymbol c\cdot\bar{\boldsymbol x})$ 以及空间方向的线性和二次生成元，算出它们在 \eqref{eq:block-input} 中给出的各个输入矢量，代入 \eqref{eq:matrixform}，必须恒为零。这要求每个规范扰动对应的列组合落在矩阵的零空间中。以 $\xi_0=\bar t\,(\boldsymbol c\cdot\bar{\boldsymbol x})$ 为例，它给出 $D^A=2c$、$D^C=c$、$\dot K^B=-2Mc$，势的部分 $\mathcal L_\xi A^{(0)}$ 给出 $H'=qc$、$\dot K'^C=qc$。代入 (A) 行得 $3Mc-Mc-2Mc=0$，代入 (X) 行得 $qc-2qc+qc=0$，其余各行同样为零。代入 \eqref{eq:master} 的左边得 $4Mc-4Mc=0$，所以运动方程本身是规范不变的。电磁规范变换 $\chi=\bar t\,(\boldsymbol c\cdot\bar{\boldsymbol x})$ 给出 $E^0=E^C=c$，只通过 $e=0$ 进入，自动满足。
+纯规范扰动，即 $(h,\mathcal A)=(\mathcal L_\xi g^{(0)},\mathcal L_\xi A^{(0)}+\dd\chi)$，是线性化方程的精确解，所以由场方程推出的任何关系都必须对它成立。取若干个生成元，例如 $\xi_0=\bar t\,(\boldsymbol c\cdot\bar{\boldsymbol x})$ 以及空间方向的线性和二次生成元，算出它们在 \eqref{eq:block-input} 中给出的各个输入矢量，代入 \eqref{eq:matrixform}，必须恒为零。这要求每个规范扰动对应的列组合落在矩阵的零空间中。以 $\xi_0=\bar t\,(\boldsymbol c\cdot\bar{\boldsymbol x})$ 为例，它给出 $D^A=2c$、$D^C=c$、$\dot K^B=-2Mc$，势的部分 $\mathcal L_\xi A^{(0)}$ 给出 $H'=qc$、$\dot K'^C=qc$。代入 (A) 行得 $3Mc-Mc-2Mc=0$，代入 (X) 行得 $qc-2qc+qc=0$，其余各行同样为零。代入 \eqref{eq:master} 的左边得 $4Mc-4Mc=0$，所以运动方程本身是规范不变的。电磁规范变换 $\chi=\bar t\,(\boldsymbol c\cdot\bar{\boldsymbol x})$ 给出 $E^0=E^C=c$，只通过 $E^{\rm eff}=0$ 进入，自动满足。
 
 这个检验不依赖具体的计算方法，可以逐列核对矩阵。我们的矩阵对所有生成元都满足它。用同样的检验，我们发现 GW 中真空情形的对应矩阵有两行不满足。我们核对的是 arXiv:0806.3293 的第 5 版，即 2011 年 4 月修订的版本；GW 同年的勘误 \citep{GrallaWald2011erratum} 订正了若干式子，但没有涉及这一矩阵。例如代入第一个生成元，其中一行给出非零的结果。对照直接计算，这两行是排印错误，它们不进入运动方程，所以 GW 的运动方程不受影响。在用线性化方程直接核对真空二阶的过程中，我们还发现 \citet{Gralla2012} 中近区二阶潮汐解和一个规范变换中的若干系数需要订正。这些订正的细节见附录~\ref{app:corr}。
 
@@ -366,41 +440,41 @@ w_4=(Y)+3(Z),
 \section{一阶运动}\label{sec:o-first}
 %======================================================================
 
-第~\ref{sec:o-structure} 节把运动方程归结为一个关系 \eqref{eq:master}：近区第 $m$ 阶的远区数据 $D^A$、$D^C$、$e$ 满足 $2MD^A-4MD^C+4q\,e=w_1s$，并且在 $m=1$ 时由它读出了零阶运动 $M\boldsymbol a=q\boldsymbol E$。本节取 $m=2$，把关系的两边都具体算出来：左边需要远区一阶场在 $\gamma$ 附近的形式，以及世界线修正 $\zeta^i$ 怎样进入近区；右边需要近区一阶场的完整解，以及它构成的源项。两边相等，就是一阶运动方程。推导中不再引入新的原理，用到的只是第~\ref{sec:o-assump} 节的假设和第~\ref{sec:o-structure} 节的结构。
+第~\ref{sec:o-structure} 节把运动方程归结为一个关系 \eqref{eq:master}：近区第 $m$ 阶的远区数据 $D^A$、$D^C$、$E^{\rm eff}$ 满足 $2MD^A-4MD^C+4q\,E^{\rm eff}=w_1s$，并且在 $m=1$ 时由它读出了零阶运动 $M\boldsymbol a=q\boldsymbol E$。本节取 $m=2$，把关系的两边都具体算出来：左边需要远区一阶场在 $\gamma$ 附近的形式，以及世界线修正 $\zeta^i$ 怎样进入近区；右边需要近区一阶场的完整解，以及它构成的源项。两边相等，就是一阶运动方程。推导中不再引入新的原理，用到的只是第~\ref{sec:o-assump} 节的假设和第~\ref{sec:o-structure} 节的结构。
 
 先把结果说在前面。\emph{本节从 Einstein--Maxwell 场方程推出了带电小黑洞在一般电真空背景中的一阶运动方程 \eqref{eq:eom1}：它恰好是检验粒子的 Lorentz 力方程在世界线附近的线性化，其中的度规扰动和电磁场扰动换成 Detweiler--Whiting 正则场。}ZP 和 LFW 得到的是同一个方程，但都把“运动由正则场驱动”作为出发点：ZP 把它当作 Detweiler--Whiting 处方采用，LFW 依赖关于重整化的假设。在引力与电磁耦合的情形，这一处方此前没有从场方程推出过；LFW 在结论中明确把它列为尚未完成的工作。本节完成了这一推导。推导过程中还得到三个本身有意义的结果：近区一阶解与远区奇异场逐项一致（\S\ref{sec:first-near1}），一阶场之间的二次项可以由微分同胚恒等式手算出来（\S\ref{sec:first-source}），以及近区不产生任何局部力（\S\ref{sec:first-ZP}）。
 
 \subsection{远区一阶场与检验体的答案}\label{sec:first-far}
 
-\paragraph{远区扰动。}第 $n$ 阶远区扰动 $(h^{(n)},a^{(n)})=\tfrac1{n!}\partial^n_\lambda(g,A)|_{\lambda=0}$ 在 $\gamma$ 以外满足背景上的线性化 Einstein--Maxwell 方程（$n\ge2$ 时带有低阶场构成的源）。本节只用一阶，下面省去上标，$(h,a)$ 即一阶远区扰动，$f=\dd a$。由 \S\ref{sec:consequences}，它在 $\gamma$ 附近最多像 $1/r$ 那样奇异，$1/r$ 的系数就是近区背景 \eqref{eq:RN} 在大 $\bar r$ 处的 $1/\bar r$ 项，即质量 $M$ 和电荷 $q$ 的 Coulomb 场。按 GW 的论证（\citet{Gralla2010} 把它推广到一般场论），$(h,a)$ 作为分布在整个时空中满足带点源的线性化方程，源是沿 $\gamma$ 的质量 $M$ 和电荷 $q$。线性化 Einstein 方程的可积性要求点源的能动量守恒，这正是零阶运动 $M\boldsymbol a=q\boldsymbol E$；它已在 \S\ref{sec:struct-matrix} 由近区方程推出，两者一致。于是可以对度规和势同时取 Lorenz 规范。由于背景电磁场不为零，度规扰动和势扰动在线性化方程中耦合，推迟 Green 函数也是耦合的 \citep{ZimmermanPoisson2014}。
+\paragraph{远区扰动。}第 $n$ 阶远区扰动 $(h^{(n)},\mathcal A^{(n)})=\tfrac1{n!}\partial^n_\lambda(g,A)|_{\lambda=0}$ 在 $\gamma$ 以外满足背景上的线性化 Einstein--Maxwell 方程（$n\ge2$ 时带有低阶场构成的源）。本节只用一阶，下面省去上标，$(h,\mathcal A)$ 即一阶远区扰动，$\mathcal A\equiv\mathcal A^{(1)}$，$f=\dd\mathcal A$。由 \S\ref{sec:consequences}，它在 $\gamma$ 附近最多像 $1/r$ 那样奇异，$1/r$ 的系数就是近区背景 \eqref{eq:RN} 在大 $\bar r$ 处的 $1/\bar r$ 项，即质量 $M$ 和电荷 $q$ 的 Coulomb 场。按 GW 的论证（\citet{Gralla2010} 把它推广到一般场论），$(h,\mathcal A)$ 作为分布在整个时空中满足带点源的线性化方程，源是沿 $\gamma$ 的质量 $M$ 和电荷 $q$。线性化 Einstein 方程的可积性要求点源的能动量守恒，这正是零阶运动 $M\boldsymbol a=q\boldsymbol E$；它已在 \S\ref{sec:struct-matrix} 由近区方程推出，两者一致。于是可以对度规和势同时取 Lorenz 规范。由于背景电磁场不为零，度规扰动和势扰动在线性化方程中耦合，推迟 Green 函数也是耦合的 \citep{ZimmermanPoisson2014}。
 
-\paragraph{推迟解。}$(h,a)$ 与同一点源的推迟解之差，在 $\gamma$ 外光滑，并且在包括 $\gamma$ 在内的整个区域上满足齐次方程（两者的分布源相同）。要说明 $(h,a)$ 是推迟解加光滑场，需要下面的引理。
+\paragraph{推迟解。}$(h,\mathcal A)$ 与同一点源的推迟解之差，在 $\gamma$ 外光滑，并且在包括 $\gamma$ 在内的整个区域上满足齐次方程（两者的分布源相同）。要说明 $(h,\mathcal A)$ 是推迟解加光滑场，需要下面的引理。
 
 \emph{引理。}在 Lorenz 规范下，满足齐次耦合方程组、并且在 $\gamma$ 外光滑的分布，处处光滑。
 
 \emph{证明概要。}Lorenz 规范下方程组的主部是 $g^{ab}\nabla_a\nabla_b$ 乘单位矩阵，耦合只出现在低阶项中。这样的算子称为 normally hyperbolic 算子。对标量算子，主象征为实时，波前集在特征集之外为空，并在特征集内沿双特征线传播 \citep{Hormander1985}；\citet{Dencker1982} 把这一结果推广到方程组，主象征为实标量乘单位矩阵正是他所处理的情形之一，此时偏振集沿标量主象征的双特征线传播。\citet{Fewster2025} 把这些结果整理到向量丛上的 normally hyperbolic 算子，并指出这类算子在整个余切丛上都满足 Dencker 定理的条件（另见 \citet{SahlmannVerch2001}）。所以，源为零时，差值的波前集包含在特征集 $\{g^{ab}k_ak_b=0\}$ 中，并沿零双特征线传播。若差值的波前集含有 $\gamma$ 上的一点 $(x,k)$，则 $k$ 是零余矢量，过它的零双特征线投影为一条零测地线；$\gamma$ 类时，这条零测地线上有 $\gamma$ 外的点，差值在那里光滑，与传播性矛盾。所以波前集为空。
 
-引理还用到一点：由 (i)--(iii) 给出的 $(h,a)$ 可以经一个在 $\gamma$ 外光滑的规范变换化到 Lorenz 规范（GW 在真空情形是直接这样选取坐标的）。所需的规范矢量满足以 $\nabla^b\bar h_{ab}$（以及势的散度）为源的波动方程。由 (iii)，$(h,a)$ 在 $\gamma$ 附近按 $r$ 的幂次（及光滑的角向和时间依赖）展开，所以这个源是相对于 $\gamma$ 的余法分布（必要时对不局部可积的幂次取齐次延拓），它的波前集包含在 $\gamma$ 的余法丛中。$\gamma$ 类时，余法丛中的非零余矢量都是类空的，与特征集不相交；所以源的奇异性不会沿零双特征线传出，用推迟 Green 函数（对源先作光滑的时间截断，再由因果性去掉截断的影响）解出的规范矢量在 $\gamma$ 外光滑。这一步用到的是波前集在算子作用下的标准估计 \citep{Fewster2025}。\emph{在本文中，推迟解这一步以上述引理及其所引的微局部分析结果为依据；我们没有读到 Hörmander 的原书和 Dencker 的原文，这里依据的是 \citet{Fewster2025} 和 \citet{SahlmannVerch2001} 对这些结果的整理。}由引理，$(h,a)$ 等于推迟解加一个光滑的齐次解；后者对应入射辐射。与 GW 一样，我们把它取为零：这是对初始条件的选择，不是推导的结论。GW 也指出，保留它并不影响论证，它可以并入正则场一路带入计算。
+引理还用到一点：由 (i)--(iii) 给出的 $(h,\mathcal A)$ 可以经一个在 $\gamma$ 外光滑的规范变换化到 Lorenz 规范（GW 在真空情形是直接这样选取坐标的）。所需的规范矢量满足以 $\nabla^b\bar h_{ab}$（以及势的散度）为源的波动方程。由 (iii)，$(h,\mathcal A)$ 在 $\gamma$ 附近按 $r$ 的幂次（及光滑的角向和时间依赖）展开，所以这个源是相对于 $\gamma$ 的余法分布（必要时对不局部可积的幂次取齐次延拓），它的波前集包含在 $\gamma$ 的余法丛中。$\gamma$ 类时，余法丛中的非零余矢量都是类空的，与特征集不相交；所以源的奇异性不会沿零双特征线传出，用推迟 Green 函数（对源先作光滑的时间截断，再由因果性去掉截断的影响）解出的规范矢量在 $\gamma$ 外光滑。这一步用到的是波前集在算子作用下的标准估计 \citep{Fewster2025}。\emph{在本文中，推迟解这一步以上述引理及其所引的微局部分析结果为依据；我们没有读到 Hörmander 的原书和 Dencker 的原文，这里依据的是 \citet{Fewster2025} 和 \citet{SahlmannVerch2001} 对这些结果的整理。}由引理，$(h,\mathcal A)$ 等于推迟解加一个光滑的齐次解；后者对应入射辐射。与 GW 一样，我们把它取为零：这是对初始条件的选择，不是推导的结论。GW 也指出，保留它并不影响论证，它可以并入正则场一路带入计算。
 
 \paragraph{两种规范。}\label{sec:gauge}无穷小微分同胚 $\xi$ 和电磁规范 $\chi$ 作用在一阶扰动上：
 \begin{equation}
-h\to h-\mathcal L_\xi g,\qquad a\to a-\mathcal L_\xi A-\dd\chi .
+h\to h-\mathcal L_\xi g,\qquad \mathcal A\to\mathcal A-\mathcal L_\xi A-\dd\chi .
 \label{eq:gauge1}
 \end{equation}
 第二式中的 $\mathcal L_\xi A$ 包含 $\xi^cF_{ca}$，所以在电真空中，坐标变换也改变电磁扰动。坐标变换同时改变世界线在坐标中的位置，$\zeta^i\to\zeta^i+\xi^i|_\gamma$。下面的推导在 Lorenz 规范中进行，\S\ref{sec:first-gauge} 再检验结果在一般的光滑规范变换下的协变性。
 
-\paragraph{奇异场与正则场。}按 \citet{DetweilerWhiting2003}，并采用 ZP 在耦合情形中的构造，把推迟解分成奇异场 $(h^{\rm S},a^{\rm S})$ 和正则场 $(h^{\rm R},a^{\rm R})$。奇异场只依赖 $\gamma$ 附近的局部量，在 $\gamma$ 上奇异；正则场在 $\gamma$ 上光滑，满足齐次的线性化方程，包含全部尾巴积分。奇异场在 $\gamma$ 附近可以按距离展开，各项由 $M$、$q$ 和背景在 $\gamma$ 上的局部量（加速度、电磁场、曲率）决定。我们在带加速度的 Fermi 坐标 \eqref{eq:fermiacc}、\eqref{eq:Abg} 中把它展开到 $r^0$。$r^0$ 项有三个来源：Coulomb 场乘上 $\gamma$ 附近的红移和平行移动因子中的 $a\cdot x$；电荷源经背景电磁场对度规的一阶耦合；质量源经背景电磁场对势的一阶耦合。结果是（$n^i=x^i/r$，用到了 $M\boldsymbol a=q\boldsymbol E$）
+\paragraph{奇异场与正则场。}按 \citet{DetweilerWhiting2003}，并采用 ZP 在耦合情形中的构造，把推迟解分成奇异场 $(h^{\rm S},\mathcal A^{\rm S})$ 和正则场 $(h^{\rm R},\mathcal A^{\rm R})$。奇异场只依赖 $\gamma$ 附近的局部量，在 $\gamma$ 上奇异；正则场在 $\gamma$ 上光滑，满足齐次的线性化方程，包含全部尾巴积分。奇异场在 $\gamma$ 附近可以按距离展开，各项由 $M$、$q$ 和背景在 $\gamma$ 上的局部量（加速度、电磁场、曲率）决定。我们在带加速度的 Fermi 坐标 \eqref{eq:fermiacc}、\eqref{eq:Abg} 中把它展开到 $r^0$。$r^0$ 项有三个来源：Coulomb 场乘上 $\gamma$ 附近的红移和平行移动因子中的 $a\cdot x$；电荷源经背景电磁场对度规的一阶耦合；质量源经背景电磁场对势的一阶耦合。结果是（$n^i=x^i/r$，用到了 $M\boldsymbol a=q\boldsymbol E$）
 \begin{equation}
 \begin{gathered}
 h^{\rm S}_{00}\supset5q\,\boldsymbol E\cdot n,\qquad
 h^{\rm S}_{0i}\supset2q(\boldsymbol B\times n)_i,\qquad
 h^{\rm S}_{ij}\supset q\big(-4E_{(i}n_{j)}+\delta_{ij}\,\boldsymbol E\cdot n\big),\\
-a^{\rm S}_0\supset-\Big(M+\frac{q^2}{2M}\Big)\boldsymbol E\cdot n,\qquad
-a^{\rm S}_i\supset M(\boldsymbol B\times n)_i .
+\mathcal A^{\rm S}_0\supset-\Big(M+\frac{q^2}{2M}\Big)\boldsymbol E\cdot n,\qquad
+\mathcal A^{\rm S}_i\supset M(\boldsymbol B\times n)_i .
 \end{gathered}
 \label{eq:Sr0}
 \end{equation}
-$a^{\rm S}_0$ 中的 $-\tfrac{q^2}{2M}\boldsymbol E\cdot n=-\tfrac12q\,\boldsymbol a\cdot n$ 来自 Coulomb 势乘红移因子。奇异场的 $O(r)$ 项在 $h^{\rm S}_{00}$、$h^{\rm S}_{ij}$、$a^{\rm S}_0$ 中是 $x$ 的偶函数，在 $h^{\rm S}_{0i}$、$a^{\rm S}_i$ 中是静态的；按 \S\ref{sec:struct-sym} 的宇称和时间反演分类，它们都不进入决定运动的那一块。\eqref{eq:Sr0} 将在 \S\ref{sec:first-near1} 中与近区解对照。
+$\mathcal A^{\rm S}_0$ 中的 $-\tfrac{q^2}{2M}\boldsymbol E\cdot n=-\tfrac12q\,\boldsymbol a\cdot n$ 来自 Coulomb 势乘红移因子。奇异场的 $O(r)$ 项在 $h^{\rm S}_{00}$、$h^{\rm S}_{ij}$、$\mathcal A^{\rm S}_0$ 中是 $x$ 的偶函数，在 $h^{\rm S}_{0i}$、$\mathcal A^{\rm S}_i$ 中是静态的；按 \S\ref{sec:struct-sym} 的宇称和时间反演分类，它们都不进入决定运动的那一块。\eqref{eq:Sr0} 将在 \S\ref{sec:first-near1} 中与近区解对照。
 
 \paragraph{检验体的答案。}在推导之前，先写出要与之比较的方程。设一个质量 $M$、电荷 $q$ 的检验粒子在度规 $g+h$、电磁场 $F+f$ 中按 Lorentz 力运动，$(h,f)$ 是任意光滑的一阶扰动，粒子相对 $\gamma$ 的位移为 $\zeta^i$。在 Fermi 坐标中，以 $\gamma$ 上的固有时 $t$ 为参数，把运动方程对 $\zeta$ 和 $(h,f)$ 同时线性化。背景部分：$\Gamma^i_{00}=(1+a\cdot x)a_i+R_{0i0j}x^j$，$u^0=(1+a\cdot x)^{-1}$，场取在位移处，$F_{i0}(x)=E_i+x^k\partial_kF_{i0}$，速度带来磁力 $F_{ij}\dot\zeta^j$；其中 $-(a\cdot\zeta)a_i$ 与 $\tfrac qM(a\cdot\zeta)E_i$ 由零阶运动相消。扰动部分：$\gamma$ 上 $\delta\Gamma^i_{00}=h_{i0,0}-\tfrac12h_{00,i}-h_{ij}a_j$，$1/u^0$ 多出 $-\tfrac12h_{00}$，$F^i{}_0$ 多出 $f_{i0}-h_{ij}E_j$；其中 $h_{ij}a_j$ 与 $-\tfrac qMh_{ij}E_j$ 也由零阶运动相消。合起来，
 \begin{equation}
@@ -425,14 +499,14 @@ H'&=-M\boldsymbol E-\tfrac12q\boldsymbol a=-\Big(M+\frac{q^2}{2M}\Big)\boldsymbo
 \end{equation}
 代入后 (E)、(F) 两行自动成立，(F) 化为 $3M\boldsymbol a-3q\boldsymbol E=0$。$H^E$ 和 $H^D-H^F$ 不受约束，它们是平直时空中的规范自由度。
 
-\paragraph{磁宇称部分。}背景磁场给出 $a_i=\tfrac12(\boldsymbol B\times\bar{\boldsymbol x})_i$，属于磁宇称，与上面不混合。它在 $O(M)$ 背景中的响应是 $a_i=M(\boldsymbol B\times n)_i$。它与 Coulomb 场的交叉应力 $8\pi T_{0i}=2q(\boldsymbol B\times n)_i/\bar r^2$ 驱动度规：对 $h_{0i}=W(\boldsymbol B\times n)_i$，平直算子给出 $R_{0i}=W(\boldsymbol B\times n)_i/\bar r^2$，所以 $W=2q$。这是带电黑洞在磁场中获得的场角动量引起的参考系拖曳。
+\paragraph{磁宇称部分。}背景磁场给出 $\mathcal A_i=\tfrac12(\boldsymbol B\times\bar{\boldsymbol x})_i$，属于磁宇称，与上面不混合。它在 $O(M)$ 背景中的响应是 $\mathcal A_i=M(\boldsymbol B\times n)_i$。它与 Coulomb 场的交叉应力 $8\pi T_{0i}=2q(\boldsymbol B\times n)_i/\bar r^2$ 驱动度规：对 $h_{0i}=W(\boldsymbol B\times n)_i$，平直算子给出 $R_{0i}=W(\boldsymbol B\times n)_i/\bar r^2$，所以 $W=2q$。这是带电黑洞在磁场中获得的场角动量引起的参考系拖曳。
 
 \paragraph{与远区奇异场的对照。}由 \S\ref{sec:consequences} 的阶次对应，近区 $m=1$ 中 $\bar r^0$ 的项来自远区一阶场在 $\gamma$ 附近的 $r^0$ 项。远区一阶场是奇异场加正则场；正则场在 $\gamma$ 上光滑，它的 $r^0$ 项只是常数，没有 $\ell=1$ 的角度依赖。所以近区解中 $\ell=1$ 的 $\bar r^0$ 项必须全部来自奇异场。取 $H^D=0$、$H^E=-4q\boldsymbol E$、$H^F=q\boldsymbol E$，近区解给出
 \begin{equation}
-h_{00}=5q\,\boldsymbol E\cdot n,\qquad h_{ij}=q\big(-4E_{(i}n_{j)}+\delta_{ij}\boldsymbol E\cdot n\big),\qquad a_0=-\Big(M+\frac{q^2}{2M}\Big)\boldsymbol E\cdot n,
+h_{00}=5q\,\boldsymbol E\cdot n,\qquad h_{ij}=q\big(-4E_{(i}n_{j)}+\delta_{ij}\boldsymbol E\cdot n\big),\qquad \mathcal A_0=-\Big(M+\frac{q^2}{2M}\Big)\boldsymbol E\cdot n,
 \label{eq:near1-S}
 \end{equation}
-以及 $h_{0i}=2q(\boldsymbol B\times n)_i$、$a_i=M(\boldsymbol B\times n)_i$，与 \eqref{eq:Sr0} 逐项相同。这里要分清哪些是选取的，哪些是检验。$H^E$ 和 $H^D-H^F$ 是规范自由度，上面的取值只是为了对应远区所用的 Lorenz 规范，它们的一致不是检验。真正非平凡的一致是由方程确定的那些量：$H^A=5q\boldsymbol E$、$H^D+H^F=q\boldsymbol E$、$H'=-(M+q^2/2M)\boldsymbol E$，以及磁宇称部分的系数 $2q$ 和 $M$。这两组结果来源完全不同：\eqref{eq:Sr0} 来自远区推迟 Green 函数的 Hadamard 展开，这里的结果来自近区 RN 背景上的线性化方程。它们一致，是匹配本身的一个非平凡检验，也检验了矩阵 \eqref{eq:matrix} 中的电磁列和 Maxwell 行。\emph{这一对照是本文新做的}：它要求近区一阶场不为零，而这只在电真空中出现。
+以及 $h_{0i}=2q(\boldsymbol B\times n)_i$、$\mathcal A_i=M(\boldsymbol B\times n)_i$，与 \eqref{eq:Sr0} 逐项相同。这里要分清哪些是选取的，哪些是检验。$H^E$ 和 $H^D-H^F$ 是规范自由度，上面的取值只是为了对应远区所用的 Lorenz 规范，它们的一致不是检验。真正非平凡的一致是由方程确定的那些量：$H^A=5q\boldsymbol E$、$H^D+H^F=q\boldsymbol E$、$H'=-(M+q^2/2M)\boldsymbol E$，以及磁宇称部分的系数 $2q$ 和 $M$。这两组结果来源完全不同：\eqref{eq:Sr0} 来自远区推迟 Green 函数的 Hadamard 展开，这里的结果来自近区 RN 背景上的线性化方程。它们一致，是匹配本身的一个非平凡检验，也检验了矩阵 \eqref{eq:matrix} 中的电磁列和 Maxwell 行。\emph{这一对照是本文新做的}：它要求近区一阶场不为零，而这只在电真空中出现。
 
 \paragraph{近区一阶场的组成。}综上，近区一阶场由四部分组成。第一部分是常数度规 $c_{\alpha\beta}$，即正则场在 $\gamma$ 上的值加上平移产生的项，
 \begin{equation}
@@ -441,7 +515,7 @@ c_{00}=h^{\rm R}_{00}-2\,a\cdot\zeta,\qquad c_{0i}=h^{\rm R}_{0i}+\dot\zeta_i,\q
 \end{equation}
 以及它在 RN 背景中的 $1/\bar r$ 响应（这里的 $c_{\alpha\beta}$ 与 \eqref{eq:beta-exp} 中的 $1/r$ 系数无关）。$c_{00}$ 中的 $-2a\cdot\zeta$ 来自 $g_{00}=-(1+a\cdot x)^2$ 在 $x=\lambda(\bar x+\zeta)$ 处的值，$c_{0i}$ 中的 $\dot\zeta_i$ 来自 $\dd x^i$ 中的 $\lambda\dot\zeta^i\dd t$。
 
-第二部分是外场部分，包括 $h_{00}=-2a\cdot\bar x$、$a_0=\boldsymbol E\cdot\bar x$、$a_i=\tfrac12(\boldsymbol B\times\bar{\boldsymbol x})_i$，以及上面求出的 $\bar r^0$ 响应。记这一部分为 $G_2$，它单独满足 $\mathcal E^{(1)}[G_2]=0$。其余两部分是常数势和单极修正 $\delta M/\bar r$、$\delta q/\bar r$，前者是纯规范，不产生场。
+第二部分是外场部分，包括 $h_{00}=-2a\cdot\bar x$、$\mathcal A_0=\boldsymbol E\cdot\bar x$、$\mathcal A_i=\tfrac12(\boldsymbol B\times\bar{\boldsymbol x})_i$，以及上面求出的 $\bar r^0$ 响应。记这一部分为 $G_2$，它单独满足 $\mathcal E^{(1)}[G_2]=0$。其余两部分是常数势和单极修正 $\delta M/\bar r$、$\delta q/\bar r$，前者是纯规范，不产生场。
 物体的偶极已由平移消去（\S\ref{sec:struct-hier}）。
 
 \subsection{近区二阶的远区数据}\label{sec:first-data}
@@ -449,15 +523,15 @@ c_{00}=h^{\rm R}_{00}-2\,a\cdot\zeta,\qquad c_{0i}=h^{\rm R}_{0i}+\dot\zeta_i,\q
 现在取 $m=2$。按 \S\ref{sec:struct-hier} 的分类，数据来自远区背景和远区一阶场在 $\gamma$ 附近的展开，再经平移 $x=\lambda(\bar x+\zeta(t))$ 和 $t=t_0+\lambda\bar t$ 代入近区坐标。读出 \eqref{eq:block-input} 中的系数，进入 \eqref{eq:master} 的三个数据是
 \begin{align}
 D^A_i&=h^{\rm R}_{00,i}-2a_i\,(a\cdot\zeta)-2R_{0i0j}\zeta^j,\qquad D^C_i=h^{\rm R}_{i0,0}+\ddot\zeta_i,\label{eq:DAC}\\
-e_i&=f^{\rm R}_{i0}+\zeta^k\partial_kF_{i0}+F_{ij}\dot\zeta^j .\label{eq:e2}
+E^{\rm eff}_i&=f^{\rm R}_{i0}+\zeta^k\partial_kF_{i0}+F_{ij}\dot\zeta^j .\label{eq:e2}
 \end{align}
 各项的来源如下。
 \begin{itemize}[nosep]
 \item $D^A$：$h^{\rm R}_{00}$ 的梯度；$-(1+a\cdot x)^2$ 中的交叉项 $-2(a\cdot\bar x)(a\cdot\zeta)$；潮汐项 $-R_{0i0j}x^ix^j$ 中的交叉项 $-2R_{0i0j}\bar x^i\zeta^j$。
 \item $D^C$：$h^{\rm R}_{i0}$ 对时间的导数，以及 \S\ref{sec:struct-sym} 已经指出的 $\dot\zeta_i(t_0+\lambda\bar t)$ 中的 $\bar t\,\ddot\zeta_i$。世界线的加速度就从这里进入。
-\item $e$：近区看到的均匀电场。$f^{\rm R}_{i0}$ 是正则场；$\zeta^k\partial_kF_{i0}$ 是背景电场在位移处的值。$F_{ij}\dot\zeta^j$ 由两半合成：$A_0$ 经平移带出的 $\tfrac12F_{ji}\bar x^j\dot\zeta^i$ 给出 $E^0$ 中的一半，$A_i$ 中的 $\tfrac12\bar tF_{ji}\dot\zeta^j$ 给出 $E^C$ 中的另一半，只有两半相加，才是规范无关的运动电场 $\boldsymbol v\times\boldsymbol B$。这与 \S\ref{sec:struct-matrix} 中 $E^0$、$E^C$ 只以 $e=E^0-E^C$ 出现是一致的。
+\item $E^{\rm eff}$：近区看到的均匀电场。$f^{\rm R}_{i0}$ 是正则场；$\zeta^k\partial_kF_{i0}$ 是背景电场在位移处的值。$F_{ij}\dot\zeta^j$ 由两半合成：$A_0$ 经平移带出的 $\tfrac12F_{ji}\bar x^j\dot\zeta^i$ 给出 $E^0$ 中的一半，$A_i$ 中的 $\tfrac12\bar tF_{ji}\dot\zeta^j$ 给出 $E^C$ 中的另一半，只有两半相加，才是规范无关的运动电场 $\boldsymbol v\times\boldsymbol B$。这与 \S\ref{sec:struct-matrix} 中 $E^0$、$E^C$ 只以 $E^{\rm eff}=E^0-E^C$ 出现是一致的。
 \end{itemize}
-数据中只出现正则场：由 \S\ref{sec:first-far}，奇异场在 $h_{00}$、$h_{ij}$、$a_0$ 中没有 $\ell=1$ 的 $r^1$ 项，在 $h_{0i}$、$a_i$ 中的 $r^0$ 项只有磁宇称，它们都不进入这一块。这一点由两件事共同保证：奇异场展开本身的结构，以及这一块的宇称和时间反演分类。前者来自 ZP 给出的耦合 Hadamard 表示：奇异场在 $\gamma$ 附近的 $O(r)$ 项只有 $x^ix^j/s$ 型和 $s$ 乘常数型两种（$s$ 为到 $\gamma$ 的距离），所以在 $h_{00}$、$h_{ij}$、$a_0$ 中是 $x$ 的偶函数，在 $h_{0i}$、$a_i$ 中是静态的；后者把这些项排除在决定运动的那一块之外。单靠宇称并不能得出这一结论。
+数据中只出现正则场：由 \S\ref{sec:first-far}，奇异场在 $h_{00}$、$h_{ij}$、$\mathcal A_0$ 中没有 $\ell=1$ 的 $r^1$ 项，在 $h_{0i}$、$\mathcal A_i$ 中的 $r^0$ 项只有磁宇称，它们都不进入这一块。这一点由两件事共同保证：奇异场展开本身的结构，以及这一块的宇称和时间反演分类。前者来自 ZP 给出的耦合 Hadamard 表示：奇异场在 $\gamma$ 附近的 $O(r)$ 项只有 $x^ix^j/s$ 型和 $s$ 乘常数型两种（$s$ 为到 $\gamma$ 的距离），所以在 $h_{00}$、$h_{ij}$、$\mathcal A_0$ 中是 $x$ 的偶函数，在 $h_{0i}$、$\mathcal A_i$ 中是静态的；后者把这些项排除在决定运动的那一块之外。单靠宇称并不能得出这一结论。
 
 \subsection{源项}\label{sec:first-source}
 
@@ -475,12 +549,12 @@ s\supset-2\mathcal Q[\mathcal L_\xi G_0,G_2]=\mathcal E^{(1)}[\mathcal L_\xi G_2
 二次项因此化成了线性算子作用在 $\mathcal L_\xi G_2$ 上。$\mathcal L_\xi G_2$ 可以直接写出：$G_2$ 是静态的，$\xi^0\partial_0$ 不起作用，由 \eqref{eq:xic}，
 \begin{itemize}[nosep]
 \item 对 $h_{00}=-2a\cdot\bar x$：$(\mathcal L_\xi h)_{00}=\tfrac12c_{kl}\bar x^l\partial_kh_{00}+2h_{00}\partial_0\xi^0=\big(2c_{00}\,a-c\,a\big)\cdot\bar x$，是 $D^A$ 列，$D^{A\prime}=2c_{00}\,a-c\,a$，其中 $(c\,a)_i=c_{ij}a_j$；
-\item 对 $a_0=\boldsymbol E\cdot\bar x$：$(\mathcal L_\xi a)_0=\tfrac12c_{kl}\bar x^lE_k+a_0\partial_0\xi^0$，是 $E^0$ 列，$e'=\tfrac12c\,\boldsymbol E-\tfrac12c_{00}\boldsymbol E$；
-\item 其余各项或者是静态的 $h_{0i}$、$a_i$，属于另一块；或者是 $O(M,q)\,\bar r^0$ 的项，落在未知列 $H$、$H'$ 中，被 $w_1$ 消去。磁型部分与 $c_{0i}$ 的乘积也是这样。
+\item 对 $\mathcal A_0=\boldsymbol E\cdot\bar x$：$(\mathcal L_\xi\mathcal A)_0=\tfrac12c_{kl}\bar x^lE_k+\mathcal A_0\partial_0\xi^0$，是 $E^0$ 列，$E^{\rm eff\prime}=\tfrac12c\,\boldsymbol E-\tfrac12c_{00}\boldsymbol E$；
+\item 其余各项或者是静态的 $h_{0i}$、$\mathcal A_i$，属于另一块；或者是 $O(M,q)\,\bar r^0$ 的项，落在未知列 $H$、$H'$ 中，被 $w_1$ 消去。磁型部分与 $c_{0i}$ 的乘积也是这样。
 \end{itemize}
 $\mathcal L_\xi G_2$ 不含 $\bar t$ 的线性项，所以 $D^{C\prime}=0$。于是 $w_1s=w_1\mathsf A\,d'$，用 \eqref{eq:master} 左边的系数，
 \begin{equation}
-w_1s=2M\,D^{A\prime}+4q\,e'=4Mc_{00}\,a-2M\,c\,a+2q\,c\,\boldsymbol E-2q\,c_{00}\boldsymbol E=2q\,c_{00}\,\boldsymbol E ,
+w_1s=2M\,D^{A\prime}+4q\,E^{\rm eff\prime}=4Mc_{00}\,a-2M\,c\,a+2q\,c\,\boldsymbol E-2q\,c_{00}\boldsymbol E=2q\,c_{00}\,\boldsymbol E ,
 \label{eq:w1s}
 \end{equation}
 最后一步用了 $M\boldsymbol a=q\boldsymbol E$：$c\,a$ 与 $c\,\boldsymbol E$ 两项相消，$4Mc_{00}a=4qc_{00}\boldsymbol E$。$c_{ij}$ 和 $c_{0i}$ 都没有留下，只剩 $c_{00}$。恒等组合 $w_2$、$w_3$、$w_4$ 作用在这些列上为零，与 \S\ref{sec:struct-matrix} 一致。
@@ -601,22 +675,22 @@ H_0=r\int\frac{\dd r}{D^2}.
 
 \subsection{P 规范与二阶世界线}\label{sec:second-P}
 
-二阶远区扰动 $(j,b)\equiv\tfrac12\partial_\lambda^2(g,A)|_{\lambda=0}$ 的结构与一阶相同，奇异部分从 $1/r^2$ 开始。它在规范变换下的变化含 $\xi$ 与一阶场的二次项，以及二阶生成元 $\Xi$。
+二阶远区扰动 $(j,\mathcal A^{(2)})\equiv\tfrac12\partial_\lambda^2(g,A)|_{\lambda=0}$ 的结构与一阶相同，奇异部分从 $1/r^2$ 开始。它在规范变换下的变化含 $\xi$ 与一阶场的二次项，以及二阶生成元 $\Xi$。
 
-为了定义二阶的世界线，我们沿用 \citet{Gralla2012} 的做法，取一个以质心为中心的规范，称为 P 规范：近区到一阶不依赖 $\bar t$，质量偶极为零；一阶远区场取 Lorenz 规范；一阶场在 $\gamma$ 附近的光滑部分（记为 H 场）在 $\gamma$ 上为零，$h^{\rm H}(\gamma)=0$，$a^{\rm H}(\gamma)$ 为纯规范。在 P 规范中，物体的位置就是 $\gamma$，偏离 $\gamma$ 的运动全部编码在场的光滑部分中。在与 P 规范光滑相关的规范 $h=h^{\rm P}-\mathcal L_\xi g$ 中，世界线修正为 $Z^{(1)}=\xi|_\gamma$，二阶为 $Z^{(2)}=(\Xi+\xi\cdot\partial\xi)|_\gamma$。
+为了定义二阶的世界线，我们沿用 \citet{Gralla2012} 的做法，取一个以质心为中心的规范，称为 P 规范：近区到一阶不依赖 $\bar t$，质量偶极为零；一阶远区场取 Lorenz 规范；一阶场在 $\gamma$ 附近的光滑部分（记为 H 场）在 $\gamma$ 上为零，$h^{\rm H}(\gamma)=0$，$\mathcal A^{(1)\rm H}(\gamma)$ 为纯规范。在 P 规范中，物体的位置就是 $\gamma$，偏离 $\gamma$ 的运动全部编码在场的光滑部分中。在与 P 规范光滑相关的规范 $h=h^{\rm P}-\mathcal L_\xi g$ 中，世界线修正为 $Z^{(1)}=\xi|_\gamma$，二阶为 $Z^{(2)}=(\Xi+\xi\cdot\partial\xi)|_\gamma$。
 
 电真空中，这一构造有一处与真空不同，而它正好由上一小节保证。真空中近区一阶场可以取为零，“质心”只需要零阶的 Schwarzschild 解质量偶极为零。电真空中近区一阶场是 RN 黑洞在均匀外场和加速度中的响应，不为零；P 规范的条件要改成：近区到一阶等于 \S\ref{sec:o-dipole} 的解，并且质量偶极和电偶极都为零。由 \S\ref{sec:o-dipole}，这个解在视界正则的条件下除规范和自旋模式外是唯一的，相对质心的电偶极为零，所以这一条件可以满足。此外，P 规范在二阶的存在要求近区 $m=3$ 的可解条件能通过选取二阶加速度 $a_2$ 来满足；由第~\ref{sec:o-structure} 节，可解条件对 $a_2$ 是线性的，系数为 $M\neq0$，所以总能满足。
 
 \paragraph{奇异场与正则场。}P 规范中近区解里由 $M$、$q$ 和背景数据决定的部分，称为奇异场 S；总场减去奇异场是正则场 R。在一般的规范中，奇异场要随世界线移动：二阶的正则场是总场减去被 $\xi$ 拖动后的奇异场，
 \begin{equation}
-j^{\rm R}=j-\big(j^{\rm S}-\mathcal L_\xi h^{\rm S}\big),\qquad b^{\rm R}=b-\big(b^{\rm S}-\mathcal L_\xi a^{\rm S}\big).
+j^{\rm R}=j-\big(j^{\rm S}-\mathcal L_\xi h^{\rm S}\big),\qquad \mathcal A^{(2)\rm R}=\mathcal A^{(2)}-\big(\mathcal A^{(2)\rm S}-\mathcal L_\xi \mathcal A^{(1)\rm S}\big).
 \label{eq:Rdef}
 \end{equation}
 与一阶不同，二阶奇异场中哪些光滑项算作“由 $M$、$q$ 和背景数据决定”，并不唯一；这一点在 \S\ref{sec:second-ev} 讨论。
 
 \subsection{协变论证：二阶运动方程}\label{sec:second-cov}
 
-在 P 规范中，物体不动：$Z=0$。设此时 $Z=0$ 满足检验体在 H 场中的二阶微扰 Lorentz 力方程，即在度规 $g+\lambda h^{\rm H}+\lambda^2j^{\rm H}$、势 $A+\lambda a^{\rm H}+\lambda^2b^{\rm H}$ 中，把 Lorentz 力方程展开到 $\lambda^2$。这是近区 $m=3$ 可解条件在 P 规范中的内容，下两小节用近区计算检验它。
+在 P 规范中，物体不动：$Z=0$。设此时 $Z=0$ 满足检验体在 H 场中的二阶微扰 Lorentz 力方程，即在度规 $g+\lambda h^{\rm H}+\lambda^2j^{\rm H}$、势 $A+\lambda \mathcal A^{(1)\rm H}+\lambda^2\mathcal A^{(2)\rm H}$ 中，把 Lorentz 力方程展开到 $\lambda^2$。这是近区 $m=3$ 可解条件在 P 规范中的内容，下两小节用近区计算检验它。
 
 在这一前提下，结论由协变性直接得到。Lorentz 力方程在微分同胚和电磁规范变换下协变：同一个微分同胚把 Lorentz 力轨道映成 Lorentz 力轨道（参见 \S\ref{sec:struct-Q} 中协变性的用法）。用 $(\xi,\Xi,\chi)$ 变到与 P 规范光滑相关的规范，运动变为 $Z^{(1)}=\xi|_\gamma$、$Z^{(2)}=(\Xi+\xi\cdot\partial\xi)|_\gamma$，H 场相应地被拉回：
 \begin{gather*}
@@ -625,33 +699,33 @@ j^{\rm H}-\mathcal L_\xi h^{\rm H}+\tfrac12\big(\mathcal L_\xi\mathcal L_\xi g-\
 \end{gather*}
 势的情形相同。右边正是 \eqref{eq:Rdef} 的正则场。所以
 \begin{equation}
-\boxed{\;\text{二阶运动}=\text{检验体在正则场 }(h^{\rm R},j^{\rm R};\,a^{\rm R},b^{\rm R})\text{ 中的二阶微扰 Lorentz 力方程，}\;}
+\boxed{\;\text{二阶运动}=\text{检验体在正则场 }(h^{\rm R},j^{\rm R};\,\mathcal A^{(1)\rm R},\mathcal A^{(2)\rm R})\text{ 中的二阶微扰 Lorentz 力方程，}\;}
 \label{eq:eom2}
 \end{equation}
 正则场按 \eqref{eq:Rdef} 定义。这一步是精确的，不需要解出 $\Xi$。
 
-\eqref{eq:eom2} 是对整条方程的陈述，下面在背景的加速 Fermi 坐标中把它显式写出。不带电物体在真空中的显式二阶方程已由 \citet{Gralla2012} 给出。据我们所知，\eqref{eq:eom2x}--\eqref{eq:Nhh} 首次完整写出了带电体在一般电真空中、度规与电磁正则场耦合时的二阶微扰 Lorentz 力方程的分量形式。记一阶的偏离算子和一阶扰动场的力为
+\eqref{eq:eom2} 是对整条方程的陈述，下面在背景的加速 Fermi 坐标中把它显式写出。不带电物体在真空中的显式二阶方程已由 \citet{Gralla2012} 给出。据我们所知，\eqref{eq:eom2x}--\eqref{eq:Nhh} 首次完整写出了带电体在一般电真空中、度规与电磁正则场耦合时的二阶微扰 Lorentz 力方程的分量形式。这里 $Z^{(1)}$、$Z^{(2)}$ 是世界线的一阶和二阶修正（\S\ref{sec:struct-hier}、\S\ref{sec:second-P}）。在质量偶极为零的选择下，\eqref{eq:eom1} 中的平移 $\zeta$ 就是 $Z^{(1)}$。$h^{\rm R}$ 与 $f^{\rm R}=\dd\mathcal A^{(1)\rm R}$ 是一阶正则场的度规部分和场强，$j^{\rm R}$ 与 $\mathcal A^{(2)\rm R}$ 是 \eqref{eq:Rdef} 定义的二阶正则场，$k^{\rm R}=\dd\mathcal A^{(2)\rm R}$ 是后者的场强。记一阶的偏离算子和一阶扰动场的力为
 \begin{equation}
-\mathcal L_i[Z]=-R_{0i0j}Z^j+\frac qM\big(Z^k\partial_kF_{i0}+F_{ij}\dot Z^j\big),\qquad
+\mathcal K_i[Z]=-R_{0i0j}Z^j+\frac qM\big(Z^k\partial_kF_{i0}+F_{ij}\dot Z^j\big),\qquad
 \mathcal P_i[h,f]=\frac qMf_{i0}-\tfrac12a_ih_{00}-h_{i0,0}+\tfrac12h_{00,i},
 \label{eq:LP}
 \end{equation}
-则一阶方程 \eqref{eq:eom1} 就是 $\ddot Z^{(1)}_i=\mathcal L_i[Z^{(1)}]+\mathcal P_i[h^{\rm R},f^{\rm R}]$。把检验体的 Lorentz 力方程在度规 $g+\lambda h^{\rm R}+\lambda^2j^{\rm R}$、场强 $F+\lambda f^{\rm R}+\lambda^2k^{\rm R}$ 中沿 $x^i=\lambda Z^{(1)i}+\lambda^2Z^{(2)i}$ 展开到 $\lambda^2$，再用 $M\boldsymbol a=q\boldsymbol E$，得到
+则一阶方程 \eqref{eq:eom1} 就是 $\ddot Z^{(1)}_i=\mathcal K_i[Z^{(1)}]+\mathcal P_i[h^{\rm R},f^{\rm R}]$。把检验体的 Lorentz 力方程在度规 $g+\lambda h^{\rm R}+\lambda^2j^{\rm R}$、场强 $F+\lambda f^{\rm R}+\lambda^2k^{\rm R}$ 中沿 $x^i=\lambda Z^{(1)i}+\lambda^2Z^{(2)i}$ 展开到 $\lambda^2$，再用 $M\boldsymbol a=q\boldsymbol E$，得到
 \begin{equation}
-\ddot Z^{(2)}_i=\mathcal L_i[Z^{(2)}]+\mathcal P_i[j^{\rm R},k^{\rm R}]+N^{ZZ}_i+N^{Zh}_i+N^{hh}_i .
+\ddot Z^{(2)}_i=\mathcal K_i[Z^{(2)}]+\mathcal P_i[j^{\rm R},k^{\rm R}]+\mathcal N^{ZZ}_i+\mathcal N^{Zh}_i+\mathcal N^{hh}_i .
 \label{eq:eom2x}
 \end{equation}
-前两项与一阶的结构完全相同，只是换成二阶的位移和二阶正则场。其余三项是一阶量的二次式。这一结构可以这样理解。把坐标时的加速度写成位置、速度和场的函数 $\ddot x^i=\mathcal F_i(x,\dot x;\,g,F)$，\eqref{eq:eom2x} 就是 $\mathcal F_i$ 在 $\gamma$ 上对偏离量的二阶 Taylor 展开。$\mathcal L_i$ 和 $\mathcal P_i$ 是一阶变分，作用在二阶的位移和场上。三个 $N$ 是二阶变分作用在一阶量上，正好是 Hessian 的三块：
+前两项与一阶的结构完全相同，只是换成二阶的位移和二阶正则场。其余三项是一阶量的二次式。这一结构可以这样理解。把坐标时的加速度写成位置、速度和场的函数 $\ddot x^i=\mathcal F_i(x,\dot x;\,g,F)$，\eqref{eq:eom2x} 就是 $\mathcal F_i$ 在 $\gamma$ 上对偏离量的二阶 Taylor 展开。$\mathcal K_i$ 和 $\mathcal P_i$ 是一阶变分，作用在二阶的位移和场上。三个 $\mathcal N$ 是二阶变分作用在一阶量上，正好是 Hessian 的三块：
 \begin{equation*}
-N_i=\frac12\begin{pmatrix}u & v\end{pmatrix}
+\mathcal N_i=\frac12\begin{pmatrix}u & v\end{pmatrix}
 \begin{pmatrix}\partial_u\partial_u\mathcal F_i & \partial_u\partial_v\mathcal F_i\\ \partial_v\partial_u\mathcal F_i & \partial_v\partial_v\mathcal F_i\end{pmatrix}
 \begin{pmatrix}u\\ v\end{pmatrix}
-=N^{ZZ}_i+N^{Zh}_i+N^{hh}_i .
+=\mathcal N^{ZZ}_i+\mathcal N^{Zh}_i+\mathcal N^{hh}_i .
 \end{equation*}
 这里 $u=(Z^{(1)},\dot Z^{(1)})$，$v=(h^{\rm R},f^{\rm R})$，$\partial_u$、$\partial_v$ 分别表示对位移（及其速度）和对扰动场（及其导数）求变分，式子只表示结构，各块的分量由下面三式给出。下面记 $Z\equiv Z^{(1)}$、$h\equiv h^{\rm R}$、$f\equiv f^{\rm R}$，所有场都取在 $\gamma$ 上。只含位移的部分是
 \begin{equation}
 \begin{aligned}
-N^{ZZ}_i={}&2R_{0kij}Z^k\dot Z^j+\tfrac23\dot R_{0jik}Z^jZ^k-\tfrac13\nabla_kR_{0i0j}Z^jZ^k-\tfrac16\nabla_iR_{0j0k}Z^jZ^k\\
+\mathcal N^{ZZ}_i={}&2R_{0kij}Z^k\dot Z^j+\tfrac23\dot R_{0jik}Z^jZ^k-\tfrac13\nabla_kR_{0i0j}Z^jZ^k-\tfrac16\nabla_iR_{0j0k}Z^jZ^k\\
 &-\tfrac43(\boldsymbol a\cdot Z)R_{0i0j}Z^j-\tfrac16a_iR_{0j0k}Z^jZ^k+\dot Z_i\,(\dot{\boldsymbol a}\cdot Z+\boldsymbol a\cdot\dot Z)-\tfrac12a_i|\dot Z|^2\\
 &+\frac qM\Big[\tfrac12Z^jZ^k\partial_j\partial_kF_{i0}+Z^k\dot Z^j\partial_kF_{ij}+(\boldsymbol a\cdot Z)\big(Z^k\partial_kF_{i0}+F_{ij}\dot Z^j\big)\Big],
 \end{aligned}
@@ -662,18 +736,18 @@ N^{ZZ}_i={}&2R_{0kij}Z^k\dot Z^j+\tfrac23\dot R_{0jik}Z^jZ^k-\tfrac13\nabla_kR_{
 g_{00}=-(1+\boldsymbol a\cdot x)^2-R_{0i0j}x^ix^j-\tfrac13\nabla_kR_{0i0j}\,x^ix^jx^k-\tfrac43(\boldsymbol a\cdot x)\,R_{0i0j}x^ix^j+O(x^4).
 \label{eq:g00cubic}
 \end{equation}
-推法是把度规写成二阶的已知形式加上一般的三阶项，由 Riemann 张量的定义算出 $\nabla_kR_{0i0j}$ 在 $\gamma$ 上的值，再对三个指标对称化，解出三阶系数。$g_{0i}$、$g_{ij}$ 的三阶项不进入这一步。$\boldsymbol a=0$ 时 \eqref{eq:g00cubic} 是熟知的结果，含 $\boldsymbol a$ 的一项是加速世界线特有的。我们用 Schwarzschild 时空中的静止观测者独立核对了它。这一观测者有加速度。取随静态 Killing 流拖动的空间标架，它就是 Fermi--Walker 标架。静态切片的外曲率为零，所以片内的空间测地线也是时空测地线，Fermi 时间就是归一化的 Killing 时间。因此在它的 Fermi 坐标中 $g_{00}=-f(r)/f(r_0)$，$f=1-2m/r$，沿任一方向的空间测地线展开到三阶，都与 \eqref{eq:g00cubic} 一致。若去掉 $\tfrac43$ 一项，三阶不再一致。这个例子是独立的检验，并不单独证明一般背景中的公式。位移与一阶场的交叉项是
+推法是把度规写成二阶的已知形式加上一般的三阶项，由 Riemann 张量的定义算出 $\nabla_kR_{0i0j}$ 在 $\gamma$ 上的值，再对三个指标对称化，解出三阶系数。$g_{0i}$、$g_{ij}$ 的三阶项不进入这一步。$\boldsymbol a=0$ 时 \eqref{eq:g00cubic} 是熟知的结果，含 $\boldsymbol a$ 的一项是加速世界线特有的。我们用 Schwarzschild 时空中的静止观测者独立核对了它。这一观测者有加速度。取随静态 Killing 流拖动的空间标架，它就是 Fermi--Walker 标架。静态切片的外曲率为零，所以片内的空间测地线也是时空测地线，Fermi 时间就是归一化的 Killing 时间。因此在它的 Fermi 坐标中 $g_{00}=-(1-2m_{\rm S}/r)/(1-2m_{\rm S}/r_0)$，$m_{\rm S}$ 为 Schwarzschild 质量，沿任一方向的空间测地线展开到三阶，都与 \eqref{eq:g00cubic} 一致。若去掉 $\tfrac43$ 一项，三阶不再一致。这个例子是独立的检验，并不单独证明一般背景中的公式。位移与一阶场的交叉项是
 \begin{equation}
 \begin{aligned}
-N^{Zh}_i={}&Z^j\partial_j\Big(\frac qMf_{i0}+\tfrac12h_{00,i}-h_{i0,0}\Big)+\frac qMf_{ij}\dot Z^j-\dot Z^j\big(h_{0i,j}-h_{0j,i}+h_{ij,0}\big)-\tfrac12\dot Z_ih_{00,0}\\
-&-h_{ik}\,\mathcal L_k[Z]-\tfrac12h_{00}\,\frac qM\big(Z^k\partial_kF_{i0}+F_{ij}\dot Z^j\big)\\
+\mathcal N^{Zh}_i={}&Z^j\partial_j\Big(\frac qMf_{i0}+\tfrac12h_{00,i}-h_{i0,0}\Big)+\frac qMf_{ij}\dot Z^j-\dot Z^j\big(h_{0i,j}-h_{0j,i}+h_{ij,0}\big)-\tfrac12\dot Z_ih_{00,0}\\
+&-h_{ik}\,\mathcal K_k[Z]-\tfrac12h_{00}\,\frac qM\big(Z^k\partial_kF_{i0}+F_{ij}\dot Z^j\big)\\
 &+\tfrac12a_i(\boldsymbol a\cdot Z)h_{00}-\tfrac12a_iZ^jh_{00,j}+(\dot{\boldsymbol a}\cdot Z+\boldsymbol a\cdot\dot Z)h_{0i}-a_i\dot Z^jh_{0j}+\frac qM(\boldsymbol a\cdot Z)f_{i0},
 \end{aligned}
 \label{eq:NZh}
 \end{equation}
 一阶场自身的二次项是
 \begin{equation}
-N^{hh}_i=-h_{ik}\,\mathcal P_k[h,f]-\tfrac12h_{0i}h_{00,0}-\tfrac18a_ih_{00}^2-\frac q{2M}h_{00}f_{i0}.
+\mathcal N^{hh}_i=-h_{ik}\,\mathcal P_k[h,f]-\tfrac12h_{0i}h_{00,0}-\tfrac18a_ih_{00}^2-\frac q{2M}h_{00}f_{i0}.
 \label{eq:Nhh}
 \end{equation}
 \begin{table}[tbp]
@@ -683,17 +757,17 @@ N^{hh}_i=-h_{ik}\,\mathcal P_k[h,f]-\tfrac12h_{0i}h_{00,0}-\tfrac18a_ih_{00}^2-\
 \renewcommand{\arraystretch}{1.25}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}}
 \hline
-来源 & $N^{ZZ}_i$ & $N^{Zh}_i$ & $N^{hh}_i$\\[3pt]
+来源 & $\mathcal N^{ZZ}_i$ & $\mathcal N^{Zh}_i$ & $\mathcal N^{hh}_i$\\[3pt]
 \hline
 背景曲率 & $2R_{0kij}Z^k\dot Z^j$\newline $\tfrac23\dot R_{0jik}Z^jZ^k$\newline $-\tfrac13\nabla_kR_{0i0j}Z^jZ^k$\newline $-\tfrac16\nabla_iR_{0j0k}Z^jZ^k$ & — & —\\[3pt]
 背景电磁场的梯度 & $\frac qM\big[\tfrac12Z^jZ^k\partial_j\partial_kF_{i0}+Z^k\dot Z^j\partial_kF_{ij}\big]$ & — & —\\[3pt]
 一阶场取在位移处，含位移速度 & — & $Z^j\partial_j\big(\frac qMf_{i0}+\tfrac12h_{00,i}-h_{i0,0}\big)$\newline $\frac qMf_{ij}\dot Z^j$\newline $-\dot Z^j(h_{0i,j}-h_{0j,i}+h_{ij,0})$ & —\\[3pt]
-用扰动度规升指标 & — & $-h_{ik}\mathcal L_k[Z]$ & $-h_{ik}\mathcal P_k[h,f]$\newline $-\tfrac12h_{0i}h_{00,0}$\\[3pt]
+用扰动度规升指标 & — & $-h_{ik}\mathcal K_k[Z]$ & $-h_{ik}\mathcal P_k[h,f]$\newline $-\tfrac12h_{0i}h_{00,0}$\\[3pt]
 坐标时与固有时之差（红移因子） & $-\tfrac43(\boldsymbol a\cdot Z)R_{0i0j}Z^j$\newline $-\tfrac16a_iR_{0j0k}Z^jZ^k$\newline $\dot Z_i(\dot{\boldsymbol a}\cdot Z+\boldsymbol a\cdot\dot Z)$\newline $-\tfrac12a_i|\dot Z|^2$\newline $\frac qM(\boldsymbol a\cdot Z)\big(Z^k\partial_kF_{i0}+F_{ij}\dot Z^j\big)$ & $-\tfrac12\dot Z_ih_{00,0}$\newline $-\tfrac12h_{00}\frac qM\big(Z^k\partial_kF_{i0}+F_{ij}\dot Z^j\big)$\newline $\tfrac12a_i(\boldsymbol a\cdot Z)h_{00}$\newline $-\tfrac12a_iZ^jh_{00,j}$\newline $(\dot{\boldsymbol a}\cdot Z+\boldsymbol a\cdot\dot Z)h_{0i}$\newline $-a_i\dot Z^jh_{0j}$\newline $\frac qM(\boldsymbol a\cdot Z)f_{i0}$ & $-\tfrac18a_ih_{00}^2$\newline $-\frac q{2M}h_{00}f_{i0}$\\[3pt]
 \hline
 \end{tabular}
 \end{table}
-表~\ref{tab:Nterms} 按来源把三块中的各项分成五类。背景曲率一类是背景潮汐场的高阶部分，其中 $\dot R_{0jik}$ 项来自 $g_{0i}=-\tfrac23R_{0jik}x^jx^k$ 随时间的变化。第三类是一阶的力取在位移点、并含位移速度。最后一类来自坐标时与固有时之差，即红移因子 $1+\boldsymbol a\cdot x$、它随时间的变化，以及 $h_{00}$ 对归一化的修正。升指标一类来自用扰动后的度规把力的指标升上去。空间度规的曲率修正 $-\tfrac13R_{ikjl}x^kx^l$ 在引力和电磁两部分中各出现一次，由 $M\boldsymbol a=q\boldsymbol E$ 相消，不进入方程。这一展开由计算机代数完成，计算中允许 $\boldsymbol a$、$\boldsymbol E$、$\boldsymbol B$、$R_{0i0j}$、$R_{0jik}$ 随时间线性变化。展开到 $\lambda^2$ 后，实际出现的背景时间导数只有 $\dot{\boldsymbol a}$ 和 $\dot R_{0jik}$，其中 $\dot{\boldsymbol E}$ 已由 $M\dot{\boldsymbol a}=q\dot{\boldsymbol E}$ 并入 $\dot{\boldsymbol a}$。$\partial_tg_{ij}$ 和 $g_{00}$ 三阶系数的时间导数要到 $\lambda^3$ 才出现，场强在力中只取轨道上的值。核对分两步。先以 $g_{00}$ 的一般三阶系数写出方程，与计算机代数的结果逐项核对。再代入 \eqref{eq:g00cubic}，经对称化化为 \eqref{eq:NZZ} 中含 $\nabla R$ 的形式，这一步代数也单独核对过。不用 $M\boldsymbol a=q\boldsymbol E$、直接取 $q=0$ 的真空情形也单独核对过。此外还有两个检验。$\lambda$ 的一次项给出 \eqref{eq:eom1}。在 P 规范中 $Z=0$，$h^{\rm H}$ 在 $\gamma$ 上为零，$N^{ZZ}$、$N^{Zh}$、$N^{hh}$ 都为零，\eqref{eq:eom2x} 在 $Z^{(2)}=0$ 处化为 $\mathcal P_i[j^{\rm H},k^{\rm H}]=0$，这正是下一小节由近区计算检验的前提。
+表~\ref{tab:Nterms} 按来源把三块中的各项分成五类。背景曲率一类是背景潮汐场的高阶部分，其中 $\dot R_{0jik}$ 项来自 $g_{0i}=-\tfrac23R_{0jik}x^jx^k$ 随时间的变化。第三类是一阶的力取在位移点、并含位移速度。最后一类来自坐标时与固有时之差，即红移因子 $1+\boldsymbol a\cdot x$、它随时间的变化，以及 $h_{00}$ 对归一化的修正。升指标一类来自用扰动后的度规把力的指标升上去。空间度规的曲率修正 $-\tfrac13R_{ikjl}x^kx^l$ 在引力和电磁两部分中各出现一次，由 $M\boldsymbol a=q\boldsymbol E$ 相消，不进入方程。这一展开由计算机代数完成，计算中允许 $\boldsymbol a$、$\boldsymbol E$、$\boldsymbol B$、$R_{0i0j}$、$R_{0jik}$ 随时间线性变化。展开到 $\lambda^2$ 后，实际出现的背景时间导数只有 $\dot{\boldsymbol a}$ 和 $\dot R_{0jik}$，其中 $\dot{\boldsymbol E}$ 已由 $M\dot{\boldsymbol a}=q\dot{\boldsymbol E}$ 并入 $\dot{\boldsymbol a}$。$\partial_tg_{ij}$ 和 $g_{00}$ 三阶系数的时间导数要到 $\lambda^3$ 才出现，场强在力中只取轨道上的值。核对分两步。先以 $g_{00}$ 的一般三阶系数写出方程，与计算机代数的结果逐项核对。再代入 \eqref{eq:g00cubic}，经对称化化为 \eqref{eq:NZZ} 中含 $\nabla R$ 的形式，这一步代数也单独核对过。不用 $M\boldsymbol a=q\boldsymbol E$、直接取 $q=0$ 的真空情形也单独核对过。此外还有两个检验。$\lambda$ 的一次项给出 \eqref{eq:eom1}。在 P 规范中 $Z=0$，$h^{\rm H}$ 在 $\gamma$ 上为零，$\mathcal N^{ZZ}$、$\mathcal N^{Zh}$、$\mathcal N^{hh}$ 都为零，\eqref{eq:eom2x} 在 $Z^{(2)}=0$ 处化为 $\mathcal P_i[j^{\rm H},k^{\rm H}]=0$，这正是下一小节由近区计算检验的前提。
 
 物体的电荷由 Gauss 定律守恒。质量若在一阶随时间变化，会以 $\bar t\,\delta\dot M/\bar r$ 的形式出现在近区二阶场中。决定它的是线性化方程 $(0i)$ 分量的 $\ell=0$ 部分。在领头的平直算子上，这一部分是线性化的动量约束。对最一般的 $\ell=0$ 拟设，球面平均后 $n^iE^{(1)}_{0i}$ 中 $\bar r^{-2}$ 项的系数不含 $h_{00}$ 和 $h_{0i}$，只依赖 $h_{ij}$ 中 $\bar t/\bar r$ 项的系数，而后者正是空间度规 ADM 质量变化率的两倍。所以这一系数等于 $2\,\delta\dot M$，与规范无关。所以 $\delta\dot M$ 只能来自这一分量中的源项，即流入物体的能流。近区二阶的源是两个近区一阶场的乘积。我们直接算了它在 $(0i)$ 分量中的 $\ell=0$ 部分，一阶场包括均匀电场、磁场和加速度的响应以及全部规范参数，结果在所检查的 $\bar r$ 各个幂次上都为零。这也可以从对称性看出：这一分量是时间反演下为奇的真标量，只能由电型场与磁型场的乘积给出，而两者能组成的唯一标量 $\boldsymbol E\cdot\boldsymbol B$ 是赝标量。所以 $\delta\dot M=0$，到二阶运动所需的阶数，$M$ 不变。
 
@@ -708,9 +782,9 @@ N^{hh}_i=-h_{ik}\,\mathcal P_k[h,f]-\tfrac12h_{0i}h_{00,0}-\tfrac18a_ih_{00}^2-\
 6Ma_2-6q\boldsymbol E_2+6M\dot h_C+6q\,\dot a_C-(M^2-q^2)(h_E+2h_F)=0 .
 \label{eq:ck15}
 \end{equation}
-其中 $\dot h_C=D^C_2$ 是二阶场中常数 $h_{0i}$ 的时间导数，$\boldsymbol E_2-\dot a_C=e_2$ 是规范无关的二阶均匀电场（与 \S\ref{sec:first-data} 中 $e$ 的合成相同），$h_E$、$h_F$ 是一阶远区场 $h_{ij}$ 中 $\ell=1$ 的 $r^2$ 项。最后一项只表示 $a_2$、$\boldsymbol E_2$ 的规范依赖：$h_E$、$h_F$ 的结构正好由平直规范矢量 $\xi_i=r^3(c_1v_i+c_2n_i\,n\cdot v)$ 生成，$h_E+2h_F=6(c_1+c_2)$；同一个 $\xi$ 作用在 RN 背景上，使 $a_2$ 平移 $M(c_1+c_2)$、$\boldsymbol E_2$ 平移 $q(c_1+c_2)$，三者之和为 $6M^2-6q^2-6(M^2-q^2)=0$。在 $h_E=h_F=0$ 的规范中（Gralla 的 P 规范即如此），
+其中 $\dot h_C=D^C_2$ 是二阶场中常数 $h_{0i}$ 的时间导数，$\boldsymbol E_2-\dot{\mathcal A}_C=E^{\rm eff}_2$ 是近区看到的二阶均匀电场（与 \S\ref{sec:first-data} 中 $E^{\rm eff}$ 的合成方式相同），$h_E$、$h_F$ 是一阶远区场 $h_{ij}$ 中 $\ell=1$ 的 $r^2$ 项。最后一项只表示 $a_2$、$\boldsymbol E_2$ 的规范依赖：$h_E$、$h_F$ 的结构正好由平直规范矢量 $\xi_i=r^3(c_1v_i+c_2n_i\,n\cdot v)$ 生成，$h_E+2h_F=6(c_1+c_2)$；同一个 $\xi$ 作用在 RN 背景上，使 $a_2$ 平移 $M(c_1+c_2)$、$\boldsymbol E_2$ 平移 $q(c_1+c_2)$，三者之和为 $6M^2-6q^2-6(M^2-q^2)=0$。在 $h_E=h_F=0$ 的规范中（Gralla 的 P 规范即如此），
 \begin{equation}
-M\boldsymbol a_2=q\,e_2-M\,D^C_2 .
+M\boldsymbol a_2=q\,E^{\rm eff}_2-M\,D^C_2 .
 \label{eq:ck15a2}
 \end{equation}
 \eqref{eq:ck15a2} 正是主关系 \eqref{eq:master} 在源项为零时的形式（$D^A=-2\boldsymbol a_2$）：同一个关系贯穿零阶、一阶和二阶，只是数据换成了二阶的。它恰好是检验体在 H 场中的二阶微扰 Lorentz 力方程在 $Z=0$ 处的内容，因为后者的所有二次项都含 $h^{\rm H}(\gamma)$ 或速度，在 P 规范中为零。所以 \S\ref{sec:second-cov} 的前提在真空中成立。特别是，\emph{近区没有产生任何局部项}：没有 $\dot{\boldsymbol E}$、$\dot{\boldsymbol a}_1$ 的项，也没有 $q^2/M$、$qM$ 型的自耦合修正；二阶近区场对一阶数据的依赖经时间导数进入三阶，但在可解条件中全部消去。
@@ -749,7 +823,7 @@ $X\neq0$ 并不意味着存在新的力。检验是 Majumdar--Papapetrou 构型�
 
 \citet{Gralla2012} 在真空中得到的二阶方程，是正则场中的测地方程加一项 $\delta\mathcal E_{ij}Z^{(1)j}$，$\delta\mathcal E_{ij}$ 是一阶 H 场的潮汐部分。Gralla 本人已经指出，这一项反映运动实际上只在他所说的 BG 场中是测地线；\citet{Pound2017} 进一步说明，差别来自奇异场的定义：Gralla 把 $\mathcal L_\xi h^{\rm R}$ 一项算进了奇异场，因此他的有效度规不是真空解。\citet{BarackPound2019} 认为两种表述大体上的关系已经清楚，但尚未逐项比较。\eqref{eq:Rdef} 把 $-\mathcal L_\xi h^{\rm H}$ 留在正则场中，与 Pound 的选择一致；在这一定义下，\eqref{eq:eom2} 不多出任何项。我们的计算与上述解释一致：在 \eqref{eq:eom2} 中把正则场换成 Gralla 型的定义 $j^{\rm R}_{\rm G}=j-(j^{\rm P}-\mathcal L_\xi h^{\rm P})$，真空中恰好多出 $\delta\mathcal E_{ij}Z^{(1)j}$。
 
-本文在这里新增的是电真空中的完整形式。两种定义之差 $-\mathcal L_\xi h^{\rm H}$、$-\mathcal L_\xi a^{\rm H}$ 线性地进入二阶微扰 Lorentz 力方程。P 规范中一阶 H 场在 $\gamma$ 附近为 $h^{\rm H}_{00}=-2\boldsymbol a_1\cdot x-\delta\mathcal E_{kl}x^kx^l$，$a^{\rm H}_0=\boldsymbol f\cdot x+\dots$，$a^{\rm H}_i=\tfrac12(\boldsymbol b\times x)_i$。代入后，规范矢量的导数全部消去（对任意线性 $\xi$ 逐项核对），结果只依赖位移 $Z=\xi|_\gamma$：
+本文在这里新增的是电真空中的完整形式。两种定义之差 $-\mathcal L_\xi h^{\rm H}$、$-\mathcal L_\xi \mathcal A^{(1)\rm H}$ 线性地进入二阶微扰 Lorentz 力方程。P 规范中一阶 H 场在 $\gamma$ 附近为 $h^{\rm H}_{00}=-2\boldsymbol a_1\cdot x-\delta\mathcal E_{kl}x^kx^l$，$\mathcal A^{(1)\rm H}_0=\boldsymbol f\cdot x+\dots$，$\mathcal A^{(1)\rm H}_i=\tfrac12(\boldsymbol b\times x)_i$。代入后，规范矢量的导数全部消去（对任意线性 $\xi$ 逐项核对），结果只依赖位移 $Z=\xi|_\gamma$：
 \begin{equation}
 \ddot Z^{(2)}_i\Big|_{\rm Gralla}-\ddot Z^{(2)}_i\Big|_{\eqref{eq:eom2}}
 =\delta\mathcal E_{ik}Z^k+a_{1i}\,\dot Z^0-a_{0i}\,(\boldsymbol a_1\cdot Z)-\frac qM\Big[Z^k\partial_kf^{\rm H}_{i0}+f^{\rm H}_{ik}\dot Z^k\Big].
@@ -770,7 +844,7 @@ $q=0$、真空时只剩 $\delta\mathcal E_{ik}Z^k$。方括号中是一阶正则
 
 \citet{AlekseevBelinski2007}（下称 AB）给出了两个 RN 源静止平衡的精确解，不需要支杆。平衡条件为
 \begin{equation}
-m_1m_2=(e_1-\gamma)(e_2+\gamma),\qquad \gamma=\frac{m_2e_1-m_1e_2}{\ell+m_1+m_2},
+m_1m_2=(e_1-\varpi)(e_2+\varpi),\qquad \varpi=\frac{m_2e_1-m_1e_2}{\ell+m_1+m_2},
 \label{eq:AB}
 \end{equation}
 $\ell$ 是 Weyl 坐标中两源中心的距离。他们还证明，两个非极端黑洞不能这样平衡；平衡只发生在一个黑洞与一个裸奇点之间，或两个极端源之间（Majumdar--Papapetrou）。所以我们取的构型是：一个小的、非极端的带电黑洞，位于一个大的 RN 裸奇点（$e_2>m_2$）之外。小黑洞就是本文的物体，大源提供背景（图~\ref{fig:ab}）。
@@ -783,9 +857,9 @@ $\ell$ 是 Weyl 坐标中两源中心的距离。他们还证明，两个非极�
 
 $\ell$ 是 Weyl 坐标中的距离，依赖坐标。$m_1$ 是源的质量参数，但不是检验体方程中出现的质量。两者都不能直接与运动方程比较，要换成不变量。小黑洞用视界面积 $A_1$、电荷 $e_1$ 和表面引力 $\kappa_1$ 刻画。由视界在 Weyl 坐标中是轴上一段棒，可以在棒的中点算出
 \begin{equation*}
-r_+^2\equiv\frac{A_1}{4\pi}=\frac{\mathcal D^2}{\ell^2-\sigma_2^2+\gamma^2},\qquad \mathcal D=(m_1+\sigma_1)(m_2+\ell)-e_1(e_2+\gamma),
+r_+^2\equiv\frac{A_1}{4\pi}=\frac{\mathcal D^2}{\ell^2-\sigma_2^2+\varpi^2},\qquad \mathcal D=(m_1+\sigma_1)(m_2+\ell)-e_1(e_2+\varpi),
 \end{equation*}
-其中 $\sigma_1^2=m_1^2-e_1^2+2e_1\gamma$、$\sigma_2^2=m_2^2-e_2^2-2e_2\gamma$。我们也验证了 $\kappa_1$ 沿整个视界为常数。由面积和电荷定义小黑洞的局部质量 $\mu=(r_+^2+e_1^2)/2r_+$，即同面积、同电荷的孤立 RN 黑洞的质量；由表面引力定义它所在处的红移 $N=\kappa_1/\kappa_{\rm loc}(\mu,e_1)=2\sigma_1r_+/(r_+^2-e_1^2)$。大源用总质量 $M_{\rm tot}=m_1+m_2$ 和总电荷 $Q_{\rm tot}=e_1+e_2$。检验电荷在 RN$(M_{\rm tot},Q_{\rm tot})$ 中、红移为 $N$ 的半径 $R$ 处静止的条件（Bonnor 条件 \citep{Bonnor1993}）为 $e/\mu=(M_{\rm tot}R-Q_{\rm tot}^2)/(Q_{\rm tot}RN)$。记精确解与它之比为
+其中 $\sigma_1^2=m_1^2-e_1^2+2e_1\varpi$、$\sigma_2^2=m_2^2-e_2^2-2e_2\varpi$。我们也验证了 $\kappa_1$ 沿整个视界为常数。由面积和电荷定义小黑洞的局部质量 $\mu=(r_+^2+e_1^2)/2r_+$，即同面积、同电荷的孤立 RN 黑洞的质量；由表面引力定义它所在处的红移 $N=\kappa_1/\kappa_{\rm loc}(\mu,e_1)=2\sigma_1r_+/(r_+^2-e_1^2)$。大源用总质量 $M_{\rm tot}=m_1+m_2$ 和总电荷 $Q_{\rm tot}=e_1+e_2$。检验电荷在 RN$(M_{\rm tot},Q_{\rm tot})$ 中、红移为 $N$ 的半径 $R$ 处静止的条件（Bonnor 条件 \citep{Bonnor1993}）为 $e/\mu=(M_{\rm tot}R-Q_{\rm tot}^2)/(Q_{\rm tot}RN)$。记精确解与它之比为
 \begin{equation}
 B=1+B_1\varepsilon+B_2\varepsilon^2+\dots,\qquad e_1=\varepsilon e .
 \label{eq:Bexp}
@@ -883,7 +957,7 @@ L=\frac\mu2\,U^3\,\delta_{ij}v^iv^j-\frac{\mu m_2\,[\eta m_2+(\eta-\delta)\rho]}
 \section{系数矩阵的推导}\label{app:matrix}
 %======================================================================
 
-本附录逐列推导正文的系数矩阵 \eqref{eq:matrix}。记号沿用 \S\ref{sec:struct-sym}，并省略近区量上的横线：$t$、$x^i$、$r$、$n^i$ 指 $\bar t$、$\bar x^i$、$\bar r$、$\bar n^i$，$(h,a)$ 指这一阶的近区度规扰动和势扰动。
+本附录逐列推导正文的系数矩阵 \eqref{eq:matrix}。记号沿用 \S\ref{sec:struct-sym}，并省略近区量上的横线：$t$、$x^i$、$r$、$n^i$ 指 $\bar t$、$\bar x^i$、$\bar r$、$\bar n^i$，$(h,\mathcal A)$ 指这一阶的近区度规扰动和势扰动。
 
 先说明要算的是什么。矩阵的每一列对应 \eqref{eq:block-input} 中的一个输入矢量，例如 $D^A$ 列就是 $h_{00}=r\,D^A\!\cdot n$、其余为零的那个扰动。把它代入线性化的 Einstein--Maxwell 方程，按 \eqref{eq:block-output} 的形式读出 $1/r^2$ 阶和 $t/r^3$ 阶的系数，得到的九个数就是这一列。由 \S\ref{sec:struct-hier} 的阶次分析，有两点简化。第一，背景只需取到 $M$、$q$ 的一次，即 \eqref{eq:bgOM}：
 \begin{equation*}
@@ -1025,13 +1099,13 @@ R_{ij}=\frac M{r^2}\Big(3\,V\!\cdot n\,n_in_j-2V_{(i}n_{j)}-\tfrac52\,V\!\cdot n
 \begin{equation*}
 8\pi\,\delta T_{ab}=2\big(F^{(0)}_{ac}f_b{}^c+f_{ac}F^{(0)}{}_b{}^c\big)-\eta_{ab}F^{(0)}_{cd}f^{cd}.
 \end{equation*}
-$E^0$ 列 $a_0=E^0\!\cdot x$ 和 $E^C$ 列 $a_i=tE^C_i$ 都给出均匀电场 $f_{i0}=E^0_i-E^C_i\equiv e_i$，$f_{ij}=0$。代入得
+$E^0$ 列 $\mathcal A_0=E^0\!\cdot x$ 和 $E^C$ 列 $\mathcal A_i=tE^C_i$ 都给出均匀电场 $f_{i0}=E^0_i-E^C_i\equiv E^{\rm eff}_i$，$f_{ij}=0$。代入得
 \begin{equation*}
--8\pi\,\delta T_{00}=-\frac{2q\,e\!\cdot n}{r^2},\qquad
+-8\pi\,\delta T_{00}=-\frac{2q\,E^{\rm eff}\!\cdot n}{r^2},\qquad
 -8\pi\,\delta T_{0i}=0,\qquad
--8\pi\,\delta T_{ij}=\frac{q}{r^2}\big(4\,e_{(i}n_{j)}-2\,\delta_{ij}\,e\!\cdot n\big).
+-8\pi\,\delta T_{ij}=\frac{q}{r^2}\big(4\,E^{\rm eff}_{(i}n_{j)}-2\,\delta_{ij}\,E^{\rm eff}\!\cdot n\big).
 \end{equation*}
-这是 Coulomb 场与均匀电场的交叉能量密度和交叉 Maxwell 应力。所以 $E^0$ 列在 $R^A$、$R^E$、$R^F$ 中为 $-2q$、$4q$、$-2q$，$E^C$ 列为其相反数。两列只通过 $e$ 进入，这是电磁规范不变性的直接反映。
+这是 Coulomb 场与均匀电场的交叉能量密度和交叉 Maxwell 应力。所以 $E^0$ 列在 $R^A$、$R^E$、$R^F$ 中为 $-2q$、$4q$、$-2q$，$E^C$ 列为其相反数。两列只通过 $E^{\rm eff}$ 进入，这是电磁规范不变性的直接反映。
 
 再看 Maxwell 方程。由 $\nabla_bF^{ab}=(-g)^{-1/2}\partial_b\big[(-g)^{1/2}g^{ac}g^{bd}F_{cd}\big]$，线性化后分成三部分。平直部分只作用在势扰动上：
 \begin{equation}
@@ -1049,7 +1123,7 @@ Y^{0i}=\tfrac12\big(h_{00}+h_{kk}\big)\,\mathcal E_i-h_{ik}\,\mathcal E_k,\qquad
 \label{eq:app-Y}
 \end{equation}
 
-各列在 Maxwell 方程中的贡献如下。$E^0$ 列只经过 \eqref{eq:app-MM}，$\mathcal M^0_{(M)}=2e_i\partial_i\Phi=-2\,e\!\cdot n/r^2$，所以在 $R^X$ 中为 $-2M$，$E^C$ 列为 $2M$。三个静态的度规数据列 $D^A$、$D^E$、$D^F$ 经过 \eqref{eq:app-Y}，都给出 $\mathcal M^0_{(q)}=\tfrac q2\,V\!\cdot n/r^2$，即在 $R^X$ 中都是 $\tfrac q2$；物理上，远区场的梯度使近区度规偏离平直，Coulomb 场在这个度规中不再满足平直的 Maxwell 方程。$D^C$ 列给出 $Y^{ij}=qt\,(V_jx_i-V_ix_j)/r^3$，于是
+各列在 Maxwell 方程中的贡献如下。$E^0$ 列只经过 \eqref{eq:app-MM}，$\mathcal M^0_{(M)}=2E^{\rm eff}_i\partial_i\Phi=-2\,E^{\rm eff}\!\cdot n/r^2$，所以在 $R^X$ 中为 $-2M$，$E^C$ 列为 $2M$。三个静态的度规数据列 $D^A$、$D^E$、$D^F$ 经过 \eqref{eq:app-Y}，都给出 $\mathcal M^0_{(q)}=\tfrac q2\,V\!\cdot n/r^2$，即在 $R^X$ 中都是 $\tfrac q2$；物理上，远区场的梯度使近区度规偏离平直，Coulomb 场在这个度规中不再满足平直的 Maxwell 方程。$D^C$ 列给出 $Y^{ij}=qt\,(V_jx_i-V_ix_j)/r^3$，于是
 \begin{equation*}
 \mathcal M^i_{(q)}=\frac{qt}{r^3}\big(V_i-3\,V\!\cdot n\,n_i\big),
 \end{equation*}
@@ -1062,9 +1136,9 @@ Y^{0i}=\tfrac12\big(h_{00}+h_{kk}\big)\,\mathcal E_i-h_{ik}\,\mathcal E_k,\qquad
 \hline
 列 & 势 & Maxwell 方程\\
 \hline
-$H'$ & $a_0=V\!\cdot n$ & $\mathcal M^0=-2\,V\!\cdot n/r^2$\\
-$\dot K'^C$ & $a_i=tV_i/r$ & $\mathcal M^0=V\!\cdot n/r^2$，\ $\mathcal M^i=t\,(3\,V\!\cdot n\,n_i-V_i)/r^3$\\
-$\dot K'^B$ & $a_i=t\,(V\!\cdot n)\,n_i/r$ & $\mathcal M^0=-V\!\cdot n/r^2$，\ $\mathcal M^i=t\,(3\,V\!\cdot n\,n_i-V_i)/r^3$\\
+$H'$ & $\mathcal A_0=V\!\cdot n$ & $\mathcal M^0=-2\,V\!\cdot n/r^2$\\
+$\dot K'^C$ & $\mathcal A_i=tV_i/r$ & $\mathcal M^0=V\!\cdot n/r^2$，\ $\mathcal M^i=t\,(3\,V\!\cdot n\,n_i-V_i)/r^3$\\
+$\dot K'^B$ & $\mathcal A_i=t\,(V\!\cdot n)\,n_i/r$ & $\mathcal M^0=-V\!\cdot n/r^2$，\ $\mathcal M^i=t\,(3\,V\!\cdot n\,n_i-V_i)/r^3$\\
 \hline
 \end{tabular}
 \end{table}
@@ -1226,7 +1300,7 @@ $h_{ij}$ 与 $q=0$ 时相同。$q=0$ 时回到 Schwarzschild 的潮汐解。把 
 
 交叉项一类只取“背景均匀场与加速度乘以一阶数据”的双线性部分。近区一阶场取 RN 在背景均匀场 $(\boldsymbol E,\boldsymbol B)$ 加加速度 $\boldsymbol a_0$ 中的 $\ell=1$ 解，可解条件给出 $M\boldsymbol a_0=q\boldsymbol E$；近区二阶中线性于一阶数据 $(\boldsymbol f,\boldsymbol b)$ 的部分与背景无关，就是上一小节的二阶解，可解条件给出 $M\boldsymbol a_1=q\boldsymbol f$。两者的自由参数都取零（P 规范）。三阶取最一般的 $\ell=1$ 拟设，用两个标记分别记背景的次数和一阶数据的次数，完整地计算 Einstein--Maxwell 方程，只保留双线性的部分，投影到两种宇称的 $\ell=1$，再做行化简。$a_2$ 的关系是
 \begin{equation*}
-6M\boldsymbol a_2-6q\,e_2-(M^2-q^2)(h_E+2h_F)=0 ,
+6M\boldsymbol a_2-6q\,E^{\rm eff}_2-(M^2-q^2)(h_E+2h_F)=0 ,
 \end{equation*}
 与 \eqref{eq:ck15} 的静态部分完全相同，不含任何双线性源项。双线性项只出现在一阶远区场 $r^2$ 项必须满足的关系中。在我们的规范代表下（低阶解的自由参数取零），其中两条是
 \begin{equation*}
@@ -1377,7 +1451,7 @@ Lean~4 是一个定理证明器，证明中的每一步都由它的核心检查�
 
 第三组 23 条以系数矩阵为输入。矩阵的数值由独立重算的输出用程序生成，不经手抄。这一组证明未知块的左零空间恰由 $w_1,\dots,w_4$ 张成，主关系 \eqref{eq:master} 的形式成立，另外三个零向量只给出恒等式，纯规范输入落在零空间中。它还证明零阶 Lorentz 力、源项 \eqref{eq:w1s} 中的相消，以及把远区数据和源项代入主关系后与一阶运动方程 \eqref{eq:eom1} 等价。附录~\ref{app:corr} 中两处文献订正的代数部分也在其中。所以，在矩阵由两套独立实现确认以后，从矩阵到一阶运动方程的全部有限代数都经过了机器检验。
 
-第四组 15 条是第~\ref{sec:o-structure}、\ref{sec:o-first} 节中的几步手写代数。一条证明，给定文中列出的联络、红移和场强及其扰动，Lorentz 力方程在零阶方程下的一次项正是 \eqref{eq:testbody}。一条给出常数度规 \eqref{eq:cconst} 中的 $-2a\cdot\zeta$ 和 $\dot\zeta_i$。五条读出近区二阶的远区数据：由近区坐标的张量变换和远区场在 $\gamma$ 附近的展开得到 \eqref{eq:DAC} 的 $D^A$、$D^C$，$e$ 则由场强 $\bar F_{i0}$ 读出，因而与背景势的规范无关，得到 \eqref{eq:e2}。奇异场不进入这些数据，是基于 ZP 给出的奇异场结构的论证，不在 Lean 中。一条给出表~\ref{tab:limits} 中自力部分在各极限下的形式。两条对应 \S\ref{sec:first-gauge} 的规范协变检验：规范模式 $\delta\zeta^i=-\xi^i$、$\delta h=\mathcal L_\xi g$、$\delta f=\mathcal L_\xi F$ 满足 \eqref{eq:eom1} 的齐次方程，并且把耦合项的系数 $-\tfrac12$ 换成 $c$ 时残差为 $(c+\tfrac12)qE_i(\mathcal L_\xi g)_{00}$，所以这个系数由规范协变唯一确定。一条证明规范变换 \eqref{eq:gauge1} 中势的李导数 $\mathcal L_\xi A=\xi\cdot F+\mathrm d(\xi\cdot A)$。两条读出微分同胚恒等式 \eqref{eq:Qident} 中 $\mu_1\mu_2$ 的系数，前提“场方程在微分同胚下协变”是理论本身的性质，不在 Lean 中。最后两条把远区奇异场 \eqref{eq:Sr0} 与近区一阶解的系数逐项对照：电型部分按 \eqref{eq:harm} 的调和基分解，磁型部分按 $(\boldsymbol B\times n)_i$ 的系数对照，两侧的数值作为输入。
+第四组 15 条是第~\ref{sec:o-structure}、\ref{sec:o-first} 节中的几步手写代数。一条证明，给定文中列出的联络、红移和场强及其扰动，Lorentz 力方程在零阶方程下的一次项正是 \eqref{eq:testbody}。一条给出常数度规 \eqref{eq:cconst} 中的 $-2a\cdot\zeta$ 和 $\dot\zeta_i$。五条读出近区二阶的远区数据：由近区坐标的张量变换和远区场在 $\gamma$ 附近的展开得到 \eqref{eq:DAC} 的 $D^A$、$D^C$，$E^{\rm eff}$ 则由场强 $\bar F_{i0}$ 读出，因而与背景势的规范无关，得到 \eqref{eq:e2}。奇异场不进入这些数据，是基于 ZP 给出的奇异场结构的论证，不在 Lean 中。一条给出表~\ref{tab:limits} 中自力部分在各极限下的形式。两条对应 \S\ref{sec:first-gauge} 的规范协变检验：规范模式 $\delta\zeta^i=-\xi^i$、$\delta h=\mathcal L_\xi g$、$\delta f=\mathcal L_\xi F$ 满足 \eqref{eq:eom1} 的齐次方程，并且把耦合项的系数 $-\tfrac12$ 换成 $c$ 时残差为 $(c+\tfrac12)qE_i(\mathcal L_\xi g)_{00}$，所以这个系数由规范协变唯一确定。一条证明规范变换 \eqref{eq:gauge1} 中势的李导数 $\mathcal L_\xi A=\xi\cdot F+\mathrm d(\xi\cdot A)$。两条读出微分同胚恒等式 \eqref{eq:Qident} 中 $\mu_1\mu_2$ 的系数，前提“场方程在微分同胚下协变”是理论本身的性质，不在 Lean 中。最后两条把远区奇异场 \eqref{eq:Sr0} 与近区一阶解的系数逐项对照：电型部分按 \eqref{eq:harm} 的调和基分解，磁型部分按 $(\boldsymbol B\times n)_i$ 的系数对照，两侧的数值作为输入。
 
 第五组 16 条对应第~\ref{sec:o-dipole} 节和第~\ref{sec:second-vac}、\ref{sec:second-ev} 节。它们证明 \eqref{eq:ck15} 中的规范依赖相互抵消，并化为 \eqref{eq:ck15a2}，而后者正是主关系。磁型的三个解满足 \eqref{eq:dip-mag}，由自旋解读出 $g=2$。$H_0=r$ 和极端情形的闭式满足 \eqref{eq:dip-ode}。对第二个解，Lean 检验的是降阶以后的方程，以及 $v'=D^{-2}$ 代入后满足它，没有把一般的积分解写成一条完整的定理。不变量 $I_1$ 满足 \eqref{eq:dip-ode}，极端时三个不变量化为正文的形式。质量通量一节中，从通量系数到质量不变的代数也在其中，它以通量系数的表达式为前提。这里的导数用 Laurent 多项式的逐项求导表示，我们同时证明了这样求导与通常的导数一致。另一条对应 \eqref{eq:ck2C}：两种正则场定义之差进入二阶扰动 Lorentz 方程后，规范矢量的所有高阶导数都消去，只剩它在 $\gamma$ 上的值和时间导数，结果正是 \eqref{eq:ck2C}。最后一条是一份证书：独立重算给出的三阶交叉项方程中，有五条不含双线性源，它们的一个线性组合正好是 $\boldsymbol a_2$ 的运动条件。组合系数由计算机代数求出，Lean 检验组合的结果恒等成立。
 
