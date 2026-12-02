@@ -6,6 +6,10 @@
 
 ## 2026-11-27
 
+### 摘要与引言亮出二阶的首创主张（中英）
+
+- 摘要：二阶运动一句后加“据我们所知，这是带电物体在电真空中二阶运动方程的首次推导，我们还在加速 Fermi 坐标中写出了它的完整显式形式”。引言“把同一方法推进到二阶”后加同样一句。与结论、§5.3 的表述一致。
+
 ### Lean：二阶显式方程形式化的第 1 步与 $g_{00}$ 三阶系数（78 条定理）
 
 - `lean/ChargedBH/FermiCubic.lean`：Riemann 张量、其导数与协变导数由一点处的度规 jet 写成定义；Fermi 度规的一、二阶导数由 `eq:fermiacc` 确定，三阶只固定 Fermi 形式决定的三类分量，其余任意。`riem_E`（jet 给出的 $R_{0i0j}$ 即 $E$）、`g00_cubic`（$\nabla_{(k}R_{|0|i|0|j)}=3T_{ijk}-\tfrac43a_{(k}E_{ij)}$，即 `eq:g00cubic`）。27 个指标组合逐个 `linear_combination`，证书由 `lean/fermi_cubic_certs.py` 求出、`fermi_cubic_mklean.py` 写入。
