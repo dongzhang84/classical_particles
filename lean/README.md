@@ -4,9 +4,10 @@
 
 ## 形式化了什么、没有形式化什么
 
-**已在 Lean 中证明**：84 条定理，陈述全部在 `ChargedBH/Statement.lean`。按论文的节分组：
+**已在 Lean 中证明**：87 条定理，陈述全部在 `ChargedBH/Statement.lean`。按论文的节分组：
 
 - **第 2 节（7 条）**：标度对称 `eq:scaling-sym`，在坐标 jet 层面证明联络、Ricci 张量、Einstein 张量、$4\pi T$ 在 $(g,A)\to(c^2g,cA)$ 下不变，$\nabla_bF^{ab}$ 乘 $c^{-3}$，故场方程逐点保持；`eq:scaled-comp` 的分量缩放；远近区阶次对应中 `eq:double-exp` 到 `eq:double-near` 的代入（有限截断）。
+- **§3.2 `ℓ = 1` 电宇称结构的完备性（3 条）**：`harm_scalar`、`harm_vector`、`harm_tensor`：对常矢量 $V$ 线性、角向依赖为 $n$ 的三次以内多项式、系数张量在无穷小转动下不变的标量、矢量、对称张量，在 $|n|=1$ 下只有 `eq:harm` 列出的结构（`eq:block-output` 同理）。证书由精确有理消元求出（`iso_certs.py`、`iso_mklean.py`）。`eq:block-input` 中数据为 $\bar x$ 的多项式（光滑性）与各块互不混合（与转动、反射、时间反演对易）留在文中。
 - **第 3 节（3 条 + 23 条）**：逐阶近区方程 `eq:hier` 的系数归并（含因子 2）与渐近展开的唯一性；各向同性 RN 闭式展开到 $1/\bar r^2$ 即 `eq:RN`。给定系数矩阵 `eq:matrix` 之后，从矩阵出发、经主关系到一阶运动方程 `eq:eom1` 的有限代数（L1–L10）：左零空间恰由 $w_1,\dots,w_4$ 张成，主关系的左边，另外三个零向量只给出恒等式，纯规范输入落在零空间，零阶 Lorentz 力，`eq:w1s` 中的相消，代入后与 `eq:eom1` 等价；附录 C 两处文献订正的代数部分。
 - **第 3、4 节的手写代数（15 条）**：§4.6 一阶运动方程的规范协变（规范模式满足齐次方程，耦合项系数 $-\tfrac12$ 由协变唯一确定）；近区二阶的远区数据 `eq:DAC`、`eq:e2`（近区坐标的张量变换与远区场展开读出 $D^A$、$D^C$，$E^{\rm eff}$ 由场强读出，与规范无关。$E^{\rm eff}$ 旧记为 $e$，Lean 定理名沿用 `data_e`）；规范变换 `eq:gauge1` 中势的李导数 $\mathcal L_\xi A=\xi\cdot F+\mathrm d(\xi\cdot A)$；检验体 Lorentz 力方程在 Fermi 坐标中的线性化 `eq:testbody`；常数度规 `eq:cconst`；表 1 各极限；微分同胚恒等式 `eq:Qident` 中 $\mu_1\mu_2$ 系数的读出（协变性是前提）；`eq:Sr0` 在调和基下的电型、磁型系数与近区一阶解的对照。
 - **第 5 节（16 条，S1–S8、S11、S12 与 `gralla_diff`）**：`eq:ck2C`，两种正则场定义之差只依赖规范矢量在 $\gamma$ 上的值与时间导数；：`eq:ck15` 的规范依赖抵消并化为主关系；磁型三个解满足 `eq:dip-mag`，自旋解给出 $g=2$，外场解没有 $1/r$ 偶极项；$H_0=r$、降阶方程与 $v'=D^{-2}$、极端闭式满足 `eq:dip-ode`；$I_1$ 与 $q=M$ 时的不变量；质量通量的系数代数；盲算三阶双线性方程组中五条不含双线性源的方程组合出 $a_2$ 条件（证书）。
@@ -53,7 +54,7 @@ lake build                                # 约 45 秒
 | `ChargedBH.lean` | 库入口，导入下面各文件（`Statement.lean` 再导入其余全部），`lake build` 从这里编译整个库。 |
 | `ChargedBH/Smoke.lean` | 冒烟测试：一条一行的 `linear_combination` 例子，确认 `lake build` 真的在检查证明，而不是跳过。 |
 | `ChargedBH/Defs.lean` | 记号。`lmul w B` 是行向量左乘矩阵 $(wB)_j=\sum_i w_iB_{ij}$，`rmul B v` 是矩阵乘列向量 $(Bv)_i=\sum_j B_{ij}v_j$，都在 $\mathbb Q$ 上。 |
-| `ChargedBH/Statement.lean` | **全部 84 条定理的形式陈述**，按论文的节分组，每条附中文注释说明它对应论文的哪一式、前提是什么、不包括什么。证明不在这里，每条陈述只引用其他文件中带撇号（如 `L1'`）的证明。**复查只需看这个文件。** |
+| `ChargedBH/Statement.lean` | **全部 87 条定理的形式陈述**，按论文的节分组，每条附中文注释说明它对应论文的哪一式、前提是什么、不包括什么。证明不在这里，每条陈述只引用其他文件中带撇号（如 `L1'`）的证明。**复查只需看这个文件。** |
 
 ### 数据（生成文件，勿手改）
 
@@ -83,6 +84,7 @@ lake build                                # 约 45 秒
 | `ChargedBH/FermiCubic.lean` | **$g_{00}$ 的三阶 Fermi 系数（§5.3 `eq:g00cubic`）**。`ChL`、`ChU`、`dChU` 是 Christoffel 符号及其导数，`Riem`、`dRiem`、`nablaR` 是 Riemann 张量、其导数与协变导数，全部由一点处的度规 jet（数组）按标准公式写成；该点度规为 $\eta$。`jdg`、`jddg`、`jdddg` 是 Fermi 度规在 $x=0$ 的一、二、三阶导数：一、二阶由 `eq:fermiacc` 完全确定（背景系数取到时间一阶），三阶只固定 $\partial_k\partial_l\partial_mg_{00}=-6T_{klm}$、$\partial_t\partial_k\partial_lg_{0i}$、$\partial_t\partial_t\partial_kg_{ij}=0$ 三类，其余为任意数组 `D`。`riem_E`：由 jet 算出的 $R_{0i0j}$ 等于 `E`。`g00_cubic`：$\nabla_{(k}R_{|0|i|0|j)}=3T_{ijk}-\tfrac43a_{(k}E_{ij)}$，27 个指标组合逐个 `linear_combination`，系数由 `fermi_cubic_certs.py` 求出、`fermi_cubic_mklean.py` 写入。 |
 | `ChargedBH/Jet2.lean` | **模 $\lambda^3$ 的截断幂级数**（二阶运动方程形式化的第 1 步）。`J2` 的元素 $\langle c_0,c_1,c_2\rangle$ 代表 $c_0+c_1\lambda+c_2\lambda^2$，乘法截去 $\lambda^3$。`cube_zero`：常数项为零的元素立方为零；`inv_one_add`：$(1+u)(1-u+u^2)=1$（逆度规）；`sqrt_one_add`：$(1+u/2-u^2/8)^2=1+u$（归一化因子）；`sqrt_unique`：常数项为 1 的平方根唯一；另有交换、结合、分配律。 |
 | `ChargedBH/Eom2.lean` | **二阶运动方程的显式形式（§5.3 `eq:eom2x`–`eq:Nhh`）**。`Fields` 收集背景与扰动的全部 jet，`Traj` 是 $Z^{(1)}$、$Z^{(2)}$ 及其时间导数。`G`、`dG`、`Ft` 是度规、其导数与场强在轨道上的值（jet 的 Taylor 多项式，取值于 `J2`），`Gi` 是逆度规 $\eta-\eta D\eta+\eta D\eta D\eta$，`Gam` 是 Christoffel 符号，`sq` 是归一化因子，`resid` 是 Lorentz 力方程的残差。`Kop`、`Pop`、`NZZ`、`NZh`、`Nhh`、`rhs` 按正文写出 (43)–(48)。`eom2x`、`eom2x_c0`、`eom2x_c1`、`nzz_nabla` 见上。`inv_series`（一般情形：常数项为零的 $D$ 有 $(\eta-\eta D\eta+\eta D\eta D\eta)(\eta+D)=I$）、`Dm_c0`、`Gi_inv`、`norm_c0`、`sq_sq` 把逆度规与归一化因子接到截断代数的定义式上。扰动用 `sym2`、`asym2` 按对称、反对称读取；背景 Fermi 形式不确定的三阶分量是任意数组 `D`。逐分量 `linear_combination` 的系数由 `eom2x_certs.py` 生成。 |
+| `ChargedBH/Isotropy.lean` | **`ℓ = 1` 电宇称结构的完备性（§3.2 `eq:harm`）**。`eps` 是 Levi-Civita 符号，`srt` 把三个指标排序，`rd3`、`rdv`、`rdD1`、`rdD3` 按对称方式读取系数数组。`harm_scalar`、`harm_vector`、`harm_tensor` 的前提是系数张量在三个无穷小转动生成元下不变（每个指标上 $\varepsilon_{aim}$ 作用之和为零），结论是在 $|n|=1$ 下等于 `eq:harm` 的结构组合，见证系数显式给出。证书由 `iso_certs.py`（`iso_gen.py` 中的精确有理消元）求出，`iso_mklean.py` 写入。 |
 | `ChargedBH/NearExtremal.lean` | `lag` 是带电检验体在 RN$(m,m(1+\eta))$ 中的拉氏量（变量 $\eta,\delta,w=v^2$）。`lag_zero`、`lag_dw`、`lag_dδ`、`lag_dη` 用 `HasDerivAt` 证明它在原点的值与三个一阶偏导数，合起来即 `eq:r2L`。 |
 
 ### 第 5 节
@@ -100,6 +102,7 @@ lake build                                # 约 45 秒
 | `lean_gen.py` | 从 `blind_results.json` 生成 `Data.lean`；表 6 与文献印值按论文写入，来源在脚本中注明。 |
 | `lean_gen_s12.py` | 从 `blind3_V4_m3_eqs.txt` 生成 `CrossCert.lean`。 |
 | `fermi_cubic_certs.py`、`fermi_cubic_mklean.py` | 重新生成 `ChargedBH/FermiCubic.lean`，在 `lean/` 下按顺序运行：① `python fermi_cubic_certs.py`（按 `FermiCubic.lean` 的定义展开 $\nabla_{(k}R_{|0|i|0|j)}$，把与 `eq:g00cubic` 之差写成 Riemann 对称性的线性组合，写入 `fermi_cubic_certs.pkl`）；② `python fermi_cubic_mklean.py`（生成 `ChargedBH/FermiCubic.lean`）。 |
+| `iso_gen.py`、`iso_certs.py`、`iso_mklean.py` | 重新生成 `ChargedBH/Isotropy.lean`，在 `lean/` 下按顺序运行：① `python iso_certs.py`（三块的不变性方程做精确有理消元，求见证系数与证书，写入 `iso_cert_*.pkl`）；② `python iso_mklean.py`（生成 `ChargedBH/Isotropy.lean`）。 |
 | `eom2x_proto.py`、`eom2x_target.py`、`eom2x_certs.py`、`eom2x_mklean.py`、`eom2x_head.lean.txt`、`eom2x_tail.lean.txt` | 重新生成 `ChargedBH/Eom2.lean`，在 `lean/` 下按顺序运行：① `python eom2x_proto.py`（按 `Eom2.lean` 的定义在 J2 中展开，写出 `eom2x_proto_res.pkl`）；② `python eom2x_target.py`（与 (43)–(48) 比较，差写入 `eom2x_diffs.pkl`）；③ `python eom2x_certs.py`（求 $T$ 与 $R_{0jik}$ 对称性的组合系数，写入 `eom2x_certs.pkl`）；④ `python eom2x_mklean.py`（由手写的定义 `eom2x_head.lean.txt`、证书与手写的其余定理 `eom2x_tail.lean.txt` 生成 `ChargedBH/Eom2.lean`）。系数按符号名排序，结果确定；`.pkl` 是中间文件，不入库。 |
 | `numeric_check.py` | 与 Lean 无关的独立核对：用随机有理数抽查 L1–L10、S1–S12 中的部分陈述，防止陈述本身写错。 |
 | `scaling_defs_check.py` | 核对 `Scaling.lean` 里几何量的定义：用完全相同的指标公式（SymPy），验证 RN 满足 Einstein–Maxwell 方程、Schwarzschild 的 Ricci 为零、去掉 Coulomb 场的反例不满足。只能抓住这些背景上会暴露的符号与因子错误。 |
@@ -151,9 +154,10 @@ python3 numeric_check.py           # 陈述的随机数值核对
 | — | `gralla_diff` | §5.6 `eq:ck2C` | `gdiff` |
 | — | `fermi_riem_E`、`g00_cubic` | §5.3 `eq:g00cubic` | `g00cubic` |
 | — | `jet2_cube_zero`、`jet2_inv`、`jet2_sqrt`、`jet2_sqrt_unique` | §5.3 截断代数 | `eom2x` |
+| — | `harm_scalar`、`harm_vector`、`harm_tensor` | §3.2 `eq:harm`、`eq:block-output` | `harmalg` |
 | — | `eom2x`、`eom2x_c0`、`eom2x_c1`、`nzz_nabla`、`eom2x_inverse`、`eom2x_sqrt` | §5.3 `eq:eom2x`–`eq:Nhh` | `eom2x` |
 | S12 | `S12`（证书在 `CrossCert.lean`，由 `lean_gen_s12.py` 生成） | 附录 B.4，$a_2$ 条件由不含双线性源的方程组合得到 | `crosscert` |
 
 S1–S12 都是“给定某个条件或方程之后”的代数验证，前提见 `Statement.lean` 第 5 节的说明。S9（$\ell=2$ 潮汐解）与 S10（MP 检验的三个分数）没有写：前者需要先导出 $\ell=2$ 的显式方程组，后者我们的程序只给出每个 $L$ 的数值、没有 $X$ 的闭式，单独检验三个分数不为零没有意义。
 
-共 84 条定理，`./check.sh` 全部通过：编译零错误零警告，每条只依赖 `propext`、`Classical.choice`、`Quot.sound`。`python3 numeric_check.py` 通过（抽查 L1–L10 与 S1–S12 中的部分陈述）。
+共 87 条定理，`./check.sh` 全部通过：编译零错误零警告，每条只依赖 `propext`、`Classical.choice`、`Quot.sound`。`python3 numeric_check.py` 通过（抽查 L1–L10 与 S1–S12 中的部分陈述）。

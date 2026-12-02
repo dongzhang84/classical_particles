@@ -6,6 +6,12 @@
 
 ## 2026-11-27
 
+### Lean：`ℓ = 1` 电宇称结构的完备性 `eq:harm`（87 条定理）
+
+- 用户指出许多节点先被标为“只有我们的程序 / 文中论证”，要逐个追问才做。逐个重审剩余 🟡/📝 节点后，从 `sector` 开始补做。
+- `lean/ChargedBH/Isotropy.lean`：`harm_scalar`、`harm_vector`、`harm_tensor`。对常矢量 $V$ 线性、角向依赖为 $n$ 的三次以内多项式、系数张量在无穷小转动下不变的标量、矢量、对称张量，在 $|n|=1$ 下只有 `eq:harm` 的结构，见证系数显式给出；`eq:block-output` 同理。证书由精确有理消元求出（`lean/iso_gen.py`、`iso_certs.py`、`iso_mklean.py`，可重新生成）。
+- 依赖图新增 `harmalg`（✅），`sector` 的“能否进 Lean”写明：(18)(20) 已证；(19) 中数据为多项式来自光滑性，各块互不混合依赖算子的对称性，留在文中。共 97 个节点、33 条 Lean。附录 D（中英）第二组 6 条、总数 87；`lean/README.md`、`docs/verif_plan.md` 同步。
+
 ### 编号补全与旧记号残留（中英）
 
 - §6.2 的检验量 $T$ 与 §6.1 的 $r_+^2$ 原为不编号式，现编为 `eq:Tdef`、`eq:rplus`（记号表、依赖图节点 `T1`、`ABinv`、`ABinvalg` 同步）。其后式号后移两位（如 `eq:ABB1` 现为 (55)，`eq:r2L` 为 (59)），全部用标签引用。

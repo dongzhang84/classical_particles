@@ -15,6 +15,7 @@ public import ChargedBH.GaugeCov
 public import ChargedBH.FermiCubic
 public import ChargedBH.Jet2
 public import ChargedBH.Eom2
+public import ChargedBH.Isotropy
 
 /-!
 # 形式陈述 L1–L10
@@ -771,5 +772,51 @@ theorem eom2x_inverse (P : Eom2.Fields) (tr : Eom2.Traj) (m n : Fin 4) :
 theorem eom2x_sqrt (P : Eom2.Fields) (tr : Eom2.Traj) :
     Eom2.sq P tr * Eom2.sq P tr = Eom2.norm P tr :=
   Eom2.sq_sq P tr
+
+/-! ## §3.2：`ℓ = 1` 电宇称结构的完备性（`Isotropy.lean`） -/
+
+/-- `eq:harm` 标量部分：系数张量在无穷小转动下不变时，`|n| = 1` 下只有 `V·n` 一种结构。 -/
+theorem harm_scalar (A : Fin 3 → Fin 3 → ℝ) (A3 : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ)
+    (hA : ∀ a k l, ∑ m, (Isotropy.eps a k m * A m l + Isotropy.eps a l m * A k m) = 0)
+    (hA3 : ∀ a k l m p, ∑ q, (Isotropy.eps a k q * Isotropy.rd3 A3 q l m p
+      + Isotropy.eps a l q * Isotropy.rd3 A3 k q m p + Isotropy.eps a m q * Isotropy.rd3 A3 k l q p
+      + Isotropy.eps a p q * Isotropy.rd3 A3 k l m q) = 0) :
+    ∃ α : ℝ, ∀ V n : Fin 3 → ℝ, n 0 ^ 2 + n 1 ^ 2 + n 2 ^ 2 = 1 →
+      ∑ k, ∑ l, A k l * V k * n l
+          + ∑ k, ∑ l, ∑ m, ∑ p, Isotropy.rd3 A3 k l m p * V k * n l * n m * n p
+        = α * ∑ k, V k * n k :=
+  Isotropy.harm_scalar A A3 hA hA3
+
+/-- `eq:harm` 矢量部分：只有 `(V·n)nᵢ` 与 `Vᵢ` 两种结构。 -/
+theorem harm_vector (C0 : Fin 3 → Fin 3 → ℝ) (C2 : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ)
+    (hC0 : ∀ a i k, ∑ q, (Isotropy.eps a i q * C0 q k + Isotropy.eps a k q * C0 i q) = 0)
+    (hC2 : ∀ a i k l m, ∑ q, (Isotropy.eps a i q * Isotropy.rdv C2 q k l m
+      + Isotropy.eps a k q * Isotropy.rdv C2 i q l m + Isotropy.eps a l q * Isotropy.rdv C2 i k q m
+      + Isotropy.eps a m q * Isotropy.rdv C2 i k l q) = 0) :
+    ∃ β γ : ℝ, ∀ V n : Fin 3 → ℝ, n 0 ^ 2 + n 1 ^ 2 + n 2 ^ 2 = 1 → ∀ i,
+      ∑ k, C0 i k * V k + ∑ k, ∑ l, ∑ m, Isotropy.rdv C2 i k l m * V k * n l * n m
+        = β * (∑ k, V k * n k) * n i + γ * V i :=
+  Isotropy.harm_vector C0 C2 hC0 hC2
+
+/-- `eq:harm` 对称张量部分：只有 `(V·n)nᵢnⱼ`、`Vᵢnⱼ + Vⱼnᵢ`、`(V·n)δᵢⱼ` 三种结构。
+`eq:block-output` 的形式由同样的分类给出。 -/
+theorem harm_tensor (D1 : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ)
+    (D3 : Fin 3 → Fin 3 → Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ)
+    (hD1 : ∀ a i j k l, ∑ q, (Isotropy.eps a i q * Isotropy.rdD1 D1 q j k l
+      + Isotropy.eps a j q * Isotropy.rdD1 D1 i q k l
+      + Isotropy.eps a k q * Isotropy.rdD1 D1 i j q l
+      + Isotropy.eps a l q * Isotropy.rdD1 D1 i j k q) = 0)
+    (hD3 : ∀ a i j k l m p, ∑ q, (Isotropy.eps a i q * Isotropy.rdD3 D3 q j k l m p
+      + Isotropy.eps a j q * Isotropy.rdD3 D3 i q k l m p
+      + Isotropy.eps a k q * Isotropy.rdD3 D3 i j q l m p
+      + Isotropy.eps a l q * Isotropy.rdD3 D3 i j k q m p
+      + Isotropy.eps a m q * Isotropy.rdD3 D3 i j k l q p
+      + Isotropy.eps a p q * Isotropy.rdD3 D3 i j k l m q) = 0) :
+    ∃ d e f : ℝ, ∀ V n : Fin 3 → ℝ, n 0 ^ 2 + n 1 ^ 2 + n 2 ^ 2 = 1 → ∀ i j,
+      ∑ k, ∑ l, Isotropy.rdD1 D1 i j k l * V k * n l
+          + ∑ k, ∑ l, ∑ m, ∑ p, Isotropy.rdD3 D3 i j k l m p * V k * n l * n m * n p
+        = d * (∑ k, V k * n k) * n i * n j + e * (V i * n j + V j * n i)
+          + f * (∑ k, V k * n k) * (if i = j then 1 else 0) :=
+  Isotropy.harm_tensor D1 D3 hD1 hD3
 
 end ChargedBH

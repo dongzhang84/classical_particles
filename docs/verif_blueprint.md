@@ -26,15 +26,15 @@
 
 ## 统计
 
-共 96 个节点。🏁 出发点 5 个，⚠️ 假设 5 个，📖 文献 9 个，📝 文中论证 20 个，🟡 我们的程序 9 个，🔵 独立复算 16 个，✅ Lean 32 个。
+共 97 个节点。🏁 出发点 5 个，⚠️ 假设 5 个，📖 文献 9 个，📝 文中论证 20 个，🟡 我们的程序 9 个，🔵 独立复算 16 个，✅ Lean 33 个。
 
-**`eom1` 的上游**共 41 个节点（含自身）：🏁 出发点 4，⚠️ 假设 3，📖 文献 3，📝 文中论证 10，🔵 独立复算 8，✅ Lean 13。
+**`eom1` 的上游**共 42 个节点（含自身）：🏁 出发点 4，⚠️ 假设 3，📖 文献 3，📝 文中论证 10，🔵 独立复算 8，✅ Lean 14。
 其中 🟡 节点 0 个，计划升级的：无。不升级的：无。
 
-**`eom2vac` 的上游**共 37 个节点（含自身）：🏁 出发点 4，⚠️ 假设 3，📖 文献 1，📝 文中论证 9，🔵 独立复算 11，✅ Lean 9。
+**`eom2vac` 的上游**共 38 个节点（含自身）：🏁 出发点 4，⚠️ 假设 3，📖 文献 1，📝 文中论证 9，🔵 独立复算 11，✅ Lean 10。
 其中 🟡 节点 0 个，计划升级的：无。不升级的：无。
 
-**`eom2ev` 的上游**共 42 个节点（含自身）：🏁 出发点 4，⚠️ 假设 5，📖 文献 1，📝 文中论证 9，🟡 我们的程序 2，🔵 独立复算 12，✅ Lean 9。
+**`eom2ev` 的上游**共 43 个节点（含自身）：🏁 出发点 4，⚠️ 假设 5，📖 文献 1，📝 文中论证 9，🟡 我们的程序 2，🔵 独立复算 12，✅ Lean 10。
 其中 🟡 节点 2 个，计划升级的：无。不升级的：`bgX`、`mpX`。
 
 ## 节点表
@@ -86,7 +86,8 @@
 | `hieralg` | 代数引理：把 $\delta=\lambda G_1+\lambda^2G_2+\lambda^3G_3$ 代入 `eq:Eexpand`，$\lambda$、$\lambda^2$、$\lambda^3$ 的系数即 `eq:hier` 三行（含对称性给出的因子 2），其余为 $\lambda^4$ 乘多项式 | §3.1 | `nearexp` | A | ✅ | ✅ | Lean `hier`（`lean/ChargedBH/Hierarchy.lean`） |
 | `hier` | 逐阶近区方程 `eq:hier`：若截断到三阶的近区场使 `eq:Eexpand` 左边为 $O(\lambda^4)$，则各阶系数为零（渐近展开的唯一性） | §3.1 | `conv`、`scaling`、`conseq`、`A_fam`、`nearexp`、`hieralg` | A | ✅ | ✅ | Lean `hier_unique`（`lean/ChargedBH/Hierarchy.lean`）。前提 $O(\lambda^4)$ 来自 $\mathcal E[\bar G]=0$ 与展开的余项（`nearexp`：假设 (ii) 与场方程的有理性），不在 Lean 中 |
 | `classify` | 输入分为远区数据与未知齐次项，可解条件为必要条件 | §3.1 | `ordmatch`、`hier` | E | 📝 | 📝 | — |
-| `sector` | 约化到 $\ell=1$ 电型时间偶块 `eq:harm`、`eq:block-input`、`eq:block-output` | §3.2 | `RN`、`hier` | E | 📝 | 📝 | 推导见 `paper/paper-notes.pdf` 的 N4。阶段 2 的盲算规格直接给出了 (19) 这个拟设，所以矩阵的独立重算检验的是拟设给定以后的计算，不检验拟设本身 |
+| `harmalg` | 代数引理：`eq:harm` 中 $\ell=1$ 电宇称结构的完备性（标量、矢量、对称张量；系数张量在无穷小转动下不变、$|n|=1$），`eq:block-output` 同理 | §3.2 `eq:harm`、`eq:block-output` | — | A | ✅ | ✅ | Lean `harm_scalar`、`harm_vector`、`harm_tensor`（`lean/ChargedBH/Isotropy.lean`）：精确有理消元给出证书 |
+| `sector` | 约化到 $\ell=1$ 电型时间偶块 `eq:harm`、`eq:block-input`、`eq:block-output` | §3.2 | `RN`、`hier`、`harmalg` | E | 📝 | 📝 | 推导见 `paper/paper-notes.pdf` 的 N4。阶段 2 的盲算规格直接给出了 (19) 这个拟设，所以矩阵的独立重算检验的是拟设给定以后的计算，不检验拟设本身 |
 | `dimpar` | 对无自旋带电黑洞，决定运动的块中近区不产生不含远区数据的项（量纲、宇称、时间反演） | §3.5 | `sector`、`A_H` | E | 📝 | 📝 | — |
 | `Qid` | 微分同胚恒等式 `eq:Qident`：$\mu_1\mu_2$ 系数为 $\mathcal E^{(1)}[\mathcal L_\xi G_2]+2\mathcal Q[\mathcal L_\xi G_0,G_2]$，由协变性为零 | §3.6 | `hier`、`conv` | A | ✅ | ✅ | Lean `qident_coeff`、`qident`（`lean/ChargedBH/FirstOrder.lean`）；前提“场方程的微分同胚协变”是理论本身的性质（`conv`），不在 Lean 中；Codex 验算因子 2 |
 
@@ -216,7 +217,8 @@ eq0$），视界发散的判断也由阶段 4 第一轮盲算方独立分析非 
 | `RN` | 🟦 独立复算 | RN 各向同性展开 式 (14) 与线性阶背景 式 (17) | 3.1 近区的逐阶方程 | (14) `eq:RN`、(17) `eq:bgOM` | 14 / 14 | 部分已证：闭式展开到 $1/\bar r^2$ 的代数在 `RNalg` 中证明；闭式本身是已知解，已独立重算 |
 | `hieralg` | 🟩 Lean 已证 | 代数引理：把 $\delta=\lambda G_1+\lambda^2G_2+\lambda^3G_3$ 代入 式 (15)，$\lambda$、$\lambda^2$、$\lambda^3$ 的系数即 式 (16) 三行（含对称性给出的因子 2），其余为 $\lambda^4$ 乘多项式 | 3.1 近区的逐阶方程 | (15) `eq:Eexpand`、(16) `eq:hier` | 14 / 14 | 已证 |
 | `hier` | 🟩 Lean 已证 | 逐阶近区方程 式 (16)：若截断到三阶的近区场使 式 (15) 左边为 $O(\lambda^4)$，则各阶系数为零（渐近展开的唯一性） | 3.1 近区的逐阶方程 | (16) `eq:hier`、(15) `eq:Eexpand` | 14 / 14 | 已证（`hier_unique`），以 $O(\lambda^4)$ 为前提；前提来自展开的存在与余项，属分析（见 `nearexp`） |
-| `sector` | 🟨 文中论证 | 约化到 $\ell=1$ 电型时间偶块 式 (18)、式 (19)、式 (20) | 3.2 决定运动的那一块 | (18) `eq:harm`、(19) `eq:block-input`、(20) `eq:block-output` | 15 / 15 | 部分可以，未做：(18) 的完备性（对称张量只有这几种结构）、(19) 的多项式与计阶规则、(20) 的形式都是有限代数，原则上可以；“各块互不混合”依赖线性化算子与转动、反射、时间反演对易，需要 Mathlib 缺的洛伦兹几何。2026-12-01 判断风险低（标准的矢量、张量球谐分解），只在 paper-notes N4 写出推导并用 notes_check.py 做机械验算 |
+| `harmalg` | 🟩 Lean 已证 | 代数引理：式 (18) 中 $\ell=1$ 电宇称结构的完备性（标量、矢量、对称张量；系数张量在无穷小转动下不变、$|n|=1$），式 (20) 同理 | 3.2 决定运动的那一块 | (18) `eq:harm`、(20) `eq:block-output` | 15 / 16 | 已证 |
+| `sector` | 🟨 文中论证 | 约化到 $\ell=1$ 电型时间偶块 式 (18)、式 (19)、式 (20) | 3.2 决定运动的那一块 | (18) `eq:harm`、(19) `eq:block-input`、(20) `eq:block-output` | 15 / 15 | 部分已证：(18) 的结构完备性与 (20) 的形式在 `harmalg` 中证明（Lean `harm_*`）。(19) 中远区数据为 $\bar x$ 的多项式来自远区场的光滑性（分析）；各块互不混合依赖线性化算子与转动、反射、时间反演对易（在 Lean 中需要在函数空间上表述算子的对称性，未做） |
 | `mxfree` | 🟩 Lean 已证 | Maxwell 行不给独立约束，$w_2,w_3,w_4$ 为恒等式 | 3.3 系数矩阵与可解条件 | — | 16 / 17 | 已证 |
 | `lor0` | 🟩 Lean 已证 | 零阶 Lorentz 力 $M\boldsymbol a=q\boldsymbol E$ 是近区一阶的可解条件 | 3.3 系数矩阵与可解条件 | — | 16 / 17 | 已证 |
 | `mat_Dg` | 🟦 独立复算 | 矩阵块一：度规数据列 $D^A,D^C,D^E,D^F$ × Einstein 行 | 3.3 系数矩阵与可解条件 | (21) `eq:matrix` | 16 / 17 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。已独立重算 |
