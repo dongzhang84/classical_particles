@@ -819,4 +819,25 @@ theorem harm_tensor (D1 : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ)
           + f * (∑ k, V k * n k) * (if i = j then 1 else 0) :=
   Isotropy.harm_tensor D1 D3 hD1 hD3
 
+/-! ## §6.1：棒上 `κ₁` 的公式由 AB 的度规函数得到（`ABHorizon.lean`） -/
+
+/-- AB 原文式 (5)、(7)：离开棒时 `H/(ρ²f)` 约去零因子后等于有理式 `kapRatio`（前提是同一点的两组
+坐标给出同一个 `ρ²`）。 -/
+theorem ab_kappa_ratio (x1 c1 x2 c2 s1 s2 g D : ℝ)
+    (hρ : (x1 ^ 2 - s1 ^ 2) * (1 - c1 ^ 2) = (x2 ^ 2 - s2 ^ 2) * (1 - c2 ^ 2))
+    (h1 : x1 ^ 2 - s1 ^ 2 ≠ 0) (h2 : x2 ^ 2 - s2 ^ 2 ≠ 0) (hc : 1 - c1 ^ 2 ≠ 0) (hD : D ≠ 0)
+    (hf1 : x1 ^ 2 - s1 ^ 2 * c1 ^ 2 ≠ 0) (hf2 : x2 ^ 2 - s2 ^ 2 * c2 ^ 2 ≠ 0) :
+    ((x1 ^ 2 - s1 ^ 2 + g ^ 2 * (1 - c2 ^ 2)) * (x2 ^ 2 - s2 ^ 2 + g ^ 2 * (1 - c1 ^ 2)) / D ^ 2)
+        / ((x1 ^ 2 - s1 ^ 2) * (1 - c1 ^ 2)
+          * (D ^ 2 / ((x1 ^ 2 - s1 ^ 2 * c1 ^ 2) * (x2 ^ 2 - s2 ^ 2 * c2 ^ 2))))
+      = ABHorizon.kapRatio x1 c1 x2 c2 s1 s2 g D :=
+  ABHorizon.ab_kappa_ratio x1 c1 x2 c2 s1 s2 g D hρ h1 h2 hc hD hf1 hf2
+
+/-- `kapRatio` 在棒上（`x₁ = σ₁`，`cosθ₂ = -1`）的值正是正文所用的 `κ₁²`。 -/
+theorem ab_kappa_rod (c x2 s1 s2 g D : ℝ) (h2 : x2 ^ 2 - s2 ^ 2 ≠ 0) (hc : 1 - c ^ 2 ≠ 0)
+    (hD : D ≠ 0) :
+    ABHorizon.kapRatio s1 c x2 (-1) s1 s2 g D
+      = (s1 * ((x2 ^ 2 - s2 ^ 2) + g ^ 2 * (1 - c ^ 2)) / D ^ 2) ^ 2 :=
+  ABHorizon.ab_kappa_rod c x2 s1 s2 g D h2 hc hD
+
 end ChargedBH

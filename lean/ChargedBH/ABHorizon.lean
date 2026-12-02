@@ -101,4 +101,43 @@ theorem rplus_sq (m₁ m₂ e₁ e₂ l σ₁ : ℝ) (hσ : σ₁ ≠ 0)
   simp only [mul_zero, sub_zero, zero_pow two_ne_zero] at *
   field_simp
 
+/-! ## 棒上 `κ₁` 的公式由 AB 的度规函数得到
+
+AB 解（原文式 (5)、(7)、(8)，号差 `(+,-,-,-)`，`ds² = H dt² - f(dρ² + dz²) - ρ²/H dφ²`）：
+`H = [x₁² - σ₁² + γ²sin²θ₂][x₂² - σ₂² + γ²sin²θ₁]/𝒟²`，`f = 𝒟²/([x₁² - σ₁²cos²θ₁][x₂² - σ₂²cos²θ₂])`，
+`𝒟 = r₁r₂ - (e₁ - γ - γcosθ₂)(e₂ + γ - γcosθ₁)`，`xₖ = rₖ - mₖ`，`ρ = √(xₖ² - σₖ²) sinθₖ`（k = 1, 2）。
+Weyl 静态度规的表面引力为 `κ² = lim_{ρ→0} H/(ρ²f)`（标准结论，作为前提）。下面两条是其中的代数：
+`H/(ρ²f)` 约去零因子 `x₁² - σ₁²` 后是一个有理式 `kapRatio`；它在棒上（`x₁ = σ₁`，`cosθ₂ = -1`）的值
+正是正文所用的 `κ₁²`。正文 `γ` 记作 `ϖ`。 -/
+
+/-- 约去零因子后的 `H/(ρ²f)`（`c₁ = cosθ₁`，`c₂ = cosθ₂`）。 -/
+def kapRatio (x1 c1 x2 c2 s1 s2 g D : ℝ) : ℝ :=
+  (1 + g ^ 2 * (1 - c1 ^ 2) / (x2 ^ 2 - s2 ^ 2)) * (x2 ^ 2 - s2 ^ 2 + g ^ 2 * (1 - c1 ^ 2))
+    * (x1 ^ 2 - s1 ^ 2 * c1 ^ 2) * (x2 ^ 2 - s2 ^ 2 * c2 ^ 2) / (D ^ 4 * (1 - c1 ^ 2))
+
+/-- 离开棒（`x₁² ≠ σ₁²`）时，`H/(ρ²f) = kapRatio`；这里用到同一点的两组坐标给出同一个
+`ρ² = (x₁² - σ₁²)sin²θ₁ = (x₂² - σ₂²)sin²θ₂`。 -/
+theorem ab_kappa_ratio (x1 c1 x2 c2 s1 s2 g D : ℝ)
+    (hρ : (x1 ^ 2 - s1 ^ 2) * (1 - c1 ^ 2) = (x2 ^ 2 - s2 ^ 2) * (1 - c2 ^ 2))
+    (h1 : x1 ^ 2 - s1 ^ 2 ≠ 0) (h2 : x2 ^ 2 - s2 ^ 2 ≠ 0) (hc : 1 - c1 ^ 2 ≠ 0) (hD : D ≠ 0)
+    (hf1 : x1 ^ 2 - s1 ^ 2 * c1 ^ 2 ≠ 0) (hf2 : x2 ^ 2 - s2 ^ 2 * c2 ^ 2 ≠ 0) :
+    ((x1 ^ 2 - s1 ^ 2 + g ^ 2 * (1 - c2 ^ 2)) * (x2 ^ 2 - s2 ^ 2 + g ^ 2 * (1 - c1 ^ 2)) / D ^ 2)
+        / ((x1 ^ 2 - s1 ^ 2) * (1 - c1 ^ 2)
+          * (D ^ 2 / ((x1 ^ 2 - s1 ^ 2 * c1 ^ 2) * (x2 ^ 2 - s2 ^ 2 * c2 ^ 2))))
+      = kapRatio x1 c1 x2 c2 s1 s2 g D := by
+  have hs2 : 1 - c2 ^ 2 = (x1 ^ 2 - s1 ^ 2) * (1 - c1 ^ 2) / (x2 ^ 2 - s2 ^ 2) := by
+    field_simp; linarith
+  unfold kapRatio
+  rw [hs2]
+  field_simp
+
+/-- 在棒上（`x₁ = σ₁`，`cosθ₂ = -1`），`kapRatio` 等于正文的
+`κ₁² = [σ₁((x₂² - σ₂²) + γ²(1 - c²))/𝒟²]²`（`x₂ = ℓ - σ₁c` 是棒上的 `r₂ - m₂`）。 -/
+theorem ab_kappa_rod (c x2 s1 s2 g D : ℝ) (h2 : x2 ^ 2 - s2 ^ 2 ≠ 0) (hc : 1 - c ^ 2 ≠ 0)
+    (hD : D ≠ 0) :
+    kapRatio s1 c x2 (-1) s1 s2 g D
+      = (s1 * ((x2 ^ 2 - s2 ^ 2) + g ^ 2 * (1 - c ^ 2)) / D ^ 2) ^ 2 := by
+  unfold kapRatio
+  field_simp
+
 end ChargedBH.ABHorizon

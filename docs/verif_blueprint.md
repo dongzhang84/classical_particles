@@ -26,7 +26,7 @@
 
 ## 统计
 
-共 97 个节点。🏁 出发点 5 个，⚠️ 假设 5 个，📖 文献 9 个，📝 文中论证 20 个，🟡 我们的程序 9 个，🔵 独立复算 16 个，✅ Lean 33 个。
+共 97 个节点。🏁 出发点 5 个，⚠️ 假设 5 个，📖 文献 9 个，📝 文中论证 20 个，🟡 我们的程序 8 个，🔵 独立复算 16 个，✅ Lean 34 个。
 
 **`eom1` 的上游**共 42 个节点（含自身）：🏁 出发点 4，⚠️ 假设 3，📖 文献 3，📝 文中论证 10，🔵 独立复算 8，✅ Lean 14。
 其中 🟡 节点 0 个，计划升级的：无。不升级的：无。
@@ -171,7 +171,7 @@ eq0$），视界发散的判断也由阶段 4 第一轮盲算方独立分析非 
 | id | 陈述 | 位置 | 依赖 | 类别 | 当前 | 目标 | 依据 |
 |---|---|---|---|---|---|---|---|
 | `ABinvalg` | 代数引理：给定棒上 $\kappa_1(c)$ 的公式，在平衡条件与 $\sigma_1^2$ 关系下 $\kappa_1(c)=\kappa_1(0)$（在分母不为零的参数范围内，对任意 $\varepsilon$ 精确）；棒中点 $\sigma_1/\kappa_1$ 化为正文 `eq:rplus` 的 $\mathcal D^2/(\ell^2-\sigma_2^2+\varpi^2)$ | §6.1 `eq:rplus` | `L_AB` | A | ✅ | ✅ | Lean `ab_kappa_const`、`ab_rplus`（`lean/ChargedBH/ABHorizon.lean`），多项式证书由 SymPy 求出 |
-| `ABinv` | AB 解的不变量表述：棒上 $\kappa_1$ 的公式（由度规函数取极限）、$\kappa_1A_1=4\pi\sigma_1$、$r_+$、$\mu$、$N$ 的定义；$\kappa_1$ 沿视界为常数 | §6.1 `eq:rplus` | `L_AB`、`ABinvalg` | C | 🟡 | 🟡 | ab_invariants.py（$\kappa^2=\lim H/(\rho^2f)$，在 Schwarzschild 上核对）、ab_numeric.py；Codex 复跑。“为常数”与 $r_+^2$ 的代数在 `ABinvalg` 中由 Lean 证明；公式的推导与面积关系不在 Lean 中 |
+| `ABinv` | AB 解的不变量表述：棒上 $\kappa_1$ 的公式（由度规函数取极限）、$\kappa_1A_1=4\pi\sigma_1$、$r_+$、$\mu$、$N$ 的定义；$\kappa_1$ 沿视界为常数 | §6.1 `eq:rplus` | `L_AB`、`ABinvalg` | C | ✅ | ✅ | Lean `ab_kappa_ratio`、`ab_kappa_rod`（`lean/ChargedBH/ABHorizon.lean`）：由 AB 原文式 (5)(7) 的 $H$、$f$ 推出棒上 $\kappa_1$ 的公式，前提为 $\kappa^2=\lim H/(\rho^2f)$；与 `ABinvalg` 合起来覆盖本节点的代数。另：ab_invariants.py（$\kappa^2=\lim H/(\rho^2f)$，在 Schwarzschild 上核对）、ab_numeric.py；Codex 复跑。“为常数”与 $r_+^2$ 的代数在 `ABinvalg` 中由 Lean 证明；公式的推导与面积关系不在 Lean 中 |
 | `Bon0` | 检验体极限回到 Bonnor 条件（`eq:Bexp` 零阶 $B=1$） | §6.1 | `ABinv`、`L_Bonnor` | A | ✅ | ✅ | Lean `bonnor_limit`（`lean/ChargedBH/ABExact.lean`）：在 ab_closed2.py 的有理参数化下，由平衡条件一阶解与各量首项（`Real.sqrt`）算出 $B_0=1$。AB 解本身、不变量定义与首项的读出不在 Lean 中；ab_numeric.py |
 | `B1` | $B_1$ 闭式 `eq:ABB1` | §6.1 | `ABinv` | A | ✅ | ✅ | Lean `ab_B1`（`lean/ChargedBH/ABExact.lean`）：各量的一阶系数按积、商与 $\sqrt x$ 的求导规则写成定义，平衡条件解到二阶，Lean 检验由这些定义导出 `eq:ABB1` 的有理恒等式；求导规则及其应用（这些定义确是各量关于 $\varepsilon$ 的导数）未形式化。AB 解与不变量定义不在 Lean 中；ab_closed2.py（解析与 60 位数值一致）；Codex 复现 |
 | `B2` | $B_2$ 数值，MP 处线性消失 | §6.1、§6.4 | `ABinv` | D | 🟡 | 🟡 | ab_B2_mp_slope.py |
@@ -281,7 +281,7 @@ eq0$），视界发散的判断也由阶段 4 第一轮盲算方独立分析非 
 | `B2` | 🟧 只有我们的程序算过 | $B_2$ 数值，MP 处线性消失 | 6.1 Alekseev--Belinski 平衡解与它的不变量表述；6.4 近极端极限 | — | 35 / 37 | 否：高精度数值结果。进 Lean 需要经验证的区间算术，未做 |
 | `L_AB` | ⬜ 文献 | AB 精确解及平衡条件 式 (52)、$\sigma_k$ 的定义 | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | (52) `eq:AB` | 35 / 37 | 不证明：文献结果 |
 | `ABinvalg` | 🟩 Lean 已证 | 代数引理：给定棒上 $\kappa_1(c)$ 的公式，在平衡条件与 $\sigma_1^2$ 关系下 $\kappa_1(c)=\kappa_1(0)$（在分母不为零的参数范围内，对任意 $\varepsilon$ 精确）；棒中点 $\sigma_1/\kappa_1$ 化为正文 式 (53) 的 $\mathcal D^2/(\ell^2-\sigma_2^2+\varpi^2)$ | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | (53) `eq:rplus` | 35 / 37 | 已证 |
-| `ABinv` | 🟧 只有我们的程序算过 | AB 解的不变量表述：棒上 $\kappa_1$ 的公式（由度规函数取极限）、$\kappa_1A_1=4\pi\sigma_1$、$r_+$、$\mu$、$N$ 的定义；$\kappa_1$ 沿视界为常数 | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | (53) `eq:rplus` | 35 / 37 | 部分已证：“沿视界为常数”与 $r_+^2$ 的代数在 `ABinvalg` 中证明。棒上 $\kappa_1$ 的公式由 AB 度规函数取极限，原则上也可形式化，但需要完整的度规函数，未做 |
+| `ABinv` | 🟩 Lean 已证 | AB 解的不变量表述：棒上 $\kappa_1$ 的公式（由度规函数取极限）、$\kappa_1A_1=4\pi\sigma_1$、$r_+$、$\mu$、$N$ 的定义；$\kappa_1$ 沿视界为常数 | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | (53) `eq:rplus` | 35 / 37 | 已证：$\kappa_1$ 公式由 AB 的 $H$、$f$ 推出（`ab_kappa_ratio`、`ab_kappa_rod`），沿视界为常数与 $r_+^2$ 见 `ABinvalg`；$\kappa_1A_1=4\pi\sigma_1$ 与 $\kappa^2=\lim H/(\rho^2f)$ 是 Weyl 静态度规的标准结论，$\mu$、$N$ 是定义 |
 | `Bon0` | 🟩 Lean 已证 | 检验体极限回到 Bonnor 条件（式 (54) 零阶 $B=1$） | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | (54) `eq:Bexp` | 35 / 37 | 已证 |
 | `B1` | 🟩 Lean 已证 | $B_1$ 闭式 式 (55) | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | (55) `eq:ABB1` | 35 / 37 | 已证 |
 | `naive` | 🟧 只有我们的程序算过 | 朴素切分：$\Delta\to0.0049$，MP 检验失败 | 6.3 二阶：切分约定与 Majumdar--Papapetrou 检验 | — | 37 / 39 | 否：高精度数值结果。进 Lean 需要经验证的区间算术，未做 |
