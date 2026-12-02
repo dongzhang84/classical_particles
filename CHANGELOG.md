@@ -6,6 +6,13 @@
 
 ## 2026-11-27
 
+### 记号复查的四处订正（Codex）
+
+- 荷质比的 $\xi$ 还有漏改：中文引言（$\xi\equiv|q|/M$、$q^2=\xi^2M^2$、$\xi\sim1$）、中英结论的 $\xi\to1$，都改为 $|q|/M$。
+- 表 2 表注：“归类由计算机代数确定”改为“一种记账方式，按逐项关掉机制的方式归类”，并说明对同时受几种机制影响、或共享单项式的项，这样做不给出唯一的物理来源。$-\tfrac23+\tfrac12=-\tfrac16$ 的拆分保留。
+- $M_{\rm tot}=m_1+m_2$、$Q_{\rm tot}=e_1+e_2$ 是两源系统的总质量、总电荷，不是“大源的”。记号表与 §6.1 正文（中英）一并订正。
+- 记号表后说明：$\mu_1,\mu_2$ 是抽取交叉项的两个独立形式参数，不是“单参数族的参数”。英文 $H=-g(\xi,\xi)$ 的 norm 改为 squared norm。
+
 ### 表 2 的归类由计算机代数核对并订正（中英）
 
 - 方法：`derivations/p1/code/eom2_attrib_derive.py` 分别去掉坐标时换算项 $\Gamma^0{}_{\alpha\beta}\dot x^\alpha\dot x^\beta\dot x^i$、归一化因子 $\sqrt{-g\dot x\dot x}$、逆度规中的 $h$，各重跑一次二阶展开；`eom2_attrib_compare.py`、`eom2_attrib_breakdown.py` 比较哪些项消失。

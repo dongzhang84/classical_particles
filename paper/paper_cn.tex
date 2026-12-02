@@ -42,7 +42,7 @@
 
 物体自身的引力带来同样的问题：只有质量时，一阶自力由 \citet{MinoSasakiTanaka1997} 和 \citet{QuinnWald1997} 给出的 MiSaTaQuWa 方程描述，研究的主要动力是极端质量比旋近 \citep{BarackPound2019}。当物体同时带有质量 $M$ 和电荷 $q$，并在一个本身带电的背景中运动时，即背景是电真空时空（除电磁场外没有物质，时空弯曲只由电磁场的能量--动量产生；$F=0$ 时退化为真空），两种扰动耦合在一起：粒子电荷产生的电磁扰动通过能量--动量张量成为度规扰动的源，粒子质量产生的度规扰动又通过 Maxwell 方程扰动背景电磁场。因此这个问题不是两个已知问题的简单叠加。
 
-这样的物体，最自然的例子是在大的带电黑洞附近运动的带电小黑洞。在只有 Einstein--Maxwell 场 \citep{Maxwell1865,Einstein1916}、不引入任何物质的理论里，描述带电孤立物体的自然对象是具有正则视界的黑洞，其荷质比 $\xi\equiv|q|/M$ 满足 $\xi\le1$；超极端的 Reissner--Nordstr\"om（RN）解 \citep{Reissner1916,Nordstrom1918} 虽然也满足场方程，但带有裸奇点。对这类物体，电磁自力正比于 $q^2=\xi^2M^2$，引力自力正比于 $M^2$，耦合部分正比于 $qM$。没有一个独立的小参数能把它们分开；在 $\xi\sim1$ 时三者完全相当，没有理由只保留其中一个。此前在 RN 背景上的电磁自力计算 \citep{ZimmermanVegaPoissonHaas2013} 只保留了粒子电荷直接产生的电磁扰动，既没有考虑它经背景电磁场诱导出的引力扰动，也没有考虑引力扰动反过来对电磁场的影响；作者自己也指出，荷质比很大时可以忽略粒子质量直接产生的引力扰动，但忽略这两种耦合扰动缺乏同样的理由。本文研究的正是电磁自力、引力自力及其耦合同时存在的运动。
+这样的物体，最自然的例子是在大的带电黑洞附近运动的带电小黑洞。在只有 Einstein--Maxwell 场 \citep{Maxwell1865,Einstein1916}、不引入任何物质的理论里，描述带电孤立物体的自然对象是具有正则视界的黑洞，其荷质比满足 $|q|/M\le1$；超极端的 Reissner--Nordstr\"om（RN）解 \citep{Reissner1916,Nordstrom1918} 虽然也满足场方程，但带有裸奇点。对这类物体，电磁自力正比于 $q^2=(|q|/M)^2M^2$，引力自力正比于 $M^2$，耦合部分正比于 $qM$。没有一个独立的小参数能把它们分开；在 $|q|/M\sim1$ 时三者完全相当，没有理由只保留其中一个。此前在 RN 背景上的电磁自力计算 \citep{ZimmermanVegaPoissonHaas2013} 只保留了粒子电荷直接产生的电磁扰动，既没有考虑它经背景电磁场诱导出的引力扰动，也没有考虑引力扰动反过来对电磁场的影响；作者自己也指出，荷质比很大时可以忽略粒子质量直接产生的引力扰动，但忽略这两种耦合扰动缺乏同样的理由。本文研究的正是电磁自力、引力自力及其耦合同时存在的运动。
 
 \citet{ZimmermanPoisson2014}（下称 ZP）把点粒子的自力理论推广到非真空背景。他们把耦合的引力和电磁扰动当作一个多分量场来处理，构造了相应的 Hadamard 型 Green 函数，导出了电真空中带电质点的一阶运动方程。他们的方程用背景运动方程降阶，不含加速度的时间导数，因此没有 runaway 解。\citet{Zimmerman2015} 又用有效作用量和维数正规化得到了电真空中的局部自力与尾巴项。\citet{LinzFriedmanWiseman2014b}（下称 LFW；另见 \citet{LinzFriedmanWiseman2014a}）从模式求和正规化的角度研究了同一问题，得到发散的质量只是 $m_{\rm GR}+m_{\rm EM}$，没有 $qm$ 的混合部分，混合只出现在有限的自力中。几项工作的结果互相一致，但都不是从场方程出发的推导：ZP 在形式上对点粒子写下运动方程，正规化沿用 \citet{DetweilerWhiting2003} 的处方；LFW 的重整化方式（角平均加质量重整化）是作为假设引入的。
 
@@ -244,13 +244,13 @@ $m_1,e_1$，$m_2,e_2$ & Alekseev--Belinski 解中小源、大源的质量和电�
 $\ell$，$\varpi$ & 两源中心在 Weyl 坐标中的距离，AB 原文中记作 $\gamma$ 的参数 & \eqref{eq:AB}\\
 $\sigma_1,\sigma_2$，$\mathcal D$，$A_1$，$r_+$，$\kappa_1$ & 解的辅助量，小黑洞的视界面积、面积半径和表面引力 & \S\ref{sec:exact-AB}\\
 $\mu$，$N$ & 小黑洞的局部质量和红移 & \S\ref{sec:exact-AB}\\
-$M_{\rm tot}$，$Q_{\rm tot}$，$R$ & 大源的总质量、总电荷，检验体所在处的半径 & \S\ref{sec:exact-AB}\\
+$M_{\rm tot}$，$Q_{\rm tot}$，$R$ & 两源系统的总质量 $m_1+m_2$、总电荷 $e_1+e_2$，检验体所在处的半径 & \S\ref{sec:exact-AB}\\
 $\varepsilon$，$e$ & 这一族解的小参数（相当于 $\lambda$），小黑洞电荷 $e_1=\varepsilon e$ & \eqref{eq:Bexp}\\
 $B$，$B_1$，$B_2$ & 由不变量构成的比值及其展开系数 & \eqref{eq:Bexp}，\eqref{eq:ABB1}\\
 $T$ & 检验体在正则场中静止条件的相对偏差 & \S\ref{sec:exact-first}\\
 \end{longtable}\addtocounter{table}{-1}}
 
-下列字母另有用法，可由上下文、指标或字体区分。$E_{ab}$（场方程）、$E_i$（电场）与 $E^0$、$E^C$（数据）由指标区分。$R_{abcd}$（曲率）、$R^A$ 等（矩阵行）、上标 R（正则场）与第~\ref{sec:o-exact} 节的半径 $R$ 由指标、字体和所在节区分。$\ell$ 在第~\ref{sec:o-exact} 节是 Weyl 距离，其余处是球谐阶数。$\mu$ 是张量指标，\S\ref{sec:struct-Q} 中的 $\mu_1$、$\mu_2$ 是单参数族的参数，第~\ref{sec:o-exact} 节的 $\mu$ 是局部质量。$\boldsymbol B$ 是背景磁场，$B$、$B_1$、$B_2$ 是第~\ref{sec:o-exact} 节的比值。上标 H 指 H 场，$H^A$ 等是未知项，第~\ref{sec:o-exact} 节的 $H$ 是 Killing 矢量的模方。$T_{ab}$ 是能量--动量张量，$T$ 是第~\ref{sec:o-exact} 节的偏差。\S\ref{sec:exact-first} 中的 $\xi$ 是静态 Killing 矢量。$\mathcal P_i$ 与 P 规范无关。附录~\ref{app:corr-G12} 中的 $a_{21}$、$a_{22}$ 与 $c,d,e,f$ 沿用 Gralla 原文的记号。
+下列字母另有用法，可由上下文、指标或字体区分。$E_{ab}$（场方程）、$E_i$（电场）与 $E^0$、$E^C$（数据）由指标区分。$R_{abcd}$（曲率）、$R^A$ 等（矩阵行）、上标 R（正则场）与第~\ref{sec:o-exact} 节的半径 $R$ 由指标、字体和所在节区分。$\ell$ 在第~\ref{sec:o-exact} 节是 Weyl 距离，其余处是球谐阶数。$\mu$ 是张量指标，\S\ref{sec:struct-Q} 中的 $\mu_1$、$\mu_2$ 是用来抽取交叉项的两个独立形式参数，第~\ref{sec:o-exact} 节的 $\mu$ 是局部质量。$\boldsymbol B$ 是背景磁场，$B$、$B_1$、$B_2$ 是第~\ref{sec:o-exact} 节的比值。上标 H 指 H 场，$H^A$ 等是未知项，第~\ref{sec:o-exact} 节的 $H$ 是 Killing 矢量的模方。$T_{ab}$ 是能量--动量张量，$T$ 是第~\ref{sec:o-exact} 节的偏差。\S\ref{sec:exact-first} 中的 $\xi$ 是静态 Killing 矢量。$\mathcal P_i$ 与 P 规范无关。附录~\ref{app:corr-G12} 中的 $a_{21}$、$a_{22}$ 与 $c,d,e,f$ 沿用 Gralla 原文的记号。
 
 \section{近区方程的结构}\label{sec:o-structure}
 %======================================================================
@@ -752,7 +752,7 @@ g_{00}=-(1+\boldsymbol a\cdot x)^2-R_{0i0j}x^ix^j-\tfrac13\nabla_kR_{0i0j}\,x^ix
 \end{equation}
 \begin{table}[tbp]
 \centering\small
-\caption{二阶方程 \eqref{eq:eom2x} 中三块二次项按来源的分类。除下面说明的一项外，每一项恰好出现一次，三列之和分别是 \eqref{eq:NZZ}、\eqref{eq:NZh}、\eqref{eq:Nhh}。\eqref{eq:NZZ} 中的 $-\tfrac16a_iR_{0j0k}Z^jZ^k$ 由第一行的 $-\tfrac23$ 和最后一行的 $\tfrac12$ 合成。归类由计算机代数确定：分别去掉坐标时换算项 $\Gamma^0{}_{\alpha\beta}\dot x^\alpha\dot x^\beta\dot x^i$、归一化因子 $\sqrt{-g_{\alpha\beta}\dot x^\alpha\dot x^\beta}$ 和逆度规中的扰动后重算，看哪些项消失。}
+\caption{二阶方程 \eqref{eq:eom2x} 中三块二次项按来源的分类。除下面说明的一项外，每一项恰好出现一次，三列之和分别是 \eqref{eq:NZZ}、\eqref{eq:NZh}、\eqref{eq:Nhh}。\eqref{eq:NZZ} 中的 $-\tfrac16a_iR_{0j0k}Z^jZ^k$ 由第一行的 $-\tfrac23$ 和最后一行的 $\tfrac12$ 合成。这是一种记账方式，按以下逐项关掉机制的方式归类：分别去掉坐标时换算项 $\Gamma^0{}_{\alpha\beta}\dot x^\alpha\dot x^\beta\dot x^i$、归一化因子 $\sqrt{-g_{\alpha\beta}\dot x^\alpha\dot x^\beta}$ 和逆度规中的扰动后重算，看哪些项消失。同时受几种机制影响、或展开后共享同一单项式的项，这样做并不给出唯一的物理来源。}
 \label{tab:Nterms}
 \renewcommand{\arraystretch}{1.25}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}}
@@ -859,7 +859,7 @@ $\ell$ 是 Weyl 坐标中的距离，依赖坐标。$m_1$ 是源的质量参数�
 \begin{equation*}
 r_+^2\equiv\frac{A_1}{4\pi}=\frac{\mathcal D^2}{\ell^2-\sigma_2^2+\varpi^2},\qquad \mathcal D=(m_1+\sigma_1)(m_2+\ell)-e_1(e_2+\varpi),
 \end{equation*}
-其中 $\sigma_1^2=m_1^2-e_1^2+2e_1\varpi$、$\sigma_2^2=m_2^2-e_2^2-2e_2\varpi$。我们也验证了 $\kappa_1$ 沿整个视界为常数。由面积和电荷定义小黑洞的局部质量 $\mu=(r_+^2+e_1^2)/2r_+$，即同面积、同电荷的孤立 RN 黑洞的质量；由表面引力定义它所在处的红移 $N=\kappa_1/\kappa_{\rm loc}(\mu,e_1)=2\sigma_1r_+/(r_+^2-e_1^2)$。大源用总质量 $M_{\rm tot}=m_1+m_2$ 和总电荷 $Q_{\rm tot}=e_1+e_2$。检验电荷在 RN$(M_{\rm tot},Q_{\rm tot})$ 中、红移为 $N$ 的半径 $R$ 处静止的条件（Bonnor 条件 \citep{Bonnor1993}）为 $e/\mu=(M_{\rm tot}R-Q_{\rm tot}^2)/(Q_{\rm tot}RN)$。记精确解与它之比为
+其中 $\sigma_1^2=m_1^2-e_1^2+2e_1\varpi$、$\sigma_2^2=m_2^2-e_2^2-2e_2\varpi$。我们也验证了 $\kappa_1$ 沿整个视界为常数。由面积和电荷定义小黑洞的局部质量 $\mu=(r_+^2+e_1^2)/2r_+$，即同面积、同电荷的孤立 RN 黑洞的质量；由表面引力定义它所在处的红移 $N=\kappa_1/\kappa_{\rm loc}(\mu,e_1)=2\sigma_1r_+/(r_+^2-e_1^2)$。背景用两源系统的总质量 $M_{\rm tot}=m_1+m_2$ 和总电荷 $Q_{\rm tot}=e_1+e_2$ 描述。检验电荷在 RN$(M_{\rm tot},Q_{\rm tot})$ 中、红移为 $N$ 的半径 $R$ 处静止的条件（Bonnor 条件 \citep{Bonnor1993}）为 $e/\mu=(M_{\rm tot}R-Q_{\rm tot}^2)/(Q_{\rm tot}RN)$。记精确解与它之比为
 \begin{equation}
 B=1+B_1\varepsilon+B_2\varepsilon^2+\dots,\qquad e_1=\varepsilon e .
 \label{eq:Bexp}
@@ -948,7 +948,7 @@ L=\frac\mu2\,U^3\,\delta_{ij}v^iv^j-\frac{\mu m_2\,[\eta m_2+(\eta-\delta)\rho]}
 
 正则场局部项的系数目前取自 ZP。包含加速度的精确解，如 Ernst 解 \citep{Ernst1976} 和 \citet{OvcharenkoPodolsky2026} 给出的 Bertotti--Robinson 外场中加速的 RN 黑洞，可以按外场线性化，独立检验这些系数，也可以直接检验诱导电偶极为零。推导中还有两处值得进一步完善：远区一阶场是推迟解加光滑场这一步，依赖向量丛上 normally hyperbolic 算子的奇异性传播，我们依据的是 \citet{Fewster2025} 对 Dencker 结果的整理，没有直接核对原书，写成完整的证明是一件有用的工作；一阶中时间反演为奇的一块和磁宇称的 $\ell=1$ 部分与自旋的演化有关，本文没有分析。
 
-最后，近极端情形可能隐藏着静态检验看不到的结构。越接近极端，视界的表面引力越小，弛豫越慢；当弛豫时间与外部变化的时间尺度相当时，解族假设中近区逐阶跟随外场的准静态结构可能失效，运动方程可能出现记忆项或与视界动力学耦合的项。这与 \S\ref{sec:compare} 中 $\xi\to1$ 时假设能否一致成立是同一个问题。要描述旋近这样的长时间过程，还需要在本文的固定时间段展开之上建立自洽的演化，并与数值自力计算衔接。
+最后，近极端情形可能隐藏着静态检验看不到的结构。越接近极端，视界的表面引力越小，弛豫越慢；当弛豫时间与外部变化的时间尺度相当时，解族假设中近区逐阶跟随外场的准静态结构可能失效，运动方程可能出现记忆项或与视界动力学耦合的项。这与 \S\ref{sec:compare} 中 $|q|/M\to1$ 时假设能否一致成立是同一个问题。要描述旋近这样的长时间过程，还需要在本文的固定时间段展开之上建立自洽的演化，并与数值自力计算衔接。
 
 
 %======================================================================
