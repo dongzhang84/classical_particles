@@ -6,6 +6,12 @@
 
 ## 2026-11-27
 
+### 编号补全与旧记号残留（中英）
+
+- §6.2 的检验量 $T$ 与 §6.1 的 $r_+^2$ 原为不编号式，现编为 `eq:Tdef`、`eq:rplus`（记号表、依赖图节点 `T1`、`ABinv`、`ABinvalg` 同步）。其后式号后移两位（如 `eq:ABB1` 现为 (55)，`eq:r2L` 为 (59)），全部用标签引用。
+- 旧记号残留：附录 B.4 与 §5.5 的 $6(Ma_2-qe_2)$ 改为 $E^{\rm eff}_2$；依赖图 `ABinvalg` 中 AB 参数 $\gamma$ 改为 $\varpi$。
+- “节点与论文的对应”改为按论文顺序排列（中文版页码、式号），`eom2x` 一行逐个列出 (43)、(44)、(45)、(47)、(48)，并写明各式由哪条 Lean 定理证明。依赖图在论文最终编译后再生成。
+
 ### Codex 复查后的补充（84 条定理）
 
 - Lean 接口闭合：`inv_series`（常数项为零的任意 $D$ 有 $(\eta-\eta D\eta+\eta D\eta D\eta)(\eta+D)=I$）、`Dm_c0`、`Gi_inv`（$\sum_s\mathrm{Gi}^{ms}G_{sn}=\delta^m_n$）、`norm_c0`、`sq_sq`（$\mathrm{sq}^2=-G\dot x\dot x$）；`Statement.lean` 重述 `eom2x_inverse`、`eom2x_sqrt`。

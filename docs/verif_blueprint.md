@@ -169,12 +169,12 @@ eq0$），视界发散的判断也由阶段 4 第一轮盲算方独立分析非 
 
 | id | 陈述 | 位置 | 依赖 | 类别 | 当前 | 目标 | 依据 |
 |---|---|---|---|---|---|---|---|
-| `ABinvalg` | 代数引理：给定棒上 $\kappa_1(c)$ 的公式，在平衡条件与 $\sigma_1^2$ 关系下 $\kappa_1(c)=\kappa_1(0)$（在分母不为零的参数范围内，对任意 $\varepsilon$ 精确）；棒中点 $\sigma_1/\kappa_1$ 化为正文的 $D^2/(\ell^2-\sigma_2^2+\gamma^2)$ | §6.1 | `L_AB` | A | ✅ | ✅ | Lean `ab_kappa_const`、`ab_rplus`（`lean/ChargedBH/ABHorizon.lean`），多项式证书由 SymPy 求出 |
-| `ABinv` | AB 解的不变量表述：棒上 $\kappa_1$ 的公式（由度规函数取极限）、$\kappa_1A_1=4\pi\sigma_1$、$r_+$、$\mu$、$N$ 的定义；$\kappa_1$ 沿视界为常数 | §6.1 | `L_AB`、`ABinvalg` | C | 🟡 | 🟡 | ab_invariants.py（$\kappa^2=\lim H/(\rho^2f)$，在 Schwarzschild 上核对）、ab_numeric.py；Codex 复跑。“为常数”与 $r_+^2$ 的代数在 `ABinvalg` 中由 Lean 证明；公式的推导与面积关系不在 Lean 中 |
+| `ABinvalg` | 代数引理：给定棒上 $\kappa_1(c)$ 的公式，在平衡条件与 $\sigma_1^2$ 关系下 $\kappa_1(c)=\kappa_1(0)$（在分母不为零的参数范围内，对任意 $\varepsilon$ 精确）；棒中点 $\sigma_1/\kappa_1$ 化为正文 `eq:rplus` 的 $\mathcal D^2/(\ell^2-\sigma_2^2+\varpi^2)$ | §6.1 `eq:rplus` | `L_AB` | A | ✅ | ✅ | Lean `ab_kappa_const`、`ab_rplus`（`lean/ChargedBH/ABHorizon.lean`），多项式证书由 SymPy 求出 |
+| `ABinv` | AB 解的不变量表述：棒上 $\kappa_1$ 的公式（由度规函数取极限）、$\kappa_1A_1=4\pi\sigma_1$、$r_+$、$\mu$、$N$ 的定义；$\kappa_1$ 沿视界为常数 | §6.1 `eq:rplus` | `L_AB`、`ABinvalg` | C | 🟡 | 🟡 | ab_invariants.py（$\kappa^2=\lim H/(\rho^2f)$，在 Schwarzschild 上核对）、ab_numeric.py；Codex 复跑。“为常数”与 $r_+^2$ 的代数在 `ABinvalg` 中由 Lean 证明；公式的推导与面积关系不在 Lean 中 |
 | `Bon0` | 检验体极限回到 Bonnor 条件（`eq:Bexp` 零阶 $B=1$） | §6.1 | `ABinv`、`L_Bonnor` | A | ✅ | ✅ | Lean `bonnor_limit`（`lean/ChargedBH/ABExact.lean`）：在 ab_closed2.py 的有理参数化下，由平衡条件一阶解与各量首项（`Real.sqrt`）算出 $B_0=1$。AB 解本身、不变量定义与首项的读出不在 Lean 中；ab_numeric.py |
 | `B1` | $B_1$ 闭式 `eq:ABB1` | §6.1 | `ABinv` | A | ✅ | ✅ | Lean `ab_B1`（`lean/ChargedBH/ABExact.lean`）：各量的一阶系数按积、商与 $\sqrt x$ 的求导规则写成定义，平衡条件解到二阶，Lean 检验由这些定义导出 `eq:ABB1` 的有理恒等式；求导规则及其应用（这些定义确是各量关于 $\varepsilon$ 的导数）未形式化。AB 解与不变量定义不在 Lean 中；ab_closed2.py（解析与 60 位数值一致）；Codex 复现 |
 | `B2` | $B_2$ 数值，MP 处线性消失 | §6.1、§6.4 | `ABinv` | D | 🟡 | 🟡 | ab_B2_mp_slope.py |
-| `T1` | 一阶检验：检验体在正则场中静止（静态） | §6.2 | `ABinv`、`eom1` | D | 🟡 | 🟡 | ab_first_num.py；Codex 复现残差 |
+| `T1` | 一阶检验：检验体在正则场中静止（静态），偏差 `eq:Tdef` | §6.2 `eq:Tdef` | `ABinv`、`eom1` | D | 🟡 | 🟡 | ab_first_num.py；Codex 复现残差 |
 | `naive` | 朴素切分：$\Delta\to0.0049$，MP 检验失败 | §6.3 | `ABinv` | D | 🟡 | 🟡 | ab_second_num.py |
 | `psi` | $\psi$ 切分：MP 极限严格闭合，非极端残余 | §6.3、图 3 | `ABinv` | D | 🟡 | 🟡 | ab_rule3p.py、ab_mp_limit.py；Codex 复现趋势 |
 | `fifth` | 剩余量的闭式 `eq:Deltapfull` 与大距离首项系数 1/5 `eq:Deltap`（🔵 限六个有理 $e_2$，$R$ 依赖精确推出；一般 $e_2$ 的闭式是归纳，尚无符号 $e_2$ 推导） | §6.3 | `psi` | D | 🔵 | 🔵 | ab_rule3p_asym.py（数值外推）；阶段 5 符号推导 ab_fifth_symbolic.py（截断级数，精确有理运算，CC 自写，非盲算）：六个有理 $Q$ 下 $l$ 取符号得精确闭式，$R^{-3}$ 系数均为 $(Q^2-1)^2/5$；在 $Q=3/2,R=11$ 与数值程序 18 位一致；一般 $Q$ 的闭式由点值归纳，另在三个新点精确检验（ab_fifth_check.py） |
@@ -276,19 +276,19 @@ eq0$），视界发散的判断也由阶段 4 第一轮盲算方独立分析非 
 | `evprem` | 🟨 文中论证 | 一般电真空中前提成立（依赖归属原则） | 5.5 一般电真空：近区验证与它的范围 | — | 33 / 35 | 否：论证 |
 | `gdiff` | 🟩 Lean 已证 | 与 Gralla 正则场定义之差 式 (51) | 5.6 与 Gralla 的正则场定义的关系 | (51) `eq:ck2C` | 34 / 36 | 已证 |
 | `L_Bonnor` | ⬜ 文献 | RN 中带电检验体的 Bonnor 平衡条件 | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | — | 35 / 37 | 不证明：文献结果 |
-| `ABinvalg` | 🟩 Lean 已证 | 代数引理：给定棒上 $\kappa_1(c)$ 的公式，在平衡条件与 $\sigma_1^2$ 关系下 $\kappa_1(c)=\kappa_1(0)$（在分母不为零的参数范围内，对任意 $\varepsilon$ 精确）；棒中点 $\sigma_1/\kappa_1$ 化为正文的 $D^2/(\ell^2-\sigma_2^2+\gamma^2)$ | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | — | 35 / 37 | 已证 |
-| `ABinv` | 🟧 只有我们的程序算过 | AB 解的不变量表述：棒上 $\kappa_1$ 的公式（由度规函数取极限）、$\kappa_1A_1=4\pi\sigma_1$、$r_+$、$\mu$、$N$ 的定义；$\kappa_1$ 沿视界为常数 | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | — | 35 / 37 | 部分已证：“沿视界为常数”与 $r_+^2$ 的代数在 `ABinvalg` 中证明。棒上 $\kappa_1$ 的公式由 AB 度规函数取极限，原则上也可形式化，但需要完整的度规函数，未做 |
 | `B2` | 🟧 只有我们的程序算过 | $B_2$ 数值，MP 处线性消失 | 6.1 Alekseev--Belinski 平衡解与它的不变量表述；6.4 近极端极限 | — | 35 / 37 | 否：高精度数值结果。进 Lean 需要经验证的区间算术，未做 |
 | `L_AB` | ⬜ 文献 | AB 精确解及平衡条件 式 (52)、$\sigma_k$ 的定义 | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | (52) `eq:AB` | 35 / 37 | 不证明：文献结果 |
-| `Bon0` | 🟩 Lean 已证 | 检验体极限回到 Bonnor 条件（式 (53) 零阶 $B=1$） | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | (53) `eq:Bexp` | 35 / 37 | 已证 |
-| `B1` | 🟩 Lean 已证 | $B_1$ 闭式 式 (54) | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | (54) `eq:ABB1` | 35 / 37 | 已证 |
-| `T1` | 🟧 只有我们的程序算过 | 一阶检验：检验体在正则场中静止（静态） | 6.2 一阶：检验体在正则场中静止 | — | 37 / 39 | 否：高精度数值结果。进 Lean 需要经验证的区间算术，未做 |
+| `ABinvalg` | 🟩 Lean 已证 | 代数引理：给定棒上 $\kappa_1(c)$ 的公式，在平衡条件与 $\sigma_1^2$ 关系下 $\kappa_1(c)=\kappa_1(0)$（在分母不为零的参数范围内，对任意 $\varepsilon$ 精确）；棒中点 $\sigma_1/\kappa_1$ 化为正文 式 (53) 的 $\mathcal D^2/(\ell^2-\sigma_2^2+\varpi^2)$ | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | (53) `eq:rplus` | 35 / 37 | 已证 |
+| `ABinv` | 🟧 只有我们的程序算过 | AB 解的不变量表述：棒上 $\kappa_1$ 的公式（由度规函数取极限）、$\kappa_1A_1=4\pi\sigma_1$、$r_+$、$\mu$、$N$ 的定义；$\kappa_1$ 沿视界为常数 | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | (53) `eq:rplus` | 35 / 37 | 部分已证：“沿视界为常数”与 $r_+^2$ 的代数在 `ABinvalg` 中证明。棒上 $\kappa_1$ 的公式由 AB 度规函数取极限，原则上也可形式化，但需要完整的度规函数，未做 |
+| `Bon0` | 🟩 Lean 已证 | 检验体极限回到 Bonnor 条件（式 (54) 零阶 $B=1$） | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | (54) `eq:Bexp` | 35 / 37 | 已证 |
+| `B1` | 🟩 Lean 已证 | $B_1$ 闭式 式 (55) | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | (55) `eq:ABB1` | 35 / 37 | 已证 |
 | `naive` | 🟧 只有我们的程序算过 | 朴素切分：$\Delta\to0.0049$，MP 检验失败 | 6.3 二阶：切分约定与 Majumdar--Papapetrou 检验 | — | 37 / 39 | 否：高精度数值结果。进 Lean 需要经验证的区间算术，未做 |
 | `psi` | 🟧 只有我们的程序算过 | $\psi$ 切分：MP 极限严格闭合，非极端残余 | 6.3 二阶：切分约定与 Majumdar--Papapetrou 检验 | — | 37 / 39 | 否：高精度数值结果。进 Lean 需要经验证的区间算术，未做 |
-| `fifth` | 🟦 独立复算 | 剩余量的闭式 式 (55) 与大距离首项系数 1/5 式 (56)（🔵 限六个有理 $e_2$，$R$ 依赖精确推出；一般 $e_2$ 的闭式是归纳，尚无符号 $e_2$ 推导） | 6.3 二阶：切分约定与 Majumdar--Papapetrou 检验 | (55) `eq:Deltapfull`、(56) `eq:Deltap` | 37 / 39 | 否：六个有理 $e_2$ 的精确截断级数推导，由我们自写的符号程序完成，与数值程序是不同方法但不是盲算。Lean 只能检验结果的有理式恒等，检验不了推导；一般 $e_2$ 的闭式是归纳 |
+| `T1` | 🟧 只有我们的程序算过 | 一阶检验：检验体在正则场中静止（静态），偏差 式 (56) | 6.2 一阶：检验体在正则场中静止 | (56) `eq:Tdef` | 37 / 39 | 否：高精度数值结果。进 Lean 需要经验证的区间算术，未做 |
+| `fifth` | 🟦 独立复算 | 剩余量的闭式 式 (57) 与大距离首项系数 1/5 式 (58)（🔵 限六个有理 $e_2$，$R$ 依赖精确推出；一般 $e_2$ 的闭式是归纳，尚无符号 $e_2$ 推导） | 6.3 二阶：切分约定与 Majumdar--Papapetrou 检验 | (57) `eq:Deltapfull`、(58) `eq:Deltap` | 37 / 39 | 否：六个有理 $e_2$ 的精确截断级数推导，由我们自写的符号程序完成，与数值程序是不同方法但不是盲算。Lean 只能检验结果的有理式恒等，检验不了推导；一般 $e_2$ 的闭式是归纳 |
 | `L_FE` | ⬜ 文献 | 两极端黑洞的模空间度规 | 6.4 近极端极限 | — | 38 / 41 | 不证明：文献结果 |
 | `nearext` | 🟨 文中论证 | 近极端无新主导阶结构（静态检验体近似） | 6.4 近极端极限 | — | 38 / 41 | 否：静态检验体近似下的论证 |
-| `r2L` | 🟩 Lean 已证 | 近极端检验体拉氏量 式 (57)：检验体拉氏量在 $\eta=\delta=v^2=0$ 处的值与三个一阶偏导数 | 6.4 近极端极限 | (57) `eq:r2L` | 38 / 41 | 已证 |
+| `r2L` | 🟩 Lean 已证 | 近极端检验体拉氏量 式 (59)：检验体拉氏量在 $\eta=\delta=v^2=0$ 处的值与三个一阶偏导数 | 6.4 近极端极限 | (59) `eq:r2L` | 38 / 41 | 已证 |
 | `l0mass` | 🟧 只有我们的程序算过 | 近区二阶 $\ell=0$ 响应：有效质量解释不成立 | B.5 近区二阶的 l=0 响应 | — | 50 / 53 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。尚未独立重算 |
 | `GWcorr` | 🟩 Lean 已证 | GW 矩阵 5 个系数的订正（表 8）。Lean 检验的是代数部分：五个印值与本文矩阵各不相同，且换入后通不过纯规范检验；本文值本身的正确性来自 `mat_Dg` | C.1 GW 的 l=1 系数矩阵 | — | 51 / 54 | 已证 |
 | `Gcoef` | 🟩 Lean 已证 | 代数引理：Gralla 2012 印出的潮汐系数不满足由方程定出的关系 | C.2 Gralla (2012) 中的几处系数 | — | 51 / 54 | 已证 |

@@ -242,12 +242,12 @@ $\mathcal N^{ZZ}_i$，$\mathcal N^{Zh}_i$，$\mathcal N^{hh}_i$ & 二阶方程�
 \multicolumn{3}{l}{\emph{精确解（第~\ref{sec:o-exact} 节）}}\\
 $m_1,e_1$，$m_2,e_2$ & Alekseev--Belinski 解中小源、大源的质量和电荷参数 & \eqref{eq:AB}\\
 $\ell$，$\varpi$ & 两源中心在 Weyl 坐标中的距离，AB 原文中记作 $\gamma$ 的参数 & \eqref{eq:AB}\\
-$\sigma_1,\sigma_2$，$\mathcal D$，$A_1$，$r_+$，$\kappa_1$ & 解的辅助量，小黑洞的视界面积、面积半径和表面引力 & \S\ref{sec:exact-AB}\\
+$\sigma_1,\sigma_2$，$\mathcal D$，$A_1$，$r_+$，$\kappa_1$ & 解的辅助量，小黑洞的视界面积、面积半径和表面引力 & \S\ref{sec:exact-AB}，\eqref{eq:rplus}\\
 $\mu$，$N$ & 小黑洞的局部质量和红移 & \S\ref{sec:exact-AB}\\
 $M_{\rm tot}$，$Q_{\rm tot}$，$R$ & 两源系统的总质量 $m_1+m_2$、总电荷 $e_1+e_2$，检验体所在处的半径 & \S\ref{sec:exact-AB}\\
 $\varepsilon$，$e$ & 这一族解的小参数（相当于 $\lambda$），小黑洞电荷 $e_1=\varepsilon e$ & \eqref{eq:Bexp}\\
 $B$，$B_1$，$B_2$ & 由不变量构成的比值及其展开系数 & \eqref{eq:Bexp}，\eqref{eq:ABB1}\\
-$T$ & 检验体在正则场中静止条件的相对偏差 & \S\ref{sec:exact-first}\\
+$T$ & 检验体在正则场中静止条件的相对偏差 & \eqref{eq:Tdef}\\
 \end{longtable}\addtocounter{table}{-1}}
 
 下列字母另有用法，可由上下文、指标或字体区分。$E_{ab}$（场方程）、$E_i$（电场）与 $E^0$、$E^C$（数据）由指标区分。$R_{abcd}$（曲率）、$R^A$ 等（矩阵行）、上标 R（正则场）与第~\ref{sec:o-exact} 节的半径 $R$ 由指标、字体和所在节区分。$\ell$ 在第~\ref{sec:o-exact} 节是 Weyl 距离，其余处是球谐阶数。$\mu$ 是张量指标，\S\ref{sec:struct-Q} 中的 $\mu_1$、$\mu_2$ 是用来抽取交叉项的两个独立形式参数，第~\ref{sec:o-exact} 节的 $\mu$ 是局部质量。$\boldsymbol B$ 是背景磁场，$B$、$B_1$、$B_2$ 是第~\ref{sec:o-exact} 节的比值。上标 H 指 H 场，$H^A$ 等是未知项，第~\ref{sec:o-exact} 节的 $H$ 是 Killing 矢量的模方。$T_{ab}$ 是能量--动量张量，$T$ 是第~\ref{sec:o-exact} 节的偏差。\S\ref{sec:exact-first} 中的 $\xi$ 是静态 Killing 矢量。$\mathcal P_i$ 与 P 规范无关。附录~\ref{app:corr-G12} 中的 $a_{21}$、$a_{22}$ 与 $c,d,e,f$ 沿用 Gralla 原文的记号。
@@ -801,7 +801,7 @@ M\boldsymbol a_2=q\,E^{\rm eff}_2-M\,D^C_2 .
 
 \paragraph{背景场与一阶场的交叉项：为零。}只取“背景均匀场与加速度 $(\boldsymbol E,\boldsymbol B,\boldsymbol a_0)$ 乘以一阶数据 $(\boldsymbol a_1,\boldsymbol f,\boldsymbol b)$”的双线性部分，把近区一阶解（\S\ref{sec:o-dipole}）和近区二阶中线性于一阶数据的解（上一小节）代入，完整地计算 $m=3$ 的方程。$a_2$ 的关系与 \eqref{eq:ck15} 的静态部分完全相同，不含任何双线性源项。双线性项只出现在一阶远区场 $r^2$ 项必须满足的场方程中，例如 $h_B-2h_C=2(\boldsymbol B\times\boldsymbol f-\boldsymbol E\times\boldsymbol b)$，它们不进入 $a_2$。所以\emph{背景的均匀电场、磁场和加速度与物体一阶正则场之间，没有检验体方程以外的局部耦合力}。这一计算包括磁场和加速度。含时间导数的交叉项（背景乘一阶数据的时间导数，或背景的时间导数乘一阶数据）按阶次最早出现在近区四阶，不进入二阶运动。
 
-\paragraph{只含背景场的项：出现，但归属依赖约定。}只含背景数据的项包括 $E^3$、$E\,\partial E$、$E$ 乘曲率，系数是 $M$、$q$ 的多项式。我们在静态、轴对称、纯电的背景中做了计算：背景坐标取 Fermi 规范，按 \eqref{eq:ck15} 的约定取 $h_E=h_F=0$，读出 $6(Ma_2-qe_2)$ 中只含背景的部分 $X$，它不为零（结构与 MP 检验的数值见附录~\ref{app:ck2}）。所有含 $a_2$ 的条件在全部轴对称规范生成元下严格不变，这是对整套计算的一个非平凡检验。
+\paragraph{只含背景场的项：出现，但归属依赖约定。}只含背景数据的项包括 $E^3$、$E\,\partial E$、$E$ 乘曲率，系数是 $M$、$q$ 的多项式。我们在静态、轴对称、纯电的背景中做了计算：背景坐标取 Fermi 规范，按 \eqref{eq:ck15} 的约定取 $h_E=h_F=0$，读出 $6(Ma_2-qE^{\rm eff}_2)$ 中只含背景的部分 $X$，它不为零（结构与 MP 检验的数值见附录~\ref{app:ck2}）。所有含 $a_2$ 的条件在全部轴对称规范生成元下严格不变，这是对整套计算的一个非平凡检验。
 
 $X\neq0$ 并不意味着存在新的力。检验是 Majumdar--Papapetrou 构型：把背景取为极端 RN 在静态观者 Fermi 坐标中的局部值，物体也取极端（$q=M$）。精确解在 MP 中处处平衡，所以任何正确的切分都必须给出零；而“近区解中的光滑项一律归正则场”这一朴素约定给出 $X\neq0$。这说明朴素约定把一部分奇异场，即奇异场与背景 Taylor 项的乘积，错归到了正则场。在 MP 中适用的切分是在线性变量 $(-g_{00})^{-1/2}$、$A_0(-g_{00})^{-1/2}$ 上取光滑部分；但要让近区计算实现这一切分，近区必须取共形平坦的规范，而这对一般背景在近区二阶就不相容。所以近区方法本身给不出一个唯一的、与约定无关的“多余的力”。按 P 规范的原则，奇异场是近区解中由 $M$、$q$ 和背景数据决定的部分，这些只含背景的项属于奇异场，\eqref{eq:eom2} 成立。
 
@@ -860,9 +860,10 @@ $\ell$ 是 Weyl 坐标中两源中心的距离。他们还证明，两个非极�
 \end{figure}
 
 $\ell$ 是 Weyl 坐标中的距离，依赖坐标。$m_1$ 是源的质量参数，但不是检验体方程中出现的质量。两者都不能直接与运动方程比较，要换成不变量。小黑洞用视界面积 $A_1$、电荷 $e_1$ 和表面引力 $\kappa_1$ 刻画。由视界在 Weyl 坐标中是轴上一段棒，可以在棒的中点算出
-\begin{equation*}
+\begin{equation}
 r_+^2\equiv\frac{A_1}{4\pi}=\frac{\mathcal D^2}{\ell^2-\sigma_2^2+\varpi^2},\qquad \mathcal D=(m_1+\sigma_1)(m_2+\ell)-e_1(e_2+\varpi),
-\end{equation*}
+\label{eq:rplus}
+\end{equation}
 其中 $\sigma_1^2=m_1^2-e_1^2+2e_1\varpi$、$\sigma_2^2=m_2^2-e_2^2-2e_2\varpi$。我们也验证了 $\kappa_1$ 沿整个视界为常数。由面积和电荷定义小黑洞的局部质量 $\mu=(r_+^2+e_1^2)/2r_+$，即同面积、同电荷的孤立 RN 黑洞的质量；由表面引力定义它所在处的红移 $N=\kappa_1/\kappa_{\rm loc}(\mu,e_1)=2\sigma_1r_+/(r_+^2-e_1^2)$。背景用两源系统的总质量 $M_{\rm tot}=m_1+m_2$ 和总电荷 $Q_{\rm tot}=e_1+e_2$ 描述。检验电荷在 RN$(M_{\rm tot},Q_{\rm tot})$ 中、红移为 $N$ 的半径 $R$ 处静止的条件（Bonnor 条件 \citep{Bonnor1993}）为 $e/\mu=(M_{\rm tot}R-Q_{\rm tot}^2)/(Q_{\rm tot}RN)$。记精确解与它之比为
 \begin{equation}
 B=1+B_1\varepsilon+B_2\varepsilon^2+\dots,\qquad e_1=\varepsilon e .
@@ -880,9 +881,10 @@ B_1=\frac{e\,m_2R^2\,(e_2^2-m_2^2)(R-m_2)}{e_2\,(e_2^2-m_2R)^3},\qquad R=\ell+m_
 \subsection{一阶：检验体在正则场中静止}\label{sec:exact-first}
 
 静态时，检验体的平衡只涉及两个标量：静态 Killing 矢量 $\xi$ 的模方 $H=-g(\xi,\xi)$ 和 $\Phi=A\cdot\xi$，它们不依赖空间坐标的选取。检验体在场 $(H,\Phi)$ 中静止的条件是 $\mu\,\partial\sqrt H=-e\,\partial\Phi$（沿两源连线求导）。把 AB 解的 $H$、$\Phi$ 按 $\varepsilon$ 展开，在小黑洞附近（以视界棒的中点为原点）写成 $r$ 的 Laurent 级数。一阶正则场在 $\gamma$ 上的值取 $r^0$ 系数的 $\ell=0$ 部分，梯度取 $r^1$ 系数的 $\ell=1$ 部分；由 \S\ref{sec:first-data}，一阶奇异场没有光滑的 $\ell=1$ $r^1$ 项，所以这一取法没有歧义。一阶时，奇异场与背景 Taylor 项的乘积，例如 $(\mu/r)\,x^ix^j$，在 $O(r)$ 阶都是 $x$ 的偶函数，只有 $\ell=0,2$ 部分，不产生光滑的 $\ell=1$ $r^1$ 项；到二阶，$(\mu/r)^2$ 与背景 Taylor 项的乘积可以产生这样的项，下一小节的歧义正来自这里。定义
-\begin{equation*}
+\begin{equation}
 T\equiv\frac{e/\mu}{-\partial\sqrt{H^{\rm R}}/\partial\Phi^{\rm R}}-1 .
-\end{equation*}
+\label{eq:Tdef}
+\end{equation}
 以 $m_2=1$、$e_2=1.5$、$\ell=10$ 为例：只用背景场时 $T/\varepsilon=0.146$，这就是一阶自力的大小；用上一阶正则场后 $T/\varepsilon^2=-0.0598$，与 $\varepsilon$ 无关。所以精确解满足“检验体在正则场中静止”，误差为 $O(\varepsilon^2)$。
 
 这是第~\ref{sec:o-first} 节结论（静态部分）的一个独立旁证。它的范围要说清楚：正则场是直接从精确解读出的，所以这里检验的是“运动由正则场驱动”这条规则，而不是 ZP 正则场局部项的系数；并且只覆盖静态构型。
@@ -1315,7 +1317,7 @@ h_B-2h_C=2\big(\boldsymbol B\times\boldsymbol f-\boldsymbol E\times\boldsymbol b
 
 只含背景的一类，在静态、轴对称、纯电的背景中计算：背景电场沿 $z$ 轴，近区按完整的非线性方程展开到三阶，RN 展开到 $\varepsilon^3$，每一阶取最一般的轴对称拟设，背景的数据（$r^2$ 阶的场梯度和曲率）保留为符号。三阶改用与交叉项相同的有结构的 $\ell=1$ 拟设并投影到 $\ell=1$。背景坐标取 Fermi（径向）规范，一阶场的规范按 \eqref{eq:ck15} 的约定取 $h_E=h_F=0$。在这些条件下读出
 \begin{equation*}
-X\equiv6(Ma_2-qe_2),
+X\equiv6(Ma_2-qE^{\rm eff}_2),
 \end{equation*}
 它正比于背景电场 $E$，方括号中是三类只含背景的数据——$r^2$ 阶的场梯度、曲率和 $E^2$——各乘以 $M$、$q$ 的五次多项式，整体除以 $M^2$；它不为零。计算的一个非平凡检验是规范一致性：对全部 12 个三阶的轴对称规范生成元，所有含 $a_2$ 的条件严格不变。
 
