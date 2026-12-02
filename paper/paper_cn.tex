@@ -4,6 +4,7 @@
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{graphicx}
 \usepackage{amsmath,amssymb}
+\usepackage{array}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{xcolor}
@@ -675,20 +676,20 @@ N^{Zh}_i={}&Z^j\partial_j\Big(\frac qMf_{i0}+\tfrac12h_{00,i}-h_{i0,0}\Big)+\fra
 N^{hh}_i=-h_{ik}\,\mathcal P_k[h,f]-\tfrac12h_{0i}h_{00,0}-\tfrac18a_ih_{00}^2-\frac q{2M}h_{00}f_{i0}.
 \label{eq:Nhh}
 \end{equation}
-\begin{table}[htbp]
+\begin{table}[tbp]
 \centering\small
 \caption{二阶方程 \eqref{eq:eom2x} 中三块二次项按来源的分类。每一项恰好出现一次，三列之和分别是 \eqref{eq:NZZ}、\eqref{eq:NZh}、\eqref{eq:Nhh}。}
 \label{tab:Nterms}
 \renewcommand{\arraystretch}{1.25}
-\begin{tabular}{p{0.14\textwidth}p{0.3\textwidth}p{0.3\textwidth}p{0.14\textwidth}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}}
 \hline
-来源 & $N^{ZZ}_i$ & $N^{Zh}_i$ & $N^{hh}_i$\\
+来源 & $N^{ZZ}_i$ & $N^{Zh}_i$ & $N^{hh}_i$\\[3pt]
 \hline
-背景曲率 & $2R_{0kij}Z^k\dot Z^j$，$\tfrac23\dot R_{0jik}Z^jZ^k$，$-\tfrac13\nabla_kR_{0i0j}Z^jZ^k$，$-\tfrac16\nabla_iR_{0j0k}Z^jZ^k$ & — & —\\
-背景电磁场的梯度 & $\frac qM\big[\tfrac12Z^jZ^k\partial_j\partial_kF_{i0}+Z^k\dot Z^j\partial_kF_{ij}\big]$ & — & —\\
-一阶场取在位移处，含位移速度 & — & $Z^j\partial_j\big(\frac qMf_{i0}+\tfrac12h_{00,i}-h_{i0,0}\big)$，$\frac qMf_{ij}\dot Z^j$，$-\dot Z^j(h_{0i,j}-h_{0j,i}+h_{ij,0})$ & —\\
-用扰动度规升指标 & — & $-h_{ik}\mathcal L_k[Z]$ & $-h_{ik}\mathcal P_k[h,f]$，$-\tfrac12h_{0i}h_{00,0}$\\
-坐标时与固有时之差（红移因子） & $-\tfrac43(\boldsymbol a\cdot Z)R_{0i0j}Z^j$，$-\tfrac16a_iR_{0j0k}Z^jZ^k$，$\dot Z_i(\dot{\boldsymbol a}\cdot Z+\boldsymbol a\cdot\dot Z)$，$-\tfrac12a_i|\dot Z|^2$，$\frac qM(\boldsymbol a\cdot Z)\big(Z^k\partial_kF_{i0}+F_{ij}\dot Z^j\big)$ & $-\tfrac12\dot Z_ih_{00,0}$，$-\tfrac12h_{00}\frac qM\big(Z^k\partial_kF_{i0}+F_{ij}\dot Z^j\big)$，$\tfrac12a_i(\boldsymbol a\cdot Z)h_{00}$，$-\tfrac12a_iZ^jh_{00,j}$，$(\dot{\boldsymbol a}\cdot Z+\boldsymbol a\cdot\dot Z)h_{0i}$，$-a_i\dot Z^jh_{0j}$，$\frac qM(\boldsymbol a\cdot Z)f_{i0}$ & $-\tfrac18a_ih_{00}^2$，$-\frac q{2M}h_{00}f_{i0}$\\
+背景曲率 & $2R_{0kij}Z^k\dot Z^j$\newline $\tfrac23\dot R_{0jik}Z^jZ^k$\newline $-\tfrac13\nabla_kR_{0i0j}Z^jZ^k$\newline $-\tfrac16\nabla_iR_{0j0k}Z^jZ^k$ & — & —\\[3pt]
+背景电磁场的梯度 & $\frac qM\big[\tfrac12Z^jZ^k\partial_j\partial_kF_{i0}+Z^k\dot Z^j\partial_kF_{ij}\big]$ & — & —\\[3pt]
+一阶场取在位移处，含位移速度 & — & $Z^j\partial_j\big(\frac qMf_{i0}+\tfrac12h_{00,i}-h_{i0,0}\big)$\newline $\frac qMf_{ij}\dot Z^j$\newline $-\dot Z^j(h_{0i,j}-h_{0j,i}+h_{ij,0})$ & —\\[3pt]
+用扰动度规升指标 & — & $-h_{ik}\mathcal L_k[Z]$ & $-h_{ik}\mathcal P_k[h,f]$\newline $-\tfrac12h_{0i}h_{00,0}$\\[3pt]
+坐标时与固有时之差（红移因子） & $-\tfrac43(\boldsymbol a\cdot Z)R_{0i0j}Z^j$\newline $-\tfrac16a_iR_{0j0k}Z^jZ^k$\newline $\dot Z_i(\dot{\boldsymbol a}\cdot Z+\boldsymbol a\cdot\dot Z)$\newline $-\tfrac12a_i|\dot Z|^2$\newline $\frac qM(\boldsymbol a\cdot Z)\big(Z^k\partial_kF_{i0}+F_{ij}\dot Z^j\big)$ & $-\tfrac12\dot Z_ih_{00,0}$\newline $-\tfrac12h_{00}\frac qM\big(Z^k\partial_kF_{i0}+F_{ij}\dot Z^j\big)$\newline $\tfrac12a_i(\boldsymbol a\cdot Z)h_{00}$\newline $-\tfrac12a_iZ^jh_{00,j}$\newline $(\dot{\boldsymbol a}\cdot Z+\boldsymbol a\cdot\dot Z)h_{0i}$\newline $-a_i\dot Z^jh_{0j}$\newline $\frac qM(\boldsymbol a\cdot Z)f_{i0}$ & $-\tfrac18a_ih_{00}^2$\newline $-\frac q{2M}h_{00}f_{i0}$\\[3pt]
 \hline
 \end{tabular}
 \end{table}
