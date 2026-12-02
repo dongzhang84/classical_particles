@@ -12,6 +12,8 @@ public import ChargedBH.NearExtremal
 public import ChargedBH.ABExact
 public import ChargedBH.ABHorizon
 public import ChargedBH.GaugeCov
+public import ChargedBH.FermiCubic
+public import ChargedBH.Jet2
 
 /-!
 # 形式陈述 L1–L10
@@ -675,5 +677,52 @@ theorem gralla_diff (M q : ℝ) (hM : M ≠ 0) (a0 a1 a1d f fd : Fin 3 → ℝ)
         - q / M * (∑ k, ξ k.succ * G i k + ∑ k, (Ab i k - Ab k i) * dξ 0 k.succ) :=
   GaugeCov.gralla_diff M q hM a0 a1 a1d f fd dE G Ab ξ dξ ddξ h dh ddh A dA ddA hz hzd hh hdh0
       hdhk00 hdhk0j hdhkj hddh1 hddh2 hddh3 hA hdA0 hdAk0 hdAkj hddA1 hddA2 hddA3 i
+
+/-! ## §5.3：`g₀₀` 在加速 Fermi 坐标中的三阶系数（`FermiCubic.lean`） -/
+
+/-- 一致性：由 Fermi 度规的 jet 算出的 `R_{0i0j}` 正是 `eq:fermiacc` 中的 `E = R_{0i0j}`。 -/
+theorem fermi_riem_E (a ad : Fin 3 → ℝ) (E : Fin 3 → Fin 3 → ℝ) (W : Fin 3 → Fin 3 → Fin 3 → ℝ)
+    (S : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ) (i j : Fin 3) :
+    FermiCubic.Riem (FermiCubic.jdg a) (FermiCubic.jddg a ad E W S) 0 i.succ 0 j.succ = E i j :=
+  FermiCubic.riem_E a ad E W S i j
+
+/-- `eq:g00cubic`：`∇_{(k}R_{|0|i|0|j)} = 3T_{ijk} - ⁴⁄₃(aₖE_{ij} + aᵢE_{jk} + aⱼE_{ki})`，即
+`g₀₀ ⊃ -⅓∇ₖR_{0i0j}xⁱxʲxᵏ - ⁴⁄₃(a·x)R_{0i0j}xⁱxʲ`。三阶导数中 Fermi 形式不确定的分量 `D` 任意。 -/
+theorem g00_cubic (a ad : Fin 3 → ℝ) (E : Fin 3 → Fin 3 → ℝ)
+    (W Wd T : Fin 3 → Fin 3 → Fin 3 → ℝ) (S : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ)
+    (D : Fin 4 → Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ)
+    (hE : ∀ k l, E k l = E l k)
+    (hT1 : ∀ k l m, T k l m = T l k m) (hT2 : ∀ k l m, T k l m = T k m l)
+    (hWa : ∀ j i k, Wd j i k = -Wd j k i) (hWc : ∀ j i k, Wd j i k + Wd i k j + Wd k j i = 0)
+    (hS1 : ∀ i k j l, S i k j l = -S k i j l) (hS2 : ∀ i k j l, S i k j l = -S i k l j)
+    (hS3 : ∀ i k j l, S i k j l = S j l i k)
+    (hS4 : ∀ i k j l, S i k j l + S i j l k + S i l k j = 0) (i j k : Fin 3) :
+    (FermiCubic.nablaR (FermiCubic.jdg a) (FermiCubic.jddg a ad E W S) (FermiCubic.jdddg Wd T D)
+        k.succ 0 i.succ 0 j.succ
+      + FermiCubic.nablaR (FermiCubic.jdg a) (FermiCubic.jddg a ad E W S)
+          (FermiCubic.jdddg Wd T D) i.succ 0 j.succ 0 k.succ
+      + FermiCubic.nablaR (FermiCubic.jdg a) (FermiCubic.jddg a ad E W S)
+          (FermiCubic.jdddg Wd T D) j.succ 0 k.succ 0 i.succ) / 3
+      = 3 * T i j k - 4 / 3 * (a k * E i j + a i * E j k + a j * E k i) :=
+  FermiCubic.g00_cubic a ad E W Wd T S D hE hT1 hT2 hWa hWc hS1 hS2 hS3 hS4 i j k
+
+/-! ## §5.3：模 `λ³` 的截断代数（`Jet2.lean`，二阶运动方程形式化的第 1 步） -/
+
+/-- 常数项为零的元素幂零：`u³ = 0`。 -/
+theorem jet2_cube_zero (u : J2) (h : u.c0 = 0) : u * u * u = 0 := J2.cube_zero u h
+
+/-- 逆度规所用的倒数：`(1 + u)(1 - u + u²) = 1`。 -/
+theorem jet2_inv (u : J2) (h : u.c0 = 0) : (1 + u) * (1 - u + u * u) = 1 := J2.inv_one_add u h
+
+/-- 归一化因子所用的平方根：`(1 + u/2 - u²/8)² = 1 + u`。 -/
+theorem jet2_sqrt (u : J2) (h : u.c0 = 0) :
+    (1 + J2.smul (1 / 2) u - J2.smul (1 / 8) (u * u))
+        * (1 + J2.smul (1 / 2) u - J2.smul (1 / 8) (u * u)) = 1 + u :=
+  J2.sqrt_one_add u h
+
+/-- 平方根唯一（常数项为 `1` 的一支）。 -/
+theorem jet2_sqrt_unique (u s : J2) (h : u.c0 = 0) (hs0 : s.c0 = 1) (hs : s * s = 1 + u) :
+    s = 1 + J2.smul (1 / 2) u - J2.smul (1 / 8) (u * u) :=
+  J2.sqrt_unique u s h hs0 hs
 
 end ChargedBH

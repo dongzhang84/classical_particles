@@ -6,6 +6,12 @@
 
 ## 2026-11-27
 
+### Lean：二阶显式方程形式化的第 1 步与 $g_{00}$ 三阶系数（78 条定理）
+
+- `lean/ChargedBH/FermiCubic.lean`：Riemann 张量、其导数与协变导数由一点处的度规 jet 写成定义；Fermi 度规的一、二阶导数由 `eq:fermiacc` 确定，三阶只固定 Fermi 形式决定的三类分量，其余任意。`riem_E`（jet 给出的 $R_{0i0j}$ 即 $E$）、`g00_cubic`（$\nabla_{(k}R_{|0|i|0|j)}=3T_{ijk}-\tfrac43a_{(k}E_{ij)}$，即 `eq:g00cubic`）。27 个指标组合逐个 `linear_combination`，证书由 `lean/fermi_cubic_certs.py` 求出、`fermi_cubic_mklean.py` 写入。
+- `lean/ChargedBH/Jet2.lean`：模 $\lambda^3$ 的截断幂级数 `J2`，证明常数项为零时 $u^3=0$、$(1+u)(1-u+u^2)=1$、$(1+u/2-u^2/8)^2=1+u$，以及平方根唯一。这是把 `eq:eom2x`–`eq:Nhh` 做进 Lean 的第 1 步，主定理待做。
+- `Statement.lean` 重述 6 条，`check.sh` 通过（78 条，只依赖三条标准公理）。依赖图新增节点 `g00cubic`（✅，共 96 个节点、31 条 Lean），`eom2x` 的“能否进 Lean”改为“进行中”。附录 D（中英）与 `lean/README.md` 同步。
+
 ### 记号复查的四处订正（Codex）
 
 - 荷质比的 $\xi$ 还有漏改：中文引言（$\xi\equiv|q|/M$、$q^2=\xi^2M^2$、$\xi\sim1$）、中英结论的 $\xi\to1$，都改为 $|q|/M$。
