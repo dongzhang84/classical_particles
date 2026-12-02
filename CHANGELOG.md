@@ -6,6 +6,11 @@
 
 ## 2026-11-27
 
+### §5.3 两处表述（Codex 复查）
+
+- “所有背景系数都保留时间一阶导数”改为“保留所有在 $\lambda^2$ 阶有贡献的背景时间导数”，列出 $\boldsymbol a,\boldsymbol E,\boldsymbol B,R_{0i0j},R_{0jik}$，并说明其余的为何不进入。核对写成两步：一般三阶系数形式与计算机代数逐项核对，代入 `eq:g00cubic` 化为 $\nabla R$ 形式的对称化代数单独核对。
+- Schwarzschild 核对补出坐标构造：随静态 Killing 流拖动的空间标架是 Fermi–Walker 标架，静态切片外曲率为零，Fermi 时间是归一化的 Killing 时间。注明这是独立检验，不单独证明一般背景的公式。
+
 ### $g_{00}$ 的三阶 Fermi 系数显式推出（Codex 复查第 3 点）
 
 - 新式 `eq:g00cubic`（中文版 (46)）：$g_{00}=-(1+\boldsymbol a\cdot x)^2-R_{0i0j}x^ix^j-\tfrac13\nabla_kR_{0i0j}x^ix^jx^k-\tfrac43(\boldsymbol a\cdot x)R_{0i0j}x^ix^j+O(x^4)$。
