@@ -6,6 +6,13 @@
 
 ## 2026-11-27
 
+### Lean：单极修正与宇称计数（92 条定理）
+
+- `mono_coeff`（`FirstOrder.lean`）：背景沿参数 $G_0(\mu)=G_0+\mu\delta G+\mu^2R$ 变化时，新背景上线性化算子的一次项是 $2\mathcal Q[\delta G,X]$；`AD_add`、`mono_matrix'`（`Matrix.lean`）：数据块对 $(M,q)$ 线性，$w_1\cdot AD(\delta M,\delta q)\cdot d_0=4(\delta qE-\delta Ma)$。依赖图 `mono` 由 📝 升为 ✅。
+- `parity_table`：§3.5 宇称与时间反演的乘法表（只有 $c\times$电型、$c_{0i}\times$磁型）；`dimpar` 仍为 📝，注明乘法表已证、结构性前提留在文中。
+- `check.sh` 的公理检查改为“只许依赖 propext、Classical.choice、Quot.sound 中的若干条”（`parity_table` 只用到 propext；`sorryAx`、`Lean.ofReduceBool` 仍会被拦下，已用样例核对）。
+- 附录 D 第四组 18 条、总数 92；97 个节点中文中论证 19、Lean 35；README、计划同步。
+
 ### Lean：棒上 $\kappa_1$ 的公式由 AB 度规函数推出（89 条定理）
 
 - 取 AB 原文式 (5)–(9)（arXiv:0706.1981），$H$、$f$、$\mathcal D$ 显式。`ab_kappa_ratio`：离开棒时 $H/(\rho^2f)$ 约去零因子 $x_1^2-\sigma_1^2$ 后等于有理式 `kapRatio`（用同一点两组坐标给出同一 $\rho^2$）；`ab_kappa_rod`：其在棒上（$x_1=\sigma_1$，$\cos\theta_2=-1$）的值正是正文的 $\kappa_1^2$。前提只是 Weyl 静态度规的 $\kappa^2=\lim H/(\rho^2f)$。

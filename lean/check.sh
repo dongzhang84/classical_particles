@@ -29,12 +29,21 @@ grep -oE "^theorem [^ ]+" ChargedBH/Statement.lean |
   awk '{print "#print axioms ChargedBH." $2}' >> "$f"
 out=$(lake env lean "$f" 2>&1)
 rm -rf "$tmp"
-n=$(printf '%s\n' "$out" | grep -c "depends on axioms" || true)
-bad=$(printf '%s\n' "$out" | grep -v "depends on axioms: \[propext, Classical.choice, Quot.sound\]" || true)
+n=$(printf '%s\n' "$out" | grep -cE "depends on axioms|does not depend on any axioms" || true)
+# 每条定理只许依赖 propext、Classical.choice、Quot.sound 中的若干条（可以更少，也可以不依赖公理）
+bad=$(printf '%s\n' "$out" | awk '
+  /does not depend on any axioms/ { next }
+  /depends on axioms: \[/ {
+    s = $0; sub(/.*depends on axioms: \[/, "", s); sub(/\].*/, "", s)
+    k = split(s, ax, /, /)
+    for (i = 1; i <= k; i++)
+      if (ax[i] != "propext" && ax[i] != "Classical.choice" && ax[i] != "Quot.sound") { print $0; next }
+    next }
+  NF { print }')
 if [ -n "$bad" ]; then
   printf '%s\n' "$bad" >&2
   echo "失败：上面这些定理用到了标准公理以外的东西" >&2
   exit 1
 fi
-echo "$n 条定理，全部只依赖 propext、Classical.choice、Quot.sound"
+echo "$n 条定理，全部只依赖 propext、Classical.choice、Quot.sound（或其中一部分）"
 echo "== 全部通过"

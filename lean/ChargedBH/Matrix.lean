@@ -120,4 +120,24 @@ theorem L5_blind_generator_7' (M q : ℚ) :
       Fin.sum_univ_succ]
     <;> ring
 
+
+/-! ## 单极修正只重定义 `M`、`q`（§4.4，节点 `mono`） -/
+
+/-- 数据块对 `(M, q)` 是线性的：`AD (M₁ + M₂) (q₁ + q₂) = AD M₁ q₁ + AD M₂ q₂`。 -/
+theorem AD_add (M₁ q₁ M₂ q₂ : ℚ) (i : Fin 9) (j : Fin 6) :
+    AD (M₁ + M₂) (q₁ + q₂) i j = AD M₁ q₁ i j + AD M₂ q₂ i j := by
+  fin_cases i <;> fin_cases j <;> simp [AD] <;> ring
+
+/-- 单极修正 `δM/r̄`、`δq/r̄` 与零阶外场数据（`D^A = -2a`、`E^0 = E`，其余为零）的交叉项，经 `w₁`
+投影为 `w₁·AD(δM, δq)·d₀ = 4(δq E - δM a)`。源项 `s = -𝓠[Ḡ⁽¹⁾, Ḡ⁽¹⁾]` 中对应的部分是它的相反数
+（`mono_coeff` 把 `2𝓠[δG, X]` 等同于线性化算子对参数的变分，而数据块正是线性化算子中对 `M`、`q`
+线性的部分），即正文的 `w₁s ⊃ -4(δq E - δM a)`：这正是把零阶关系 `-4Ma + 4qE = 0` 中的 `M`、`q`
+换成 `M + λδM`、`q + λδq` 的一阶项。 -/
+theorem mono_matrix' (δM δq a E : ℚ) :
+    ∑ j, lmul w₁ (AD δM δq) j * (![-2 * a, 0, 0, 0, E, 0] : Fin 6 → ℚ) j
+      = 4 * (δq * E - δM * a) := by
+  rw [L3']
+  simp [Fin.sum_univ_succ]
+  ring
+
 end ChargedBH

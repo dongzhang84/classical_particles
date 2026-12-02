@@ -840,4 +840,29 @@ theorem ab_kappa_rod (c x2 s1 s2 g D : ℝ) (h2 : x2 ^ 2 - s2 ^ 2 ≠ 0) (hc : 1
       = (s1 * ((x2 ^ 2 - s2 ^ 2) + g ^ 2 * (1 - c ^ 2)) / D ^ 2) ^ 2 :=
   ABHorizon.ab_kappa_rod c x2 s1 s2 g D h2 hc hD
 
+/-! ## §3.5、§4.4：宇称计数与单极修正（`FirstOrder.lean`、`Matrix.lean`） -/
+
+/-- §3.5 的宇称与时间反演乘法表：只有 `c × 电型` 与 `c_{0i} × 磁型` 落入决定运动的块。 -/
+theorem parity_table :
+    let cls : Fin 4 → ℤ × ℤ := ![(-1, 1), (1, -1), (1, 1), (-1, -1)]
+    ∀ x y : Fin 4, ((cls x).1 * (cls y).1 = -1 ∧ (cls x).2 * (cls y).2 = 1)
+      ↔ ((x = 0 ∧ y = 2) ∨ (x = 2 ∧ y = 0) ∨ (x = 1 ∧ y = 3) ∨ (x = 3 ∧ y = 1)) :=
+  FirstOrder.parity_table
+
+/-- §4.4：背景沿参数变化时，线性化算子对参数的一次项是 `2𝓠[δG, X]`。 -/
+theorem mono_coeff {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
+    (E₁ : V →ₗ[ℝ] W) (Q : V →ₗ[ℝ] V →ₗ[ℝ] W) (C : V →ₗ[ℝ] V →ₗ[ℝ] V →ₗ[ℝ] W)
+    (δG R X : V) (μ : ℝ) :
+    let δ := μ • δG + (μ ^ 2) • R
+    E₁ X + (2 : ℝ) • Q δ X + (3 : ℝ) • C δ δ X
+      = E₁ X + μ • ((2 : ℝ) • Q δG X)
+        + (μ ^ 2) • ((2 : ℝ) • Q R X + (3 : ℝ) • C (δG + μ • R) (δG + μ • R) X) :=
+  FirstOrder.mono_coeff E₁ Q C δG R X μ
+
+/-- §4.4：单极修正经 `w₁` 投影为 `4(δq E - δM a)`，即零阶关系中 `M`、`q` 的一阶变分。 -/
+theorem mono_matrix (δM δq a E : ℚ) :
+    ∑ j, lmul w₁ (AD δM δq) j * (![-2 * a, 0, 0, 0, E, 0] : Fin 6 → ℚ) j
+      = 4 * (δq * E - δM * a) :=
+  mono_matrix' δM δq a E
+
 end ChargedBH

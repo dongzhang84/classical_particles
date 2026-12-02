@@ -233,4 +233,32 @@ theorem data_e (l : ℝ) (E f xb ζ ζd : Fin 3 → ℝ) (dF Fs : Fin 3 → Fin 
   simp only [Fin.sum_univ_three]
   ring
 
+
+/-! ## 单极修正的系数恒等式（§4.4，节点 `mono`）与宇称计数（§3.5，节点 `dimpar`） -/
+
+/-- 背景沿参数变化 `G₀(μ) = G₀ + μ δG + μ² R` 时，新背景上的线性化算子
+`𝓔⁽¹⁾_μ X = d/dν 𝓔[G₀(μ) + νX]|_{ν=0} = 𝓔⁽¹⁾X + 2𝓠[μδG + μ²R, X] + 3𝓒[δ, δ, X]`（`δ = μδG + μ²R`）
+对 `μ` 的一次项是 `2𝓠[δG, X]`。所以单极修正（`δG = ∂_M G₀ δM + ∂_q G₀ δq`）与外场的二次项，就是线性化
+算子对 `M`、`q` 的变分作用在外场上。 -/
+theorem mono_coeff {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
+    (E₁ : V →ₗ[ℝ] W) (Q : V →ₗ[ℝ] V →ₗ[ℝ] W) (C : V →ₗ[ℝ] V →ₗ[ℝ] V →ₗ[ℝ] W)
+    (δG R X : V) (μ : ℝ) :
+    let δ := μ • δG + (μ ^ 2) • R
+    E₁ X + (2 : ℝ) • Q δ X + (3 : ℝ) • C δ δ X
+      = E₁ X + μ • ((2 : ℝ) • Q δG X)
+        + (μ ^ 2) • ((2 : ℝ) • Q R X + (3 : ℝ) • C (δG + μ • R) (δG + μ • R) X) := by
+  intro δ
+  simp only [δ, map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, smul_add, smul_smul]
+  module
+
+/-- 宇称与时间反演的计数（§3.5）：近区一阶场各类的（空间宇称，时间反演）符号为：电型 `(-1, +1)`，
+磁型 `(+1, -1)`，常数 `c₀₀`、`c_{ij}` 为 `(+1, +1)`，`c_{0i}` 为 `(-1, -1)`；决定运动的块要求
+`(-1, +1)`。两两乘积中只有 `c × 电型` 与 `c_{0i} × 磁型` 落入这一块。各类场的符号与“线性化算子保持
+宇称”是文中的论证，这里只检验乘法表。 -/
+theorem parity_table :
+    let cls : Fin 4 → ℤ × ℤ := ![(-1, 1), (1, -1), (1, 1), (-1, -1)]
+    ∀ x y : Fin 4, ((cls x).1 * (cls y).1 = -1 ∧ (cls x).2 * (cls y).2 = 1)
+      ↔ ((x = 0 ∧ y = 2) ∨ (x = 2 ∧ y = 0) ∨ (x = 1 ∧ y = 3) ∨ (x = 3 ∧ y = 1)) := by
+  decide
+
 end ChargedBH.FirstOrder
