@@ -6,6 +6,10 @@
 
 ## 2026-11-27
 
+### 盲重算规格：第三轮（八个 🟡 节点）
+
+- `docs/verif_blind4_spec.md`：A 部分（AB 精确解：`B2`、`T1`、`naive`、`psi`）与 B 部分（近区：`bgX`、`mpX`、`l0mass`、`Gcorr`）的定义、约定、参数点与交付格式，不含结果；方括号注明英文版出处，供 Codex 审查泄露。交 Codex 盲算。
+
 ### Lean：单极修正与宇称计数（92 条定理）
 
 - `mono_coeff`（`FirstOrder.lean`）：背景沿参数 $G_0(\mu)=G_0+\mu\delta G+\mu^2R$ 变化时，新背景上线性化算子的一次项是 $2\mathcal Q[\delta G,X]$；`AD_add`、`mono_matrix'`（`Matrix.lean`）：数据块对 $(M,q)$ 线性，$w_1\cdot AD(\delta M,\delta q)\cdot d_0=4(\delta qE-\delta Ma)$。依赖图 `mono` 由 📝 升为 ✅。
