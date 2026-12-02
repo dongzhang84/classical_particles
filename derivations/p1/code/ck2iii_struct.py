@@ -18,6 +18,9 @@ ISO = '--iso' in sys.argv
 CONF = '--conf' in sys.argv
 ISOALL = '--isoall' in sys.argv
 fn = 'ckpt2_axi_o2' + (f'_eps{C.EPS}' if C.EPS != 3 else '') + ('_radial' if RAD else '') + ('_iso' if ISO else '') + ('_conf' if CONF else '') + ('_isoall' if ISOALL else '') + '.pkl'
+import os
+if os.path.exists(fn.replace('.pkl', '_light.pkl')):   # current ckpt2_axi.py --light names its output *_light.pkl
+    fn = fn.replace('.pkl', '_light.pkl')
 dd = pickle.load(open(fn, 'rb'))
 print('lower orders from', fn)
 F = dd['F'].subs({sp.Symbol('Ao2s1_1'): 0})
