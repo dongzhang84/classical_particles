@@ -6,6 +6,11 @@
 
 ## 2026-11-27
 
+### §5.3 两处措辞（Codex 复查）
+
+- 时间导数：改为“计算中允许 $\boldsymbol a,\boldsymbol E,\boldsymbol B,R_{0i0j},R_{0jik}$ 随时间线性变化，$\lambda^2$ 中实际出现的只有 $\dot{\boldsymbol a}$ 和 $\dot R_{0jik}$”，并注明 $\dot{\boldsymbol E}$ 经 $M\dot{\boldsymbol a}=q\dot{\boldsymbol E}$ 并入 $\dot{\boldsymbol a}$。
+- “首次”一句改为：(44)–(48) 首次完整写出带电体在一般电真空中、度规与电磁正则场耦合时的二阶微扰 Lorentz 力方程的分量形式。不再逐项点名“所有含加速度的项”。Gralla 2012 一句保留，摘要与结论不变。
+
 ### 标明二阶显式方程的原创部分（摘要、§5.3、结论，中英）
 
 - §5.3：不带电物体在真空中的显式二阶方程已由 Gralla 2012 给出；带电物体在电真空中的显式形式（所有含 $q/M$、背景电磁场和加速度的项）据我们所知首次给出。
