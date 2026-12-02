@@ -94,7 +94,7 @@ $$\sigma_1^2=m_1^2-e_1^2+2e_1\gamma,\quad \sigma_2^2=m_2^2-e_2^2-2e_2\gamma,\qua
 **B4（`Gcorr`）**：Gralla (2012) 的系数 [附录 C.2]。记 $\mathcal E_{nn}=\mathcal E_{ij}n^in^j$，$\mathcal B_{(n)i}=\epsilon_{ijk}n^j\mathcal B^k{}_ln^l$，背景 Schwarzschild（质量 $M$）。
 - (i) 近区二阶 $\ell=2$ 潮汐解，Regge–Wheeler 规范、各向同性坐标：求 $\bar g^{(2)}_{00}$、$\bar g^{(2)}_{ij}$ 中 $\mathcal E_{ij}$ 部分到 $M^2$ 阶的系数（$M^0$、$M^1$ 项的归一化按 $\bar g^{(2)}_{00}\supset-\mathcal E_{nn}\bar r^2$）。
 - (ii) 最一般的静态 $\ell=2$ 形式 $(a_{00})=c\,M^2\mathcal E_{nn}$，$(a_{i0})=d\,M^2\mathcal B_{(n)i}$，$(a_{ij})=M^2[e\,\delta_{ij}\mathcal E_{nn}+f\,n_in_j\mathcal E_{nn}+g\,\mathcal E_{ij}+k\,n_{(i}\mathcal E_{j)l}n^l]$ 作为 Schwarzschild 上的 $M^2\bar r^0$ 项：求线性化真空方程对 $c,d,e,f,g,k$ 的全部约束。
-- (iii) 若要核对将一阶远区场变到 P 规范的规范矢量，还须从 P 规范条件独立求出该矢量的首项，再与待核对文献的印出式比较。若交付材料中没有给出足够的 P 规范条件或文献原式，请明确标为未算出，不以量纲分析替代计算。
+- (iii) 从 (i) 的 Regge--Wheeler 解及各向同性 Schwarzschild 单极项出发，独立求取将一阶远区场变到 Lorenz 型 P 规范的平滑规范矢量。背景在 RWZ 坐标中的电型潮汐项取 $g_{00}=-1-\mathcal E_{ij}x^ix^j+O(r^3)$、$g_{ij}=(1-\mathcal E_{kl}x^kx^l)\delta_{ij}+O(r^3)$。采用 $h^{\rm P}=h^{\rm RW}-\mathcal L_vg$，要求 $\nabla^a(h^{\rm P}_{ab}-\tfrac12g_{ab}g^{cd}h^{\rm P}_{cd})=O(r^2)$，并保持质量中心。允许所有与阶数和量纲相容的平滑矢量，不预设其系数；报告 $v_i$ 的首项及直接代回 Lorenz 条件的残差。与文献印出式的比较留给比对方。[Gralla (2012) §III.A，式 (28)–(30)]
 
 ---
 
