@@ -1,5 +1,6 @@
 import sympy as sp, pickle, itertools
 out = pickle.load(open('eom2_explicit_reduced.pkl', 'rb'))
+raw_res = pickle.load(open('eom2_explicit_res.pkl', 'rb'))
 t = sp.Symbol('t'); M, q = sp.symbols('M q')
 def clean(e):
     rep = {}
@@ -15,6 +16,7 @@ a = [sp.Symbol(f'a{i+1}') for i in R3]; ad = [sp.Symbol(f'a{i+1}d') for i in R3]
 B = [sp.Symbol(f'B{i+1}') for i in R3]
 Rm = lambda i, j: sp.Symbol(f'R0{min(i,j)+1}0{max(i,j)+1}')
 W = lambda j, i, k: sp.Symbol(f'W{j+1}{i+1}{k+1}')          # R_{0jik}
+Wdot = lambda j, i, k: sp.Symbol(f'W{j+1}{i+1}{k+1}d')      # time derivative of R_{0jik}
 dE = lambda i, k: sp.Symbol(f'dE{i+1}_{k+1}')              # ∂_k F_{i0}
 ddE = lambda i, k, l: sp.Symbol(f'ddE{i+1}_{min(k,l)+1}{max(k,l)+1}')
 Fij = lambda i, j: sum(sp.LeviCivita(i, j, k) * B[k] for k in R3)
@@ -52,6 +54,7 @@ Zd2 = sum(Zad[j]**2 for j in R3)
 for i in R3:
     I = i + 1
     N_ZZ = (2 * sum(W(k, i, j) * Za[k] * Zad[j] for k in R3 for j in R3)
+            + sp.Rational(2, 3) * sum(Wdot(j, i, k) * Za[j] * Za[k] for j in R3 for k in R3)
             + sp.Rational(1, 4) * sum(d3g(i, j, k) * Za[j] * Za[k] for j in R3 for k in R3)
             + a[i] / 2 * sum(Rm(j, k) * Za[j] * Za[k] for j in R3 for k in R3)
             + Zad[i] * (adZ + aZd) - a[i] * Zd2 / 2
@@ -72,9 +75,17 @@ for i in R3:
             - a[i] * hs(0, 0)**2 / 8 - qM * hs(0, 0) * fv(I, 0) / 2)
     rhs = L(i, Zb, Zbd) + P(i, jv, dj, kv) + N_ZZ + N_Zh + N_hh
     resid = clean(out[i][1])
-    Wd = {(j,i_,k): sp.Symbol(f'W{j}{i_}{k}') for j in range(1,4) for i_ in range(1,4) for k in range(1,4)}
-    eqs = [Wd[j,i_,k] + Wd[j,k,i_] for (j,i_,k) in Wd] + [Wd[j,i_,k] + Wd[i_,k,j] + Wd[k,j,i_] for (j,i_,k) in Wd]
-    sol = sp.solve(eqs, list(Wd.values()), dict=True)[0]
+    sol = {}
+    for suf in ('', 'd'):
+        Wd = {(j,i_,k): sp.Symbol(f'W{j}{i_}{k}{suf}') for j in range(1,4) for i_ in range(1,4) for k in range(1,4)}
+        eqs = [Wd[j,i_,k] + Wd[j,k,i_] for (j,i_,k) in Wd] + [Wd[j,i_,k] + Wd[i_,k,j] + Wd[k,j,i_] for (j,i_,k) in Wd]
+        sol.update(sp.solve(eqs, list(Wd.values()), dict=True)[0])
     diff = sp.expand((resid - (Zbdd[i] - rhs)).subs(sol))
     print('component', i, 'difference terms:', len(sp.Add.make_args(diff)) if diff != 0 else 0)
     if diff != 0: print('   ', diff)
+    # q = 0 vacuum limit, on the raw (un-reduced) λ² coefficient: q = 0 forces a = 0 at zeroth order
+    raw = clean(raw_res[i][2])
+    lim = {q: 0, **{x: 0 for x in a + ad}}
+    d0 = sp.expand((raw - (Zbdd[i] - rhs)).subs(lim).subs(sol))
+    print('component', i, 'q=0 vacuum limit, difference terms:', len(sp.Add.make_args(d0)) if d0 != 0 else 0)
+    if d0 != 0: print('   ', d0)

@@ -147,7 +147,7 @@ eq0$），视界发散的判断也由阶段 4 第一轮盲算方独立分析非 
 | `Pg` | 电真空中 P 规范存在 | §5.2 | `dip0`、`master`、`L_G12` | E | 📝 | 📝 | — |
 | `Rdef` | 二阶正则场定义 `eq:Rdef` | §5.2 | `Pg` | O | 🏁 | 🏁 | 出发点：定义（2026-11-30 由文中论证改归） |
 | `mass` | 质量到所需阶不变（通量恒等式加零源） | §5.3 | `hier`、`near1` | C | 🔵 | 🔵 | mass_flux_identity.py、mass_flux_l0.py；Codex 复跑；阶段 4 独立复算；Maxima ctensor 独立实现（阶段 4 第一轮），通量系数与 $(0i)$ 零源一致，见 `docs/verif_blind2_report.md` |
-| `eom2x` | 二阶运动方程的显式形式 `eq:eom2x`–`eq:Nhh`：Lorentz 力方程在正则场中展开到 $\lambda^2$（加速 Fermi 坐标） | §5.3 `eq:eom2x` | `eom2`、`testbody`、`L_Fermi` | C | 🟡 | 🟡 | eom2_explicit_derive.py（SymPy 展开）、eom2_explicit_verify.py（与写出的式子逐项一致，用到 $M\boldsymbol a=q\boldsymbol E$ 与 Riemann 对称性）；$\lambda^1$ 给出 `eq:eom1`；P 规范、$Z=0$ 时化为 $\mathcal P[j^{\rm H},k^{\rm H}]=0$ |
+| `eom2x` | 二阶运动方程的显式形式 `eq:eom2x`–`eq:Nhh`：Lorentz 力方程在正则场中展开到 $\lambda^2$（加速 Fermi 坐标） | §5.3 `eq:eom2x` | `eom2`、`testbody`、`L_Fermi` | C | 🟡 | 🟡 | eom2_explicit_derive.py（SymPy 展开）、eom2_explicit_verify.py（与写出的式子逐项一致，用到 $M\boldsymbol a=q\boldsymbol E$ 与 Riemann 对称性；背景系数含 $\dot R_{0jik}$；$q=0$ 真空极限不用 $M\boldsymbol a=q\boldsymbol E$ 单独核对；Codex 复查补出 $\tfrac23\dot R_{0jik}Z^jZ^k$）；$\lambda^1$ 给出 `eq:eom1`；P 规范、$Z=0$ 时化为 $\mathcal P[j^{\rm H},k^{\rm H}]=0$ |
 | `eom2vac` | 真空背景中二阶运动由 `eq:eom2` 给出 | §5.3–5.4 | `Rdef`、`Pg`、`mass`、`L_G12`、`vacprem` | E | 📝 | 📝 | — |
 | `eom2ev` | 一般电真空中二阶运动由 `eq:eom2` 给出（以归属原则为前提） | §5.3、§5.5 | `Rdef`、`Pg`、`mass`、`L_G12`、`evprem` | E | 📝 | 📝 | — |
 | `eom2` | 二阶结论汇总：`eq:eom2`，真空直接确立，电真空以归属原则为前提 | §5.3，第 5 节末小结 | `eom2vac`、`eom2ev` | E | 📝 | 📝 | 汇总节点，两条路径各自成立 |
@@ -276,7 +276,7 @@ eq0$），视界发散的判断也由阶段 4 第一轮盲算方独立分析非 
 | `bgX` | 🟧 只有我们的程序算过 | 只含背景项 $X\neq0$（静态轴对称纯电），12 个规范生成元下不变 | 5.5 一般电真空：近区验证与它的范围；B.4 一般电真空中的二阶近区计算 | — | 29 / 31 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。尚未独立重算 |
 | `mpX` | 🟧 只有我们的程序算过 | MP 检验：朴素约定下 $X\neq0$，$X$ 依赖约定 | 5.5 一般电真空：近区验证与它的范围；B.4 一般电真空中的二阶近区计算 | — | 29 / 31 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。尚未独立重算 |
 | `evprem` | 🟨 文中论证 | 一般电真空中前提成立（依赖归属原则） | 5.5 一般电真空：近区验证与它的范围 | — | 29 / 31 | 否：论证 |
-| `gdiff` | 🟩 Lean 已证 | 与 Gralla 正则场定义之差 式 (50) | 5.6 与 Gralla 的正则场定义的关系 | (50) `eq:ck2C` | 30 / 32 | 已证 |
+| `gdiff` | 🟩 Lean 已证 | 与 Gralla 正则场定义之差 式 (50) | 5.6 与 Gralla 的正则场定义的关系 | (50) `eq:ck2C` | 30 / 33 | 已证 |
 | `l0mass` | 🟧 只有我们的程序算过 | 近区二阶 $\ell=0$ 响应：有效质量解释不成立 | B.5 近区二阶的 l=0 响应 | — | 45 / 49 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。尚未独立重算 |
 | `Gcoef` | 🟩 Lean 已证 | 代数引理：Gralla 2012 印出的潮汐系数不满足由方程定出的关系 | C.2 Gralla (2012) 中的几处系数 | — | 47 / 51 | 已证 |
 | `Gcorr` | 🟧 只有我们的程序算过 | Gralla 2012 的三处订正（潮汐系数、规范矢量因子 $M$、$a_{22}$），含原始张量计算与量纲判断 | C.2 Gralla (2012) 中的几处系数 | — | 47 / 51 | 部分已证：比较印值的代数在 `Gcoef` 中证明（L9）；把印出的式子代入线性化真空方程是张量计算（未独立重算），规范矢量缺因子 $M$ 是量纲判断 |

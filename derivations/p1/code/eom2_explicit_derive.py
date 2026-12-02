@@ -1,5 +1,5 @@
 """λ² part of the test-body Lorentz equation (coordinate time) in accelerated Fermi coordinates.
-Instant t = 0 (any instant).  Background coefficients are linear in t (their first time derivatives
+Instant t = 0 (any instant).  Background coefficients a, E, B, R_{0i0j}, R_{0jik} are linear in t (first time derivatives
 enter); perturbations h, f (first order) and j, k (second order) carry value + first derivatives.
 x^i(t) = λ Z1^i(t) + λ² Z2^i(t).  Result: coefficient of λ² in  ẍ^i - (force)^i, at t = 0."""
 import sympy as sp, itertools, pickle
@@ -12,7 +12,7 @@ a = [tl(f'a{i+1}') for i in range(3)]
 E = [tl(f'E{i+1}') for i in range(3)]
 B = [tl(f'B{i+1}') for i in range(3)]
 R00 = sp.Matrix(3, 3, lambda i, j: tl(f'R0{min(i,j)+1}0{max(i,j)+1}'))
-W = [[[sp.Symbol(f'W{j+1}{i+1}{k+1}') for k in range(3)] for i in range(3)] for j in range(3)]   # R_{0jik}
+W = [[[tl(f'W{j+1}{i+1}{k+1}') for k in range(3)] for i in range(3)] for j in range(3)]   # R_{0jik}
 Rs = lambda i, k, j, l: sp.Symbol(f'S{i+1}{k+1}{j+1}{l+1}')                                       # R_{ikjl}
 C3 = {c: sp.Symbol('C' + ''.join(str(x+1) for x in c)) for c in itertools.combinations_with_replacement(range(3), 3)}
 ax = sum(a[i] * X[i] for i in range(3))

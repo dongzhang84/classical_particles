@@ -6,6 +6,14 @@
 
 ## 2026-11-27
 
+### 二阶显式方程补项：$+\tfrac23\dot R_{0jik}Z^jZ^k$（Codex 复查）
+
+- Codex 指出：Fermi 度规 $g_{0i}=-\tfrac23R_{0jik}x^jx^k$ 中的磁型曲率随时间变化时，$-\Gamma^i{}_{00}\supset-\partial_tg_{0i}$ 在二阶给出 $+\tfrac23\dot R_{0jik}Z^jZ^k$。原推导脚本把 $R_{0jik}$ 取为常数，漏了这一项，逐项核对用的是同一结果，因此也未发现。
+- `eom2_explicit_derive.py` 改为 $R_{0jik}$ 随时间线性变化，重跑（约 80 分钟，$\lambda^2$ 项数 159→168）。其余被取为常数的背景量（$R_{ikjl}$、$T_{ijk}$、场的梯度）的时间导数在 $\lambda^2$ 不出现。
+- `eom2_explicit_verify.py`：$N^{ZZ}$ 加入该项，对 $\dot R_{0jik}$ 同样施加 Riemann 对称性，三个分量差为零。新增 $q=0$、$\boldsymbol a=0$ 真空极限的单独核对（用未作 $M\boldsymbol a=q\boldsymbol E$ 代换的原始结果），差为零。
+- 正文 (45) 中英两版加入该项，说明其来源，核对的说明改为“背景系数含时间一阶导数，$q=0$ 单独核对”。依赖图 `eom2x` 说明同步。
+- 待议：$T_{ijk}$ 的显式形式（Codex 第 3 点）。
+
 ### 正文加入二阶运动方程的显式形式（§5.3，中英）
 
 - 用户指出正文只有 (42) 一句话陈述二阶运动。现在在 (42) 后写出显式形式：`eq:LP` 定义一阶偏离算子 $\mathcal L_i$ 与一阶扰动力 $\mathcal P_i$，`eq:eom2x` 为 $\ddot Z^{(2)}_i=\mathcal L_i[Z^{(2)}]+\mathcal P_i[j^{\rm R},k^{\rm R}]+N^{ZZ}_i+N^{Zh}_i+N^{hh}_i$，`eq:NZZ`、`eq:NZh`、`eq:Nhh` 为三组二次项，并说明各项来源与两个检验（$\lambda^1$ 给出 (38)，P 规范 $Z=0$ 时化为 $\mathcal P[j^{\rm H},k^{\rm H}]=0$）。
