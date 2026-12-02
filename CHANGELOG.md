@@ -6,6 +6,12 @@
 
 ## 2026-11-27
 
+### Codex 复查后的补充（84 条定理）
+
+- Lean 接口闭合：`inv_series`（常数项为零的任意 $D$ 有 $(\eta-\eta D\eta+\eta D\eta D\eta)(\eta+D)=I$）、`Dm_c0`、`Gi_inv`（$\sum_s\mathrm{Gi}^{ms}G_{sn}=\delta^m_n$）、`norm_c0`、`sq_sq`（$\mathrm{sq}^2=-G\dot x\dot x$）；`Statement.lean` 重述 `eom2x_inverse`、`eom2x_sqrt`。
+- 生成脚本修复：四个 `eom2x_*.py` 与两个 `fermi_cubic_*.py` 都在 `lean/` 下按顺序运行，直接写 `ChargedBH/*.lean`；主定理之后的手写定理移到模板 `eom2x_tail.lean.txt`；证书按符号名排序，重新生成结果确定（`FermiCubic.lean` 逐字节一致，`Eom2.lean` 只是证书项的次序变化，已重新编译）。README 写明运行顺序。
+- 摘要、引言的“首次”限定为“耦合 Einstein–Maxwell 理论中带电小黑洞在一般电真空背景下的二阶运动方程”（中英）。附录 D 分别说明各定理的前提，并写入两条接口定理；Lean 总数 84，第五组 28 条。依赖图 `eom2x` 证据同步。
+
 ### Lean：二阶运动方程的显式形式 `eq:eom2x`–`eq:Nhh` 已形式化（82 条定理）
 
 - `lean/ChargedBH/Eom2.lean`：在模 $\lambda^3$ 的截断代数 `J2` 中，把坐标时 Lorentz 力方程在 $g+\lambda h+\lambda^2j$、$F+\lambda f+\lambda^2k$ 中沿 $x=\lambda Z^{(1)}+\lambda^2Z^{(2)}$ 展开；各场在轨道上的值是其 jet 的 Taylor 多项式，背景为加速 Fermi 坐标（`FermiCubic` 的 jet，Fermi 形式不确定的三阶分量任意），扰动按对称、反对称读取任意数组。

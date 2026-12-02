@@ -1,5 +1,6 @@
+# 第 4 步（在 lean/ 下运行）：由 eom2x_head.lean.txt、eom2x_certs.pkl、eom2x_tail.lean.txt 生成 ChargedBH/Eom2.lean。
 import pickle, sympy as sp, re, sys
-certs=pickle.load(open('eom2_certs.pkl','rb'))
+certs=pickle.load(open('eom2x_certs.pkl','rb'))
 fields={'a','ad','Rm','W','Wd','T','S','D','E','dE','ddE','Fs','dFs','ddFs','h','dh','ddh','j','dj','f','df','k'}
 trs={'Z1','Z1d','Z1dd','Z2','Z2d','Z2dd'}
 def lean(e):
@@ -36,5 +37,6 @@ for i in range(3):
     if i not in which: cases.append('  · sorry'); continue
     parts=[f'({lean(c)}) * {nm}' for c,nm in certs[i]]
     cases.append('  · '+simp.strip()+'\n'+wrap(parts))
-head=open('Eom2_head.lean').read()
-open('Eom2.lean','w').write(head+thm+'\n'.join(cases)+'\n\nend ChargedBH.Eom2\n')
+head=open('eom2x_head.lean.txt').read().rstrip('\n')+'\n\n'
+tail=open('eom2x_tail.lean.txt').read().rstrip('\n')+'\n'
+open('ChargedBH/Eom2.lean','w').write(head+thm+'\n'.join(cases)+'\n'+tail+'\nend ChargedBH.Eom2\n')

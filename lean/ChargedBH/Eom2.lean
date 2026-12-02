@@ -210,76 +210,75 @@ theorem eom2x (P : Fields) (tr : Traj) (qM : ℝ) (ha : ∀ k, P.a k = qM * P.E 
   · simp [resid, Xdd, Xd, X, Gam, Gi, Dm, G, dG, Fup, Ft, Fb, sq, norm, taylor, s4, s3, lam,
       hS, dhS, ddhS, jS, djS, fA, dfA, kA, sym2, asym2, sym3, jdg, jddg, jdddg, sp, eta, rhs,
       Kop, Pop, NZZ, NZh, Nhh, Fin.sum_univ_three, ha]
-    linear_combination (3*tr.Z1 0*tr.Z1 2/2) * hT2 0 2 0 + (3*tr.Z1 0*tr.Z1 2/2) * hT1 2 0 0
-      + (3*tr.Z1 2^2/2) * hT1 2 0 2 + (3*tr.Z1 2^2/2) * hT2 2 2 0
-      + (3*tr.Z1 1*tr.Z1 2/2) * hT1 1 0 2 + (3*tr.Z1 1*tr.Z1 2/2) * hT2 1 2 0
-      + (3*tr.Z1 1^2/2) * hT1 1 0 1 + (3*tr.Z1 1^2/2) * hT2 1 1 0
-      + (-3*tr.Z1 1*tr.Z1 2/2) * hT2 0 2 1 + (3*tr.Z1 1*tr.Z1 2/2) * hT1 1 0 2
+    linear_combination (-3*tr.Z1 1*tr.Z1 2/2) * hT2 0 2 1 + (3*tr.Z1 0*tr.Z1 1/2) * hT2 0 1 0
+      + (3*tr.Z1 0*tr.Z1 1/2) * hT1 1 0 0 + (3*tr.Z1 1^2/2) * hT1 1 0 1
+      + (3*tr.Z1 1^2/2) * hT2 1 1 0 + (3*tr.Z1 1*tr.Z1 2/2) * hT1 1 0 2
+      + (3*tr.Z1 1*tr.Z1 2/2) * hT2 1 2 0 + (3*tr.Z1 0*tr.Z1 2/2) * hT2 0 2 0
+      + (3*tr.Z1 0*tr.Z1 2/2) * hT1 2 0 0 + (3*tr.Z1 1*tr.Z1 2/2) * hT1 1 0 2
       + (3*tr.Z1 1*tr.Z1 2/2) * hT2 1 2 0 + (3*tr.Z1 1*tr.Z1 2/2) * hT1 2 1 0
-      + (3*tr.Z1 0*tr.Z1 1/2) * hT2 0 1 0 + (3*tr.Z1 0*tr.Z1 1/2) * hT1 1 0 0
-      + (tr.Z1 1*tr.Z1d 1/3) * hWa 0 1 1 + (-tr.Z1 2*tr.Z1d 2/3) * hWa 0 2 2
-      + (2*tr.Z1 2*tr.Z1d 2/3) * hWc 0 2 2
-      + (2*tr.Z1 0*tr.Z1d 2/3 - 2*tr.Z1 2*tr.Z1d 0) * hWa 0 0 2
-      + (-2*tr.Z1 0*tr.Z1d 2/3 + 2*tr.Z1 2*tr.Z1d 0) * hWc 0 0 2
-      + (4*tr.Z1 0*tr.Z1d 2/3) * hWa 0 0 2 + (2*tr.Z1 2*tr.Z1d 1/3) * hWa 0 1 2
+      + (3*tr.Z1 2^2/2) * hT1 2 0 2 + (3*tr.Z1 2^2/2) * hT2 2 2 0 + (tr.Z1 0*tr.Z1d 0) * hWa 0 0 0
+      + (4*tr.Z1 0*tr.Z1d 1/3) * hWa 0 0 1 + (4*tr.Z1 0*tr.Z1d 2/3) * hWa 0 0 2
+      + (tr.Z1 1*tr.Z1d 1/3) * hWa 0 1 1 + (2*tr.Z1 2*tr.Z1d 1/3) * hWa 0 1 2
       + (-2*tr.Z1 2*tr.Z1d 1/3) * hWc 0 2 1 + (2*tr.Z1 2*tr.Z1d 1/3) * hWa 1 0 2
       + (2*tr.Z1 1*tr.Z1d 2/3) * hWc 0 2 1 + (-2*tr.Z1 1*tr.Z1d 2/3) * hWa 1 0 2
-      + (4*tr.Z1 1*tr.Z1d 2/3 - 2*tr.Z1 2*tr.Z1d 1/3) * hWa 1 0 2 + (tr.Z1 0*tr.Z1d 0) * hWa 0 0 0
-      + (tr.Z1 2*tr.Z1d 2/3) * hWa 0 2 2 + (-tr.Z1 1*tr.Z1d 1/3) * hWa 0 1 1
-      + (2*tr.Z1 1*tr.Z1d 1/3) * hWc 0 1 1 + (4*tr.Z1 0*tr.Z1d 1/3) * hWa 0 0 1
+      + (tr.Z1 2*tr.Z1d 2/3) * hWa 0 2 2 + (2*tr.Z1 0*tr.Z1d 1/3 - 2*tr.Z1 1*tr.Z1d 0) * hWa 0 0 1
+      + (-2*tr.Z1 0*tr.Z1d 1/3 + 2*tr.Z1 1*tr.Z1d 0) * hWc 0 0 1
+      + (-tr.Z1 1*tr.Z1d 1/3) * hWa 0 1 1 + (2*tr.Z1 1*tr.Z1d 1/3) * hWc 0 1 1
+      + (4*tr.Z1 1*tr.Z1d 2/3 - 2*tr.Z1 2*tr.Z1d 1/3) * hWa 1 0 2
+      + (2*tr.Z1 0*tr.Z1d 2/3 - 2*tr.Z1 2*tr.Z1d 0) * hWa 0 0 2
+      + (-2*tr.Z1 0*tr.Z1d 2/3 + 2*tr.Z1 2*tr.Z1d 0) * hWc 0 0 2
       + (2*tr.Z1 1*tr.Z1d 2/3 - 4*tr.Z1 2*tr.Z1d 1/3) * hWa 0 1 2
       + (-2*tr.Z1 1*tr.Z1d 2/3 + 4*tr.Z1 2*tr.Z1d 1/3) * hWc 0 1 2
       + (-2*tr.Z1 1*tr.Z1d 2/3 + 4*tr.Z1 2*tr.Z1d 1/3) * hWc 0 2 1
       + (2*tr.Z1 1*tr.Z1d 2/3 - 4*tr.Z1 2*tr.Z1d 1/3) * hWa 1 0 2
-      + (2*tr.Z1 0*tr.Z1d 1/3 - 2*tr.Z1 1*tr.Z1d 0) * hWa 0 0 1
-      + (-2*tr.Z1 0*tr.Z1d 1/3 + 2*tr.Z1 1*tr.Z1d 0) * hWc 0 0 1
+      + (-tr.Z1 2*tr.Z1d 2/3) * hWa 0 2 2 + (2*tr.Z1 2*tr.Z1d 2/3) * hWc 0 2 2
   · simp [resid, Xdd, Xd, X, Gam, Gi, Dm, G, dG, Fup, Ft, Fb, sq, norm, taylor, s4, s3, lam,
       hS, dhS, ddhS, jS, djS, fA, dfA, kA, sym2, asym2, sym3, jdg, jddg, jdddg, sp, eta, rhs,
       Kop, Pop, NZZ, NZh, Nhh, Fin.sum_univ_three, ha]
-    linear_combination (-3*tr.Z1 0*tr.Z1 2/2) * hT1 1 0 2 + (-3*tr.Z1 0*tr.Z1 2/2) * hT2 1 2 0
+    linear_combination (3*tr.Z1 0*tr.Z1 2/2) * hT2 0 2 1 + (-3*tr.Z1 0^2/2) * hT2 0 1 0
+      + (-3*tr.Z1 0^2/2) * hT1 1 0 0 + (-3*tr.Z1 0*tr.Z1 2/2) * hT1 1 0 2
       + (-3*tr.Z1 0*tr.Z1 1/2) * hT1 1 0 1 + (-3*tr.Z1 0*tr.Z1 1/2) * hT2 1 1 0
-      + (3*tr.Z1 0*tr.Z1 2/2) * hT2 0 2 1 + (3*tr.Z1 0*tr.Z1 2/2) * hT2 0 2 1
-      + (3*tr.Z1 0*tr.Z1 2/2) * hT1 2 0 1 + (3*tr.Z1 1*tr.Z1 2/2) * hT2 1 2 1
-      + (3*tr.Z1 1*tr.Z1 2/2) * hT1 2 1 1 + (-3*tr.Z1 0*tr.Z1 2/2) * hT1 1 0 2
-      + (3*tr.Z1 2^2/2) * hT1 2 1 2 + (3*tr.Z1 2^2/2) * hT2 2 2 1 + (-3*tr.Z1 0^2/2) * hT2 0 1 0
-      + (-3*tr.Z1 0^2/2) * hT1 1 0 0 + (tr.Z1 0*tr.Z1d 1 - tr.Z1 1*tr.Z1d 0/3) * hWa 0 1 1
-      + (4*tr.Z1 1*tr.Z1d 2/3) * hWa 1 1 2 + (tr.Z1 1*tr.Z1d 1) * hWa 1 1 1
-      + (-tr.Z1 2*tr.Z1d 2/3) * hWa 1 2 2 + (2*tr.Z1 2*tr.Z1d 2/3) * hWc 1 2 2
+      + (-3*tr.Z1 0*tr.Z1 2/2) * hT1 1 0 2 + (-3*tr.Z1 0*tr.Z1 2/2) * hT2 1 2 0
+      + (3*tr.Z1 0*tr.Z1 2/2) * hT2 0 2 1 + (3*tr.Z1 0*tr.Z1 2/2) * hT1 2 0 1
+      + (3*tr.Z1 1*tr.Z1 2/2) * hT2 1 2 1 + (3*tr.Z1 1*tr.Z1 2/2) * hT1 2 1 1
+      + (3*tr.Z1 2^2/2) * hT1 2 1 2 + (3*tr.Z1 2^2/2) * hT2 2 2 1
+      + (2*tr.Z1 0*tr.Z1d 0/3) * hWa 0 0 1 + (tr.Z1 0*tr.Z1d 1 - tr.Z1 1*tr.Z1d 0/3) * hWa 0 1 1
       + (4*tr.Z1 0*tr.Z1d 2/3 - 2*tr.Z1 2*tr.Z1d 0/3) * hWa 0 1 2
       + (-4*tr.Z1 0*tr.Z1d 2/3 + 2*tr.Z1 2*tr.Z1d 0/3) * hWc 0 2 1
       + (4*tr.Z1 0*tr.Z1d 2/3 - 2*tr.Z1 2*tr.Z1d 0/3) * hWa 1 0 2
-      + (2*tr.Z1 2*tr.Z1d 0/3) * hWa 1 0 2 + (2*tr.Z1 0*tr.Z1d 2/3) * hWc 0 2 1
-      + (-2*tr.Z1 0*tr.Z1d 2/3) * hWa 1 0 2 + (-2*tr.Z1 1*tr.Z1d 0/3) * hWa 0 1 1
-      + (4*tr.Z1 1*tr.Z1d 0/3) * hWc 0 1 1 + (2*tr.Z1 0*tr.Z1d 0/3) * hWa 0 0 1
+      + (2*tr.Z1 0*tr.Z1d 2/3) * hWc 0 2 1 + (-2*tr.Z1 0*tr.Z1d 2/3) * hWa 1 0 2
+      + (-2*tr.Z1 0*tr.Z1d 0/3) * hWa 0 0 1 + (2*tr.Z1 0*tr.Z1d 0/3) * hWc 0 0 1
+      + (-2*tr.Z1 1*tr.Z1d 0/3) * hWa 0 1 1 + (4*tr.Z1 1*tr.Z1d 0/3) * hWc 0 1 1
+      + (2*tr.Z1 2*tr.Z1d 0/3) * hWa 1 0 2 + (tr.Z1 1*tr.Z1d 1) * hWa 1 1 1
+      + (4*tr.Z1 1*tr.Z1d 2/3) * hWa 1 1 2 + (tr.Z1 2*tr.Z1d 2/3) * hWa 1 2 2
+      + (-2*tr.Z1 2*tr.Z1d 0/3) * hWa 0 1 2 + (2*tr.Z1 2*tr.Z1d 0/3) * hWc 0 1 2
+      + (2*tr.Z1 2*tr.Z1d 0/3) * hWc 0 2 1 + (-2*tr.Z1 2*tr.Z1d 0/3) * hWa 1 0 2
       + (2*tr.Z1 1*tr.Z1d 2/3 - 2*tr.Z1 2*tr.Z1d 1) * hWa 1 1 2
       + (-2*tr.Z1 1*tr.Z1d 2/3 + 2*tr.Z1 2*tr.Z1d 1) * hWc 1 1 2
-      + (tr.Z1 2*tr.Z1d 2/3) * hWa 1 2 2 + (-2*tr.Z1 2*tr.Z1d 0/3) * hWa 0 1 2
-      + (2*tr.Z1 2*tr.Z1d 0/3) * hWc 0 1 2 + (2*tr.Z1 2*tr.Z1d 0/3) * hWc 0 2 1
-      + (-2*tr.Z1 2*tr.Z1d 0/3) * hWa 1 0 2 + (-2*tr.Z1 0*tr.Z1d 0/3) * hWa 0 0 1
-      + (2*tr.Z1 0*tr.Z1d 0/3) * hWc 0 0 1
+      + (-tr.Z1 2*tr.Z1d 2/3) * hWa 1 2 2 + (2*tr.Z1 2*tr.Z1d 2/3) * hWc 1 2 2
   · simp [resid, Xdd, Xd, X, Gam, Gi, Dm, G, dG, Fup, Ft, Fb, sq, norm, taylor, s4, s3, lam,
       hS, dhS, ddhS, jS, djS, fA, dfA, kA, sym2, asym2, sym3, jdg, jddg, jdddg, sp, eta, rhs,
       Kop, Pop, NZZ, NZh, Nhh, Fin.sum_univ_three, ha]
-    linear_combination (-3*tr.Z1 0^2/2) * hT2 0 2 0 + (-3*tr.Z1 0^2/2) * hT1 2 0 0
+    linear_combination (3*tr.Z1 0*tr.Z1 1/2) * hT1 1 0 2 + (-3*tr.Z1 0^2/2) * hT2 0 2 0
+      + (-3*tr.Z1 0^2/2) * hT1 2 0 0 + (-3*tr.Z1 0*tr.Z1 1/2) * hT2 0 2 1
+      + (-3*tr.Z1 0*tr.Z1 1/2) * hT1 2 0 1 + (-3*tr.Z1 0*tr.Z1 1/2) * hT1 1 0 2
+      + (-3*tr.Z1 0*tr.Z1 1/2) * hT2 1 2 0 + (-3*tr.Z1 0*tr.Z1 1/2) * hT1 2 1 0
+      + (-3*tr.Z1 1^2/2) * hT2 1 2 1 + (-3*tr.Z1 1^2/2) * hT1 2 1 1
       + (-3*tr.Z1 0*tr.Z1 2/2) * hT1 2 0 2 + (-3*tr.Z1 0*tr.Z1 2/2) * hT2 2 2 0
-      + (-3*tr.Z1 0*tr.Z1 1/2) * hT2 0 2 1 + (-3*tr.Z1 0*tr.Z1 1/2) * hT1 2 0 1
-      + (-3*tr.Z1 0*tr.Z1 1/2) * hT1 1 0 2 + (-3*tr.Z1 0*tr.Z1 1/2) * hT2 1 2 0
-      + (-3*tr.Z1 0*tr.Z1 1/2) * hT1 2 1 0 + (-3*tr.Z1 1^2/2) * hT2 1 2 1
-      + (-3*tr.Z1 1^2/2) * hT1 2 1 1 + (3*tr.Z1 0*tr.Z1 1/2) * hT1 1 0 2
       + (-3*tr.Z1 1*tr.Z1 2/2) * hT1 2 1 2 + (-3*tr.Z1 1*tr.Z1 2/2) * hT2 2 2 1
-      + (-2*tr.Z1 2*tr.Z1d 0/3) * hWa 0 2 2 + (4*tr.Z1 2*tr.Z1d 0/3) * hWc 0 2 2
-      + (2*tr.Z1 0*tr.Z1d 0/3) * hWa 0 0 2 + (2*tr.Z1 1*tr.Z1d 1/3) * hWa 1 1 2
-      + (-2*tr.Z1 0*tr.Z1d 0/3) * hWa 0 0 2 + (2*tr.Z1 0*tr.Z1d 0/3) * hWc 0 0 2
-      + (-2*tr.Z1 2*tr.Z1d 1/3) * hWa 1 2 2 + (4*tr.Z1 2*tr.Z1d 1/3) * hWc 1 2 2
-      + (tr.Z1 2*tr.Z1d 2) * hWa 2 2 2 + (2*tr.Z1 0*tr.Z1d 1/3) * hWa 0 1 2
+      + (2*tr.Z1 0*tr.Z1d 0/3) * hWa 0 0 2 + (2*tr.Z1 0*tr.Z1d 1/3) * hWa 0 1 2
       + (-2*tr.Z1 0*tr.Z1d 1/3) * hWc 0 2 1 + (2*tr.Z1 0*tr.Z1d 1/3) * hWa 1 0 2
-      + (tr.Z1 1*tr.Z1d 2 - tr.Z1 2*tr.Z1d 1/3) * hWa 1 2 2 + (2*tr.Z1 1*tr.Z1d 0/3) * hWa 1 0 2
       + (4*tr.Z1 0*tr.Z1d 1/3 - 2*tr.Z1 1*tr.Z1d 0/3) * hWc 0 2 1
       + (-4*tr.Z1 0*tr.Z1d 1/3 + 2*tr.Z1 1*tr.Z1d 0/3) * hWa 1 0 2
-      + (tr.Z1 0*tr.Z1d 2 - tr.Z1 2*tr.Z1d 0/3) * hWa 0 2 2 + (-2*tr.Z1 1*tr.Z1d 1/3) * hWa 1 1 2
-      + (2*tr.Z1 1*tr.Z1d 1/3) * hWc 1 1 2 + (-2*tr.Z1 1*tr.Z1d 0/3) * hWa 0 1 2
-      + (2*tr.Z1 1*tr.Z1d 0/3) * hWc 0 1 2 + (2*tr.Z1 1*tr.Z1d 0/3) * hWc 0 2 1
-      + (-2*tr.Z1 1*tr.Z1d 0/3) * hWa 1 0 2
+      + (tr.Z1 0*tr.Z1d 2 - tr.Z1 2*tr.Z1d 0/3) * hWa 0 2 2 + (2*tr.Z1 1*tr.Z1d 0/3) * hWa 1 0 2
+      + (2*tr.Z1 1*tr.Z1d 1/3) * hWa 1 1 2 + (tr.Z1 1*tr.Z1d 2 - tr.Z1 2*tr.Z1d 1/3) * hWa 1 2 2
+      + (-2*tr.Z1 0*tr.Z1d 0/3) * hWa 0 0 2 + (2*tr.Z1 0*tr.Z1d 0/3) * hWc 0 0 2
+      + (-2*tr.Z1 1*tr.Z1d 0/3) * hWa 0 1 2 + (2*tr.Z1 1*tr.Z1d 0/3) * hWc 0 1 2
+      + (2*tr.Z1 1*tr.Z1d 0/3) * hWc 0 2 1 + (-2*tr.Z1 1*tr.Z1d 0/3) * hWa 1 0 2
+      + (-2*tr.Z1 2*tr.Z1d 0/3) * hWa 0 2 2 + (4*tr.Z1 2*tr.Z1d 0/3) * hWc 0 2 2
+      + (-2*tr.Z1 1*tr.Z1d 1/3) * hWa 1 1 2 + (2*tr.Z1 1*tr.Z1d 1/3) * hWc 1 1 2
+      + (-2*tr.Z1 2*tr.Z1d 1/3) * hWa 1 2 2 + (4*tr.Z1 2*tr.Z1d 1/3) * hWc 1 2 2
+      + (tr.Z1 2*tr.Z1d 2) * hWa 2 2 2
 
 set_option maxHeartbeats 4000000 in
 -- 三个分量逐一展开截断代数中的全部求和。
@@ -319,5 +318,42 @@ theorem nzz_nabla (a Z : Fin 3 → ℝ) (R : Fin 3 → Fin 3 → ℝ) (Dn T : Fi
   simp only [key, Fin.sum_univ_three]
   fin_cases i <;> simp [hR 1 0, hR 2 0, hR 2 1, hD 0 1 0, hD 0 2 0, hD 0 2 1, hD 1 1 0, hD 1 2 0,
     hD 1 2 1, hD 2 1 0, hD 2 2 0, hD 2 2 1] <;> ring
+
+/-! ## 逆度规与归一化因子的接口 -/
+
+/-- 一般情形：对常数项为零的任意 `J2` 矩阵 `D`，`(η - ηDη + ηDηDη)(η + D) = I`。 -/
+theorem inv_series (D : Fin 4 → Fin 4 → J2) (hD : ∀ m n, (D m n).c0 = 0) (m n : Fin 4) :
+    s4 (fun s => (J2.const (if m = s then eta m else 0) - J2.smul (eta m * eta s) (D m s)
+        + s4 (fun p => J2.smul (eta m * eta p * eta s) (D m p * D p s)))
+        * (J2.const (if s = n then eta s else 0) + D s n))
+      = J2.const (if m = n then 1 else 0) := by
+  have h := hD
+  fin_cases m <;> fin_cases n <;> ext <;>
+    simp [s4, eta, h] <;> ring
+
+/-- `D = G - η` 的常数项为零（`λ = 0` 时度规为 `η`）。 -/
+theorem Dm_c0 (m n : Fin 4) : (Dm P tr m n).c0 = 0 := by
+  fin_cases m <;> fin_cases n <;>
+    simp [Dm, G, taylor, s3, lam, X, jdg, jddg, eta]
+
+set_option maxHeartbeats 4000000 in
+-- 展开 16 个分量。
+/-- `Gi` 是截断度规的逆：`Σₛ Gi^{ms}G_{sn} = δ^m_n`（在 `ℝ[λ]/(λ³)` 中）。 -/
+theorem Gi_inv (m n : Fin 4) :
+    s4 (fun s => Gi P tr m s * G P tr s n) = J2.const (if m = n then 1 else 0) := by
+  have hG : ∀ s n, G P tr s n = J2.const (if s = n then eta s else 0) + Dm P tr s n := by
+    intro s n; ext <;> simp [Dm]
+  simp only [hG]
+  exact inv_series (Dm P tr) (Dm_c0 P tr) m n
+
+/-- 归一化 `-G_{αβ}ẋ^αẋ^β` 的常数项为 `1`（`λ = 0` 时粒子静止）。 -/
+theorem norm_c0 : (norm P tr).c0 = 1 := by
+  simp [norm, s4, G, Xd, taylor, s3, lam, X, jdg, jddg, eta]
+
+/-- 归一化因子确实是平方根：`sq² = -G_{αβ}ẋ^αẋ^β`。 -/
+theorem sq_sq : sq P tr * sq P tr = norm P tr := by
+  have h : (norm P tr - 1).c0 = 0 := by simp [norm_c0]
+  have := J2.sqrt_one_add (norm P tr - 1) h
+  rw [sq, this]; ext <;> simp
 
 end ChargedBH.Eom2

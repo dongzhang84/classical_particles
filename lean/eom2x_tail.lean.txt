@@ -1,0 +1,76 @@
+
+set_option maxHeartbeats 4000000 in
+-- 三个分量逐一展开截断代数中的全部求和。
+/-- `λ⁰` 阶：在零阶方程 `aₖ = (q/M)Eₖ` 下残差为零。 -/
+theorem eom2x_c0 (P : Fields) (tr : Traj) (qM : ℝ) (ha : ∀ k, P.a k = qM * P.E k) (i : Fin 3) :
+    (resid P tr qM i).c0 = 0 := by
+  fin_cases i <;>
+    simp [resid, Xdd, Xd, X, Gam, Gi, Dm, G, dG, Fup, Ft, Fb, sq, norm, taylor, s4, s3, lam, hS,
+      dhS, ddhS, jS, djS, fA, dfA, kA, sym2, asym2, sym3, jdg, jddg, jdddg, sp, eta, ha]
+
+set_option maxHeartbeats 4000000 in
+-- 三个分量逐一展开截断代数中的全部求和。
+/-- `λ¹` 阶：残差正是一阶方程 `eq:eom1`，`Z̈⁽¹⁾ᵢ = 𝒦ᵢ[Z⁽¹⁾] + 𝒫ᵢ[h, f]`。 -/
+theorem eom2x_c1 (P : Fields) (tr : Traj) (qM : ℝ) (ha : ∀ k, P.a k = qM * P.E k) (i : Fin 3) :
+    (resid P tr qM i).c1
+      = tr.Z1dd i - (Kop P qM tr.Z1 tr.Z1d i + Pop P qM (hS P) (dhS P) (fA P) i) := by
+  fin_cases i <;>
+    simp [resid, Xdd, Xd, X, Gam, Gi, Dm, G, dG, Fup, Ft, Fb, sq, norm, taylor, s4, s3, lam, hS,
+      dhS, ddhS, jS, djS, fA, dfA, kA, sym2, asym2, sym3, jdg, jddg, jdddg, sp, eta, Kop, Pop,
+      Fin.sum_univ_three, ha] <;> ring
+
+/-- 与正文 `eq:NZZ` 的衔接：若 `T` 由 `eq:g00cubic` 给出，即
+`9T_{ijk} = (∇ₖR_{0i0j} + ∇ᵢR_{0j0k} + ∇ⱼR_{0k0i}) + 4(aₖR_{0i0j} + aᵢR_{0j0k} + aⱼR_{0k0i})`
+（`Dn k i j = ∇ₖR_{0i0j}`，对 `i j` 对称；`R` 对称），则
+`-(3/2)T_{ijk}ZʲZᵏ + ½aᵢR_{0j0k}ZʲZᵏ = -⅓∇ₖR_{0i0j}ZʲZᵏ - ⅙∇ᵢR_{0j0k}ZʲZᵏ - ⁴⁄₃(a·Z)R_{0i0j}Zʲ
+- ⅙aᵢR_{0j0k}ZʲZᵏ`。 -/
+theorem nzz_nabla (a Z : Fin 3 → ℝ) (R : Fin 3 → Fin 3 → ℝ) (Dn T : Fin 3 → Fin 3 → Fin 3 → ℝ)
+    (hR : ∀ i j, R i j = R j i) (hD : ∀ k i j, Dn k i j = Dn k j i)
+    (hT : ∀ i j k, 9 * T i j k = Dn k i j + Dn i j k + Dn j k i
+      + 4 * (a k * R i j + a i * R j k + a j * R k i)) (i : Fin 3) :
+    -(3 / 2) * ∑ j, ∑ k, T i j k * Z j * Z k + a i / 2 * ∑ j, ∑ k, R j k * Z j * Z k
+      = -(1 / 3) * ∑ j, ∑ k, Dn k i j * Z j * Z k - 1 / 6 * ∑ j, ∑ k, Dn i j k * Z j * Z k
+        - 4 / 3 * (∑ j, a j * Z j) * ∑ j, R i j * Z j - a i / 6 * ∑ j, ∑ k, R j k * Z j * Z k := by
+  have key : ∀ j k, T i j k = (Dn k i j + Dn i j k + Dn j k i
+      + 4 * (a k * R i j + a i * R j k + a j * R k i)) / 9 := by
+    intro j k; have := hT i j k; linarith
+  simp only [key, Fin.sum_univ_three]
+  fin_cases i <;> simp [hR 1 0, hR 2 0, hR 2 1, hD 0 1 0, hD 0 2 0, hD 0 2 1, hD 1 1 0, hD 1 2 0,
+    hD 1 2 1, hD 2 1 0, hD 2 2 0, hD 2 2 1] <;> ring
+
+/-! ## 逆度规与归一化因子的接口 -/
+
+/-- 一般情形：对常数项为零的任意 `J2` 矩阵 `D`，`(η - ηDη + ηDηDη)(η + D) = I`。 -/
+theorem inv_series (D : Fin 4 → Fin 4 → J2) (hD : ∀ m n, (D m n).c0 = 0) (m n : Fin 4) :
+    s4 (fun s => (J2.const (if m = s then eta m else 0) - J2.smul (eta m * eta s) (D m s)
+        + s4 (fun p => J2.smul (eta m * eta p * eta s) (D m p * D p s)))
+        * (J2.const (if s = n then eta s else 0) + D s n))
+      = J2.const (if m = n then 1 else 0) := by
+  have h := hD
+  fin_cases m <;> fin_cases n <;> ext <;>
+    simp [s4, eta, h] <;> ring
+
+/-- `D = G - η` 的常数项为零（`λ = 0` 时度规为 `η`）。 -/
+theorem Dm_c0 (m n : Fin 4) : (Dm P tr m n).c0 = 0 := by
+  fin_cases m <;> fin_cases n <;>
+    simp [Dm, G, taylor, s3, lam, X, jdg, jddg, eta]
+
+set_option maxHeartbeats 4000000 in
+-- 展开 16 个分量。
+/-- `Gi` 是截断度规的逆：`Σₛ Gi^{ms}G_{sn} = δ^m_n`（在 `ℝ[λ]/(λ³)` 中）。 -/
+theorem Gi_inv (m n : Fin 4) :
+    s4 (fun s => Gi P tr m s * G P tr s n) = J2.const (if m = n then 1 else 0) := by
+  have hG : ∀ s n, G P tr s n = J2.const (if s = n then eta s else 0) + Dm P tr s n := by
+    intro s n; ext <;> simp [Dm]
+  simp only [hG]
+  exact inv_series (Dm P tr) (Dm_c0 P tr) m n
+
+/-- 归一化 `-G_{αβ}ẋ^αẋ^β` 的常数项为 `1`（`λ = 0` 时粒子静止）。 -/
+theorem norm_c0 : (norm P tr).c0 = 1 := by
+  simp [norm, s4, G, Xd, taylor, s3, lam, X, jdg, jddg, eta]
+
+/-- 归一化因子确实是平方根：`sq² = -G_{αβ}ẋ^αẋ^β`。 -/
+theorem sq_sq : sq P tr * sq P tr = norm P tr := by
+  have h : (norm P tr - 1).c0 = 0 := by simp [norm_c0]
+  have := J2.sqrt_one_add (norm P tr - 1) h
+  rw [sq, this]; ext <;> simp

@@ -97,4 +97,4 @@ for i,j,k in itertools.product(S3,repeat=3):
         if v!=0: cert.append((v*mo,nm))
     out[(i,j,k)]=cert
     print((i,j,k),len(cert),file=sys.stderr)
-import pickle; pickle.dump(out,open('certs.pkl','wb'))
+import pickle; pickle.dump(out,open('fermi_cubic_certs.pkl','wb'))

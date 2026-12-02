@@ -762,4 +762,14 @@ theorem nzz_nabla (a Z : Fin 3 → ℝ) (R : Fin 3 → Fin 3 → ℝ) (Dn T : Fi
         - 4 / 3 * (∑ j, a j * Z j) * ∑ j, R i j * Z j - a i / 6 * ∑ j, ∑ k, R j k * Z j * Z k :=
   Eom2.nzz_nabla a Z R Dn T hR hD hT i
 
+/-- `Gi`（`η - ηDη + ηDηDη`）确实是截断度规的逆：`Σₛ Gi^{ms}G_{sn} = δ^m_n`。 -/
+theorem eom2x_inverse (P : Eom2.Fields) (tr : Eom2.Traj) (m n : Fin 4) :
+    Eom2.s4 (fun s => Eom2.Gi P tr m s * Eom2.G P tr s n) = J2.const (if m = n then 1 else 0) :=
+  Eom2.Gi_inv P tr m n
+
+/-- 归一化因子确实是平方根：`sq² = -G_{αβ}ẋ^αẋ^β`。 -/
+theorem eom2x_sqrt (P : Eom2.Fields) (tr : Eom2.Traj) :
+    Eom2.sq P tr * Eom2.sq P tr = Eom2.norm P tr :=
+  Eom2.sq_sq P tr
+
 end ChargedBH

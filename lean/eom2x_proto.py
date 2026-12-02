@@ -1,3 +1,4 @@
+# 第 1 步（在 lean/ 下运行）：按 ChargedBH/Eom2.lean 的定义在 J2 中展开 Lorentz 力方程，结果写入 eom2x_proto_res.pkl。
 """Prototype mirroring the planned Lean definitions: everything in J2 = R[lam]/(lam^3)."""
 import sympy as sp, itertools, pickle, sys, time
 t0=time.time()
@@ -97,4 +98,4 @@ for i in S3:
     r=(Xdd[i]-acc-lor).ex()
     res.append(r.c)
     print('component',i,[len(sp.Add.make_args(c)) for c in r.c], time.time()-t0, file=sys.stderr)
-pickle.dump(res,open('proto_res.pkl','wb'))
+pickle.dump(res,open('eom2x_proto_res.pkl','wb'))

@@ -1,6 +1,7 @@
+# 第 3 步（在 lean/ 下运行）：由 eom2x_diffs.pkl 求出 T 与 R_{0jik} 对称性的组合系数，写入 eom2x_certs.pkl。
 import sympy as sp, pickle, itertools, re
 Sy=sp.Symbol; S3=range(3); R4=range(4)
-diffs=pickle.load(open('diffs.pkl','rb'))
+diffs=pickle.load(open('eom2x_diffs.pkl','rb'))
 # canonicalize h-type, f-type, Rm (accessors in Lean); NOT T, W
 cm={}
 for p,q in itertools.product(R4,repeat=2):
@@ -46,7 +47,7 @@ for i in S3:
     d=sp.expand(diffs[i].xreplace(cm))
     cert=[]
     # T step
-    Tsyms=[s for s in d.free_symbols if str(s).startswith('T ')]
+    Tsyms=sorted([s for s in d.free_symbols if str(s).startswith('T ')],key=str)
     for s in Tsyms:
         u=tuple(int(x) for x in str(s).split()[1:])
         if u==tuple(sorted(u)): continue
@@ -54,7 +55,7 @@ for i in S3:
         for h in Tpath(u): cert.append((c,h))
         d=sp.expand(d - c*s + c*T(*sorted(u)))
     # W step
-    for s in [s for s in d.free_symbols if str(s).startswith('W ')]:
+    for s in sorted([s for s in d.free_symbols if str(s).startswith('W ')],key=str):
         if s not in sol or sol[s]==s: continue
         c=sp.expand(d.coeff(s))
         if c==0: continue
@@ -63,4 +64,4 @@ for i in S3:
     assert sp.expand(d.subs(sol))==0
     print('component',i,'remaining after cert',sp.expand(d), 'cert terms',len(cert))
     certs.append(cert)
-pickle.dump(certs,open('eom2_certs.pkl','wb'))
+pickle.dump(certs,open('eom2x_certs.pkl','wb'))

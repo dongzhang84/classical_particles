@@ -1,6 +1,6 @@
 # 由 certs.pkl 生成 ChargedBH/FermiCubic.lean（先运行 fermi_cubic_certs.py）。
 import pickle, sympy as sp, itertools
-certs=pickle.load(open('certs.pkl','rb'))
+certs=pickle.load(open('fermi_cubic_certs.pkl','rb'))
 def lean(e):
     s=sp.sstr(e)
     return s.replace('**','^')
@@ -150,5 +150,5 @@ for i,j,k in itertools.product(range(3),repeat=3):
         lines.append(cur)
         cases.append('  · '+simp.strip()+'\n'+'\n'.join(lines))
 src=hdr+thm+'\n'.join(cases)+'\n\nend ChargedBH.FermiCubic\n'
-open('FermiCubic.lean','w').write(src)
+open('ChargedBH/FermiCubic.lean','w').write(src)
 print(len(src.split('\n')))

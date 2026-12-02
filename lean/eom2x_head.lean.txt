@@ -197,4 +197,3 @@ def Nhh (qM : ℝ) (i : Fin 3) : ℝ :=
 def rhs (qM : ℝ) (i : Fin 3) : ℝ :=
   Kop P qM tr.Z2 tr.Z2d i + Pop P qM (jS P) (djS P) (kA P) i + NZZ P tr qM i + NZh P tr qM i
     + Nhh P qM i
-

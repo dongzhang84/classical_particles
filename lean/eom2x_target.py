@@ -1,6 +1,5 @@
+# 第 2 步（在 lean/ 下运行）：把 eom2x_proto_res.pkl 与正文 (43)-(48) 比较（代入 a = (q/M)E），差写入 eom2x_diffs.pkl。
 import sympy as sp, pickle, itertools, sys
-sys.path.insert(0,'.')
-exec(open('proto.py').read().split('# ---- Fermi background jets')[0].split('t0=time.time()')[1] if False else '')
 Sy=sp.Symbol; S3=range(3)
 a=lambda k: Sy(f'a {k}'); ad=lambda k: Sy(f'ad {k}'); E=lambda k: Sy(f'E {k}')
 Rm=lambda i,j: Sy(f'Rm {i} {j}'); W=lambda j,i,k: Sy(f'W {j} {i} {k}'); Wd=lambda j,i,k: Sy(f'Wd {j} {i} {k}')
@@ -38,7 +37,7 @@ def rhs(i):
          + (adZ+aZd)*h(0,I) - a(i)*s3(lambda jj: Zd(jj)*h(0,jj+1)) + qM*aZ*f(I,0))
     Nhh=(-s3(lambda kq: h(I,kq+1)*P(kq,h,dh,f)) - h(0,I)*dh(0,0,0)/2 - a(i)*h(0,0)**2/8 - qM*h(0,0)*f(I,0)/2)
     return K(i,Z2,Z2d) + P(i,j,dj,kk) + NZZ + NZh + Nhh
-res=pickle.load(open('proto_res.pkl','rb'))
+res=pickle.load(open('eom2x_proto_res.pkl','rb'))
 asub={a(k): qM*E(k) for k in S3}; asub.update({ad(k): Sy(f'ad {k}') for k in S3})
 out=[]
 for i in S3:
@@ -47,4 +46,4 @@ for i in S3:
     print('component',i,'diff terms',len(sp.Add.make_args(d)) if d!=0 else 0, 'symbol families', syms)
     out.append(d)
     print('   c0:',sp.expand(res[i][0].subs(asub)), '  c1 terms:', len(sp.Add.make_args(sp.expand(res[i][1].subs(asub)))))
-pickle.dump(out,open('diffs.pkl','wb'))
+pickle.dump(out,open('eom2x_diffs.pkl','wb'))
