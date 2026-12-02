@@ -140,4 +140,26 @@ theorem mono_matrix' (δM δq a E : ℚ) :
   simp [Fin.sum_univ_succ]
   ring
 
+
+/-! ## 可解条件是必要条件（§3.1、§3.3，节点 `classify`） -/
+
+/-- 若第 `m` 阶的 `ℓ = 1` 块方程 `A_D d + U u = s` 对某组未知齐次项 `u` 有解，则
+`w₁·(A_D d) = w₁·s`：由 `w₁U = 0`（L1），未知项从关系中消去。这就是“可解条件是解存在的必要条件”的
+代数部分。 -/
+theorem solv_necessary' (M q : ℚ) (d : Fin 6 → ℚ) (u : Fin 9 → ℚ) (s : Fin 9 → ℚ)
+    (h : rmul (AD M q) d + rmul U u = s) :
+    ∑ j, lmul w₁ (AD M q) j * d j = ∑ i, w₁ i * s i := by
+  have hU : ∀ j, lmul w₁ U j = 0 := fun j => by rw [L1'.1]; rfl
+  rw [← h]
+  simp only [rmul, lmul, Pi.add_apply, mul_add, Finset.sum_add_distrib, Finset.mul_sum] at *
+  have h2 : ∑ i, ∑ j, w₁ i * (U i j * u j) = 0 := by
+    rw [Finset.sum_comm]
+    refine Finset.sum_eq_zero fun j _ => ?_
+    have := hU j
+    calc ∑ i, w₁ i * (U i j * u j) = (∑ i, w₁ i * U i j) * u j := by
+          rw [Finset.sum_mul]; congr 1; funext i; ring
+      _ = 0 := by rw [this]; ring
+  rw [h2, add_zero, Finset.sum_comm]
+  congr 1; funext j; rw [Finset.sum_mul]; congr 1; funext i; ring
+
 end ChargedBH

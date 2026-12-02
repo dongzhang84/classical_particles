@@ -261,4 +261,13 @@ theorem parity_table :
       ↔ ((x = 0 ∧ y = 2) ∨ (x = 2 ∧ y = 0) ∨ (x = 1 ∧ y = 3) ∨ (x = 3 ∧ y = 1)) := by
   decide
 
+
+/-- 真空背景（§5.4，节点 `vacprem`）：P 规范中近区一阶场为零，`G₁ = 0`，于是逐阶方程 `eq:hier` 第二、
+三式中的二次项与三次项全部为零，近区二阶、三阶方程都是 RN 上的齐次线性问题，近区不产生局部项。 -/
+theorem vac_no_quadratic {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W]
+    [Module ℝ W] (Q : V →ₗ[ℝ] V →ₗ[ℝ] W) (C : V →ₗ[ℝ] V →ₗ[ℝ] V →ₗ[ℝ] W) (G₁ G₂ : V)
+    (h : G₁ = 0) :
+    Q G₁ G₁ = 0 ∧ (2 : ℝ) • Q G₁ G₂ + C G₁ G₁ G₁ = 0 := by
+  subst h; simp
+
 end ChargedBH.FirstOrder

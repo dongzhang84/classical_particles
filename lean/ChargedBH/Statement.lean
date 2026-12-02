@@ -865,4 +865,19 @@ theorem mono_matrix (δM δq a E : ℚ) :
       = 4 * (δq * E - δM * a) :=
   mono_matrix' δM δq a E
 
+/-! ## §3.1、§5.4：可解条件的必要性与真空中无二次项 -/
+
+/-- §3.1、§3.3：若 `A_D d + U u = s` 有解，则 `w₁·(A_D d) = w₁·s`，即可解条件是必要条件。 -/
+theorem solv_necessary (M q : ℚ) (d : Fin 6 → ℚ) (u : Fin 9 → ℚ) (s : Fin 9 → ℚ)
+    (h : rmul (AD M q) d + rmul U u = s) :
+    ∑ j, lmul w₁ (AD M q) j * d j = ∑ i, w₁ i * s i :=
+  solv_necessary' M q d u s h
+
+/-- §5.4：真空背景的 P 规范中近区一阶场为零，逐阶方程中的二次项与三次项全部为零。 -/
+theorem vac_no_quadratic {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W]
+    [Module ℝ W] (Q : V →ₗ[ℝ] V →ₗ[ℝ] W) (C : V →ₗ[ℝ] V →ₗ[ℝ] V →ₗ[ℝ] W) (G₁ G₂ : V)
+    (h : G₁ = 0) :
+    Q G₁ G₁ = 0 ∧ (2 : ℝ) • Q G₁ G₂ + C G₁ G₁ G₁ = 0 :=
+  FirstOrder.vac_no_quadratic Q C G₁ G₂ h
+
 end ChargedBH

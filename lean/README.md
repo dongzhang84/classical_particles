@@ -4,7 +4,7 @@
 
 ## 形式化了什么、没有形式化什么
 
-**已在 Lean 中证明**：92 条定理，陈述全部在 `ChargedBH/Statement.lean`。按论文的节分组：
+**已在 Lean 中证明**：94 条定理，陈述全部在 `ChargedBH/Statement.lean`。按论文的节分组：
 
 - **第 2 节（7 条）**：标度对称 `eq:scaling-sym`，在坐标 jet 层面证明联络、Ricci 张量、Einstein 张量、$4\pi T$ 在 $(g,A)\to(c^2g,cA)$ 下不变，$\nabla_bF^{ab}$ 乘 $c^{-3}$，故场方程逐点保持；`eq:scaled-comp` 的分量缩放；远近区阶次对应中 `eq:double-exp` 到 `eq:double-near` 的代入（有限截断）。
 - **§3.2 `ℓ = 1` 电宇称结构的完备性（3 条）**：`harm_scalar`、`harm_vector`、`harm_tensor`：对常矢量 $V$ 线性、角向依赖为 $n$ 的三次以内多项式、系数张量在无穷小转动下不变的标量、矢量、对称张量，在 $|n|=1$ 下只有 `eq:harm` 列出的结构（`eq:block-output` 同理）。证书由精确有理消元求出（`iso_certs.py`、`iso_mklean.py`）。`eq:block-input` 中数据为 $\bar x$ 的多项式（光滑性）与各块互不混合（与转动、反射、时间反演对易）留在文中。
@@ -54,7 +54,7 @@ lake build                                # 约 45 秒
 | `ChargedBH.lean` | 库入口，导入下面各文件（`Statement.lean` 再导入其余全部），`lake build` 从这里编译整个库。 |
 | `ChargedBH/Smoke.lean` | 冒烟测试：一条一行的 `linear_combination` 例子，确认 `lake build` 真的在检查证明，而不是跳过。 |
 | `ChargedBH/Defs.lean` | 记号。`lmul w B` 是行向量左乘矩阵 $(wB)_j=\sum_i w_iB_{ij}$，`rmul B v` 是矩阵乘列向量 $(Bv)_i=\sum_j B_{ij}v_j$，都在 $\mathbb Q$ 上。 |
-| `ChargedBH/Statement.lean` | **全部 92 条定理的形式陈述**，按论文的节分组，每条附中文注释说明它对应论文的哪一式、前提是什么、不包括什么。证明不在这里，每条陈述只引用其他文件中带撇号（如 `L1'`）的证明。**复查只需看这个文件。** |
+| `ChargedBH/Statement.lean` | **全部 94 条定理的形式陈述**，按论文的节分组，每条附中文注释说明它对应论文的哪一式、前提是什么、不包括什么。证明不在这里，每条陈述只引用其他文件中带撇号（如 `L1'`）的证明。**复查只需看这个文件。** |
 
 ### 数据（生成文件，勿手改）
 
@@ -138,6 +138,8 @@ python3 numeric_check.py           # 陈述的随机数值核对
 | — | `bonnor_limit` | §6.1 `eq:Bexp` 零阶 | `Bon0` |
 | — | `ab_B1` | §6.1 `eq:ABB1` | `B1` |
 | — | `r2L_zero`、`r2L_kinetic`、`r2L_delta`、`r2L_eta` | §6.4 `eq:r2L` | `r2L` |
+| — | `solv_necessary` | §3.1、§3.3 可解条件是必要条件 | `classify`（代数部分） |
+| — | `vac_no_quadratic` | §5.4 一阶场为零时无二次、三次项 | `vacprem`（代数部分） |
 | L1 | `L1` | §3.3 左零向量 | `null` |
 | L2 | `L2a`（线性无关）、`L2b`（张成） | §3.3，等价于 rank U = 5 | `null` |
 | L3 | `L3` | `eq:master` 左边 | `master` |
@@ -163,4 +165,4 @@ python3 numeric_check.py           # 陈述的随机数值核对
 
 S1–S12 都是“给定某个条件或方程之后”的代数验证，前提见 `Statement.lean` 第 5 节的说明。S9（$\ell=2$ 潮汐解）与 S10（MP 检验的三个分数）没有写：前者需要先导出 $\ell=2$ 的显式方程组，后者我们的程序只给出每个 $L$ 的数值、没有 $X$ 的闭式，单独检验三个分数不为零没有意义。
 
-共 92 条定理，`./check.sh` 全部通过：编译零错误零警告，每条只依赖 `propext`、`Classical.choice`、`Quot.sound` 中的若干条（`check.sh` 允许更少）。`python3 numeric_check.py` 通过（抽查 L1–L10 与 S1–S12 中的部分陈述）。
+共 94 条定理，`./check.sh` 全部通过：编译零错误零警告，每条只依赖 `propext`、`Classical.choice`、`Quot.sound` 中的若干条（`check.sh` 允许更少）。`python3 numeric_check.py` 通过（抽查 L1–L10 与 S1–S12 中的部分陈述）。
