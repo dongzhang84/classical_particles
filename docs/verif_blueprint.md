@@ -100,7 +100,7 @@
 | `mat_Mx` | 矩阵块四：度规数据列 × Maxwell 行（$qD$ 项） | §3.3 `eq:matrix`，附录 A.4 | `sector`、`RN`、`conv` | C | 🔵 | 🔵 | 同上；Maxima ctensor 独立实现，逐元一致，见 `docs/verif_blind_report.md` |
 | `gauge3` | 纯规范检验：生成元给出的列组合落在零空间（表 6） | §3.4，附录 A.5 | `mat_Dg`、`mat_De`、`mat_U`、`mat_Mx` | A | ✅ | ✅ | level2.py；Lean L5；Lean 已证（`lean/ChargedBH/Statement.lean`，Codex 复查通过）：L5（11 条，9 条非平凡） |
 | `null` | 未知块秩 5，左零空间 4 维，基 $w_1\dots w_4$（`eq:matrixform`、`eq:solv`） | §3.3 | `mat_U` | A | ✅ | ✅ | Codex 另行核算；Lean L1、L2；Lean 已证（`lean/ChargedBH/Statement.lean`，Codex 复查通过）：L1、L2a、L2b |
-| `master` | 主关系 `eq:master`：$2MD^A-4MD^C+4q\,e=w_1s$ | §3.3 | `null`、`mat_Dg`、`mat_De`、`classify` | A | ✅ | ✅ | level2.py；Codex 复跑；Lean L3；Lean 已证（`lean/ChargedBH/Statement.lean`，Codex 复查通过）：L3 |
+| `master` | 主关系 `eq:master`：$2MD^A-4MD^C+4q\,E^{\rm eff}=w_1s$ | §3.3 | `null`、`mat_Dg`、`mat_De`、`classify` | A | ✅ | ✅ | level2.py；Codex 复跑；Lean L3；Lean 已证（`lean/ChargedBH/Statement.lean`，Codex 复查通过）：L3 |
 | `mxfree` | Maxwell 行不给独立约束，$w_2,w_3,w_4$ 为恒等式 | §3.3 | `null`、`mat_Mx`、`mat_U`、`mat_Dg`、`mat_De` | A | ✅ | ✅ | Lean L4；Lean 已证（`lean/ChargedBH/Statement.lean`，Codex 复查通过）：L4 |
 | `lor0` | 零阶 Lorentz 力 $M\boldsymbol a=q\boldsymbol E$ 是近区一阶的可解条件 | §3.3 | `master` | A | ✅ | ✅ | Lean L6；Lean 已证（`lean/ChargedBH/Statement.lean`，Codex 复查通过）：L6 |
 
@@ -124,7 +124,7 @@
 | `near1` | 近区一阶解的 $\bar r^0$ 系数 `eq:near1`（$H^A=5q\boldsymbol E$ 等，含磁型） | §4.2 `eq:near1` | `mat_Dg`、`mat_De`、`mat_U`、`mat_Mx`、`lor0` | C | 🔵 | 🔵 | level4_l1.py；Maxima ctensor 独立实现，逐元一致，见 `docs/verif_blind_report.md` |
 | `match1` | 近区一阶解与远区奇异场逐项一致：`eq:Sr0` 的电型部分按调和基 `eq:harm` 分解，系数等于近区解的 $H^A$、$H^D+H^F$、$H\prime$；磁型部分按 $(\boldsymbol B\times n)_i$ 的系数对照，$2q$、$M$ 等于近区解的磁宇称系数 | §4.2 `eq:near1-S` | `near1`、`Sr0` | A | ✅ | ✅ | Lean `sr0_harm`（电型）、`sr0_mag`（磁型）（`lean/ChargedBH/FirstOrder.lean`）；两侧的数值（近区解已独立重算，`eq:Sr0` 为手算）作为输入；level4_l1.py |
 | `cconst` | 近区一阶场的常数度规 `eq:cconst`：$g_{00}=-(1+a\cdot x)^2$ 在位移点的展开与 $dx^i$ 的变换给出 $-2a\cdot\zeta$、$\dot\zeta_i$ | §4.2 | `near1`、`L_Fermi` | A | ✅ | ✅ | Lean `cconst`（`lean/ChargedBH/FirstOrder.lean`）；近区一阶场分成四部分的说明留在文中 |
-| `dataalg` | 代数引理：近区坐标的张量变换与远区场在 $\gamma$ 附近的展开，读出 `eq:DAC` 的 $D^A$、$D^C$ 与 `eq:e2` 的 $E^{\rm eff}$（$e$ 由场强 $\bar F_{i0}$ 读出，与背景势的规范无关） | §4.3 | `L_Fermi`、`cconst` | A | ✅ | ✅ | Lean `data_DA`、`pullback_i0`、`data_DC`、`pullback_F`、`data_e`（`lean/ChargedBH/FirstOrder.lean`）；推导见 paper-notes N6。远区场的展开形式（`eq:fermiacc`、正则场的 Taylor 展开）是输入 |
+| `dataalg` | 代数引理：近区坐标的张量变换与远区场在 $\gamma$ 附近的展开，读出 `eq:DAC` 的 $D^A$、$D^C$ 与 `eq:e2` 的 $E^{\rm eff}$（$E^{\rm eff}$ 由场强 $\bar F_{i0}$ 读出，与背景势的规范无关） | §4.3 | `L_Fermi`、`cconst` | A | ✅ | ✅ | Lean `data_DA`、`pullback_i0`、`data_DC`、`pullback_F`、`data_e`（`lean/ChargedBH/FirstOrder.lean`）；推导见 paper-notes N6。远区场的展开形式（`eq:fermiacc`、正则场的 Taylor 展开）是输入 |
 | `data2` | 近区二阶的远区数据只含正则场：奇异场不进入决定运动的那一块 | §4.3 | `far1`、`Sr0`、`L_ZPhad`、`sector`、`dataalg` | E | 📝 | 📝 | 依据 ZP 的 Hadamard 表示：奇异场的 $O(r)$ 项只有 $x^ix^j/s$ 型与 $s$ 乘常数型，在 $h_{00}$、$h_{ij}$、$a_0$ 中为偶，在 $h_{0i}$、$a_i$ 中静态，再由 (18)–(20) 的宇称与时间反演分类排除 |
 | `mono` | 单极修正只重定义 $M$、$q$ | §4.4 | `master` | E | 📝 | 📝 | — |
 | `w1s` | 源项 `eq:w1s`：$w_1s=2q\,c_{00}\boldsymbol E$（经规范矢量 `eq:xic`） | §4.4，附录 B.1 | `Qid`、`cconst`、`near1`、`master`、`dimpar`、`mono` | C | 🔵 | 🔵 | level4_Q.py、level4_checks.py（恒等式与直接计算两法）；Codex 复跑；Lean L7 检验相消一步；Maxima ctensor 独立实现，逐元一致，见 `docs/verif_blind_report.md` |
@@ -200,15 +200,15 @@ eq0$），视界发散的判断也由阶段 4 第一轮盲算方独立分析非 
 | `A_fam` | 🟥 假设 | 解族存在且光滑，远区各阶扰动存在，匹配渐近展开成立 | 2.2 解族与标度；2.3 三条极限假设 | — | 7 / 7 | 不证明：假设 |
 | `A_H` | 🟥 假设 | 假设 (H)：近区零阶为严格次极端 KN，取 $\bar a=0$ 即 RN | 2.5 黑洞的附加假设 | — | 10 / 10 | 不证明：假设 |
 | `A_Prule` | 🟥 假设 | 二阶只含背景的局部项归入奇异场（P 规范归属原则） | 5.2 P 规范与二阶世界线；5.5 一般电真空：近区验证与它的范围 | — | 28 / 30 | 不证明：假设 |
-| `A_ext` | 🟥 假设 | 磁场、含时背景中的只含背景项按同一原则推断 | 5.5 一般电真空：近区验证与它的范围 | — | 32 / 35 | 不证明：假设 |
+| `A_ext` | 🟥 假设 | 磁场、含时背景中的只含背景项按同一原则推断 | 5.5 一般电真空：近区验证与它的范围 | — | 33 / 35 | 不证明：假设 |
 | `L_KN` | ⬜ 文献 | KN 的多极结构：相对质心电偶极为零、$g=2$；电真空黑洞唯一性 | 2.5 黑洞的附加假设 | — | 10 / 10 | 不证明：文献结果 |
 | `L_micro` | ⬜ 文献 | normally hyperbolic 方程组的奇异性传播（偏振集沿零双特征线） | 4.1 远区一阶场与检验体的答案 | — | 19 / 20 | 不证明：文献结果 |
 | `L_ZPhad` | ⬜ 文献 | 耦合问题的 Hadamard 表示与 DW 奇异场的局部结构 | 4.1 远区一阶场与检验体的答案；4.3 近区二阶的远区数据 | — | 19 / 20 | 不证明：文献结果 |
 | `L_ZPloc` | ⬜ 文献 | ZP 正则场局部项系数（$\tfrac53M^2\boldsymbol E\times\boldsymbol B$、$qM(11-2q^2/M^2)\dot{\boldsymbol E}$） | 4.7 与 ZP、LFW 的比较；近区不产生局部力 | — | 25 / 26 | 不证明：文献结果 |
 | `L_Fermi` | ⬜ 文献 | 加速 Fermi 坐标中的背景度规展开，及背景势的规范 | 3.1 近区的逐阶方程 | (11) `eq:fermiacc`、(12) `eq:Abg` | 13 / 14 | 不证明：文献结果 |
 | `L_G12` | ⬜ 文献 | Gralla 2012 的 P 规范构造与二阶规范论证 | 5.2 P 规范与二阶世界线；5.3 协变论证：二阶运动方程 | — | 28 / 30 | 不证明：文献结果 |
-| `L_AB` | ⬜ 文献 | AB 精确解及平衡条件 式 (52)、$\sigma_k$ 的定义 | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | (52) `eq:AB` | 34 / 37 | 不证明：文献结果 |
-| `L_Bonnor` | ⬜ 文献 | RN 中带电检验体的 Bonnor 平衡条件 | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | — | 34 / 37 | 不证明：文献结果 |
+| `L_AB` | ⬜ 文献 | AB 精确解及平衡条件 式 (52)、$\sigma_k$ 的定义 | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | (52) `eq:AB` | 35 / 37 | 不证明：文献结果 |
+| `L_Bonnor` | ⬜ 文献 | RN 中带电检验体的 Bonnor 平衡条件 | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | — | 35 / 37 | 不证明：文献结果 |
 | `L_FE` | ⬜ 文献 | 两极端黑洞的模空间度规 | 6.4 近极端极限 | — | 38 / 41 | 不证明：文献结果 |
 | `conv` | 🟪 出发点 | 场方程与约定 式 (1)、式 (2)、式 (3) | 2.1 约定与场方程 | (1) `eq:T`、(2) `eq:EMdef`、(3) `eq:EM` | 6 / 7 | 不需要：定义或约定 |
 | `scaled` | 🟪 出发点 | 近区场的定义 式 (5) | 2.2 解族与标度 | (5) `eq:scaled` | 7 / 7 | 不需要：定义或约定 |
@@ -231,7 +231,7 @@ eq0$），视界发散的判断也由阶段 4 第一轮盲算方独立分析非 
 | `mat_Mx` | 🟦 独立复算 | 矩阵块四：度规数据列 × Maxwell 行（$qD$ 项） | 3.3 系数矩阵与可解条件 | (21) `eq:matrix` | 16 / 17 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。已独立重算 |
 | `gauge3` | 🟩 Lean 已证 | 纯规范检验：生成元给出的列组合落在零空间（表 6） | 3.4 纯规范扰动的检验 | — | 17 / 18 | 已证 |
 | `null` | 🟩 Lean 已证 | 未知块秩 5，左零空间 4 维，基 $w_1\dots w_4$（式 (22)、式 (23)） | 3.3 系数矩阵与可解条件 | (22) `eq:matrixform`、(23) `eq:solv` | 16 / 16 | 已证 |
-| `master` | 🟩 Lean 已证 | 主关系 式 (26)：$2MD^A-4MD^C+4q\,e=w_1s$ | 3.3 系数矩阵与可解条件 | (26) `eq:master` | 16 / 16 | 已证 |
+| `master` | 🟩 Lean 已证 | 主关系 式 (26)：$2MD^A-4MD^C+4q\,E^{\rm eff}=w_1s$ | 3.3 系数矩阵与可解条件 | (26) `eq:master` | 16 / 16 | 已证 |
 | `mxfree` | 🟩 Lean 已证 | Maxwell 行不给独立约束，$w_2,w_3,w_4$ 为恒等式 | 3.3 系数矩阵与可解条件 | — | 16 / 16 | 已证 |
 | `lor0` | 🟩 Lean 已证 | 零阶 Lorentz 力 $M\boldsymbol a=q\boldsymbol E$ 是近区一阶的可解条件 | 3.3 系数矩阵与可解条件 | — | 16 / 16 | 已证 |
 | `dimpar` | 🟨 文中论证 | 对无自旋带电黑洞，决定运动的块中近区不产生不含远区数据的项（量纲、宇称、时间反演） | 3.5 量纲与宇称：哪些项能进入 | — | 18 / 18 | 否：量纲与宇称论证，涉及解空间分类 |
@@ -245,7 +245,7 @@ eq0$），视界发散的判断也由阶段 4 第一轮盲算方独立分析非 
 | `near1` | 🟦 独立复算 | 近区一阶解的 $\bar r^0$ 系数 式 (31)（$H^A=5q\boldsymbol E$ 等，含磁型） | 4.2 近区一阶解 | (31) `eq:near1` | 21 / 22 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。已独立重算 |
 | `match1` | 🟩 Lean 已证 | 近区一阶解与远区奇异场逐项一致：式 (29) 的电型部分按调和基 式 (18) 分解，系数等于近区解的 $H^A$、$H^D+H^F$、$H\prime$；磁型部分按 $(\boldsymbol B\times n)_i$ 的系数对照，$2q$、$M$ 等于近区解的磁宇称系数 | 4.2 近区一阶解 | (32) `eq:near1-S`、(29) `eq:Sr0`、(18) `eq:harm` | 21 / 23 | 已证 |
 | `cconst` | 🟩 Lean 已证 | 近区一阶场的常数度规 式 (33)：$g_{00}=-(1+a\cdot x)^2$ 在位移点的展开与 $dx^i$ 的变换给出 $-2a\cdot\zeta$、$\dot\zeta_i$ | 4.2 近区一阶解 | (33) `eq:cconst` | 21 / 22 | 已证 |
-| `dataalg` | 🟩 Lean 已证 | 代数引理：近区坐标的张量变换与远区场在 $\gamma$ 附近的展开，读出 式 (34) 的 $D^A$、$D^C$ 与 式 (35) 的 $E^{\rm eff}$（$e$ 由场强 $\bar F_{i0}$ 读出，与背景势的规范无关） | 4.3 近区二阶的远区数据 | (34) `eq:DAC`、(35) `eq:e2` | 22 / 23 | 已证 |
+| `dataalg` | 🟩 Lean 已证 | 代数引理：近区坐标的张量变换与远区场在 $\gamma$ 附近的展开，读出 式 (34) 的 $D^A$、$D^C$ 与 式 (35) 的 $E^{\rm eff}$（$E^{\rm eff}$ 由场强 $\bar F_{i0}$ 读出，与背景势的规范无关） | 4.3 近区二阶的远区数据 | (34) `eq:DAC`、(35) `eq:e2` | 22 / 23 | 已证 |
 | `data2` | 🟨 文中论证 | 近区二阶的远区数据只含正则场：奇异场不进入决定运动的那一块 | 4.3 近区二阶的远区数据 | — | 22 / 23 | 否：依据 ZP 的 Hadamard 表示的结构与对称性分类的论证；读出数据的代数在 `dataalg` 中证明 |
 | `mono` | 🟨 文中论证 | 单极修正只重定义 $M$、$q$ | 4.4 源项 | — | 22 / 24 | 否：论证 |
 | `w1s` | 🟦 独立复算 | 源项 式 (37)：$w_1s=2q\,c_{00}\boldsymbol E$（经规范矢量 式 (36)） | 4.4 源项；B.1 一阶源项的直接计算 | (37) `eq:w1s`、(36) `eq:xic` | 22 / 24 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。已独立重算 |
@@ -269,22 +269,22 @@ eq0$），视界发散的判断也由阶段 4 第一轮盲算方独立分析非 
 | `ck15` | 🟦 独立复算 | 真空 $m=3$ 条件 式 (49)、式 (50) | 5.4 真空背景中的带电黑洞；B.3 真空背景中带电黑洞的二阶近区计算 | (49) `eq:ck15`、(50) `eq:ck15a2` | 32 / 34 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。已独立重算 |
 | `ck15alg` | 🟩 Lean 已证 | 代数引理：式 (49) 的规范依赖抵消，`h_E=h_F=0` 时化为 式 (50)，且 式 (50) 即主关系（S1–S3） | 5.4 真空背景中的带电黑洞 | (49) `eq:ck15`、(50) `eq:ck15a2` | 32 / 34 | 已证 |
 | `massalg` | 🟩 Lean 已证 | 代数引理：给定通量系数与 ADM 质量，源为零推出质量不变（S11） | 5.3 协变论证：二阶运动方程 | — | 29 / 30 | 已证 |
-| `crosscert` | 🟩 Lean 已证 | 代数引理：盲算三阶双线性方程组中五条不含源的方程线性组合出 $a_2$ 条件（S12 证书） | 5.5 一般电真空：近区验证与它的范围；B.4 一般电真空中的二阶近区计算 | — | 32 / 35 | 已证 |
+| `crosscert` | 🟩 Lean 已证 | 代数引理：盲算三阶双线性方程组中五条不含源的方程线性组合出 $a_2$ 条件（S12 证书） | 5.5 一般电真空：近区验证与它的范围；B.4 一般电真空中的二阶近区计算 | — | 33 / 35 | 已证 |
 | `vacprem` | 🟨 文中论证 | 真空中前提成立，近区无局部项 | 5.4 真空背景中的带电黑洞 | — | 32 / 34 | 否：论证 |
 | `l2tid` | 🟦 独立复算 | $\ell=2$ 潮汐解与已知闭式解一致 | 5.4 真空背景中的带电黑洞；B.3 真空背景中带电黑洞的二阶近区计算 | — | 32 / 34 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。已独立重算 |
-| `cross0` | 🟦 独立复算 | 背景场与物体一阶场的交叉项为零（电、磁、加速度，静态） | 5.5 一般电真空：近区验证与它的范围；B.4 一般电真空中的二阶近区计算 | — | 32 / 35 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。已独立重算 |
-| `bgX` | 🟧 只有我们的程序算过 | 只含背景项 $X\neq0$（静态轴对称纯电），12 个规范生成元下不变 | 5.5 一般电真空：近区验证与它的范围；B.4 一般电真空中的二阶近区计算 | — | 32 / 35 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。尚未独立重算 |
-| `mpX` | 🟧 只有我们的程序算过 | MP 检验：朴素约定下 $X\neq0$，$X$ 依赖约定 | 5.5 一般电真空：近区验证与它的范围；B.4 一般电真空中的二阶近区计算 | — | 32 / 35 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。尚未独立重算 |
-| `evprem` | 🟨 文中论证 | 一般电真空中前提成立（依赖归属原则） | 5.5 一般电真空：近区验证与它的范围 | — | 32 / 35 | 否：论证 |
-| `gdiff` | 🟩 Lean 已证 | 与 Gralla 正则场定义之差 式 (51) | 5.6 与 Gralla 的正则场定义的关系 | (51) `eq:ck2C` | 34 / 36 | 已证 |
+| `cross0` | 🟦 独立复算 | 背景场与物体一阶场的交叉项为零（电、磁、加速度，静态） | 5.5 一般电真空：近区验证与它的范围；B.4 一般电真空中的二阶近区计算 | — | 33 / 35 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。已独立重算 |
+| `bgX` | 🟧 只有我们的程序算过 | 只含背景项 $X\neq0$（静态轴对称纯电），12 个规范生成元下不变 | 5.5 一般电真空：近区验证与它的范围；B.4 一般电真空中的二阶近区计算 | — | 33 / 35 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。尚未独立重算 |
+| `mpX` | 🟧 只有我们的程序算过 | MP 检验：朴素约定下 $X\neq0$，$X$ 依赖约定 | 5.5 一般电真空：近区验证与它的范围；B.4 一般电真空中的二阶近区计算 | — | 33 / 35 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。尚未独立重算 |
+| `evprem` | 🟨 文中论证 | 一般电真空中前提成立（依赖归属原则） | 5.5 一般电真空：近区验证与它的范围 | — | 33 / 35 | 否：论证 |
+| `gdiff` | 🟩 Lean 已证 | 与 Gralla 正则场定义之差 式 (51) | 5.6 与 Gralla 的正则场定义的关系 | (51) `eq:ck2C` | 33 / 36 | 已证 |
 | `l0mass` | 🟧 只有我们的程序算过 | 近区二阶 $\ell=0$ 响应：有效质量解释不成立 | B.5 近区二阶的 l=0 响应 | — | 49 / 53 | 否：线性化 Einstein–Maxwell 方程的大规模张量计算，Mathlib 缺洛伦兹几何。尚未独立重算 |
 | `Gcoef` | 🟩 Lean 已证 | 代数引理：Gralla 2012 印出的潮汐系数不满足由方程定出的关系 | C.2 Gralla (2012) 中的几处系数 | — | 50 / 54 | 已证 |
 | `Gcorr` | 🟧 只有我们的程序算过 | Gralla 2012 的三处订正（潮汐系数、规范矢量因子 $M$、$a_{22}$），含原始张量计算与量纲判断 | C.2 Gralla (2012) 中的几处系数 | — | 50 / 54 | 部分已证：比较印值的代数在 `Gcoef` 中证明（L9）；把印出的式子代入线性化真空方程是张量计算（未独立重算），规范矢量缺因子 $M$ 是量纲判断 |
-| `ABinvalg` | 🟩 Lean 已证 | 代数引理：给定棒上 $\kappa_1(c)$ 的公式，在平衡条件与 $\sigma_1^2$ 关系下 $\kappa_1(c)=\kappa_1(0)$（在分母不为零的参数范围内，对任意 $\varepsilon$ 精确）；棒中点 $\sigma_1/\kappa_1$ 化为正文的 $D^2/(\ell^2-\sigma_2^2+\gamma^2)$ | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | — | 34 / 37 | 已证 |
-| `ABinv` | 🟧 只有我们的程序算过 | AB 解的不变量表述：棒上 $\kappa_1$ 的公式（由度规函数取极限）、$\kappa_1A_1=4\pi\sigma_1$、$r_+$、$\mu$、$N$ 的定义；$\kappa_1$ 沿视界为常数 | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | — | 34 / 37 | 部分已证：“沿视界为常数”与 $r_+^2$ 的代数在 `ABinvalg` 中证明。棒上 $\kappa_1$ 的公式由 AB 度规函数取极限，原则上也可形式化，但需要完整的度规函数，未做 |
-| `Bon0` | 🟩 Lean 已证 | 检验体极限回到 Bonnor 条件（式 (53) 零阶 $B=1$） | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | (53) `eq:Bexp` | 34 / 37 | 已证 |
-| `B1` | 🟩 Lean 已证 | $B_1$ 闭式 式 (54) | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | (54) `eq:ABB1` | 34 / 37 | 已证 |
-| `B2` | 🟧 只有我们的程序算过 | $B_2$ 数值，MP 处线性消失 | 6.1 Alekseev--Belinski 平衡解与它的不变量表述；6.4 近极端极限 | — | 34 / 37 | 否：高精度数值结果。进 Lean 需要经验证的区间算术，未做 |
+| `ABinvalg` | 🟩 Lean 已证 | 代数引理：给定棒上 $\kappa_1(c)$ 的公式，在平衡条件与 $\sigma_1^2$ 关系下 $\kappa_1(c)=\kappa_1(0)$（在分母不为零的参数范围内，对任意 $\varepsilon$ 精确）；棒中点 $\sigma_1/\kappa_1$ 化为正文的 $D^2/(\ell^2-\sigma_2^2+\gamma^2)$ | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | — | 35 / 37 | 已证 |
+| `ABinv` | 🟧 只有我们的程序算过 | AB 解的不变量表述：棒上 $\kappa_1$ 的公式（由度规函数取极限）、$\kappa_1A_1=4\pi\sigma_1$、$r_+$、$\mu$、$N$ 的定义；$\kappa_1$ 沿视界为常数 | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | — | 35 / 37 | 部分已证：“沿视界为常数”与 $r_+^2$ 的代数在 `ABinvalg` 中证明。棒上 $\kappa_1$ 的公式由 AB 度规函数取极限，原则上也可形式化，但需要完整的度规函数，未做 |
+| `Bon0` | 🟩 Lean 已证 | 检验体极限回到 Bonnor 条件（式 (53) 零阶 $B=1$） | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | (53) `eq:Bexp` | 35 / 37 | 已证 |
+| `B1` | 🟩 Lean 已证 | $B_1$ 闭式 式 (54) | 6.1 Alekseev--Belinski 平衡解与它的不变量表述 | (54) `eq:ABB1` | 35 / 37 | 已证 |
+| `B2` | 🟧 只有我们的程序算过 | $B_2$ 数值，MP 处线性消失 | 6.1 Alekseev--Belinski 平衡解与它的不变量表述；6.4 近极端极限 | — | 35 / 37 | 否：高精度数值结果。进 Lean 需要经验证的区间算术，未做 |
 | `T1` | 🟧 只有我们的程序算过 | 一阶检验：检验体在正则场中静止（静态） | 6.2 一阶：检验体在正则场中静止 | — | 36 / 39 | 否：高精度数值结果。进 Lean 需要经验证的区间算术，未做 |
 | `naive` | 🟧 只有我们的程序算过 | 朴素切分：$\Delta\to0.0049$，MP 检验失败 | 6.3 二阶：切分约定与 Majumdar--Papapetrou 检验 | — | 36 / 39 | 否：高精度数值结果。进 Lean 需要经验证的区间算术，未做 |
 | `psi` | 🟧 只有我们的程序算过 | $\psi$ 切分：MP 极限严格闭合，非极端残余 | 6.3 二阶：切分约定与 Majumdar--Papapetrou 检验 | — | 36 / 39 | 否：高精度数值结果。进 Lean 需要经验证的区间算术，未做 |

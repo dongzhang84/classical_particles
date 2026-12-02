@@ -1,5 +1,7 @@
 # C0（检查点 1）：一族解的假设——Einstein–Maxwell，带电黑洞
 
+> 记号对照（2026-12-01）：论文现将电磁势扰动记为 $\mathcal A$（一阶 $\mathcal A^{(1)}$，二阶 $\mathcal A^{(2)}$），远区数据 $e$ 记为 $E^{\rm eff}$，荷质比写作 $|q|/M$。本文件是历史记录，保留原记号：$a\to\mathcal A^{(1)}$，$b\to\mathcal A^{(2)}$，$e\to E^{\rm eff}$。
+
 > 草稿 · 2026-11-19
 > 来源：Gralla 2010 第 II、IV 节【全文】；Gralla–Wald 2008（下称 GW）第 II–III 节【全文】；Gralla–Harte–Wald 2009（下称 GHW）第 II 节【全文】。
 > 原文在 `references/Self-force rigorous/`。
