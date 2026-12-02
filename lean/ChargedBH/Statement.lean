@@ -131,7 +131,7 @@ theorem L7 (M q c₀₀ : ℚ) (c : Fin 3 → Fin 3 → ℚ) (a E : Fin 3 → �
       = 2 * q * c₀₀ * E i := L7' M q c₀₀ c a E h i
 
 /-- L10（`eom1alg`）：把 `eq:DAC`、`eq:e2`、`eq:cconst`、`eq:w1s` 代入主关系
-`2M D^A − 4M D^C + 4q e = w₁ s`，在 `M a = q E` 下与 `eq:eom1` 等价。
+`2M D^A − 4M D^C + 4q E^eff = w₁ s`，在 `M a = q E` 下与 `eq:eom1` 等价。
 变量：`hR00 = h^R_00`，`dh00 i = h^R_{00,i}`，`dthi0 i = h^R_{i0,0}`，`fR i = f^R_{i0}`，
 `Rt i j = R_{0i0j}`，`Fs i j = F_{ij}`，`dF i k = ∂_k F_{i0}`，`ζ, ζd, ζdd` 为位移及其一、二阶导数。 -/
 theorem L10 (M q hR00 : ℚ) (dh00 dthi0 fR a E ζ ζd ζdd : Fin 3 → ℚ)
@@ -571,7 +571,9 @@ theorem pullback_F (l : ℝ) (hl : l ≠ 0) (Fj0 ζd : Fin 3 → ℝ) (Fs : Fin 
 
 /-- `eq:e2`：`F_{j0}(x) = Eⱼ + xᵏ∂ₖF_{j0} + λf_{j0}`（背景场的 Taylor 展开加一阶正则场）在
 `x = λ(x̄ + ζ)` 处代入 `pullback_F`，`λ²` 项中不含 `x̄` 的部分是
-`e = f_{i0} + ζᵏ∂ₖF_{i0} + F_{ij}ζ̇ʲ`。近区的均匀电场就是 `F̄_{i0}` 的这一项，按 `eq:block-input` 它等于
+`E^eff = f_{i0} + ζᵏ∂ₖF_{i0} + F_{ij}ζ̇ʲ`
+（正文记号 $E^{\rm eff}$，旧记号 `e`，定理名沿用 `data_e`）。
+近区的均匀电场就是 `F̄_{i0}` 的这一项，按 `eq:block-input` 它等于
 `E⁰ - E^C`，即论文所说的两半之和。 -/
 theorem data_e (l : ℝ) (E f xb ζ ζd : Fin 3 → ℝ) (dF Fs : Fin 3 → Fin 3 → ℝ) (i : Fin 3) :
     l * (E i + l * ∑ k, (xb k + ζ k) * dF k i + l * f i) + l ^ 2 * ∑ k, Fs i k * ζd k

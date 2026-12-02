@@ -6,6 +6,15 @@
 
 ## 2026-11-27
 
+### 记号统一与记号表（中英，Codex 审过计划）
+
+- 电磁势扰动 $a\to\mathcal A$：一阶 $\mathcal A^{(1)}$（§4.1 起简称 $\mathcal A$），二阶 $b\to\mathcal A^{(2)}$。§5 中两阶同时出现处写全，如 $\mathcal A^{(1)\rm H}$、$\mathcal A^{(2)\rm R}$。逐处改，保留加速度 $a_i$、Kerr–Newman 的 $\bar a$、附录 B 的径向函数 $a_t(r)$ 与系数 $a_1$、附录 C.2 Gralla 原文的 $a_{21}$、$a_{22}$。未用 $\mathcal B$（已是磁型潮汐张量）。
+- 远区数据 $e\to E^{\rm eff}$，二阶 $e_2\to E^{\rm eff}_2$。定义处写明不变性所指的是近区电磁规范 $\chi=\bar t\,(c\cdot\bar x)$；“规范无关的二阶均匀电场”改为“近区看到的二阶均匀电场”。
+- 荷质比不再用 $\xi$，写作 $|q|/M$。AB 参数 $\gamma\to\varpi$。§5.3：$\mathcal L_i\to\mathcal K_i$，$N\to\mathcal N$，Schwarzschild 核对写作 $1-2m_{\rm S}/r$。
+- §5.3 显式方程前补定义：$Z^{(1)},Z^{(2)}$，$\zeta=Z^{(1)}$（以质量偶极为零为前提），一阶、二阶正则场，$k^{\rm R}=\mathrm d\mathcal A^{(2)\rm R}$。
+- §2 末尾加不编号的“记号表”（`longtable`，表后计数器减一，表号不变），八组约 50 项，表后一段说明一字多用的区分。
+- 式号、表号、节号均不变。Lean 注释与 `lean/README.md`、`docs/verif_plan.md`、依赖图同步，附新旧记号对照，Lean 定理名（如 `data_e`）保留。
+
 ### §5.3 加二阶方程的结构示意与来源表（中英）
 
 - (44) 之后加不编号的 Hessian 块矩阵示意：把坐标时加速度写成 $\mathcal F_i(x,\dot x;g,F)$，(44) 是它的二阶 Taylor 展开。$\mathcal L$、$\mathcal P$ 为一阶变分，$N^{ZZ}$、$N^{Zh}$、$N^{hh}$ 为二阶变分的三块。
