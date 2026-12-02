@@ -18,7 +18,7 @@
 | [`docs/problem.md`](docs/problem.md) | 问题陈述与新颖性核查 |
 | [`CHANGELOG.md`](CHANGELOG.md) | 每一步做了什么、得到什么、还欠什么 |
 
-形式化验证（进行中）：计划与进度见 [`docs/verif_plan.md`](docs/verif_plan.md)，结论依赖图见 [`docs/verif_blueprint.md`](docs/verif_blueprint.md)，盲重算的规格与比对报告见 [`docs/verif_blind_spec.md`](docs/verif_blind_spec.md)、[`docs/verif_blind_report.md`](docs/verif_blind_report.md)。
+形式化验证（进行中）：计划与进度见 [`docs/verif_plan.md`](docs/verif_plan.md)，结论依赖图见 [`docs/verif_blueprint.md`](docs/verif_blueprint.md)，盲重算的规格与比对报告见 [`docs/verif_blind_spec.md`](docs/verif_blind_spec.md)、[`docs/verif_blind_report.md`](docs/verif_blind_report.md)。形式化做到了什么、做不到什么，见内部报告 [`docs/verif_formalization_limits.md`](docs/verif_formalization_limits.md)。
 
 审阅：中文版第 1–7 节和附录经 Codex 逐节复核、订正；英文版由 Codex 翻译，逐节与中文对照过公式、表格、标号和引用。
 
