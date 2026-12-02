@@ -638,7 +638,7 @@ theorem gauge_cov_coeff (c M q : ℝ) (a E : Fin 3 → ℝ) (R dE Fs : Fin 3 →
     GaugeCov.Lg ξ dξ g dg 0 0 = -2 * (a 0 * ξ 1 + a 1 * ξ 2 + a 2 * ξ 3) - 2 * dξ 0 0 :=
   GaugeCov.gauge_cov_coeff c M q a E R dE Fs ξ dξ ddξ g dg ddg F dF hg00 hg0i hgi0 hdg0 hdgk00 i
 
-/-- 式 (45)：两种正则场定义之差 `δj = -𝓛_ξh^H`、`δA = -𝓛_ξA^H` 进入二阶扰动 Lorentz 方程
+/-- 式 `eq:ck2C`：两种正则场定义之差 `δj = -𝓛_ξh^H`、`δA = -𝓛_ξA^H` 进入二阶扰动 Lorentz 方程
 `½∂ᵢδj₀₀ - ∂₀δj₀ᵢ - ½a₀ᵢδj₀₀ + (q/M)δF_{i0}`（在 `γ` 上），结果只依赖 `ξ` 在 `γ` 上的值 `Zᵏ = ξᵏ`
 与 `Ż = ∂ₜξ`，所有更高的导数都消去：
 `δE_{ik}Zᵏ + a₁ᵢŻ⁰ - a₀ᵢ(a₁·Z) - (q/M)[ZᵏG_{ik} + F^H_{ik}Żᵏ]`。

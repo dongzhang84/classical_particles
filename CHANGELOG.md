@@ -6,6 +6,13 @@
 
 ## 2026-11-27
 
+### 正文加入二阶运动方程的显式形式（§5.3，中英）
+
+- 用户指出正文只有 (42) 一句话陈述二阶运动。现在在 (42) 后写出显式形式：`eq:LP` 定义一阶偏离算子 $\mathcal L_i$ 与一阶扰动力 $\mathcal P_i$，`eq:eom2x` 为 $\ddot Z^{(2)}_i=\mathcal L_i[Z^{(2)}]+\mathcal P_i[j^{\rm R},k^{\rm R}]+N^{ZZ}_i+N^{Zh}_i+N^{hh}_i$，`eq:NZZ`、`eq:NZh`、`eq:Nhh` 为三组二次项，并说明各项来源与两个检验（$\lambda^1$ 给出 (38)，P 规范 $Z=0$ 时化为 $\mathcal P[j^{\rm H},k^{\rm H}]=0$）。
+- 推导：`derivations/p1/code/eom2_explicit_derive.py`（Lorentz 力方程在 $g+\lambda h+\lambda^2j$、$F+\lambda f+\lambda^2k$ 中沿 $x=\lambda Z^{(1)}+\lambda^2Z^{(2)}$ 展开到 $\lambda^2$，加速 Fermi 坐标，背景系数含一阶时间导数，$g_{00}$ 含一般三阶系数，一阶度规扰动含二阶导数）、`eom2_explicit_reduce.py`、`eom2_explicit_verify.py`（写出的式子与三个分量逐项一致，用到 $M\boldsymbol a=q\boldsymbol E$ 与 $R_{0jik}$ 的对称性）。第一次推导漏了 $h$ 的二阶导数（$Z^j\partial_j$ 一阶力的项），补上后重跑。
+- 式号：(42) 之后新增五式，其后整体后移五位（如 `eq:ck15a2` 现为 (49)，`eq:ck2C` 为 (50)，`eq:ABB1` 为 (53)）。图 4、依赖图由 `.aux` 重新生成；Lean 注释中写死的“式 (45)”改为标签。
+- 依赖图新增节点 `eom2x`（🟡，原则上可进 Lean，待做）。共 95 个节点，我们的程序 10。附录 D（中英）数字更新。
+
 ### §4.6 规范协变与式 (45) 进 Lean；🟡 节点理由逐个核对
 
 - 用户指出 `gcov1` 的“能否进 Lean”理由不对。它不是张量计算，是李导数代入 `eq:eom1` 的有限代数。新文件 `lean/ChargedBH/GaugeCov.lean`：`Lg`、`dLg`、`LF`、`dLA`（李导数及其导数的 Leibniz 公式，jet 层面）；`gauge_cov`（规范模式满足齐次方程，只用 $Ma=qE$、$M\dot a=q\dot E$、混合偏导可交换）；`gauge_cov_coeff`（系数换成 $c$ 时残差为 $(c+\tfrac12)qE_i(\mathcal L_\xi g)_{00}$，系数由协变唯一确定）。

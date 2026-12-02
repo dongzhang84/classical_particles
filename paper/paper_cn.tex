@@ -627,7 +627,45 @@ j^{\rm H}-\mathcal L_\xi h^{\rm H}+\tfrac12\big(\mathcal L_\xi\mathcal L_\xi g-\
 \boxed{\;\text{二阶运动}=\text{检验体在正则场 }(h^{\rm R},j^{\rm R};\,a^{\rm R},b^{\rm R})\text{ 中的二阶微扰 Lorentz 力方程，}\;}
 \label{eq:eom2}
 \end{equation}
-正则场按 \eqref{eq:Rdef} 定义。这一步是精确的，不需要解出 $\Xi$。物体的电荷由 Gauss 定律守恒。质量若在一阶随时间变化，会以 $\bar t\,\delta\dot M/\bar r$ 的形式出现在近区二阶场中。决定它的是线性化方程 $(0i)$ 分量的 $\ell=0$ 部分。在领头的平直算子上，这一部分是线性化的动量约束。对最一般的 $\ell=0$ 拟设，球面平均后 $n^iE^{(1)}_{0i}$ 中 $\bar r^{-2}$ 项的系数不含 $h_{00}$ 和 $h_{0i}$，只依赖 $h_{ij}$ 中 $\bar t/\bar r$ 项的系数，而后者正是空间度规 ADM 质量变化率的两倍。所以这一系数等于 $2\,\delta\dot M$，与规范无关。所以 $\delta\dot M$ 只能来自这一分量中的源项，即流入物体的能流。近区二阶的源是两个近区一阶场的乘积。我们直接算了它在 $(0i)$ 分量中的 $\ell=0$ 部分，一阶场包括均匀电场、磁场和加速度的响应以及全部规范参数，结果在所检查的 $\bar r$ 各个幂次上都为零。这也可以从对称性看出：这一分量是时间反演下为奇的真标量，只能由电型场与磁型场的乘积给出，而两者能组成的唯一标量 $\boldsymbol E\cdot\boldsymbol B$ 是赝标量。所以 $\delta\dot M=0$，到二阶运动所需的阶数，$M$ 不变。
+正则场按 \eqref{eq:Rdef} 定义。这一步是精确的，不需要解出 $\Xi$。
+
+\eqref{eq:eom2} 是对整条方程的陈述，下面在背景的加速 Fermi 坐标中把它显式写出。记一阶的偏离算子和一阶扰动场的力为
+\begin{equation}
+\mathcal L_i[Z]=-R_{0i0j}Z^j+\frac qM\big(Z^k\partial_kF_{i0}+F_{ij}\dot Z^j\big),\qquad
+\mathcal P_i[h,f]=\frac qMf_{i0}-\tfrac12a_ih_{00}-h_{i0,0}+\tfrac12h_{00,i},
+\label{eq:LP}
+\end{equation}
+则一阶方程 \eqref{eq:eom1} 就是 $\ddot Z^{(1)}_i=\mathcal L_i[Z^{(1)}]+\mathcal P_i[h^{\rm R},f^{\rm R}]$。把检验体的 Lorentz 力方程在度规 $g+\lambda h^{\rm R}+\lambda^2j^{\rm R}$、场强 $F+\lambda f^{\rm R}+\lambda^2k^{\rm R}$ 中沿 $x^i=\lambda Z^{(1)i}+\lambda^2Z^{(2)i}$ 展开到 $\lambda^2$，再用 $M\boldsymbol a=q\boldsymbol E$，得到
+\begin{equation}
+\ddot Z^{(2)}_i=\mathcal L_i[Z^{(2)}]+\mathcal P_i[j^{\rm R},k^{\rm R}]+N^{ZZ}_i+N^{Zh}_i+N^{hh}_i .
+\label{eq:eom2x}
+\end{equation}
+前两项与一阶的结构完全相同，只是换成二阶的位移和二阶正则场。其余三项是一阶量的二次式。下面记 $Z\equiv Z^{(1)}$、$h\equiv h^{\rm R}$、$f\equiv f^{\rm R}$，所有场都取在 $\gamma$ 上。只含位移的部分是
+\begin{equation}
+\begin{aligned}
+N^{ZZ}_i={}&2R_{0kij}Z^k\dot Z^j-\tfrac32T_{ijk}Z^jZ^k+\tfrac12a_iR_{0j0k}Z^jZ^k
++\dot Z_i\,(\dot{\boldsymbol a}\cdot Z+\boldsymbol a\cdot\dot Z)-\tfrac12a_i|\dot Z|^2\\
+&+\frac qM\Big[\tfrac12Z^jZ^k\partial_j\partial_kF_{i0}+Z^k\dot Z^j\partial_kF_{ij}+(\boldsymbol a\cdot Z)\big(Z^k\partial_kF_{i0}+F_{ij}\dot Z^j\big)\Big],
+\end{aligned}
+\label{eq:NZZ}
+\end{equation}
+其中 $T_{ijk}$ 是 Fermi 坐标中 $g_{00}$ 的三阶系数（$g_{00}\supset-T_{jkl}x^jx^kx^l$，$T$ 对称），由曲率的梯度和加速度给出。位移与一阶场的交叉项是
+\begin{equation}
+\begin{aligned}
+N^{Zh}_i={}&Z^j\partial_j\Big(\frac qMf_{i0}+\tfrac12h_{00,i}-h_{i0,0}\Big)+\frac qMf_{ij}\dot Z^j-\dot Z^j\big(h_{0i,j}-h_{0j,i}+h_{ij,0}\big)-\tfrac12\dot Z_ih_{00,0}\\
+&-h_{ik}\,\mathcal L_k[Z]-\tfrac12h_{00}\,\frac qM\big(Z^k\partial_kF_{i0}+F_{ij}\dot Z^j\big)\\
+&+\tfrac12a_i(\boldsymbol a\cdot Z)h_{00}-\tfrac12a_iZ^jh_{00,j}+(\dot{\boldsymbol a}\cdot Z+\boldsymbol a\cdot\dot Z)h_{0i}-a_i\dot Z^jh_{0j}+\frac qM(\boldsymbol a\cdot Z)f_{i0},
+\end{aligned}
+\label{eq:NZh}
+\end{equation}
+一阶场自身的二次项是
+\begin{equation}
+N^{hh}_i=-h_{ik}\,\mathcal P_k[h,f]-\tfrac12h_{0i}h_{00,0}-\tfrac18a_ih_{00}^2-\frac q{2M}h_{00}f_{i0}.
+\label{eq:Nhh}
+\end{equation}
+各项的来源可以分辨。$Z^j\partial_j$ 和 $\dot Z^j$ 作用的部分，是一阶的力取在位移点、并含位移速度。含 $R_{0kij}$、$T_{ijk}$ 的项是背景潮汐场的高阶部分。含 $\boldsymbol a$、$\dot{\boldsymbol a}$ 的项来自坐标时与固有时之差，即红移因子 $1+\boldsymbol a\cdot x$ 及其随时间的变化。含 $-h_{ik}$ 的项来自用扰动后的度规升指标。空间度规的曲率修正 $-\tfrac13R_{ikjl}x^kx^l$ 在引力和电磁两部分中各出现一次，由 $M\boldsymbol a=q\boldsymbol E$ 相消，不进入方程。这一展开由计算机代数完成，并与写出的 \eqref{eq:eom2x}--\eqref{eq:Nhh} 逐项核对。它有两个检验。$\lambda$ 的一次项给出 \eqref{eq:eom1}。在 P 规范中 $Z=0$，$h^{\rm H}$ 在 $\gamma$ 上为零，$N^{ZZ}$、$N^{Zh}$、$N^{hh}$ 都为零，\eqref{eq:eom2x} 在 $Z^{(2)}=0$ 处化为 $\mathcal P_i[j^{\rm H},k^{\rm H}]=0$，这正是下一小节由近区计算检验的前提。
+
+物体的电荷由 Gauss 定律守恒。质量若在一阶随时间变化，会以 $\bar t\,\delta\dot M/\bar r$ 的形式出现在近区二阶场中。决定它的是线性化方程 $(0i)$ 分量的 $\ell=0$ 部分。在领头的平直算子上，这一部分是线性化的动量约束。对最一般的 $\ell=0$ 拟设，球面平均后 $n^iE^{(1)}_{0i}$ 中 $\bar r^{-2}$ 项的系数不含 $h_{00}$ 和 $h_{0i}$，只依赖 $h_{ij}$ 中 $\bar t/\bar r$ 项的系数，而后者正是空间度规 ADM 质量变化率的两倍。所以这一系数等于 $2\,\delta\dot M$，与规范无关。所以 $\delta\dot M$ 只能来自这一分量中的源项，即流入物体的能流。近区二阶的源是两个近区一阶场的乘积。我们直接算了它在 $(0i)$ 分量中的 $\ell=0$ 部分，一阶场包括均匀电场、磁场和加速度的响应以及全部规范参数，结果在所检查的 $\bar r$ 各个幂次上都为零。这也可以从对称性看出：这一分量是时间反演下为奇的真标量，只能由电型场与磁型场的乘积给出，而两者能组成的唯一标量 $\boldsymbol E\cdot\boldsymbol B$ 是赝标量。所以 $\delta\dot M=0$，到二阶运动所需的阶数，$M$ 不变。
 
 前提的状况需要分情形说明。背景为真空时，前提由近区计算直接验证（\S\ref{sec:second-vac}）。背景为一般电真空时，背景场与物体一阶场之间的交叉项已由近区计算确立为零；只含背景场的项出现在平衡关系中，前提成立的条件是按“奇异场 $=$ 近区解中由 $M$、$q$ 和背景数据决定的部分”这一原则把它们归入奇异场（\S\ref{sec:second-ev}）。所以 \eqref{eq:eom2} 在电真空中的成立，依赖这一归属原则。
 
@@ -1278,9 +1316,9 @@ c=-3,\qquad d=\tfrac{10}3,\qquad (e,f,g,k)=(-6,-1,8,0),
 
 \subsection{依赖图}\label{app:verif-graph}
 
-我们把正文和附录中的结论拆成 94 个节点。每个节点是一条可以单独检验的陈述，例如系数矩阵的一个块、一个可解条件、一个显式解满足某个方程，或者一条假设。若推出一条陈述要用到另一条，就在两者之间连一条边。每个节点再按证据的种类标记：出发点、假设、文献结果、文中论证、只经我们自己的程序计算、经独立实现重算、在 Lean 中证明。出发点有五个：Einstein--Maxwell 场方程本身和文中的符号、单位约定 \eqref{eq:T}--\eqref{eq:EM}，近区场的定义 \eqref{eq:scaled}，规范变换的定义 \eqref{eq:gauge1}，近区展开 \eqref{eq:nearexp} 与场方程展开 \eqref{eq:Eexpand} 中各项的定义，以及二阶正则场的定义 \eqref{eq:Rdef}。它们不是推导。对场方程和约定，可以检查的只有约定是否前后一致，而三次独立重算都按同一套约定从度规和势直接计算，结果与我们的一致。物理论文中的结论不是一条单一的证明链，计算、代数和分析论证交织在一起。依赖图把每条结论建立在哪些证据上摆了出来，也指出了哪里最值得再做独立检验。
+我们把正文和附录中的结论拆成 95 个节点。每个节点是一条可以单独检验的陈述，例如系数矩阵的一个块、一个可解条件、一个显式解满足某个方程，或者一条假设。若推出一条陈述要用到另一条，就在两者之间连一条边。每个节点再按证据的种类标记：出发点、假设、文献结果、文中论证、只经我们自己的程序计算、经独立实现重算、在 Lean 中证明。出发点有五个：Einstein--Maxwell 场方程本身和文中的符号、单位约定 \eqref{eq:T}--\eqref{eq:EM}，近区场的定义 \eqref{eq:scaled}，规范变换的定义 \eqref{eq:gauge1}，近区展开 \eqref{eq:nearexp} 与场方程展开 \eqref{eq:Eexpand} 中各项的定义，以及二阶正则场的定义 \eqref{eq:Rdef}。它们不是推导。对场方程和约定，可以检查的只有约定是否前后一致，而三次独立重算都按同一套约定从度规和势直接计算，结果与我们的一致。物理论文中的结论不是一条单一的证明链，计算、代数和分析论证交织在一起。依赖图把每条结论建立在哪些证据上摆了出来，也指出了哪里最值得再做独立检验。
 
-完成下面几小节的核验以后，94 个节点中有 5 个出发点、5 条假设、9 条文献结果、20 条文中论证、9 条只经我们自己计算、16 条经独立实现重算或独立核对、30 条在 Lean 中证明。一阶运动方程 \eqref{eq:eom1} 的上游共 41 个节点，其中的计算都已经独立重算或独立核对，没有只经我们自己计算的节点。由 Hadamard 展开手算的远区奇异场 $r^0$ 项 \eqref{eq:Sr0}，是从 ZP 公布的奇异势与 Hadamard 系数出发独立推出、逐项核对的，它由方程定出的系数还与独立重算的近区一阶解逐项一致。图~\ref{fig:verif-chain} 中从这些计算到 \eqref{eq:eom1} 的代数步骤，即零空间与主关系、零阶 Lorentz 力和最后的代入，都在 Lean 中证明。检验体方程 \eqref{eq:testbody} 的线性化、常数度规 \eqref{eq:cconst} 的组成等手写的代数推导，也都在 Lean 中证明。二阶运动方程的上游在真空中也已没有这样的节点。在电真空中还剩两个，都是只含背景场的局部项的数值，不影响 \S\ref{sec:second-ev} 关于交叉项的结论。
+完成下面几小节的核验以后，95 个节点中有 5 个出发点、5 条假设、9 条文献结果、20 条文中论证、10 条只经我们自己计算、16 条经独立实现重算或独立核对、30 条在 Lean 中证明。一阶运动方程 \eqref{eq:eom1} 的上游共 41 个节点，其中的计算都已经独立重算或独立核对，没有只经我们自己计算的节点。由 Hadamard 展开手算的远区奇异场 $r^0$ 项 \eqref{eq:Sr0}，是从 ZP 公布的奇异势与 Hadamard 系数出发独立推出、逐项核对的，它由方程定出的系数还与独立重算的近区一阶解逐项一致。图~\ref{fig:verif-chain} 中从这些计算到 \eqref{eq:eom1} 的代数步骤，即零空间与主关系、零阶 Lorentz 力和最后的代入，都在 Lean 中证明。检验体方程 \eqref{eq:testbody} 的线性化、常数度规 \eqref{eq:cconst} 的组成等手写的代数推导，也都在 Lean 中证明。二阶运动方程的上游在真空中也已没有这样的节点。在电真空中还剩两个，都是只含背景场的局部项的数值，不影响 \S\ref{sec:second-ev} 关于交叉项的结论。
 
 \begin{figure}[!htb]
 \centering
