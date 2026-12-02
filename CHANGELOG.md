@@ -6,6 +6,12 @@
 
 ## 2026-11-27
 
+### 表 2 的归类由计算机代数核对并订正（中英）
+
+- 方法：`derivations/p1/code/eom2_attrib_derive.py` 分别去掉坐标时换算项 $\Gamma^0{}_{\alpha\beta}\dot x^\alpha\dot x^\beta\dot x^i$、归一化因子 $\sqrt{-g\dot x\dot x}$、逆度规中的 $h$，各重跑一次二阶展开；`eom2_attrib_compare.py`、`eom2_attrib_breakdown.py` 比较哪些项消失。
+- 订正三处：$(\dot{\boldsymbol a}\cdot Z+\boldsymbol a\cdot\dot Z)h_{0i}$ 来自逆度规（升指标），不是红移。$-\tfrac43(\boldsymbol a\cdot Z)R_{0i0j}Z^j$ 来自 $g_{00}$ 三阶项，归入背景曲率。$-\tfrac16a_iR_{0j0k}Z^jZ^k$ 拆成归一化因子的 $+\tfrac12$ 与 $g_{00}$ 三阶项的 $-\tfrac23$。其余各项归类得到确认。
+- 表注说明这一项的拆分和归类方法，第一行标题改为“背景曲率（含 $g_{00}$ 的三阶项）”，表后一段相应补半句。
+
 ### 记号统一与记号表（中英，Codex 审过计划）
 
 - 电磁势扰动 $a\to\mathcal A$：一阶 $\mathcal A^{(1)}$（§4.1 起简称 $\mathcal A$），二阶 $b\to\mathcal A^{(2)}$。§5 中两阶同时出现处写全，如 $\mathcal A^{(1)\rm H}$、$\mathcal A^{(2)\rm R}$。逐处改，保留加速度 $a_i$、Kerr–Newman 的 $\bar a$、附录 B 的径向函数 $a_t(r)$ 与系数 $a_1$、附录 C.2 Gralla 原文的 $a_{21}$、$a_{22}$。未用 $\mathcal B$（已是磁型潮汐张量）。
