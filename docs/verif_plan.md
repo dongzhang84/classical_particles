@@ -161,7 +161,7 @@ B0–B3 是比对对象。B4 和 B5 不直接比对：B4 是盲算方的自检�
 2. 逐元精确比对，比的是有理系数，不用数值。
 3. 出现差异时按顺序处理：
    1. 先核对约定（归一化、符号、对称化、读取的幂次）。差异如果能由一个明确写出的约定变换消除，列出变换，重新比对。
-   2. 仍不一致，就报告具体的元素、两边的值，以及两边纯规范检验（B4 和我们的表 5）的结果，作为参考信息。纯规范检验只是必要条件，不用它裁决哪一方正确。
+   2. 仍不一致，就报告具体的元素、两边的值，以及两边纯规范检验（B4 和我们的表 6）的结果，作为参考信息。纯规范检验只是必要条件，不用它裁决哪一方正确。
    3. 这种情况下不验收，不自动采信任何一方，也**不自行修改论文或代码**，交作者决定下一步（例如手算该元素，或请第三种方法）。
 4. B5 由 Codex 与正文 `eq:dip-ode` 对照，结论写进报告。
 
@@ -245,10 +245,10 @@ B0–B3 是比对对象。B4 和 B5 不直接比对：B4 是盲算方的自检�
 | L2 | (a) $w_1,\dots,w_4$ 线性无关：若 $\sum_k\lambda_kw_k=0$ 则所有 $\lambda_k=0$。(b) 张成：任一 $w\in\mathbb Q^9$ 若满足 $wU=0$，则 $w=\sum_k\lambda_kw_k$，其中 $\lambda_k$ 由 $w$ 的分量显式给出（例如 $\lambda_1=w_E$ 等，由生成脚本给出公式）。合起来即“$U$ 的左零空间恰好是这 4 个向量张成的 4 维空间”，等价于 $\operatorname{rank}U=5$ | (a) 比较分量，`linarith`；(b) 由 $wU=0$ 的 9 个分量方程，用 `linear_combination` 推出每个分量 | §3.3 |
 | L3 | 对所有 $M,q$：$w_1A_D=(2M,\,-4M,\,0,\,0,\,4q,\,-4q)$；因此对任意数据 $d$，$w_1A_Dd=2MD^A-4MD^C+4q(E^0-E^C)$，即 `eq:master` 的左边 | `simp` 展开后 `ring` | `eq:master` |
 | L4 | 对所有 $M,q$ 与 $k=2,3,4$：$w_kA_D=0$，即这三个组合给出的关系是恒等式，Maxwell 行不提供额外约束 | 同上 | §3.3 |
-| L5 | 对每个纯规范输入 $(d,u)$，对所有 $M,q$ 与常矢量分量，$A_Dd+Uu=0$（9 行全为零）。输入共两组：附录 A 表 5 的 4 个生成元；盲算 B4 的 7 组完整 15 列输入（取自 `blind_results.json`） | `ring` | §3.4，表 5 |
+| L5 | 对每个纯规范输入 $(d,u)$，对所有 $M,q$ 与常矢量分量，$A_Dd+Uu=0$（9 行全为零）。输入共两组：附录 A 表 6 的 4 个生成元；盲算 B4 的 7 组完整 15 列输入（取自 `blind_results.json`） | `ring` | §3.4，表 6 |
 | L6 | 对所有 $M,q,\boldsymbol a,\boldsymbol E$：取 $d=(-2\boldsymbol a,\,0,\,0,\,0,\,\boldsymbol E,\,0)$、源 $s=0$，则 `eq:master` 等价于 $M\boldsymbol a=q\boldsymbol E$ | 由 L3 得 $-4M\boldsymbol a+4q\boldsymbol E=0$，`linear_combination` | `lor0` |
 | L7 | 对所有 $M,q$、所有 3×3 对称矩阵 $c_{ij}$、常数 $c_{00}$ 与矢量 $\boldsymbol a,\boldsymbol E$：若 $M\boldsymbol a=q\boldsymbol E$，令 $D^{A\prime}=2c_{00}\boldsymbol a-c\,\boldsymbol a$、$e'=\tfrac12c\,\boldsymbol E-\tfrac12c_{00}\boldsymbol E$，则 $2MD^{A\prime}+4q\,e'=2q\,c_{00}\boldsymbol E$ | `linear_combination`（用前提 $M\boldsymbol a=q\boldsymbol E$ 的倍数） | `eq:w1s` |
-| L8 | 把 $A_D$ 中表 7 的五个元素换成 GW 原印值（$R^A$ 行 $D^C$ 列为 $0$；$R^F$ 行的 $D^A,D^C,D^E,D^F$ 列为 $0,-\tfrac32M,\tfrac32M,-\tfrac92M$），得到矩阵 $\mathsf A_{\rm GW}$。对表 5 第一个生成元 $\xi_0=t\,(c\cdot x)$ 的输入，$\mathsf A_{\rm GW}$ 的 $R^A$ 行残差等于 $Mc$，$R^F$ 行残差等于 $\tfrac12Mc$，对 $M\ne0$、$c\ne0$ 不为零；而本文矩阵的残差为零（L5） | `ring` 算出残差，再由 $M\ne0$、$c\ne0$ 得非零 | 附录 C.1 |
+| L8 | 把 $A_D$ 中表 8 的五个元素换成 GW 原印值（$R^A$ 行 $D^C$ 列为 $0$；$R^F$ 行的 $D^A,D^C,D^E,D^F$ 列为 $0,-\tfrac32M,\tfrac32M,-\tfrac92M$），得到矩阵 $\mathsf A_{\rm GW}$。对表 6 第一个生成元 $\xi_0=t\,(c\cdot x)$ 的输入，$\mathsf A_{\rm GW}$ 的 $R^A$ 行残差等于 $Mc$，$R^F$ 行残差等于 $\tfrac12Mc$，对 $M\ne0$、$c\ne0$ 不为零；而本文矩阵的残差为零（L5） | `ring` 算出残差，再由 $M\ne0$、$c\ne0$ 得非零 | 附录 C.1 |
 | L9 | Gralla 2012 印出的值 $c=-3$、$d=\tfrac{10}3$、$(e,f,g,k)=(-6,-1,8,0)$ 不满足由方程定出的 $c=\tfrac12$、$d=-\tfrac16$、$e=1+\tfrac k2$、$f=-k$（逐条给出不等式） | `norm_num` | 附录 C.2（只此代数比较） |
 | L10 | 把 `eq:DAC`、`eq:e2`、`eq:cconst`、`eq:w1s` 代入 `eq:master`，在 $M\boldsymbol a=q\boldsymbol E$ 下化成 `eq:eom1`。其中正则场的取值与导数（$h^{\rm R}_{00}$、$h^{\rm R}_{00,i}$、$h^{\rm R}_{i0,0}$、$f^{\rm R}_{i0}$）、$R_{0i0j}$、$F_{ij}$、$\partial_kF_{i0}$、$\zeta,\dot\zeta,\ddot\zeta$ 都当作独立的有理数变量（每个分量一个），等式对它们恒成立 | `linear_combination` | `eom1alg` |
 

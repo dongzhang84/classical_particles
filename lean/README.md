@@ -58,7 +58,7 @@ lake build                                # 约 45 秒
 
 | 文件 | 内容 |
 |---|---|
-| `ChargedBH/Data.lean` | 由 `lean_gen.py` 生成。系数矩阵取自第一次盲算的 `blind_results.json`（Maxima ctensor 独立实现，与我们的 SymPy 结果逐元一致）：数据块 `AD M q`（9×6，元素是 $M$、$q$ 的一次式）、未知块 `U`（9×9）；左零向量 `w₁ … w₄`；附录 A 表 5 的四组规范输入和盲算的七组规范输入；附录 C 中 GW 与 Gralla 2012 的印值。行序 $R^A,\dots,R^F,R^X,R^Y,R^Z$，列序见文件开头。 |
+| `ChargedBH/Data.lean` | 由 `lean_gen.py` 生成。系数矩阵取自第一次盲算的 `blind_results.json`（Maxima ctensor 独立实现，与我们的 SymPy 结果逐元一致）：数据块 `AD M q`（9×6，元素是 $M$、$q$ 的一次式）、未知块 `U`（9×9）；左零向量 `w₁ … w₄`；附录 A 表 6 的四组规范输入和盲算的七组规范输入；附录 C 中 GW 与 Gralla 2012 的印值。行序 $R^A,\dots,R^F,R^X,R^Y,R^Z$，列序见文件开头。 |
 | `ChargedBH/CrossCert.lean` | 由 `lean_gen_s12.py` 生成。S12 的证书：从第二次盲算的三阶双线性方程组 `blind3_V4_m3_eqs.txt` 逐字取出五条方程（第 1、7、59、61、63 行，都不含背景场与一阶数据的乘积），定理 `S12'` 证明它们的一个线性组合正好是 $a_2$ 的运动条件。组合系数由 SymPy 求出，Lean 只检验恒等式。 |
 
 ### 第 2、3 节
@@ -93,7 +93,7 @@ lake build                                # 约 45 秒
 | 文件 | 内容 |
 |---|---|
 | `check.sh` | 一键检查：`lake build` 零错误零警告；搜索自定义公理、`unsafe`、`implemented_by`；对 `Statement.lean` 中每条定理运行 `#print axioms`，要求只依赖 `propext`、`Classical.choice`、`Quot.sound`（`sorry`、`native_decide` 会在这里暴露）。 |
-| `lean_gen.py` | 从 `blind_results.json` 生成 `Data.lean`；表 5 与文献印值按论文写入，来源在脚本中注明。 |
+| `lean_gen.py` | 从 `blind_results.json` 生成 `Data.lean`；表 6 与文献印值按论文写入，来源在脚本中注明。 |
 | `lean_gen_s12.py` | 从 `blind3_V4_m3_eqs.txt` 生成 `CrossCert.lean`。 |
 | `numeric_check.py` | 与 Lean 无关的独立核对：用随机有理数抽查 L1–L10、S1–S12 中的部分陈述，防止陈述本身写错。 |
 | `scaling_defs_check.py` | 核对 `Scaling.lean` 里几何量的定义：用完全相同的指标公式（SymPy），验证 RN 满足 Einstein–Maxwell 方程、Schwarzschild 的 Ricci 为零、去掉 Coulomb 场的反例不满足。只能抓住这些背景上会暴露的符号与因子错误。 |
@@ -132,10 +132,10 @@ python3 numeric_check.py           # 陈述的随机数值核对
 | L2 | `L2a`（线性无关）、`L2b`（张成） | §3.3，等价于 rank U = 5 | `null` |
 | L3 | `L3` | `eq:master` 左边 | `master` |
 | L4 | `L4` | §3.3 恒等式、Maxwell 行无约束 | `mxfree` |
-| L5 | `L5_table5_*`（4 条）、`L5_blind_generator_*`（7 条；第 2、3 组输入全为零，是平凡恒等式，其余 9 条为非零检验） | §3.4、附录 A 表 5；盲算 B4 | `gauge3` |
+| L5 | `L5_table5_*`（4 条）、`L5_blind_generator_*`（7 条；第 2、3 组输入全为零，是平凡恒等式，其余 9 条为非零检验） | §3.4、附录 A 表 6；盲算 B4 | `gauge3` |
 | L6 | `L6` | 零阶 $Ma=qE$ | `lor0` |
 | L7 | `L7` | `eq:w1s` 的相消 | `w1s`（只此相消一步） |
-| L8 | `L8`（两行残差为 $M$、$M/2$）、`L8nz`（$M\ne0$ 时非零）、`L8coef`（五个印值与本文矩阵各不相同） | 附录 C.1 表 7 | `GWcorr`（代数部分） |
+| L8 | `L8`（两行残差为 $M$、$M/2$）、`L8nz`（$M\ne0$ 时非零）、`L8coef`（五个印值与本文矩阵各不相同） | 附录 C.1 表 8 | `GWcorr`（代数部分） |
 | L9 | `L9` | 附录 C.2 系数比较 | `Gcoef` |
 | L10 | `L10` | `eq:DAC`、`eq:e2`、`eq:cconst`、`eq:w1s` 代入 `eq:master` 与 `eq:eom1` 等价 | `eom1alg` |
 

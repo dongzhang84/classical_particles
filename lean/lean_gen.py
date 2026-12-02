@@ -90,12 +90,12 @@ gens = [(k, desc, {c: lean(v.get(c, '0')) for c in DATA + UNK}) for k, (desc, v)
 gens += [('blind_' + k, desc, vec) for k, desc, vec in gauge_inputs()]
 for k, desc, vec in gens:
     nm = re.sub(r'\W', '_', k)
-    parts.append(f'/-- 纯规范输入：{desc}（{"正文附录 A 表 5" if k.startswith("table5") else "盲算 B4"}）。数据部分。 -/\n'
+    parts.append(f'/-- 纯规范输入：{desc}（{"正文附录 A 表 6" if k.startswith("table5") else "盲算 B4"}）。数据部分。 -/\n'
                  f'def gd_{nm} (M q : ℚ) : Fin 6 → ℚ := ![' + ', '.join(vec[c] for c in DATA) + ']')
     parts.append(f'/-- 同上，未知部分。 -/\n'
                  f'def gu_{nm} (M q : ℚ) : Fin 9 → ℚ := ![' + ', '.join(vec[c] for c in UNK) + ']')
 names = [re.sub(r'\W', '_', k) for k, _, _ in gens]
-parts.append('/-- GW 原印值（附录 C 表 7，乘以 −1/2 后）替换进数据块后的矩阵。 -/\n'
+parts.append('/-- GW 原印值（附录 C 表 8，乘以 −1/2 后）替换进数据块后的矩阵。 -/\n'
              'def ADgw (M q : ℚ) : Fin 9 → Fin 6 → ℚ := fun i j =>\n'
              '  if i = 0 ∧ j = 1 then 0\n'
              '  else if i = 5 ∧ j = 0 then 0\n'

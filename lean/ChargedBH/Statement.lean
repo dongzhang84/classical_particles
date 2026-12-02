@@ -19,7 +19,7 @@ public import ChargedBH.GaugeCov
 论文：D. Zhang, *The Motion of a Small Charged Black Hole in Electrovacuum*。
 计划：`docs/verif_plan.md` 第 3 节。本文件只放陈述，证明在 `Matrix.lean`、`Motion.lean`、
 `Literature.lean`。数据在 `Data.lean`，由 `lean_gen.py` 生成：系数矩阵与盲算 B4 的七组规范输入
-取自阶段 2 的 `blind_results.json`；附录 A 表 5 的四组规范输入、§3.3 的左零向量 `w₁ … w₄`、
+取自阶段 2 的 `blind_results.json`；附录 A 表 6 的四组规范输入、§3.3 的左零向量 `w₁ … w₄`、
 附录 C 的文献印值由生成器按论文写入（来源在 `lean_gen.py` 中注明）。
 
 记号：`lmul w B` 是行向量左乘，`rmul B v` 是矩阵乘列向量（见 `Defs.lean`）。
@@ -56,7 +56,7 @@ theorem L3 (M q : ℚ) : lmul w₁ (AD M q) = ![2 * M, -4 * M, 0, 0, 4 * q, -4 *
 theorem L4 (M q : ℚ) :
     lmul w₂ (AD M q) = 0 ∧ lmul w₃ (AD M q) = 0 ∧ lmul w₄ (AD M q) = 0 := L4' M q
 
-/-! ## L5：纯规范输入在零空间中（§3.4，附录 A 表 5；盲算 B4 的七组）
+/-! ## L5：纯规范输入在零空间中（§3.4，附录 A 表 6；盲算 B4 的七组）
 
 共 11 条。盲算第 2、3 组（`ζⁱ = cⁱ`、`ζⁱ = t cⁱ`）在这个 ℓ=1 块中的输入全为零，
 对应的两条是平凡恒等式；其余 9 条提供非零输入的检验。 -/
@@ -160,7 +160,7 @@ theorem L8nz (M q : ℚ) (hM : M ≠ 0) :
     (rmul (ADgw M q) (gd_table5_xi0 M q) + rmul U (gu_table5_xi0 M q)) 5 ≠ 0 :=
   L8nz' M q hM
 
-/-- L8（表 7 逐项）：`M ≠ 0` 时，GW 原印的五个系数与本文矩阵的对应元素各不相同
+/-- L8（表 8 逐项）：`M ≠ 0` 时，GW 原印的五个系数与本文矩阵的对应元素各不相同
 （`R^A` 行 `D^C` 列；`R^F` 行 `D^A, D^C, D^E, D^F` 列）。 -/
 theorem L8coef (M q : ℚ) (hM : M ≠ 0) :
     ADgw M q 0 1 ≠ AD M q 0 1 ∧ ADgw M q 5 0 ≠ AD M q 5 0 ∧ ADgw M q 5 1 ≠ AD M q 5 1 ∧

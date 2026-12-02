@@ -6,6 +6,12 @@
 
 ## 2026-11-27
 
+### §5.3 加二阶方程的结构示意与来源表（中英）
+
+- (44) 之后加不编号的 Hessian 块矩阵示意：把坐标时加速度写成 $\mathcal F_i(x,\dot x;g,F)$，(44) 是它的二阶 Taylor 展开。$\mathcal L$、$\mathcal P$ 为一阶变分，$N^{ZZ}$、$N^{Zh}$、$N^{hh}$ 为二阶变分的三块。
+- 新表 `tab:Nterms`（表 2）：行为五类来源（背景曲率、背景电磁场梯度、一阶场取在位移处、扰动度规升指标、坐标时与固有时之差），列为三块，每项恰好出现一次。原来逐类说明来源的一段相应改短。
+- 其后表号后移一位（原表 2/5/7 → 3/6/8）。Lean 注释、`lean_gen.py`、`lean/README.md`、`docs/verif_plan.md`、依赖图中写死的表号同步。式号不变。
+
 ### §5.3 两处措辞（Codex 复查）
 
 - 时间导数：改为“计算中允许 $\boldsymbol a,\boldsymbol E,\boldsymbol B,R_{0i0j},R_{0jik}$ 随时间线性变化，$\lambda^2$ 中实际出现的只有 $\dot{\boldsymbol a}$ 和 $\dot R_{0jik}$”，并注明 $\dot{\boldsymbol E}$ 经 $M\dot{\boldsymbol a}=q\dot{\boldsymbol E}$ 并入 $\dot{\boldsymbol a}$。
