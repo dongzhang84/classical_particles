@@ -13,7 +13,8 @@ tt = pp / (1 + w)
 L = sp.factor((pp**2 / tt - tt) / 2)              # L > 0
 Wsq = sp.factor(L**2 + Q**2 - 1)                  # = ((p^2/t + t)/2)^2
 K = 3                                   # B to eps^(K-1)
-NN = K + 1
+NN = K + 2                              # one guard order: with NN = K + 1, B eps^2 came out wrong
+                                        # (at Q = 5/4, L = 1 it disagreed with ab_numeric; NN = 5, 6 agree)
 
 
 def simp(x):
