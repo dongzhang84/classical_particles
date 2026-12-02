@@ -6,6 +6,13 @@
 
 ## 2026-11-27
 
+### Lean：二阶运动方程的显式形式 `eq:eom2x`–`eq:Nhh` 已形式化（82 条定理）
+
+- `lean/ChargedBH/Eom2.lean`：在模 $\lambda^3$ 的截断代数 `J2` 中，把坐标时 Lorentz 力方程在 $g+\lambda h+\lambda^2j$、$F+\lambda f+\lambda^2k$ 中沿 $x=\lambda Z^{(1)}+\lambda^2Z^{(2)}$ 展开；各场在轨道上的值是其 jet 的 Taylor 多项式，背景为加速 Fermi 坐标（`FermiCubic` 的 jet，Fermi 形式不确定的三阶分量任意），扰动按对称、反对称读取任意数组。
+- `eom2x`：$\lambda^2$ 系数等于 (44)–(48)（$g_{00}$ 三阶项以 $T$ 写出）。`eom2x_c0`、`eom2x_c1`：$\lambda^0$ 为零、$\lambda^1$ 即 (38)。`nzz_nabla`：$T$ 由 (46) 给出时与 (45) 的 $\nabla R$ 写法一致。前提只有零阶方程 $a=(q/M)E$、$T$ 对称与 $R_{0jik}$ 的 Riemann 对称性。三个分量各一个 `linear_combination`（证书 37 项），编译约 50 秒。
+- 生成脚本：`lean/eom2x_proto.py`（SymPy 按 Lean 定义在 J2 中展开，3 秒）、`eom2x_target.py`、`eom2x_certs.py`、`eom2x_mklean.py`、`eom2x_head.lean.txt`。
+- 依赖图 `eom2x` 升为 ✅（Lean 32 条，我们的程序 9 条）。附录 D（中英）：第五组 26 条，总数 82，写出主定理的内容。§5.3（中英）补一句“整个展开还在 Lean 中做了形式化验证”。`lean/README.md` 同步。
+
 ### 摘要与引言亮出二阶的首创主张（中英）
 
 - 摘要：二阶运动一句后加“据我们所知，这是带电物体在电真空中二阶运动方程的首次推导，我们还在加速 Fermi 坐标中写出了它的完整显式形式”。引言“把同一方法推进到二阶”后加同样一句。与结论、§5.3 的表述一致。

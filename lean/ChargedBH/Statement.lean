@@ -14,6 +14,7 @@ public import ChargedBH.ABHorizon
 public import ChargedBH.GaugeCov
 public import ChargedBH.FermiCubic
 public import ChargedBH.Jet2
+public import ChargedBH.Eom2
 
 /-!
 # 形式陈述 L1–L10
@@ -724,5 +725,41 @@ theorem jet2_sqrt (u : J2) (h : u.c0 = 0) :
 theorem jet2_sqrt_unique (u s : J2) (h : u.c0 = 0) (hs0 : s.c0 = 1) (hs : s * s = 1 + u) :
     s = 1 + J2.smul (1 / 2) u - J2.smul (1 / 8) (u * u) :=
   J2.sqrt_unique u s h hs0 hs
+
+/-! ## §5.3：二阶运动方程的显式形式（`Eom2.lean`） -/
+
+/-- `eq:eom2x`–`eq:Nhh`：坐标时 Lorentz 力方程在度规 `g + λh + λ²j`、场强 `F + λf + λ²k` 中沿
+`xⁱ = λZ⁽¹⁾ⁱ + λ²Z⁽²⁾ⁱ` 展开（在 `ℝ[λ]/(λ³)` 中计算，背景取加速 Fermi 坐标），`λ²` 系数等于
+`Z̈⁽²⁾ᵢ - [𝒦ᵢ[Z⁽²⁾] + 𝒫ᵢ[j, k] + 𝒩^{ZZ}ᵢ + 𝒩^{Zh}ᵢ + 𝒩^{hh}ᵢ]`。`g₀₀` 的三阶项以 `T` 写出，
+`nzz_nabla` 与 `g00_cubic` 把它化为正文的 `∇R` 形式。前提：`aₖ = (q/M)Eₖ`（`qM = q/M`），`T` 对称，
+`R_{0jik}` 的 Riemann 对称性。扰动按对称或反对称读取，背景中 Fermi 形式不确定的三阶分量任意。 -/
+theorem eom2x (P : Eom2.Fields) (tr : Eom2.Traj) (qM : ℝ) (ha : ∀ k, P.a k = qM * P.E k)
+    (hT1 : ∀ k l m, P.T k l m = P.T l k m) (hT2 : ∀ k l m, P.T k l m = P.T k m l)
+    (hWa : ∀ j i k, P.W j i k = -P.W j k i) (hWc : ∀ j i k, P.W j i k + P.W i k j + P.W k j i = 0)
+    (i : Fin 3) : (Eom2.resid P tr qM i).c2 = tr.Z2dd i - Eom2.rhs P tr qM i :=
+  Eom2.eom2x P tr qM ha hT1 hT2 hWa hWc i
+
+/-- 同一展开的 `λ⁰` 阶：零阶方程下为零。 -/
+theorem eom2x_c0 (P : Eom2.Fields) (tr : Eom2.Traj) (qM : ℝ) (ha : ∀ k, P.a k = qM * P.E k)
+    (i : Fin 3) : (Eom2.resid P tr qM i).c0 = 0 :=
+  Eom2.eom2x_c0 P tr qM ha i
+
+/-- 同一展开的 `λ¹` 阶：正是一阶方程 `eq:eom1`。 -/
+theorem eom2x_c1 (P : Eom2.Fields) (tr : Eom2.Traj) (qM : ℝ) (ha : ∀ k, P.a k = qM * P.E k)
+    (i : Fin 3) :
+    (Eom2.resid P tr qM i).c1 = tr.Z1dd i - (Eom2.Kop P qM tr.Z1 tr.Z1d i
+      + Eom2.Pop P qM (Eom2.hS P) (Eom2.dhS P) (Eom2.fA P) i) :=
+  Eom2.eom2x_c1 P tr qM ha i
+
+/-- `eq:NZZ` 中 `g₀₀` 三阶项的两种写法一致：`T` 由 `eq:g00cubic` 给出时，
+`-(3/2)T_{ijk}ZʲZᵏ + ½aᵢR_{0j0k}ZʲZᵏ` 等于正文的四项。 -/
+theorem nzz_nabla (a Z : Fin 3 → ℝ) (R : Fin 3 → Fin 3 → ℝ) (Dn T : Fin 3 → Fin 3 → Fin 3 → ℝ)
+    (hR : ∀ i j, R i j = R j i) (hD : ∀ k i j, Dn k i j = Dn k j i)
+    (hT : ∀ i j k, 9 * T i j k = Dn k i j + Dn i j k + Dn j k i
+      + 4 * (a k * R i j + a i * R j k + a j * R k i)) (i : Fin 3) :
+    -(3 / 2) * ∑ j, ∑ k, T i j k * Z j * Z k + a i / 2 * ∑ j, ∑ k, R j k * Z j * Z k
+      = -(1 / 3) * ∑ j, ∑ k, Dn k i j * Z j * Z k - 1 / 6 * ∑ j, ∑ k, Dn i j k * Z j * Z k
+        - 4 / 3 * (∑ j, a j * Z j) * ∑ j, R i j * Z j - a i / 6 * ∑ j, ∑ k, R j k * Z j * Z k :=
+  Eom2.nzz_nabla a Z R Dn T hR hD hT i
 
 end ChargedBH
