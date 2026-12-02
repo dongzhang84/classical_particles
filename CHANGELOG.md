@@ -6,6 +6,14 @@
 
 ## 2026-11-27
 
+### $g_{00}$ 的三阶 Fermi 系数显式推出（Codex 复查第 3 点）
+
+- 新式 `eq:g00cubic`（中文版 (46)）：$g_{00}=-(1+\boldsymbol a\cdot x)^2-R_{0i0j}x^ix^j-\tfrac13\nabla_kR_{0i0j}x^ix^jx^k-\tfrac43(\boldsymbol a\cdot x)R_{0i0j}x^ix^j+O(x^4)$。
+- 推导 `derivations/p1/code/fermi_g00_cubic.py`：二阶已知形式加一般三阶项，由 Riemann 定义算 $\nabla_kR_{0i0j}$（$\gamma$ 上 Christoffel 只有 $\Gamma^0_{0k}=\Gamma^k_{00}=a_k$），对 $(ijk)$ 对称化后解出三阶系数。
+- 独立核对 `fermi_g00_cubic_schw.py`：Schwarzschild 静止观测者，静态时空中 Fermi 坐标的 $g_{00}=-f(r)/f(r_0)$，沿赤道面任意方向的空间测地线展开到 $s^3$ 与公式一致；去掉 $\tfrac43$ 项则不一致。
+- (45) $N^{ZZ}$ 中 $-\tfrac32T_{ijk}Z^jZ^k+\tfrac12a_iR_{0j0k}Z^jZ^k$ 改写为 $-\tfrac13\nabla_kR_{0i0j}Z^jZ^k-\tfrac16\nabla_iR_{0j0k}Z^jZ^k-\tfrac43(\boldsymbol a\cdot Z)R_{0i0j}Z^j-\tfrac16a_iR_{0j0k}Z^jZ^k$（对称化代数已核对），不再出现 $T$。中英两版，说明推法与核对。
+- 式号：`eq:g00cubic` 之后整体后移一位（`ck15a2` 现为 (50)，`ck2C` (51)，`ABB1` (54)）。图 4、依赖图重新生成。
+
 ### 二阶显式方程补项：$+\tfrac23\dot R_{0jik}Z^jZ^k$（Codex 复查）
 
 - Codex 指出：Fermi 度规 $g_{0i}=-\tfrac23R_{0jik}x^jx^k$ 中的磁型曲率随时间变化时，$-\Gamma^i{}_{00}\supset-\partial_tg_{0i}$ 在二阶给出 $+\tfrac23\dot R_{0jik}Z^jZ^k$。原推导脚本把 $R_{0jik}$ 取为常数，漏了这一项，逐项核对用的是同一结果，因此也未发现。
