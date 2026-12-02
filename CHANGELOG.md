@@ -6,6 +6,12 @@
 
 ## 2026-11-27
 
+### 第四次独立重算：部分结果比对（`docs/verif_blind4_report.md`）
+
+- Codex 交回 A 部分与 B4 的一部分。`T1`、`naive`、`psi` 与我们一致（$\Delta'$ 与 `eq:Deltapfull` 一致到全部位数，趋近极端幂次 2），由 🟡 升为 🔵；`Gcorr` 的潮汐解订正系数 $-\tfrac32$、$+4$ 与磁型 $-\tfrac16$ 一致，$a_{22}$ 与规范矢量 pending。
+- `B2`（A1）不一致，原因是我们规格第一版把 Bonnor 半径 $R$ 写成固定的 $\ell+m_2$（应由红移 $N$ 定出），已订正规格，待重算。`bgX`、`mpX`、`l0mass` 进行中。依赖图中未完成者标为“独立复算 pending”。
+- 依赖图：🟡 8→5，🔵 16→19。附录 D（中英）加第四次重算一段并更新统计；计划进度行更新。
+
 ### 文中论证节点的集中说明；两条新定理（94 条）
 
 - 逐个复核 19 个 📝 节点。补 Lean：`solv_necessary`（`Matrix.lean`，可解条件是必要条件：$A_Dd+Uu=s$ 有解则 $w_1A_Dd=w_1s$）、`vac_no_quadratic`（`FirstOrder.lean`，近区一阶场为零时二次、三次项为零）。`classify`、`vacprem` 的“能否进 Lean”写明已证部分。

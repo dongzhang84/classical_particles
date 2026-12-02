@@ -41,29 +41,29 @@ $$\sigma_1^2=m_1^2-e_1^2+2e_1\gamma,\quad \sigma_2^2=m_2^2-e_2^2-2e_2\gamma,\qua
 - 小参数 $\varepsilon$：$e_1=\varepsilon e$，$\ell$、$m_2$、$e_2$、$e$ 固定，$m_1$ 由平衡条件解为 $\varepsilon$ 的级数。
 - 视界面积 $A_1$、表面引力 $\kappa_1$（静态 Weyl 度规 $\kappa^2=\lim_{\rho\to0}H/(\rho^2f)$，在棒上取值）。$r_+^2=A_1/4\pi$，$\kappa_1A_1=4\pi\sigma_1$。
 - 局部质量 $\mu=(r_+^2+e_1^2)/(2r_+)$，$\kappa_{\rm loc}(\mu,e_1)=(r_+^2-e_1^2)/(2r_+^3)$，红移 $N=\kappa_1/\kappa_{\rm loc}$。
-- $M_{\rm tot}=m_1+m_2$，$Q_{\rm tot}=e_1+e_2$，$R=\ell+m_2$。Bonnor 条件：$e/\mu=(M_{\rm tot}R-Q_{\rm tot}^2)/(Q_{\rm tot}RN)$，这里 $e/\mu$ 指 $e_1/\mu$。
-- $B\equiv(e_1/\mu)\big/\big[(M_{\rm tot}R-Q_{\rm tot}^2)/(Q_{\rm tot}RN)\big]=1+B_1\varepsilon+B_2\varepsilon^2+\dots$
+- $M_{\rm tot}=m_1+m_2$，$Q_{\rm tot}=e_1+e_2$。$R$ 是 RN$(M_{\rm tot},Q_{\rm tot})$ 中红移等于 $N$ 的半径，即由 $N^2=1-2M_{\rm tot}/R+Q_{\rm tot}^2/R^2$ 定出（取大于外视界的根），它随 $\varepsilon$ 变化，$\varepsilon=0$ 时 $R=\ell+m_2$。参数点中写的 $R$ 指 $\varepsilon=0$ 时的值 $\ell+m_2$。（2026-12-02 订正：第一版误写为 $R=\ell+m_2$ 固定。）Bonnor 条件：$e/\mu=(M_{\rm tot}R-Q_{\rm tot}^2)/(Q_{\rm tot}RN)$，这里 $e/\mu$ 指 $e_1/\mu$。
+- $B\equiv(e_1/\mu)\big/\big[(M_{\rm tot}R-Q_{\rm tot}^2)/(Q_{\rm tot}RN)\big]=B_0+B_1\varepsilon+B_2\varepsilon^2+\dots$
 
 ### 2.3 任务
 
-**A1（`B2`）**：求 $B_1$、$B_2$。
+**A1（`B2`）**：求 $B_0$、$B_1$、$B_2$。
 - 参数点：$(m_2,e,e_2,\ell)=(1,1,1.5,10)$、$(1,1,1.5,20)$、$(1,1,2,10)$、$(1,0.5,1.5,10)$。
-- MP 极限的斜率：$m_2=e=1$，$R=11,21,41,81$，给出 $e_2\to m_2$ 时 $B_2/(e_2-m_2)$ 的极限（用若干 $e_2-m_2$ 值外推，写明方法与误差估计）。
+- 极端邻域：$m_2=e=1$，$R=11,21,41,81$，独立确定 $e_2\to m_2$ 时 $B_2$ 的首个非零幂次和系数（用若干 $e_2-m_2$ 值外推，写明方法与误差估计，不预设幂次）。
 
 **A2（`T1`）**：一阶检验 [§6.2]。
 - 检验体静止于场 $(H,\Phi)$ 中满足 $\mu\,\partial\sqrt H=-e\,\partial\Phi$（导数沿两源连线）。
-- 把 $H$、$\Phi$ 在固定的远处点按 $\varepsilon$ 展开，再在小黑洞附近按 $r$ 作 Laurent 展开，原点取视界棒的中点，$r$、角度为以该点为中心的球坐标（$z$ 轴为对称轴）。
-- 正则场：在 $\gamma$ 上的值取 $r^0$ 系数的 $\ell=0$ 部分，梯度取 $r^1$ 系数的 $\ell=1$ 部分。只用背景场（$\varepsilon^0$ 阶）时得到 $T$ 的一阶量，加上一阶正则场后得到二阶量。
+- 把 $H$、$\Phi$ 在固定的远处点按 $\varepsilon$ 展开，再在小黑洞附近按 $r$ 作 Laurent 展开，原点取视界棒的中点。这里 $r=\sqrt{\rho^2+(z-z_1)^2}$、$\cos\theta=(z-z_1)/r$，即 Weyl 辅助平面中的球坐标，$z$ 轴为对称轴。先展开 $\varepsilon$，再展开 $r$，并记录两个展开的适用范围。
+- 正则场：在 $\gamma$ 上的值取 $r^0$ 系数的 $\ell=0$ 部分，梯度取 $r^1$ 系数的 $\ell=1$ 部分。分别只用背景场（$\varepsilon^0$ 阶）和加上一阶正则场计算 $T$ 的展开。
 - 定义 $T\equiv\dfrac{e/\mu}{-\partial\sqrt{H^{\rm R}}/\partial\Phi^{\rm R}}-1$。
-- 输出：参数点 $(m_2,e_2,\ell)=(1,1.5,10)$（$e=1$）上，只用背景场时的 $T/\varepsilon$，以及加上一阶正则场后 $\varepsilon\to0$ 的 $T/\varepsilon^2$。
+- 输出：参数点 $(m_2,e_2,\ell)=(1,1.5,10)$（$e=1$）上，两种截断各自的 $T$ 展开到 $\varepsilon^2$ 的全部系数，零系数也由计算报告。
 
 **A3（`naive`）**：二阶，朴素切分 [§6.3]。
 - 规则：物体位于视界棒中点；检验体方程中用面积质量 $\mu$；$H$、$\Phi$ 二阶展开中所有光滑部分（$r^0$ 的 $\ell=0$、$r^1$ 的 $\ell=1$）都归入正则场。
-- 输出：$\Delta\equiv\lim_{\varepsilon\to0}T/\varepsilon^2$（含二阶正则场），在 $m_2=e=1$、$e_2=1.5$、$R=11$；以及 $e_2\to m_2$（$R=11$）的极限值。
+- 输出：含二阶正则场时 $T$ 到 $\varepsilon^2$ 的全部系数，将二阶系数记作 $\Delta$，在 $m_2=e=1$、$e_2=1.5$、$R=11$；另求 $\Delta$ 在 $e_2\to m_2$（$R=11$）时的首个非零渐近项。若极限存在，另报极限值。
 
 **A4（`psi`）**：二阶，$\psi$ 切分 [§6.3]。
 - 把 A3 的第三条规则换成：在变量 $\psi_1=1/\sqrt H$、$\psi_2=\Phi/\sqrt H$ 上取光滑部分归入正则场，再由它们还原 $H^{\rm R}$、$\Phi^{\rm R}$。其余规则不变。
-- 输出：残差 $\Delta'$ 在 $m_2=e=1$、$e_2=1.5$、$R=11$ 的值；以及 $R=11$ 时 $\Delta'$ 随 $e_2-m_2\to0$ 的幂次（拟合指数）。
+- 输出：$T$ 到 $\varepsilon^2$ 的全部系数，将二阶系数记作 $\Delta'$，在 $m_2=e=1$、$e_2=1.5$、$R=11$；以及 $R=11$ 时 $\Delta'$ 随 $e_2-m_2\to0$ 的首个非零幂次和系数。
 
 ---
 
@@ -83,17 +83,18 @@ $$\sigma_1^2=m_1^2-e_1^2+2e_1\gamma,\quad \sigma_2^2=m_2^2-e_2^2-2e_2\gamma,\qua
 
 **B2（`mpX`）**：Majumdar–Papapetrou 检验 [附录 B.4]。
 - 背景：单位质量与电荷的极端 RN。读出在各向同性坐标中距其中心 $L$ 的静止观测者的 Fermi 坐标局部数据。小物体也极端，$q=M$。
-- 用 B1 的朴素约定（所有光滑项归入正则场）求 $X$。
+- 沿用 B1 的 Fermi 径向坐标和所选的低阶场规范，把该规范代表下的光滑局部项归入正则场。逐一说明低阶自由参数的选取和 $X$ 的定义。若这些条件仍不足以唯一确定 $X$，报告规范依赖，不自行固定数值。
 - 输出：$L=3,5,9$ 时 $X/M^3$ 的精确有理数。
 
 **B3（`l0mass`）**：近区二阶 $\ell=0$ 响应 [附录 B.5、B.2]。
-- 一阶场：RN 在均匀外电场（幅度取 1）与相应加速度中的静态 $\ell=1$ 响应。规范：视界正则（$H_0+H_2$ 含因子 $D=r^2-2Mr+q^2$），大距离取标准近区形式 $H_0\to-2ar$、$a_t\to Er$，$H_2$、$K$、$h_1$ 不增长。
+- 一阶场：RN 在均匀外电场（幅度取 1）与相应加速度中的静态 $\ell=1$ 响应。规范：在未来视界正则（在正则坐标中检验场和可观测量，不预设系数的因子分解），大距离取标准近区形式 $H_0\to-2ar$、$a_t\to Er$，$H_2$、$K$、$h_1$ 不增长。
 - 二阶 $\ell=0$：$g_{tt}\supset f\,P(r)$，$g_{rr}\supset R(r)/f$，$\delta A_t\supset b(r)$，角向度规取面积规范，固定视界面积与电荷。投影：$tt$、$rr$ 方程与 Maxwell 时间分量取角平均，角向方程取迹 $(E_{\theta\theta}+E_{\phi\phi}/\sin^2\theta)/2$ 的角平均。
 - 输出：$M=1$ 时，$q/M=1/4,1/2,3/4,1$ 四种情形下，大距离处准局域质量（常 $r$ 球面的 Hawking 质量，及角平均的 Misner–Sharp 质量）的常数项，并核对两者是否相同。
 
 **B4（`Gcorr`）**：Gralla (2012) 的系数 [附录 C.2]。记 $\mathcal E_{nn}=\mathcal E_{ij}n^in^j$，$\mathcal B_{(n)i}=\epsilon_{ijk}n^j\mathcal B^k{}_ln^l$，背景 Schwarzschild（质量 $M$）。
 - (i) 近区二阶 $\ell=2$ 潮汐解，Regge–Wheeler 规范、各向同性坐标：求 $\bar g^{(2)}_{00}$、$\bar g^{(2)}_{ij}$ 中 $\mathcal E_{ij}$ 部分到 $M^2$ 阶的系数（$M^0$、$M^1$ 项的归一化按 $\bar g^{(2)}_{00}\supset-\mathcal E_{nn}\bar r^2$）。
 - (ii) 最一般的静态 $\ell=2$ 形式 $(a_{00})=c\,M^2\mathcal E_{nn}$，$(a_{i0})=d\,M^2\mathcal B_{(n)i}$，$(a_{ij})=M^2[e\,\delta_{ij}\mathcal E_{nn}+f\,n_in_j\mathcal E_{nn}+g\,\mathcal E_{ij}+k\,n_{(i}\mathcal E_{j)l}n^l]$ 作为 Schwarzschild 上的 $M^2\bar r^0$ 项：求线性化真空方程对 $c,d,e,f,g,k$ 的全部约束。
+- (iii) 若要核对将一阶远区场变到 P 规范的规范矢量，还须从 P 规范条件独立求出该矢量的首项，再与待核对文献的印出式比较。若交付材料中没有给出足够的 P 规范条件或文献原式，请明确标为未算出，不以量纲分析替代计算。
 
 ---
 
@@ -103,16 +104,16 @@ $$\sigma_1^2=m_1^2-e_1^2+2e_1\gamma,\quad \sigma_2^2=m_2^2-e_2^2-2e_2\gamma,\qua
 
 ```json
 {
-  "A1": {"points": [{"m2":1,"e":1,"e2":1.5,"ell":10,"B1":"...","B2":"..."}, ...],
-         "mp_slope": [{"R":11,"limit":"...","method":"...","error":"..."}, ...]},
-  "A2": {"T_over_eps_background":"...", "T_over_eps2_with_first_order_R":"..."},
-  "A3": {"Delta":"...", "Delta_MP_limit":"..."},
+  "A1": {"points": [{"m2":1,"e":1,"e2":1.5,"ell":10,"B0":"...","B1":"...","B2":"..."}, ...],
+         "mp_asymptotic": [{"R":11,"exponent":"...","coefficient":"...","method":"...","error":"..."}, "..."]},
+  "A2": {"background_coefficients":"...", "through_first_order_coefficients":"..."},
+  "A3": {"Delta":"...", "near_extremal_asymptotic":"...", "limit_if_exists":"..."},
   "A4": {"Delta_prime":"...", "exponent_near_MP":"..."},
   "B1": {"X_background_only":"...", "gauge_variations":["...", "... (12 items)"]},
   "B2": {"X_over_M3": {"3":"...","5":"...","9":"..."}},
-  "B3": {"const_term": {"1/4":"...","1/2":"...","3/4":"...","1":"..."}, "hawking_equals_ms": true},
-  "B4": {"tidal_g00_coeffs":"...", "tidal_gij_coeffs":"...", "a22_constraints":"..."}
+  "B3": {"const_term": {"1/4":"...","1/2":"...","3/4":"...","1":"..."}, "hawking_vs_ms": "..."},
+  "B4": {"tidal_g00_coeffs":"...", "tidal_gij_coeffs":"...", "a22_constraints":"...", "gauge_vector":"..."}
 }
 ```
 
-数值写成字符串（30 位有效数字），精确结果写成有理数或有理函数的字符串。`notes` 写明每一步的方法、所作选择与不确定之处。
+数值写成字符串（至少 30 位有效数字），精确结果写成有理数或有理函数的字符串。`notes` 写明每一步的方法、所作选择与不确定之处。
