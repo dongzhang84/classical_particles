@@ -1,5 +1,7 @@
 # classical_particles
 
+[![Lean](https://github.com/dongzhang84/classical_particles/actions/workflows/lean.yml/badge.svg)](https://github.com/dongzhang84/classical_particles/actions/workflows/lean.yml)
+
 三篇关于经典电荷运动的旧稿（2006、2010、2011），二十年后对它们的回顾，以及由此展开的研究。
 
 ## 当前主线（2026-11 起）

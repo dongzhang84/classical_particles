@@ -1,5 +1,7 @@
 # Lean 检验
 
+[![Lean](https://github.com/dongzhang84/classical_particles/actions/workflows/lean.yml/badge.svg)](https://github.com/dongzhang84/classical_particles/actions/workflows/lean.yml)
+
 用 Lean 4 + Mathlib 检验论文 *The Motion of a Small Charged Black Hole in Electrovacuum* 中的有限代数。计划见 [`../docs/verif_plan.md`](../docs/verif_plan.md)，结论依赖图见 [`../docs/verif_blueprint.md`](../docs/verif_blueprint.md)（开头一节“Lean 形式化的现状与限制”说明哪些能进 Lean、哪些不能）。
 
 ## 形式化了什么、没有形式化什么
@@ -166,3 +168,7 @@ python3 numeric_check.py           # 陈述的随机数值核对
 S1–S12 都是“给定某个条件或方程之后”的代数验证，前提见 `Statement.lean` 第 5 节的说明。S9（$\ell=2$ 潮汐解）与 S10（MP 检验的三个分数）没有写：前者需要先导出 $\ell=2$ 的显式方程组，后者我们的程序只给出每个 $L$ 的数值、没有 $X$ 的闭式，单独检验三个分数不为零没有意义。
 
 共 94 条定理，`./check.sh` 全部通过：编译零错误零警告，每条只依赖 `propext`、`Classical.choice`、`Quot.sound` 中的若干条（`check.sh` 允许更少）。`python3 numeric_check.py` 通过（抽查 L1–L10 与 S1–S12 中的部分陈述）。
+
+## 持续集成
+
+每次推送改动 `lean/` 或 `.github/workflows/lean.yml` 时，GitHub Actions（`.github/workflows/lean.yml`）用 `leanprover/lean-action` 下载 Mathlib 缓存、编译，再运行 `./check.sh`（不许有警告和 `sorry`，不许有自定义公理，94 条定理只依赖 Lean 的三条标准公理）。结果见上方徽章。
