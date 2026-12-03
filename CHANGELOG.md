@@ -6,6 +6,12 @@
 
 ## 2026-11-27
 
+### 形式化边界短文改写（`paper/lean_formalization_limits_en.tex`）
+
+- 在 Codex 初稿基础上重写为完整短文（18 页）：背景（Lean、物理问题）、四个“验证”问题、方法（依赖图、五次重算、Lean 的四种手法与三段真实 Lean 陈述、公理检查与 CI）、三条路径、检查发现的错误（表 2，含发现者与性质）、62 个非 Lean 节点的障碍分类（表 3，每类附例）、物理与数学的差别、报告建议、附录（五次重算、Lean 开发）。
+- 六幅图：四个问题 × 证据（`lim_questions`）、一阶方程上游 42 节点依赖图（`lim_eom1_graph`）、状态与障碍计数（`lim_counts`）、条件定理流水线（`lim_pipeline`）、截断代数示意（`lim_jets`）、三层结构（`lim_layers`）。脚本 `paper/figcode/lim_fig_graph.py`、`lim_fig_schematics.py`，数据 `lim_nodes.json`。
+- 参考文献 `paper/lean_limits.bib`（19 条，逐条核实），xelatex 编译，无 Overfull，无分号。审阅时订正：电真空的两条前提（归属规则本身与其推广）、epistemically blind、ACL 出处、解族存在性改为“作为假设，耦合理论中就我们所知未证明”。
+
 ### Codex 终审两处
 
 - §5.1：$\alpha=0$ 对 $|q|\le M$ 成立（原写 $q\le M$，带符号电荷下范围过宽）。

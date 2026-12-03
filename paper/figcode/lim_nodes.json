@@ -1,0 +1,943 @@
+[
+{
+"id": "A_GW",
+"g": "前提",
+"status": "F",
+"deps": [],
+"cat": "F"
+},
+{
+"id": "A_fam",
+"g": "前提",
+"status": "F",
+"deps": [],
+"cat": "F"
+},
+{
+"id": "A_H",
+"g": "前提",
+"status": "F",
+"deps": [],
+"cat": "F"
+},
+{
+"id": "A_Prule",
+"g": "前提",
+"status": "F",
+"deps": [],
+"cat": "F"
+},
+{
+"id": "A_ext",
+"g": "前提",
+"status": "F",
+"deps": [
+"A_Prule"
+],
+"cat": "F"
+},
+{
+"id": "L_KN",
+"g": "文献",
+"status": "G",
+"deps": [],
+"cat": "G"
+},
+{
+"id": "L_micro",
+"g": "文献",
+"status": "G",
+"deps": [],
+"cat": "G"
+},
+{
+"id": "L_ZPhad",
+"g": "文献",
+"status": "G",
+"deps": [],
+"cat": "G"
+},
+{
+"id": "L_ZPloc",
+"g": "文献",
+"status": "G",
+"deps": [],
+"cat": "G"
+},
+{
+"id": "L_Fermi",
+"g": "文献",
+"status": "G",
+"deps": [],
+"cat": "G"
+},
+{
+"id": "L_G12",
+"g": "文献",
+"status": "G",
+"deps": [],
+"cat": "G"
+},
+{
+"id": "L_AB",
+"g": "文献",
+"status": "G",
+"deps": [],
+"cat": "G"
+},
+{
+"id": "L_Bonnor",
+"g": "文献",
+"status": "G",
+"deps": [],
+"cat": "G"
+},
+{
+"id": "L_FE",
+"g": "文献",
+"status": "G",
+"deps": [],
+"cat": "G"
+},
+{
+"id": "conv",
+"g": "§2 解族",
+"status": "O",
+"deps": [],
+"cat": "O"
+},
+{
+"id": "scaled",
+"g": "§2 解族",
+"status": "O",
+"deps": [],
+"cat": "O"
+},
+{
+"id": "scalealg",
+"g": "§2 解族",
+"status": "V",
+"deps": [
+"conv"
+],
+"cat": "A"
+},
+{
+"id": "scaling",
+"g": "§2 解族",
+"status": "E",
+"deps": [
+"conv",
+"scalealg",
+"scaled"
+],
+"cat": "E"
+},
+{
+"id": "conseq",
+"g": "§2 解族",
+"status": "E",
+"deps": [
+"A_GW",
+"scaling"
+],
+"cat": "E"
+},
+{
+"id": "ordalg",
+"g": "§2 解族",
+"status": "V",
+"deps": [
+"scaled"
+],
+"cat": "A"
+},
+{
+"id": "ordmatch",
+"g": "§2 解族",
+"status": "E",
+"deps": [
+"A_GW",
+"ordalg"
+],
+"cat": "E"
+},
+{
+"id": "ordH",
+"g": "§2 解族",
+"status": "E",
+"deps": [
+"A_H",
+"L_KN"
+],
+"cat": "E"
+},
+{
+"id": "RNalg",
+"g": "§3 结构",
+"status": "V",
+"deps": [
+"A_H"
+],
+"cat": "A"
+},
+{
+"id": "RN",
+"g": "§3 结构",
+"status": "B",
+"deps": [
+"A_H",
+"RNalg"
+],
+"cat": "B"
+},
+{
+"id": "nearexp",
+"g": "§3 结构",
+"status": "O",
+"deps": [],
+"cat": "O"
+},
+{
+"id": "hieralg",
+"g": "§3 结构",
+"status": "V",
+"deps": [
+"nearexp"
+],
+"cat": "A"
+},
+{
+"id": "hier",
+"g": "§3 结构",
+"status": "V",
+"deps": [
+"conv",
+"scaling",
+"conseq",
+"A_fam",
+"nearexp",
+"hieralg"
+],
+"cat": "A"
+},
+{
+"id": "classify",
+"g": "§3 结构",
+"status": "E",
+"deps": [
+"ordmatch",
+"hier"
+],
+"cat": "E"
+},
+{
+"id": "harmalg",
+"g": "§3 结构",
+"status": "V",
+"deps": [],
+"cat": "A"
+},
+{
+"id": "sector",
+"g": "§3 结构",
+"status": "E",
+"deps": [
+"RN",
+"hier",
+"harmalg"
+],
+"cat": "E"
+},
+{
+"id": "mat_Dg",
+"g": "§3 矩阵",
+"status": "B",
+"deps": [
+"sector",
+"RN"
+],
+"cat": "C"
+},
+{
+"id": "mat_De",
+"g": "§3 矩阵",
+"status": "B",
+"deps": [
+"sector",
+"RN",
+"conv"
+],
+"cat": "C"
+},
+{
+"id": "mat_U",
+"g": "§3 矩阵",
+"status": "B",
+"deps": [
+"sector",
+"RN"
+],
+"cat": "C"
+},
+{
+"id": "mat_Mx",
+"g": "§3 矩阵",
+"status": "B",
+"deps": [
+"sector",
+"RN",
+"conv"
+],
+"cat": "C"
+},
+{
+"id": "gauge3",
+"g": "§3 矩阵",
+"status": "V",
+"deps": [
+"mat_Dg",
+"mat_De",
+"mat_U",
+"mat_Mx"
+],
+"cat": "A"
+},
+{
+"id": "null",
+"g": "§3 矩阵",
+"status": "V",
+"deps": [
+"mat_U"
+],
+"cat": "A"
+},
+{
+"id": "master",
+"g": "§3 矩阵",
+"status": "V",
+"deps": [
+"null",
+"mat_Dg",
+"mat_De",
+"classify"
+],
+"cat": "A"
+},
+{
+"id": "mxfree",
+"g": "§3 矩阵",
+"status": "V",
+"deps": [
+"null",
+"mat_Mx",
+"mat_U",
+"mat_Dg",
+"mat_De"
+],
+"cat": "A"
+},
+{
+"id": "lor0",
+"g": "§3 矩阵",
+"status": "V",
+"deps": [
+"master"
+],
+"cat": "A"
+},
+{
+"id": "dimpar",
+"g": "§3 结构",
+"status": "E",
+"deps": [
+"sector",
+"A_H"
+],
+"cat": "E"
+},
+{
+"id": "Qid",
+"g": "§3 结构",
+"status": "V",
+"deps": [
+"hier",
+"conv"
+],
+"cat": "A"
+},
+{
+"id": "GWcorr",
+"g": "附录 C",
+"status": "V",
+"deps": [
+"gauge3",
+"mat_Dg"
+],
+"cat": "A"
+},
+{
+"id": "gaugedef",
+"g": "§4 一阶",
+"status": "O",
+"deps": [],
+"cat": "O"
+},
+{
+"id": "LieA",
+"g": "§4 一阶",
+"status": "V",
+"deps": [
+"gaugedef"
+],
+"cat": "A"
+},
+{
+"id": "far1",
+"g": "§4 一阶",
+"status": "E",
+"deps": [
+"conseq",
+"lor0",
+"L_micro",
+"gaugedef"
+],
+"cat": "E"
+},
+{
+"id": "Sr0",
+"g": "§4 一阶",
+"status": "B",
+"deps": [
+"far1",
+"L_ZPhad",
+"L_Fermi"
+],
+"cat": "C"
+},
+{
+"id": "testbody",
+"g": "§4 一阶",
+"status": "V",
+"deps": [
+"L_Fermi"
+],
+"cat": "A"
+},
+{
+"id": "near1",
+"g": "§4 一阶",
+"status": "B",
+"deps": [
+"mat_Dg",
+"mat_De",
+"mat_U",
+"mat_Mx",
+"lor0"
+],
+"cat": "C"
+},
+{
+"id": "match1",
+"g": "§4 一阶",
+"status": "V",
+"deps": [
+"near1",
+"Sr0"
+],
+"cat": "A"
+},
+{
+"id": "cconst",
+"g": "§4 一阶",
+"status": "V",
+"deps": [
+"near1",
+"L_Fermi"
+],
+"cat": "A"
+},
+{
+"id": "dataalg",
+"g": "§4 一阶",
+"status": "V",
+"deps": [
+"L_Fermi",
+"cconst"
+],
+"cat": "A"
+},
+{
+"id": "data2",
+"g": "§4 一阶",
+"status": "E",
+"deps": [
+"far1",
+"Sr0",
+"L_ZPhad",
+"sector",
+"dataalg"
+],
+"cat": "E"
+},
+{
+"id": "mono",
+"g": "§4 一阶",
+"status": "V",
+"deps": [
+"master"
+],
+"cat": "A"
+},
+{
+"id": "w1s",
+"g": "§4 一阶",
+"status": "B",
+"deps": [
+"Qid",
+"cconst",
+"near1",
+"master",
+"dimpar",
+"mono"
+],
+"cat": "C"
+},
+{
+"id": "eom1alg",
+"g": "§4 一阶",
+"status": "V",
+"deps": [
+"master",
+"data2",
+"cconst",
+"w1s",
+"lor0"
+],
+"cat": "A"
+},
+{
+"id": "eom1",
+"g": "§4 一阶",
+"status": "E",
+"deps": [
+"eom1alg",
+"data2",
+"cconst",
+"w1s",
+"testbody",
+"lor0"
+],
+"cat": "E"
+},
+{
+"id": "gcov1",
+"g": "§4 一阶",
+"status": "V",
+"deps": [
+"eom1"
+],
+"cat": "A"
+},
+{
+"id": "nolocal",
+"g": "§4 一阶",
+"status": "E",
+"deps": [
+"dimpar",
+"eom1",
+"L_ZPloc"
+],
+"cat": "E"
+},
+{
+"id": "limits",
+"g": "§4 一阶",
+"status": "V",
+"deps": [
+"eom1"
+],
+"cat": "A"
+},
+{
+"id": "dipsol",
+"g": "§5 二阶",
+"status": "V",
+"deps": [
+"RN"
+],
+"cat": "B"
+},
+{
+"id": "dmag",
+"g": "§5 二阶",
+"status": "B",
+"deps": [
+"dipsol",
+"RN"
+],
+"cat": "C"
+},
+{
+"id": "dinv",
+"g": "§5 二阶",
+"status": "B",
+"deps": [
+"dipsol",
+"RN"
+],
+"cat": "C"
+},
+{
+"id": "ddecay",
+"g": "§5 二阶",
+"status": "B",
+"deps": [
+"dipsol",
+"RN"
+],
+"cat": "E"
+},
+{
+"id": "dip0",
+"g": "§5 二阶",
+"status": "E",
+"deps": [
+"dmag",
+"dinv",
+"ddecay",
+"lor0"
+],
+"cat": "E"
+},
+{
+"id": "Pg",
+"g": "§5 二阶",
+"status": "E",
+"deps": [
+"dip0",
+"master",
+"L_G12"
+],
+"cat": "E"
+},
+{
+"id": "Rdef",
+"g": "§5 二阶",
+"status": "O",
+"deps": [
+"Pg"
+],
+"cat": "O"
+},
+{
+"id": "mass",
+"g": "§5 二阶",
+"status": "B",
+"deps": [
+"hier",
+"near1"
+],
+"cat": "C"
+},
+{
+"id": "g00cubic",
+"g": "§5 二阶",
+"status": "V",
+"deps": [
+"L_Fermi"
+],
+"cat": "A"
+},
+{
+"id": "eom2x",
+"g": "§5 二阶",
+"status": "V",
+"deps": [
+"eom2",
+"testbody",
+"L_Fermi",
+"g00cubic"
+],
+"cat": "C"
+},
+{
+"id": "eom2vac",
+"g": "§5 二阶",
+"status": "E",
+"deps": [
+"Rdef",
+"Pg",
+"mass",
+"L_G12",
+"vacprem"
+],
+"cat": "E"
+},
+{
+"id": "eom2ev",
+"g": "§5 二阶",
+"status": "E",
+"deps": [
+"Rdef",
+"Pg",
+"mass",
+"L_G12",
+"evprem"
+],
+"cat": "E"
+},
+{
+"id": "eom2",
+"g": "§5 二阶",
+"status": "E",
+"deps": [
+"eom2vac",
+"eom2ev"
+],
+"cat": "E"
+},
+{
+"id": "ck15",
+"g": "§5 二阶",
+"status": "B",
+"deps": [
+"master",
+"RN"
+],
+"cat": "C"
+},
+{
+"id": "ck15alg",
+"g": "§5 二阶",
+"status": "V",
+"deps": [
+"ck15",
+"master"
+],
+"cat": "A"
+},
+{
+"id": "massalg",
+"g": "§5 二阶",
+"status": "V",
+"deps": [
+"mass"
+],
+"cat": "A"
+},
+{
+"id": "crosscert",
+"g": "§5 二阶",
+"status": "V",
+"deps": [
+"cross0"
+],
+"cat": "A"
+},
+{
+"id": "vacprem",
+"g": "§5 二阶",
+"status": "E",
+"deps": [
+"ck15",
+"master"
+],
+"cat": "E"
+},
+{
+"id": "l2tid",
+"g": "§5 二阶",
+"status": "B",
+"deps": [
+"RN"
+],
+"cat": "C"
+},
+{
+"id": "cross0",
+"g": "§5 二阶",
+"status": "B",
+"deps": [
+"dip0",
+"ck15"
+],
+"cat": "C"
+},
+{
+"id": "bgX",
+"g": "§5 二阶",
+"status": "B",
+"deps": [
+"dip0",
+"ck15"
+],
+"cat": "C"
+},
+{
+"id": "mpX",
+"g": "§5 二阶",
+"status": "B",
+"deps": [
+"bgX"
+],
+"cat": "C"
+},
+{
+"id": "evprem",
+"g": "§5 二阶",
+"status": "E",
+"deps": [
+"cross0",
+"bgX",
+"mpX",
+"A_Prule",
+"A_ext"
+],
+"cat": "E"
+},
+{
+"id": "gdiff",
+"g": "§5 二阶",
+"status": "V",
+"deps": [
+"eom2",
+"L_G12"
+],
+"cat": "A"
+},
+{
+"id": "l0mass",
+"g": "§5 二阶",
+"status": "B",
+"deps": [
+"dip0"
+],
+"cat": "C"
+},
+{
+"id": "Gcoef",
+"g": "附录 C",
+"status": "V",
+"deps": [
+"l2tid"
+],
+"cat": "A"
+},
+{
+"id": "Gcorr",
+"g": "附录 C",
+"status": "B",
+"deps": [
+"Gcoef",
+"l2tid",
+"L_G12"
+],
+"cat": "C"
+},
+{
+"id": "ABinvalg",
+"g": "§6 精确解",
+"status": "V",
+"deps": [
+"L_AB"
+],
+"cat": "A"
+},
+{
+"id": "ABinv",
+"g": "§6 精确解",
+"status": "V",
+"deps": [
+"L_AB",
+"ABinvalg"
+],
+"cat": "C"
+},
+{
+"id": "Bon0",
+"g": "§6 精确解",
+"status": "V",
+"deps": [
+"ABinv",
+"L_Bonnor"
+],
+"cat": "A"
+},
+{
+"id": "B1",
+"g": "§6 精确解",
+"status": "V",
+"deps": [
+"ABinv"
+],
+"cat": "A"
+},
+{
+"id": "B2",
+"g": "§6 精确解",
+"status": "B",
+"deps": [
+"ABinv"
+],
+"cat": "D"
+},
+{
+"id": "T1",
+"g": "§6 精确解",
+"status": "B",
+"deps": [
+"ABinv",
+"eom1"
+],
+"cat": "D"
+},
+{
+"id": "naive",
+"g": "§6 精确解",
+"status": "B",
+"deps": [
+"ABinv"
+],
+"cat": "D"
+},
+{
+"id": "psi",
+"g": "§6 精确解",
+"status": "B",
+"deps": [
+"ABinv"
+],
+"cat": "D"
+},
+{
+"id": "fifth",
+"g": "§6 精确解",
+"status": "B",
+"deps": [
+"psi"
+],
+"cat": "D"
+},
+{
+"id": "r2L",
+"g": "§6 精确解",
+"status": "V",
+"deps": [
+"L_FE",
+"L_Bonnor"
+],
+"cat": "B"
+},
+{
+"id": "nearext",
+"g": "§6 精确解",
+"status": "E",
+"deps": [
+"B1",
+"B2",
+"r2L"
+],
+"cat": "E"
+}
+]

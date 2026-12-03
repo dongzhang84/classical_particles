@@ -1,0 +1,401 @@
+% Compile with xelatex (Lean excerpts contain Unicode):
+%   xelatex lean_formalization_limits_en && bibtex lean_formalization_limits_en && xelatex ... && xelatex ...
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmonofont{Menlo}[Scale=0.82]
+\usepackage{newunicodechar}
+\newunicodechar{ₗ}{\textsubscript{l}}
+\usepackage{microtype}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,longtable}
+\usepackage{graphicx}
+\usepackage{fancyvrb}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\fvset{fontsize=\small,frame=single,framesep=2mm,rulecolor=\color{black!35}}
+\newcommand{\lean}{\texttt}
+
+\title{What a Lean Formalization Establishes About a Physics Derivation:\\Lessons from the Motion of a Small Charged Black Hole}
+\author{Dong Zhang\thanks{Email: \href{mailto:dongzhanghz@gmail.com}{dongzhanghz@gmail.com}}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+What does a machine-checked proof establish about a paper in theoretical physics? We study this question on a concrete case, a derivation of the first- and second-order motion of a small charged black hole in Einstein--Maxwell theory. The derivation was divided into 97 claims with explicit dependencies. Thirty-five claims have an algebraic content proved in 94 Lean theorems, and 24 computational claims were recomputed by independent implementations, most of them by newly started AI agents that had never seen the paper or our code. The other 38 claims are definitions, modeling assumptions, results from the literature, and analytic arguments. We describe how a near-zone coefficient matrix was computed twice and then used as an explicit input to Lean proofs of a solvability condition, and how a second-order equation of motion was checked as an identity in a truncated algebra of coordinate jets. We then classify the 62 claims that are not in Lean by the obstacle that keeps them out. The dividing line does not run between mathematics and physics. It runs between finite algebra, which can be checked mechanically and was, analysis, which is mathematics but needs libraries or proofs that do not yet exist, and modeling and interpretation, which are not mathematical statements at all. The independent recomputations found more errors than the formalization did, and these errors lay in calculations, specifications, and descriptions rather than in deductions. We argue that the useful output of such a project is not the label ``formally verified'' but a dependency graph that locates every remaining premise.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+An interactive theorem prover checks that a stated conclusion follows from stated premises. For a paper in pure mathematics, the premises are axioms and earlier theorems, and the conclusion is the theorem the paper claims. Formalizing such a paper is laborious, but there is no doubt about what success would mean. For a paper in theoretical physics, it is less clear. The paper claims something about a physical system, here the motion of a small black hole, and the route from that system to any formal statement passes through modeling choices, approximation schemes, conventions, and results imported from other work. A verified identity between coordinate expressions does not by itself show that a black hole moves in a particular way.
+
+This does not make formalization decorative. Long calculations in physics contain algebraic errors, and published coefficients are sometimes wrong. Writing a statement precisely enough for a proof assistant forces every hidden premise into the open. The question we address is narrower and more practical: in a real research derivation, which parts can a proof assistant check, which parts can it not, and why?
+
+Interest in this question is growing. HepLean, now PhysLean, builds reusable definitions and theorems for high-energy physics in Lean~\cite{ToobySmith2025}. Douglas recently formalized the Seiberg--Witten solution by stating its physical input as named postulates and auditing, for every downstream result, which postulates it uses~\cite{Douglas2026}. Work on autoformalization of physics problems stresses a different risk, that a formal statement may be valid but fail to say what its informal source says~\cite{Meadows2026}. Proof assistants have also been used for relativity in a first-order axiomatic setting~\cite{Stannett2014}, for ordinary differential equations with verified numerics~\cite{Immler2012}, and for differential topology in Lean~\cite{vanDoorn2023}. Our case adds a research calculation that combines field equations, matched asymptotic expansions, large computer-algebra computations, and a convention-dependent split of the field into singular and regular parts.
+
+The case is a derivation of the motion of a small charged black hole in an electrovacuum background~\cite{ZhangMotion}. Rather than attach a single label such as ``formally verified'' to it, we divided it into 97 claims, recorded the dependencies between them, and assigned each claim the strongest evidence it has: a Lean proof, an independent recomputation, an argument in the paper, an assumption, or a citation. This paper reports what that exercise showed.
+
+Our main conclusions are these. First, the dividing line is not between mathematics and physics. Lean checked the finite algebra of the derivation, including steps that are clearly physics, such as the explicit second-order equation of motion. It did not check several steps that are clearly mathematics, such as propagation of singularities or the existence of a gauge, because they are analysis and the necessary libraries do not exist. Only a minority of the remaining claims, the modeling assumptions and the physical interpretation, are outside formalization in principle. Second, independent recomputation and formal proof check different things, and in this project recomputation found more errors. Third, the most useful product is the dependency graph itself, because it shows a reader exactly which premises each conclusion still rests on.
+
+Section~\ref{sec:background} gives the necessary background on Lean and on the physics problem. Section~\ref{sec:levels} separates four questions that ``verification'' can mean. Section~\ref{sec:method} describes the dependency graph, the recomputations, and the Lean development. Section~\ref{sec:cases} follows three paths through the derivation in detail. Section~\ref{sec:findings} lists the errors that the checks found and which check found each. Section~\ref{sec:limits} classifies the claims that are not in Lean by their obstacle. Section~\ref{sec:physmath} compares physics with mathematics on this point, and Sec.~\ref{sec:recommend} proposes how to report such work.
+
+%======================================================================
+\section{Background}\label{sec:background}
+%======================================================================
+
+\subsection{Lean and Mathlib}
+
+Lean~4 is a functional programming language and interactive theorem prover based on dependent type theory~\cite{deMoura2021}. A proof is a term whose type is the statement being proved, and a small trusted kernel checks every such term. Automation, such as the tactic \lean{linear\_combination} used throughout this project, constructs proof terms but is not itself trusted: whatever it produces is checked by the kernel. Mathlib is the community library of formalized mathematics on which most Lean work builds~\cite{Mathlib2020}. It covers algebra, analysis, topology, and parts of differential geometry, and it grows continually.
+
+Two features matter for this paper. First, a theorem can depend on axioms beyond Lean's foundations, either standard ones or new ones declared by the user, and on the escape hatch \lean{sorry} that admits an unproved statement. The command \lean{\#print axioms} lists exactly what a theorem depends on. In our development every theorem depends only on the three standard axioms \lean{propext}, \lean{Classical.choice}, and \lean{Quot.sound}, or on a subset of them. A script runs this check for all 94 theorems, and a continuous-integration job runs the script on every change to the Lean code. Second, Lean checks the statement that was written, not the statement that was meant. Whether a Lean statement says what the paper says is a question for human readers.
+
+\subsection{The physics problem}
+
+The physics question is how a small black hole of mass $M$ and charge $q$ moves in a background spacetime that itself carries an electromagnetic field. When the body has both mass and charge, its gravitational and electromagnetic perturbations are coupled through the background field, and its motion receives gravitational and electromagnetic self-forces and a mixed contribution. Reviews of the self-force problem are given in Refs.~\cite{Poisson2011,Barack2019}. The coupled first-order equation had previously been proposed from a point-particle prescription~\cite{Zimmerman2014}.
+
+The derivation follows the method of Gralla and Wald~\cite{Gralla2008}. One considers a one-parameter family of exact Einstein--Maxwell solutions in which the body shrinks to a point. Far from the body, the solution is the background plus perturbations. Near the body, after rescaling by its size, it is a Reissner--Nordstr\"om (RN) black hole plus perturbations driven by the far field. At each order the near-zone equations take the form ``linear operator on unknowns equals source,'' with the same operator at every order. They have a solution only if the source satisfies a solvability condition, and that condition is the equation of motion. The near-zone calculation is long: at each order one must linearize the Einstein--Maxwell equations about RN, project onto the relevant angular sector, and reduce a matrix. The result at first order is that the body follows the test-particle Lorentz-force equation in a regular part of its own field. At second order the same form persists, with a caveat in general electrovacuum that we discuss in Sec.~\ref{sec:path-second}.
+
+For this paper only the logical structure matters. The derivation consists of definitions and conventions, assumptions about the family of solutions, imported results, large symbolic calculations, finite algebra built on those calculations, analytic arguments, and physical interpretation. Each kind of step calls for a different kind of check.
+
+%======================================================================
+\section{What is being verified?}\label{sec:levels}
+%======================================================================
+
+``Verifying'' a physics derivation can mean four different things, and it helps to keep them apart (Fig.~\ref{fig:questions}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/lim_questions.pdf}
+\caption{Four questions that ``verification'' can mean, and which kind of evidence addresses each. A filled circle marks the main check for a question and an open circle a partial check. Lean answers the third question. The first is answered by people reading the formal statements, the second mainly by independent recomputation, and the fourth by analysis, limits, and comparison with exact solutions.}
+\label{fig:questions}
+\end{figure}
+
+The first question is whether a formal statement expresses the intended claim. In our project the explicit second-order equation is stated in Lean as an identity for the coefficient of $\lambda^2$ in a truncated algebra. Whether that identity is the equation of motion of the paper depends on how the jets, the truncation, and the Lorentz-force equation were encoded. No proof assistant can settle this. We reduced the risk by checking the encoded curvature against known solutions and by having the statements reviewed, as described in Sec.~\ref{sec:lean}.
+
+The second question is whether the inputs were calculated correctly. A theorem that takes a coefficient matrix as given says nothing about whether that matrix is right. Independent recomputation addresses this question. A formal proof can address it too, but only if the calculation itself is formalized, which for the largest calculations we did not do.
+
+The third question is whether the conclusion follows from the inputs. This is exactly what Lean checks, and it checks it completely.
+
+The fourth question is whether the premises apply to the physical system in the regime of interest. Does the assumed family of solutions exist? Is a matched asymptotic expansion valid? Is the chosen split into singular and regular fields the physically right one? These questions are answered, when they are answered at all, by analysis, by limiting cases, and by comparison with exact solutions. A proof assistant can help only with the parts that are mathematical, and only after someone has proved them.
+
+The rest of the paper is organized around this separation. When we say that a node of the dependency graph has ``Lean status,'' we mean that its third question has been answered by a Lean proof, not that all four have.
+
+%======================================================================
+\section{How the evidence was produced}\label{sec:method}
+%======================================================================
+
+\subsection{The dependency graph}\label{sec:graph}
+
+We divided the paper into claims small enough that each has one kind of evidence. When a result had parts with different evidence, we split it. For example, the induced-dipole result of the paper consists of an algebraic statement, that certain explicit functions satisfy a system of ordinary differential equations, and an analytic statement, that these are the only solutions regular at the horizon. The first is proved in Lean. The second needs a completeness argument and boundary conditions, so it is a separate node. An edge from node $A$ to node $B$ means that the argument for $B$ uses $A$.
+
+Each node carries one status, the strongest check it has received. The six statuses and their counts are listed in Table~\ref{tab:status} and shown in Fig.~\ref{fig:counts}(a). A status is not a probability that the claim is true. It records what kind of evidence exists and therefore what kind of error remains possible.
+
+\begin{table}[t]
+\centering
+\caption{Evidence statuses of the 97 nodes. The categories partition the nodes, but every physical conclusion depends on nodes of several statuses.}
+\label{tab:status}
+\begin{tabular}{p{0.36\textwidth}rp{0.44\textwidth}}
+\toprule
+Status & Nodes & Example \\
+\midrule
+Starting definition or convention & 5 & Einstein--Maxwell equations and sign conventions \\
+Assumption & 5 & Existence of the one-parameter family of solutions \\
+Literature input & 9 & Hadamard form of the singular field \\
+Argument in the paper & 19 & Existence of a suitable gauge (P gauge) \\
+Independent recomputation or check & 24 & Near-zone coefficient matrix \\
+Lean theorem & 35 & Left null space of the matrix \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/lim_counts.pdf}
+\caption{(a) The 97 nodes of the dependency graph by evidence status. (b) The 62 nodes without Lean status, classified by the principal obstacle that keeps them out of the Lean development (Sec.~\ref{sec:limits}).}
+\label{fig:counts}
+\end{figure}
+
+The graph is an inventory of proof obligations as much as a record of checks. Its construction involves judgment, and a graph that omits a premise makes everything downstream look better supported than it is. We therefore kept explicit nodes for the conventions and assumptions, even though nothing can be checked about them, and we reviewed every node statement against the paper. We also maintained a table that maps every numbered equation of the paper to its node, so that a reader can start from any equation and find its evidence.
+
+The first-order equation of motion has 42 upstream nodes including itself: 15 Lean nodes, 8 independently recomputed nodes, 9 arguments in the paper, 3 assumptions, 3 literature inputs, and 4 starting points (Fig.~\ref{fig:graph}). The statement ``every calculation upstream of the first-order equation has been independently checked'' is true and useful. It is also much weaker than ``the first-order equation has been formally proved,'' because 19 of the 42 nodes are outside every mechanical check. The second-order result in general electrovacuum has 43 upstream nodes, including two assumptions that the vacuum result does not need: a rule assigning certain background-only terms to the singular field, and the extension of that rule to magnetic and time-dependent backgrounds.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/lim_eom1_graph.pdf}
+\caption{The 42 nodes upstream of the first-order equation of motion, after transitive reduction. Colors give the evidence status: purple for starting definitions, red for assumptions, gray for literature inputs, yellow for arguments in the paper, blue for independent recomputations, and green for Lean theorems. The equation itself is a yellow node: it is the combination of its upstream nodes, and its own status is ``argument.'' Every blue node has been computed by two independent implementations, and every green node is a Lean theorem whose premises are its incoming edges.}
+\label{fig:graph}
+\end{figure}
+
+\subsection{Independent recomputation}\label{sec:recompute}
+
+The larger calculations were recomputed five times (Appendix~\ref{app:recompute}). In the first three runs and the fifth, the recomputation was done by a newly started AI agent. The agent received only a written specification of conventions and tasks, with no results. It worked in a separate directory, could not read the paper, our code, or the internet, and afterward we inspected every tool call to confirm this. In the first three runs it used Maxima's \lean{ctensor} package to compute curvature and the Maxwell equations from the metric and potential components, in exact rational arithmetic, without any prederived linearized formulas. We call such a run \emph{epistemically blind}: the calculator did not know the answer. The fourth run was done by a different AI system whose programs were isolated from the project but which had read the paper while reviewing the specification, so it is an independent implementation but not blind. The fifth run completed three items left open by the fourth. Two of them were near-zone calculations done in Maxima with exact arithmetic, and one was a high-precision numerical coefficient of an exact solution, computed in Python.
+
+A second AI system compared the outputs. For exact outputs the comparison was entry by entry, or, where two calculations used different bases for a solution space, by equality of row spaces. For numerical outputs we recorded parameter values and precision. Passing a gauge identity was treated as a necessary consistency check, never as a way to decide between two different results.
+
+The point of blindness is that two implementations of the same specification can share any error the specification contains, and a calculator who has seen the expected answer can be drawn toward it. Both happened in this project, as Sec.~\ref{sec:findings} describes.
+
+\subsection{The Lean development}\label{sec:lean}
+
+Mathlib contains Riemannian geometry in part but no ready-made formulation of the Einstein--Maxwell equations on a Lorentzian manifold. We therefore did not state anything on a manifold. The 94 theorems use four techniques, each of which reduces a statement about fields to finite algebra.
+
+\paragraph{Jets at a point.} The metric, its inverse, the field strength, and their first few derivatives at one point are represented by arrays of real numbers, and the connection, the Riemann and Ricci tensors, the Einstein tensor, the electromagnetic stress tensor, and the Maxwell divergence are written as rational expressions in those arrays. A statement such as ``a constant rescaling $(g,A)\to(c^2g,cA)$ maps solutions to solutions'' then becomes a polynomial identity among these expressions. To confirm that the expressions follow our conventions, we checked that the RN solution satisfies the field equations when written the same way.
+
+\paragraph{A truncated algebra.} For the second-order equation of motion we built the algebra $J_2=\mathbb R[\lambda]/(\lambda^3)$ of power series truncated after $\lambda^2$. In it we proved that the truncated inverse metric is an inverse and that the truncated square root used for the normalization of the four-velocity is a square root, and that it is unique. The Lorentz-force equation along a trajectory $x^i=\lambda Z^{(1)i}+\lambda^2Z^{(2)i}$ is then a finite computation in $J_2$.
+
+\paragraph{Certificates.} Many identities are too large for Lean's simplifier, or require finding coefficients. We used computer algebra to find a certificate, such as the coefficients of a linear combination of hypotheses or the steps of an exact elimination, and Lean checks the certified identity. Where the certificate came from does not matter, since Lean checks it. This is the familiar idea of certificate-based verification of computer-algebra results~\cite{Harrison1998,Hales2017}.
+
+\paragraph{Conditional theorems.} A theorem that uses the output of a large calculation receives that output as data. The coefficient matrix of the near-zone equations, for example, is a definition in Lean whose 135 entries were generated by a script from the computed matrix rather than typed by hand. Every theorem about it is conditional on those entries being correct, and that condition is what the independent recomputation checks. The two kinds of evidence are therefore complementary by design, as Fig.~\ref{fig:pipeline} illustrates.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/lim_pipeline.pdf}
+\caption{How a calculation and a formal proof combine. The coefficient matrix is computed by our program and by a blind recomputation, and the two agree entry by entry. A script writes the matrix into Lean as a definition, a computer-algebra system supplies certificates, and Lean proves the null space and the master relation. A continuous-integration job checks on every change that no theorem uses an axiom beyond the three standard ones. The lower part lists what this chain checks and what it leaves to other arguments.}
+\label{fig:pipeline}
+\end{figure}
+
+Three short excerpts show what the statements look like. The first states that the vector $w_1$ applied to the data block of the matrix gives the coefficients of the master relation of the paper:
+\begin{Verbatim}
+theorem L3 (M q : ℚ) :
+    lmul w₁ (AD M q) = ![2 * M, -4 * M, 0, 0, 4 * q, -4 * q]
+\end{Verbatim}
+Here \lean{AD M q} is the data block, a definition whose entries came from the calculation. The theorem is exact in the symbols $M$ and $q$. A companion theorem proves that every left null vector of the unknown block is a combination of $w_1,\dots,w_4$, so the master relation is the only constraint.
+
+The second is the one theorem that uses Mathlib's asymptotic notation rather than finite algebra. It says that if a truncated near-zone field makes the field equations hold up to $O(\lambda^4)$, then each order of the hierarchy holds separately:
+\begin{Verbatim}
+theorem hier_unique (E₁ : X →ₗ[ℝ] X) (Q : X →ₗ[ℝ] X →ₗ[ℝ] X)
+    (C : X →ₗ[ℝ] X →ₗ[ℝ] X →ₗ[ℝ] X) (hQ : ∀ a b, Q a b = Q b a)
+    (G₁ G₂ G₃ : X)
+    (h : (fun l : ℝ => let δ := l • G₁ + l ^ 2 • G₂ + l ^ 3 • G₃;
+           E₁ δ + Q δ δ + C δ δ δ) =O[nhds 0] (fun l : ℝ => l ^ 4)) :
+    E₁ G₁ = 0 ∧ E₁ G₂ + Q G₁ G₁ = 0 ∧
+    E₁ G₃ + (2 : ℝ) • Q G₁ G₂ + C G₁ G₁ G₁ = 0
+\end{Verbatim}
+The premise $O(\lambda^4)$ is where analysis enters: it follows from the field equations and from the remainder of the asymptotic expansion, which is part of the assumed family of solutions and is not proved in Lean.
+
+The third is the explicit second-order equation of motion:
+\begin{Verbatim}
+theorem eom2x (P : Eom2.Fields) (tr : Eom2.Traj) (qM : ℝ)
+    (ha : ∀ k, P.a k = qM * P.E k)
+    (hT1 : ∀ k l m, P.T k l m = P.T l k m)
+    (hT2 : ∀ k l m, P.T k l m = P.T k m l)
+    (hWa : ∀ j i k, P.W j i k = -P.W j k i)
+    (hWc : ∀ j i k, P.W j i k + P.W i k j + P.W k j i = 0) (i : Fin 3) :
+    (Eom2.resid P tr qM i).c2 = tr.Z2dd i - Eom2.rhs P tr qM i
+\end{Verbatim}
+Its premises are visible in the statement: the zeroth-order Lorentz force ($a_k=(q/M)E_k$), the symmetry of the cubic coefficient $T$ of $g_{00}$, and two algebraic symmetries of the curvature. Everything else, including the perturbations and the third-order components of the background metric that the Fermi form leaves free, is arbitrary.
+
+Two further safeguards concern the first question of Sec.~\ref{sec:levels}. The definitions of curvature were tested on known solutions, as mentioned above, and selected statements were also evaluated at random rational values in a separate script to catch a statement that is provable but wrong. The statements of the earlier theorem groups were reviewed line by line against the paper by a second AI system. These measures reduce, but cannot remove, the risk that a correct proof establishes the wrong statement.
+
+%======================================================================
+\section{Three paths through the derivation}\label{sec:cases}
+%======================================================================
+
+\subsection{From the coefficient matrix to first-order motion}\label{sec:path-first}
+
+At each near-zone order, the equations in the electric-parity, time-even sector with angular momentum $\ell=1$ can be written as
+\begin{equation}
+\mathsf A\,d+\mathsf U\,u=s ,
+\label{eq:matrixform}
+\end{equation}
+where $d$ collects six vectors of far-zone data, $u$ nine unknown vectors, and $s$ the source. The unknown block $\mathsf U$ has rank five, so it has a four-dimensional left null space. For any left null vector $w$, Eq.~\eqref{eq:matrixform} implies $w\mathsf A d=ws$, and one combination $w_1$ gives the master relation of the paper. At the first near-zone order it reduces to the zeroth-order Lorentz force $M\boldsymbol a=q\boldsymbol E$, and at the second order, after the far-zone data and the source are inserted, to the first-order equation of motion.
+
+The evidence on this path is layered. The 135 entries of the matrix were computed by our program and recomputed blind in Maxima, entry by entry. The source $w_1s$ was computed in two different ways in our code and also recomputed blind. The pure-gauge test, which requires that a gauge perturbation produce data in the null space, was passed for the four generators used in the paper and for seven further generators chosen by the blind recomputation, and these checks are themselves Lean theorems. Lean then proves that $w_1,\dots,w_4$ span the left null space, that the master relation has the stated coefficients, that the other three null vectors give only identities, that the solvability condition is necessary, and that substituting the data and source into the master relation gives exactly the first-order equation. No step from the matrix to the equation of motion is done by hand.
+
+What this path does not check is equally specific. That the equations reduce to one angular sector rests on smoothness and on the symmetry of the linearized operator, an argument on function spaces. That the far-zone field is a retarded solution plus a smooth field rests on propagation of singularities for normally hyperbolic systems. That only the regular field enters the data rests on the published Hadamard form of the singular field. And the reading of a solvability condition as an equation of motion rests on the assumed family of solutions. All of these appear as upstream nodes in Fig.~\ref{fig:graph}, colored yellow, gray, or red.
+
+\subsection{The explicit second-order equation}\label{sec:path-second}
+
+The paper writes the second-order equation of motion explicitly in accelerated Fermi coordinates of the background. The equation contains many terms quadratic in the first-order displacement, in the first-order regular field, or mixed, and terms involving the covariant derivative of the background curvature that comes from the cubic part of $g_{00}$. Writing it by hand is error-prone, and in fact one term was initially missing (Sec.~\ref{sec:findings}).
+
+The Lean check proceeds as in Fig.~\ref{fig:jets}. At a point of the worldline, the background metric is represented by its jet in Fermi coordinates, the perturbations by arbitrary arrays, and the fields along the trajectory by their Taylor polynomials. In $J_2$ the coordinate-time Lorentz-force equation is expanded in $\lambda$. The main theorem states that the coefficient of $\lambda^2$ equals the displayed equation, and two companion theorems state that the coefficients of $\lambda^0$ and $\lambda^1$ are the zeroth-order equation and the first-order equation. A separate theorem derives the cubic coefficient of $g_{00}$ from the jet of the Fermi metric, with the Riemann tensor and its covariant derivative defined from the jet.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/lim_jets.pdf}
+\caption{The check of the explicit second-order equation. Jets at a point, their Taylor polynomials along the trajectory, and the algebra $J_2$ are finite objects, so the coefficient of each power of $\lambda$ is a finite identity. The premises are listed below the diagram. What is not in Lean is that the jets come from smooth solutions, which needs the analytic setting, and that the body obeys this test-body equation at all, which is the physical claim of the paper.}
+\label{fig:jets}
+\end{figure}
+
+This establishes that the displayed equation is the correct component expansion of the test-body equation, with nothing omitted. It does not establish that a charged black hole follows the test-body equation at second order. That claim rests on the near-zone solvability condition. In a vacuum background the near-zone calculation supports it directly. In general electrovacuum, the calculation rules out a force from the product of static uniform background fields and acceleration with the body's first-order field, and order counting excludes products involving time derivatives at this order. Terms built only from background data do appear. Assigning them to the singular field is an explicit assumption of the paper, and extending that assignment from the computed static electric case to magnetic and time-dependent backgrounds is a second assumption. Lean checks the equation. The two assumptions remain physical premises.
+
+\subsection{An exact solution and a split-dependent test}\label{sec:path-exact}
+
+The Alekseev--Belinski solution describes a small charged black hole held at rest outside a larger charged source by the balance of gravity and electric repulsion~\cite{AlekseevBelinski2007}. It offers a test that does not depend on the near-zone method. From the horizon area, charge, and surface gravity of the small hole and the total mass and charge of the system, one forms a ratio $B$ of the exact balance condition to the test-body balance condition. Because it is built from invariants, $B$ does not depend on coordinates or on how the field is split into singular and regular parts. Its first-order coefficient has a closed form. In Lean we proved the rational identity that yields it, given the derivative rules for products, quotients, and square roots and the formulas of the exact solution, which are premises.
+
+A test of the rule ``the body is at rest in its regular field'' is different, because it requires extracting a regular field from the exact solution, and that extraction is a convention. At first order the specified extraction agrees with the balance condition to the order computed. At second order, the naive rule of assigning every smooth term to the regular field fails a test that any correct rule must pass: in the Majumdar--Papapetrou limit, where two extremal sources balance at every separation, it leaves a nonzero residual. A split adapted to that limit passes it, but leaves a residual away from extremality. A closed form for this residual was inferred from exact calculations at six parameter values. It is a conjecture for general parameters, not a theorem.
+
+The exact solution therefore tests consequences of a split and rules out a wrong one, but it does not single out a covariant second-order singular field for a general background. This boundary is part of the physics of the problem. It would remain if every algebraic step were formalized.
+
+%======================================================================
+\section{What the checks found}\label{sec:findings}
+%======================================================================
+
+Table~\ref{tab:errors} lists the errors found during the verification, with the check that found each one. Three observations stand out.
+
+\begin{table}[t]
+\centering\small
+\caption{Errors found during verification, the check that found each, and its nature. None changed a conclusion of the paper, but several changed equations or statements in it.}
+\label{tab:errors}
+\begin{tabular}{p{0.42\textwidth}p{0.22\textwidth}p{0.24\textwidth}}
+\toprule
+Error & Found by & Nature \\
+\midrule
+A term $\tfrac23\dot R_{0jik}Z^jZ^k$ missing from the explicit second-order equation & Review of the derivation script by a second AI system & Calculation (time dependence of the curvature dropped) \\
+A differential equation attributed to a single Einstein component came from a combination of Einstein and Maxwell components & Second blind recomputation & Description of a calculation \\
+Five printed coefficients in a matrix of earlier work, and three printed expressions in another earlier paper & Our calculation, confirmed by pure-gauge tests and recomputation & Errors in the literature \\
+A balance radius held fixed in the specification although it varies with the expansion parameter & Fourth recomputation, which disagreed & Specification \\
+Residual gauge freedom and the angular average of a mass-like quantity not stated & Fourth recomputation, which disagreed until the gauge was matched & Description of a calculation \\
+A series truncation one order too short in an auxiliary program, making a second-order coefficient wrong by about 3\% & Fifth recomputation, at exact parameter values & Calculation (the published numbers came from another program) \\
+A script reading an outdated cached file, so the pipeline could not be rerun from scratch & Writing the fifth specification & Reproducibility \\
+A remainder term in the statement of a monopole correction & Lean, which could not prove the first version & Statement \\
+Several signs and factors in the text (a potential sign, a factor $\tfrac12$ in a gauge transformation, a parity label) & Read-throughs of the final text & Description \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+First, most errors were not errors of deduction. They were errors in what was computed, in what was written down about a computation, or in the specification given to the recomputation. A proof of the downstream algebra would not have found any of them, because each lay upstream of the formal statements or in the translation between the paper and its code.
+
+Second, disagreement was informative only when it was investigated. In the fourth recomputation one coefficient did not match. The cause was not the recomputation but our specification, which had fixed a radius that should vary. Another mismatch disappeared when the recomputation was run in the same gauge as ours, and it showed that the paper had not stated its gauge freedom. Had we treated agreement as the goal, these would have looked like failures of the recomputation. Treated as information, they improved the paper.
+
+Third, formalization exerted a different kind of pressure. To state the monopole correction as a theorem, its parameter dependence and remainder had to be made precise, and our first statement was wrong. The missing curvature term, by contrast, was found by reviewing the derivation script, and the Lean statement was written for the corrected equation. Had the Lean statement been written for the original equation, the proof would have failed rather than certify a wrong result. In this sense formalization is a strong guard against false algebra, but it engages only once someone writes the statement.
+
+%======================================================================
+\section{Why the remaining claims are outside the Lean development}\label{sec:limits}
+%======================================================================
+
+Table~\ref{tab:limits} classifies the 62 nodes without Lean status by the principal obstacle, with an example of each. A node can involve several obstacles. The induced-dipole node, for instance, has an algebraic part that could be checked in Lean and a completeness part that needs analysis, and we count it under its principal obstacle. Figure~\ref{fig:layers} arranges the classes into three layers.
+
+\begin{table}[t]
+\centering\small
+\caption{Principal obstacle for each of the 62 nodes without Lean status, with an example. Counts refer to nodes of the dependency graph, not to the difficulty of the underlying mathematics.}
+\label{tab:limits}
+\begin{tabular}{p{0.3\textwidth}rp{0.54\textwidth}}
+\toprule
+Obstacle & Nodes & Example \\
+\midrule
+Definition or convention & 5 & The definition of the second-order regular field \\
+Model assumption or assignment rule & 5 & Existence of the family and validity of matched expansions, the assignment of background-only terms \\
+Known analysis or geometry not formalized here & 8 & Propagation of singularities, completeness of the dipole solutions, existence of P gauge \\
+Symmetry argument on spaces of fields & 3 & Decoupling of angular and parity sectors \\
+Finite but large calculation & 18 & The 135-entry matrix, the second-order near-zone conditions \\
+Numerical calculation or limit & 5 & A coefficient of the exact solution and its limit at extremality \\
+Approximation without remainder estimate & 1 & No new leading-order structure near extremality \\
+Physical synthesis or interpretation & 8 & ``The local forces all come from the regular field'' \\
+Literature input & 9 & Local coefficients of the regular field, the exact solution itself \\
+\midrule
+Total & 62 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/lim_layers.pdf}
+\caption{Three layers of a physics derivation, with the number of nodes in each class. Finite algebra can be checked mechanically, and the 18 large calculations outside Lean are limited only by engineering. Analysis is mathematics but needs libraries or proofs that do not yet exist. Definitions, assumptions, and interpretation are not mathematical statements and are judged by their consequences. Literature inputs fall into all three layers.}
+\label{fig:layers}
+\end{figure}
+
+\paragraph{Definitions.} A definition can be written in Lean, but nothing about it is proved by doing so. In mathematics a definition is the object of study, and the question whether it is ``correct'' does not arise. In physics it does. The paper defines the second-order regular field in one way, and another author defines it differently, which changes the form of the second-order equation. Which definition is appropriate depends on the role the quantity plays elsewhere in physics. That is not a formal question.
+
+\paragraph{Model assumptions.} The paper is about a black hole, but its theorems are about a one-parameter family of solutions with certain limits. Choosing that model is a modeling decision, motivated by earlier work, not a deduction. The assumption that the near-zone limit is a subextremal RN black hole is motivated by the uniqueness of stationary charged black holes, but uniqueness does not imply that the limit of the family is stationary. Some parts of the model assumptions are mathematical statements: that such a family of Einstein--Maxwell solutions exists, and that its far- and near-zone expansions are valid and match. Gralla and Wald state the corresponding properties as assumptions of their framework~\cite{Gralla2008}, and the method of matched expansions is reviewed in Ref.~\cite{Pound2015}. We know of no proof of them for the coupled theory, so formalization must wait for a proof. The rule assigning background-only terms to the singular field is of a third kind. It is a convention that can be refuted by a test, as the naive rule was, but cannot be proved, because the covariant definition it would follow from does not yet exist.
+
+\paragraph{Known analysis and geometry.} Eight nodes rest on mathematics that specialists would accept but that is not available in a form Lean can use: propagation of singularities for hyperbolic systems, the Hadamard parametrix, the regularity theory of ordinary differential equations with a regular singular point at a horizon, the existence of a gauge satisfying a system of partial differential equations, and Taylor expansion with remainder under joint smoothness. Formalizing any of these is a substantial project in its own right, more in the nature of library development than of checking one paper. This class is limited by tools, not by content.
+
+\paragraph{Symmetry on spaces of fields.} Three nodes use the fact that the linearized field operator commutes with rotations, reflections, and time reversal, so that sectors of different angular momentum and parity do not mix. The argument is short on paper. Formalizing it requires the operator as a map between function spaces and the group actions on those spaces, which returns us to the previous class. The finite parts, the completeness of the $\ell=1$ structures and the multiplication table of parities, are in Lean.
+
+\paragraph{Large finite calculations.} Eighteen nodes are large calculations whose computational part is finite algebra. The near-zone fields are Laurent polynomials in the radius multiplied by a few angular structures, and the field equations are rational operations on them. In principle these calculations can be checked in Lean by formalizing differentiation and angular projection on such a ring and checking solutions produced externally. We did not build that framework, and we used blind recomputation instead. For some of these nodes the full statement also contains an analytic part, such as completeness of a solution space or a published input, which the framework would not cover.
+
+\paragraph{Numerics.} Five nodes are numerical. A numerical value can be certified by verified interval arithmetic~\cite{Melquiond2008,MartinDorel2016}, which gives a rigorous enclosure at each parameter point. Several of our numerical statements are limits, such as the slope of a coefficient as the large source approaches extremality, and a limit also needs an analytic argument. One closed-form expression was inferred from exact results at six parameter values and remains a conjecture.
+
+\paragraph{Approximation.} One node concludes that the near-extremal limit introduces no new leading-order structure, in a static test-body approximation without a rigorous remainder estimate. Turning such an argument into a theorem requires bounding the remainder, which is usually the hardest part of the mathematics and is often replaced in physics by order-of-magnitude estimates and numerical checks.
+
+\paragraph{Synthesis and interpretation.} Eight nodes combine upstream results into physical conclusions: the equations of motion themselves, and statements such as ``the near zone contributes no local force.'' If all upstream nodes were in Lean, the combination steps could be too. The interpretation, the claim about what a mathematical fact means for the black hole, cannot.
+
+\paragraph{Literature.} Nine nodes are results we cite. Some are known analysis, some are large calculations, and some are exact solutions that could be rederived. We checked several of them and found errors in two earlier papers, which shows that cited coefficients, too, need checking.
+
+Taken together, the classes that are outside formalization in principle, the definitions, model assumptions, and interpretation, account for 18 of the 62 nodes. Most of the rest is outside our Lean development because of engineering effort or missing libraries, and a smaller part waits for mathematics that has not been done. As libraries grow, the fraction of a physics derivation that can be formalized will grow with them, but it will not reach the whole.
+
+%======================================================================
+\section{Physics and mathematics}\label{sec:physmath}
+%======================================================================
+
+Why can a mathematics paper in principle be formalized from axioms to conclusion while a physics paper cannot? The case suggests three differences.
+
+The first is the object. A mathematics paper studies objects that its definitions create. A physics paper studies a system that exists independently of any definition, and the mathematics is a model of it. The step from the system to the model and the step from mathematical results back to claims about the system are not deductions, and no formal system can check them.
+
+The second is method. A mathematics paper aims for every step to be a proof. A physics paper routinely uses methods that are well tested but not proved in the generality used, such as matched asymptotic expansions, perturbation theory without remainder estimates, and conventions for splitting a field. A formal proof can only use them as premises.
+
+The third is computational scale. The calculations in this project produce intermediate expressions with thousands of terms. Mathematics papers sometimes contain computations of this size, and the formal proof of the Kepler conjecture is the standard example of checking them with a proof assistant~\cite{Hales2017}, but it is the norm in physics. Formalizing such calculations needs certificate-checking infrastructure for the relevant algebraic structures.
+
+It is worth adding that most mathematics papers are not formalized either. The difference is that, for a mathematics paper, enough effort would in principle suffice. For a physics paper, the first difference would remain whatever the effort, and the second would remain until mathematicians proved what physicists assume.
+
+%======================================================================
+\section{Recommendations for reporting}\label{sec:recommend}
+%======================================================================
+
+From this experience we suggest that a machine-assisted physics derivation be reported with four linked components.
+
+The first is a dependency graph of small claims, each with a single evidence status and links to the equations of the paper that it supports. The graph should split a claim whenever its parts have different evidence, so that an algebraic part checked in Lean is not presented as a proof of the analytic or physical claim around it.
+
+The second is the formal statements with their premises shown, together with the axiom audit. A theorem that takes a computed object as input should say so, and should not be described as a derivation of that object.
+
+The third is the specifications and reports of independent calculations, including disagreements and how they were resolved. Evidence should be described by what was actually done: a blind exact recomputation, an implementation by someone who had seen the paper, a numerical comparison at stated precision, or a formal proof. A numerical agreement should not be reported as an identity.
+
+The fourth is a short, explicit list of the premises that no check covers: assumptions, conventions, analytic arguments, and interpretation. This list is the honest answer to the question of what remains to be believed.
+
+%======================================================================
+\section{Conclusion}\label{sec:conclusion}
+%======================================================================
+
+In this case study, formal proofs verified the finite algebra of a coupled Einstein--Maxwell derivation, including a long matrix reduction and the complete component expansion of a second-order equation of motion. Independent recomputations checked the inputs of those proofs and found errors that the proofs could not have found. The motion results still depend on assumptions about a family of exact solutions, on analytic properties of asymptotic expansions and singular fields, and, at second order in electrovacuum, on an explicit assignment rule.
+
+This is the sense in which a Lean formalization cannot cover an entire physics derivation. Its boundary is not the boundary between mathematics and physics. It lies first where finite algebra gives way to analysis, which is a matter of libraries and unfinished mathematics, and then where mathematics gives way to modeling and interpretation, which is a matter of physical judgment. Within those boundaries, formalization makes the deductions reliable and, by forcing every premise into the open, makes the remaining obligations visible.
+
+\section*{Data and code availability}
+
+The dependency graph, the Lean sources, the specifications and reports of the five recomputations, and the calculation programs are part of the project repository of Ref.~\cite{ZhangMotion}. They are not yet public and can be requested from the author.
+
+\appendix
+
+%======================================================================
+\section{The five recomputations}\label{app:recompute}
+%======================================================================
+
+Table~\ref{tab:runs} summarizes the five recomputations. In every run the calculator received a specification without results, and the comparison was made by a party other than the calculator.
+
+\begin{table}[h]
+\centering\small
+\caption{The five independent recomputations.}
+\label{tab:runs}
+\begin{tabular}{p{0.04\textwidth}p{0.31\textwidth}p{0.25\textwidth}p{0.27\textwidth}}
+\toprule
+Run & Scope & Calculator and method & Outcome \\
+\midrule
+1 & Background expansion, the 135-entry coefficient matrix, first-order near-zone solution and source & New AI agent, blind, Maxima \lean{ctensor} with exact rationals & All entries agree \\
+2 & Dipole equations and solutions, vacuum second-order condition, $\ell=2$ tidal solution, mass flux & New AI agent, blind, Maxima with exact arithmetic & All agree, and one misattributed equation in the paper was found \\
+3 & Cross terms between background fields and first-order data in electrovacuum & New AI agent, blind, Maxima with exact arithmetic & The condition containing the second-order acceleration agrees exactly \\
+4 & Exact-solution tests, corrections to earlier work, second-order monopole response & Another AI system with isolated programs that had read the paper, exact and high-precision numerics & Agree after one specification error and one unstated gauge were fixed, with three items left open \\
+5 & The three open items: a background-only near-zone term, its Majumdar--Papapetrou test, a second-order coefficient of the exact solution & New AI agents, blind, Maxima exact and Python high precision & All agree, and a truncation error in an auxiliary program was found \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{The Lean development}\label{app:lean}
+%======================================================================
+
+The development uses Lean~4 and Mathlib. Its 94 theorems fall into six groups. Seven concern the solution family and its scaling, six the structure of the near-zone equations (including the asymptotic uniqueness theorem and the completeness of the $\ell=1$ structures), 24 the coefficient matrix and the first-order equation, 18 hand calculations in the first-order derivation, 29 the second-order results (including the twelve theorems on the explicit equation), and 10 the exact solution and the near-extremal limit. A script compiles the project with warnings treated as errors, searches the sources for declared axioms and unsafe code, and runs \lean{\#print axioms} on every theorem, requiring that each depend only on \lean{propext}, \lean{Classical.choice}, and \lean{Quot.sound}. A continuous-integration job runs this script on every change to the Lean sources.
+
+\bibliographystyle{unsrtnat}
+\bibliography{lean_limits}
+
+\end{document}
