@@ -21,13 +21,13 @@ lab = {'A_GW': 'limit assumptions (i)-(iii)', 'A_fam': 'solution family,\nmatche
 assert set(lab) == S, S ^ set(lab)
 col = {'O': ('#e1d5e7', '#9673a6'), 'F': ('#f4cccc', '#a61c00'), 'G': ('#e6e6e6', '#666666'), 'E': ('#fff2cc', '#bf9000'),
        'B': ('#cfe2f3', '#1155cc'), 'V': ('#d9ead3', '#38761d')}
-L = ['digraph G {', 'rankdir=TB; nodesep=0.18; ranksep=0.32; splines=true;',
-     'node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, margin="0.06,0.03", penwidth=1.2];',
+L = ['digraph G {', 'rankdir=TB; nodesep=0.06; ranksep=0.22; ratio=compress; size="6.2,9.6"; splines=true;',
+     'node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=16, margin="0.07,0.03", penwidth=1.2];',
      'edge [color="#8c8c8c", arrowsize=0.5, penwidth=0.8];']
 order = [x['id'] for x in N if x['id'] in S]
 for i in order:
     f, c = col[B[i]['status']]
-    extra = ', penwidth=2.6, fontsize=12' if i == 'eom1' else ''
+    extra = ', penwidth=2.6, fontsize=17' if i == 'eom1' else ''
     L.append(f'"{i}" [label="{lab[i]}", fillcolor="{f}", color="{c}"{extra}];')
 for i in order:
     for d in B[i]['deps']:
