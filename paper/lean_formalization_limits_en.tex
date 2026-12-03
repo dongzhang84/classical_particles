@@ -1,11 +1,29 @@
-% Compile with xelatex (Lean excerpts contain Unicode):
-%   xelatex lean_formalization_limits_en && bibtex lean_formalization_limits_en && xelatex ... && xelatex ...
+% Compiles with pdflatex or xelatex, e.g. latexmk -pdf lean_formalization_limits_en
+% (the Lean excerpts contain Unicode, mapped below for pdflatex).
 \documentclass[11pt,a4paper]{article}
 
-\usepackage{fontspec}
-\setmonofont{Menlo}[Scale=0.82]
+\usepackage{iftex}
 \usepackage{newunicodechar}
-\newunicodechar{ₗ}{\textsubscript{l}}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+  \newunicodechar{δ}{\ensuremath{\delta}}
+  \newunicodechar{•}{\ensuremath{\bullet}}
+  \newunicodechar{₁}{\ensuremath{{}_1}}
+  \newunicodechar{₂}{\ensuremath{{}_2}}
+  \newunicodechar{₃}{\ensuremath{{}_3}}
+  \newunicodechar{ₗ}{\ensuremath{{}_l}}
+  \newunicodechar{ℚ}{\ensuremath{\mathbb{Q}}}
+  \newunicodechar{ℝ}{\ensuremath{\mathbb{R}}}
+  \newunicodechar{→}{\ensuremath{\to}}
+  \newunicodechar{∀}{\ensuremath{\forall}}
+  \newunicodechar{∧}{\ensuremath{\wedge}}
+\else
+  \usepackage{fontspec}
+  \setmonofont{Menlo}[Scale=0.82]
+  \newunicodechar{ₗ}{\textsubscript{l}}
+\fi
 \usepackage{microtype}
 \usepackage[margin=2.6cm]{geometry}
 \usepackage{amsmath,amssymb}

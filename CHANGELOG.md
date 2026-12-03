@@ -6,6 +6,10 @@
 
 ## 2026-11-27
 
+### 短文可用 pdflatex 编译
+
+- `lean_formalization_limits_en.tex` 用 `iftex` 区分引擎：pdflatex 下把 Lean 代码中的 11 个 Unicode 字符映射为数学符号，xelatex 下用 Menlo。`latexmk -pdf`、`latexmk -xelatex`、`latexmk` 均通过，无 Overfull。
+
 ### 形式化边界短文改写（`paper/lean_formalization_limits_en.tex`）
 
 - 在 Codex 初稿基础上重写为完整短文（18 页）：背景（Lean、物理问题）、四个“验证”问题、方法（依赖图、五次重算、Lean 的四种手法与三段真实 Lean 陈述、公理检查与 CI）、三条路径、检查发现的错误（表 2，含发现者与性质）、62 个非 Lean 节点的障碍分类（表 3，每类附例）、物理与数学的差别、报告建议、附录（五次重算、Lean 开发）。
