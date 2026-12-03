@@ -650,7 +650,7 @@ ZP 假设物体在度规 $g+h^{\rm R}$、电磁场 $F+f^{\rm R}$ 中按检验粒
 r^2h_0''-2h_0+4q\,w'=0,\qquad r\,D\,w''+2(Mr-q^2)\,w'-2r\,w+q\,(r\,h_0'-2h_0)=0 .
 \label{eq:dip-mag}
 \end{equation}
-在视界处正则的解只有三个：一是外场解 $w=\tfrac B2(r^2-3q^2)$、$h_0=2qB\,r$，二是转动坐标系 $h_0\propto r^2$，是规范，三是 $w=\mu/r$、$h_0=-\tfrac{2M}q\tfrac\mu r+\tfrac{q\mu}{r^2}$，它是 Kerr--Newman 解对自旋的线性化，自旋 $J=M\mu/q$，满足 $\mu=qJ/M$，即旋磁比 $g=2$。最后一个是物体自身的自旋，是自由参数，不是外场诱导出来的。第四个解含对数，在视界处发散。外场解是有限项多项式，没有 $1/r$ 型的偶极项，所以 $\chi=0$。外场解到 $M$、$q$ 的一次正是 \S\ref{sec:first-near1} 中的 $h_{0i}=2q(\boldsymbol B\times n)_i$。这一结果与 \citet{PereniguezCardoso2022} 对磁响应的结论一致。
+在视界处正则的解只有三个：一是外场解 $w=\tfrac B2(r^2-3q^2)$、$h_0=2qB\,r$，二是转动坐标系 $h_0\propto r^2$，是规范，三是 $w=qJ/(Mr)$、$h_0=-2J/r+q^2J/(Mr^2)$，它是 Kerr--Newman 解对自旋 $J$ 的线性化，磁偶极为 $\mu=qJ/M$，所以 $q\neq0$ 时旋磁比 $g=2$。最后一个是物体自身的自旋，是自由参数，不是外场诱导出来的。第四个解含对数，在视界处发散。外场解是有限项多项式，没有 $1/r$ 型的偶极项，所以 $\chi=0$。外场解到 $M$、$q$ 的一次正是 \S\ref{sec:first-near1} 中的 $h_{0i}=2q(\boldsymbol B\times n)_i$。这一结果与 \citet{PereniguezCardoso2022} 对磁响应的结论一致。
 
 \paragraph{电宇称：规范不变量。}偶宇称的扰动取 $h_{tt}=fH_0\cos\theta$、$h_{rr}=H_2\cos\theta/f$、$h_{AB}=r^2K\cos\theta\,\Omega_{AB}$、$h_{r\theta}=-h_1\sin\theta$、$\delta A_t=a_t\cos\theta$。这里有一个在不带电时不存在的困难：平移原点会在 Coulomb 势中产生电偶极项 $q\,\delta\cdot n/r^2$，在质量项中产生质量偶极，所以“电偶极”本身依赖于原点。物理的量是相对质心的电偶极。静态 $\ell=1$ 的规范矢量 $\xi^r=X(r)\cos\theta$、$\xi^\theta=-Y(r)\sin\theta/r^2$ 包含了这一平移。$q\neq0$ 时可以用 $a_t$ 吸收 $X$、用 $K$ 吸收 $Y$，得到三个规范不变量 $I_1,I_2,I_3$，它们就是 $a_t=K=0$ 规范中的 $H_0$、$H_2$、$h_1$。被吸收的 $X$ 正是把电偶极移到原点的平移，所以这些不变量自动相对质心定义了偶极。把一般解代入，三个不变量只依赖一个幅度 $\kappa$，并且都是 $r$ 的有限项多项式，即
 \begin{align*}
@@ -1243,7 +1243,7 @@ h_{t\phi}=h_0(r)\sin^2\theta,\qquad \delta A_\phi=w(r)\sin^2\theta .
 \end{equation*}
 线性化的 Einstein--Maxwell 方程对 $M$、$q$ 不作展开，精确地化为关于这些函数的常微分方程。
 
-先看磁宇称，方程是正文的 \eqref{eq:dip-mag}。我们在 Laurent 多项式中求通解，只得到三个自由参数，对应正文列出的三个解：外场解 $w=\tfrac B2(r^2-3q^2)$、$h_0=2qB\,r$，转动坐标系 $h_0\propto r^2$，以及 Kerr--Newman 的自旋模式 $w=\mu/r$、$h_0=-\tfrac{2M}q\tfrac\mu r+\tfrac{q\mu}{r^2}$。剩下的一个解含 $\log(r-r_\pm)$，在视界处不正则。自旋模式中 $\mu=qJ/M$ 自动出现，即 Kerr--Newman 解的旋磁比 $g=2$，这本身是对方程的一个检验。
+先看磁宇称，方程是正文的 \eqref{eq:dip-mag}。我们在 Laurent 多项式中求通解，只得到三个自由参数，对应正文列出的三个解：外场解 $w=\tfrac B2(r^2-3q^2)$、$h_0=2qB\,r$，转动坐标系 $h_0\propto r^2$，以及 Kerr--Newman 的自旋模式 $w=qJ/(Mr)$、$h_0=-2J/r+q^2J/(Mr^2)$。剩下的一个解含 $\log(r-r_\pm)$，在视界处不正则。对自旋线性化的 Kerr--Newman 解（磁偶极 $\mu=qJ/M$，$q\neq0$ 时 $g=2$）满足这组方程，这本身是对方程的一个检验。
 
 电宇称的困难在于规范。静态 $\ell=1$ 的规范矢量为 $\xi^r=X(r)\cos\theta$、$\xi^\theta=-Y(r)\sin\theta/r^2$，它使各函数变化
 \begin{align*}
