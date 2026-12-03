@@ -117,7 +117,7 @@ def fig_layers():
     ax.text(4.85, 1.15, 'needs libraries\nor new proofs', fontsize=8.4, color='#555555', style='italic')
     for k, t in enumerate(['definitions: 5', 'assumptions: 5', 'synthesis and', 'interpretation: 8']):
         ax.text(8.9, 5.15 - 0.45 * k, t, fontsize=9.2, color=INK)
-    ax.text(8.9, 2.95, 'not mathematical\nstatements, judged\nby consequences', fontsize=8.4, color='#555555', style='italic')
+    ax.text(8.9, 2.95, 'fit to the physical\nsystem judged by\nconsequences', fontsize=8.4, color='#555555', style='italic')
     ax.text(8.9, 1.15, 'literature inputs: 9\n(across all layers)', fontsize=9.2, color=INK)
     fig.savefig('../figures/lim_layers.pdf', bbox_inches='tight'); plt.close(fig)
 
