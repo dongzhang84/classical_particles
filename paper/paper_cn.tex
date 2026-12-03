@@ -1243,7 +1243,7 @@ h_{t\phi}=h_0(r)\sin^2\theta,\qquad \delta A_\phi=w(r)\sin^2\theta .
 \end{equation*}
 线性化的 Einstein--Maxwell 方程对 $M$、$q$ 不作展开，精确地化为关于这些函数的常微分方程。
 
-先看磁宇称，方程是正文的 \eqref{eq:dip-mag}。我们在 Laurent 多项式中求通解，只得到三个自由参数，对应正文列出的三个解：外场解 $w=\tfrac B2(r^2-3q^2)$、$h_0=2qB\,r$；转动坐标系 $h_0\propto r^2$；以及 Kerr--Newman 的自旋模式 $w=\mu/r$、$h_0=-\tfrac{2M}q\tfrac\mu r+\tfrac{q\mu}{r^2}$。其余的解含 $\log(r-r_\pm)$，在视界处不正则。自旋模式中 $\mu=qJ/M$ 自动出现，即 Kerr--Newman 解的旋磁比 $g=2$，这本身是对方程的一个检验。
+先看磁宇称，方程是正文的 \eqref{eq:dip-mag}。我们在 Laurent 多项式中求通解，只得到三个自由参数，对应正文列出的三个解：外场解 $w=\tfrac B2(r^2-3q^2)$、$h_0=2qB\,r$；转动坐标系 $h_0\propto r^2$；以及 Kerr--Newman 的自旋模式 $w=\mu/r$、$h_0=-\tfrac{2M}q\tfrac\mu r+\tfrac{q\mu}{r^2}$。剩下的一个解含 $\log(r-r_\pm)$，在视界处不正则。自旋模式中 $\mu=qJ/M$ 自动出现，即 Kerr--Newman 解的旋磁比 $g=2$，这本身是对方程的一个检验。
 
 电宇称的困难在于规范。静态 $\ell=1$ 的规范矢量为 $\xi^r=X(r)\cos\theta$、$\xi^\theta=-Y(r)\sin\theta/r^2$，它使各函数变化
 \begin{align*}
@@ -1333,7 +1333,7 @@ X=-\frac{221}{20480}M^3,\quad -\frac{19}{14580}M^3,\quad -\frac{47}{500000}M^3\q
 
 第一步是选一阶场的规范。在 \S\ref{app:dipole} 的通解中，要求它同时满足两个条件：视界处正则，即 $H_0+H_2$ 含因子 $D$。大距离处取标准的近区形式，即 $H_0\to-2ar$、$a_t\to Er$，$H_2$、$K$、$h_1$ 不增长。这两个条件可以同时满足，所得的一阶度规是对角的（$h_1=0$），视界在 $r=r_+$，并且整个解在 $q\to0$ 时平滑地趋于零，与 $q=0$ 时一阶度规为零一致。这两个条件之后，通解中还剩若干自由参数，表~\ref{tab:app-l0} 第一行把它们取为零。
 
-第二步是二阶 $\ell=0$ 的方程。二阶度规取 $g_{tt}\supset f\,P(r)$、$g_{rr}\supset R(r)/f$、势取 $\delta A_t\supset b(r)$，角向部分取面积规范。一阶度规是对角的，所以完整的度规是 $-A\,\dd t^2+B\,\dd r^2+C(\dd\theta^2+\sin^2\theta\,\dd\phi^2)$ 的形式，可以先对一般的 $A$、$B$、$C$ 和 $A_t$ 写出 Einstein--Maxwell 方程，再代入按小参数的展开、取二阶项。投影到 $\ell=0$ 时，$tt$、$rr$ 分量和 Maxwell 方程的 $t$ 分量直接对角度平均。角向分量要取迹 $(E_{\theta\theta}+E_{\phi\phi}/\sin^2\theta)/2$，因为单独的 $E_{\theta\theta}$ 中含有 $\ell=2$ 的无迹部分。这一组方程有 Laurent 多项式解，它在视界处正则，所以视界仍在 $r=r_+$，面积不变。剩下的自由参数只是时间的标度和常数势，所以电荷也不变。
+第二步是二阶 $\ell=0$ 的方程。二阶度规取 $g_{tt}\supset f\,p(r)$、$g_{rr}\supset s(r)/f$、势取 $\delta A_t\supset b(r)$，角向部分取面积规范。一阶度规是对角的，所以完整的度规是 $-A\,\dd t^2+B\,\dd r^2+C(\dd\theta^2+\sin^2\theta\,\dd\phi^2)$ 的形式，可以先对一般的 $A$、$B$、$C$ 和 $A_t$ 写出 Einstein--Maxwell 方程，再代入按小参数的展开、取二阶项。投影到 $\ell=0$ 时，$tt$、$rr$ 分量和 Maxwell 方程的 $t$ 分量直接对角度平均。角向分量要取迹 $(E_{\theta\theta}+E_{\phi\phi}/\sin^2\theta)/2$，因为单独的 $E_{\theta\theta}$ 中含有 $\ell=2$ 的无迹部分。这一组方程有 Laurent 多项式解，它在视界处正则，所以视界仍在 $r=r_+$，面积不变。剩下的自由参数只是时间的标度和常数势，所以电荷也不变。
 
 第三步是读出质量。Hawking 质量（$r$ 为常数的球面）和 Misner--Sharp 质量 $\tfrac r2(1-g^{rr})$ 对坐标角度 $\theta$ 的平均，在大距离展开中给出相同的常数项，见表~\ref{tab:app-l0}。若把后者改为按球面的物理面积加权平均，两者的常数项相差 $q^4/6$（外场幅度取 1），表中两种规范都是如此，可见在非球对称的几何中这一量依赖定义。表中两行之差恰好也是 $q^4/6$，但原因不同：两行的差别在一阶规范，而不在平均方式。
 \begin{table}[htbp]
@@ -1381,7 +1381,7 @@ $R^F$ 行，$D^F$ 列 & $-\tfrac92M$ & $-\tfrac52M$ & \\
 \begin{equation*}
 \tfrac32M\cdot2c+0\cdot c+1\cdot(-2Mc)=Mc\neq0 ,
 \end{equation*}
-而代入我们的第一行得 $\tfrac32M\cdot2c-M\cdot c-2Mc=0$。我们的矩阵对附录~\ref{app:matrix} 中的全部生成元都通过这一检验。原文还给出了两个不含未知项的关系；其中不含自旋、用来读出运动的那一个，与我们的 \eqref{eq:master} 在真空中的形式相同，代入上面的生成元也为零。另一个含 $D^E$、$D^F$ 的关系，代入同一个生成元得 $-3M\cdot2c+2M\cdot c=-4Mc\neq0$；在正确的矩阵中，它对应的是恒等组合 $w_2$，不是约束。原文也指出这个关系不约束运动。此外，附录~\ref{app:matrix} 的逐项手算和不作分解的直接计算都给出 $R^A$ 行 $D^C$ 列为 $-M$。
+而代入我们的第一行得 $\tfrac32M\cdot2c-M\cdot c-2Mc=0$。我们的矩阵对附录~\ref{app:matrix} 中的全部生成元都通过这一检验。原文还给出了两个不含未知项的关系。其中不含自旋、用来读出运动的那一个，与我们的 \eqref{eq:master} 在真空中的形式相同，代入上面的生成元也为零。另一个关系还含 $D^E$、$D^F$，对这个生成元它们为零，其 $D^A$、$D^C$ 两项给出 $-3M\cdot2c+2M\cdot c=-4Mc\neq0$。在正确的矩阵中，它对应的是恒等组合 $w_2$，不是约束。原文也指出这个关系不约束运动。此外，附录~\ref{app:matrix} 的逐项手算和不作分解的直接计算都给出 $R^A$ 行 $D^C$ 列为 $-M$。
 
 所以这两行是排印错误。运动方程只用到 $R^B$、$R^D$、$R^E$ 三行（即 $w_1$ 组合），这三行在原文中是对的，所以 GW 的运动方程不受影响。
 
