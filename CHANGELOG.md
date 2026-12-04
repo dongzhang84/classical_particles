@@ -6,6 +6,11 @@
 
 ## 2026-11-27
 
+### 假设排成缩进的陈述块（经作者审查）
+
+- 新环境 `assumptionblock`（左右缩进 1.5em，上下等距）：§2.3 的 (i)–(iii) 一块，§2.5 的 (H) 一块，替代原来上方留大空、下方无空的 `\paragraph`。(H) 首次出现时说明 “labeled (H) for horizon”。中英两版同步。
+- 同期按 Codex 意见：表 1 中 MST 1997 归入匹配渐近展开一栏，电磁一行改为“不含物体自身的引力”，表注写明二阶电真空结论的条件；一阶首次主张写明“包含引力自力、电磁自力及其耦合”；引言各节安排不再列附录（作者修改），一阶主张去掉 to our knowledge（作者修改）。
+
 ### 引言重排、新增表 1、图 1 改为三维（经作者审查）
 
 - 引言按“空白 → 问题 → 解决与新意 → 方法 → 各节安排”重排（中英两版）：空白段不再宣布结果；“Our question is” 一次提出一阶与二阶两个问题和对与切分无关检验的需要；随后 “In this paper, we address both questions” 给出一阶、二阶的原创性和精确解检验；方法三段以 “Neither question can be answered with a point-particle model alone” 开头。一阶保留作者写的 “To our knowledge, this paper gives the first derivation…”，二阶为 “This is also, to our knowledge, the first derivation…”。

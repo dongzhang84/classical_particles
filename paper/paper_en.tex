@@ -15,6 +15,9 @@
 
 \newcommand{\dd}{\mathrm d}
 \newcommand{\M}{\mathcal M}
+% Assumptions are set off as indented statements with equal space above and below.
+\newenvironment{assumptionblock}{\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\rightmargin}{1.5em}\setlength{\topsep}{8pt}\setlength{\partopsep}{0pt}\setlength{\itemsep}{6pt}\setlength{\parsep}{0pt}}}{\end{list}}
+
 
 \title{The Motion of a Small Charged Black Hole in Electrovacuum:\\A First-Order Derivation, Second-Order Structure, and an Exact-Solution Test}
 \author{Dong Zhang\thanks{Email: \href{mailto:dongzhanghz@gmail.com}{dongzhanghz@gmail.com}}}
@@ -140,13 +143,11 @@ By \eqref{eq:scaling-sym}, $(\bar g,\bar A)$ still solves the Einstein--Maxwell 
 
 We use the three assumptions of GW, in the form given in Sec.~IV of \citet{Gralla2010}, but replace their metric field by the pair $(g_{\mu\nu},A_\mu)$. Write $r=|x|$. We assume that there are coordinates $(t,x^i)$ and an electromagnetic gauge in which the following hold for every $\lambda\ge0$.
 
-\paragraph{(i) Ordinary limit.} There is a constant $\bar R>0$ such that $(g_{\mu\nu},A_\mu)$ satisfies \eqref{eq:EM} and is jointly smooth in $(\lambda,t,x^i)$ on $r>\lambda\bar R$. At $\lambda=0$, this region has $r>0$. Joint smoothness therefore does not include the corner $(\lambda,r)=(0,0)$, where it would conflict with the RN scaling limit in (ii). Separately, the $\lambda=0$ background fields extend smoothly to $r=0$, and $\gamma$, defined by $r=0$, is timelike.
-
-\paragraph{(ii) Scaling limit.} For $\bar r\ge\bar R$, the components $(\bar g_{\bar\mu\bar\nu},\bar A_{\bar\mu})$ are jointly smooth in $(\lambda,t_0,\bar t,\bar x^i)$, including at $\lambda=0$.
-
-\paragraph{(iii) Uniformity.} Set $\alpha=r$ and $\beta=\lambda/r$. At fixed $(t,\theta,\phi)$, the fields $(g_{\mu\nu},A_\mu)$ are jointly smooth as functions of $(\alpha,\beta)$ at $(0,0)$. GW later noted that the derivation actually requires joint smoothness in all the variables, and we use this stronger version.
-
-
+\begin{assumptionblock}
+\item[] \textbf{(i) Ordinary limit.} There is a constant $\bar R>0$ such that $(g_{\mu\nu},A_\mu)$ satisfies \eqref{eq:EM} and is jointly smooth in $(\lambda,t,x^i)$ on $r>\lambda\bar R$. At $\lambda=0$, this region has $r>0$. Joint smoothness therefore does not include the corner $(\lambda,r)=(0,0)$, where it would conflict with the RN scaling limit in (ii). Separately, the $\lambda=0$ background fields extend smoothly to $r=0$, and $\gamma$, defined by $r=0$, is timelike.
+\item[] \textbf{(ii) Scaling limit.} For $\bar r\ge\bar R$, the components $(\bar g_{\bar\mu\bar\nu},\bar A_{\bar\mu})$ are jointly smooth in $(\lambda,t_0,\bar t,\bar x^i)$, including at $\lambda=0$.
+\item[] \textbf{(iii) Uniformity.} Set $\alpha=r$ and $\beta=\lambda/r$. At fixed $(t,\theta,\phi)$, the fields $(g_{\mu\nu},A_\mu)$ are jointly smooth as functions of $(\alpha,\beta)$ at $(0,0)$. GW later noted that the derivation actually requires joint smoothness in all the variables, and we use this stronger version.
+\end{assumptionblock}
 
 We make no assumption about the region $r<\lambda\bar R$, which may contain ordinary matter or a black hole. We specify a black hole only after adding assumption (H) in Sec.~\ref{sec:H}.
 
@@ -188,7 +189,9 @@ The order at which the external field appears follows just as directly. Equation
 
 Assumptions (i)--(iii) do not say that the body is a black hole. To make it one, we add a fourth assumption, labeled (H) for horizon:
 
-\paragraph{(H)} The leading near-zone fields $(\bar g^{(0)},\bar A^{(0)})$ are a Kerr--Newman solution with mass $M$, charge $q$, and specific angular momentum $\bar a$. It is strictly subextremal: $\bar a^2+q^2<M^2$.
+\begin{assumptionblock}
+\item[] \textbf{(H)} The leading near-zone fields $(\bar g^{(0)},\bar A^{(0)})$ are a Kerr--Newman solution with mass $M$, charge $q$, and specific angular momentum $\bar a$. It is strictly subextremal: $\bar a^2+q^2<M^2$.
+\end{assumptionblock}
 
 The motivation for (H) is the uniqueness theorem for electrovacuum black holes. \citet{LopesCosta2010} proved that a stationary, analytic, $\mathcal I^+$-regular electrovacuum black hole with a connected, nondegenerate horizon is Kerr--Newman. Earlier uniqueness arguments were given by \citet{Mazur1982} and \citet{Bunting1983}. \citet{LopesCosta2010} spelled out the required assumptions, including asymptotic flatness and falloff conditions, and addressed technical gaps in the earlier arguments. See \citet{ChruscielLopesCostaHeusler2012} for a review. Section~\ref{sec:consequences} showed that the leading near-zone field is a stationary, asymptotically flat electrovacuum solution. Assumptions (i)--(iii), however, do not establish analyticity or the existence, regularity, connectedness, or nondegeneracy of a horizon. That is why (H) is an assumption, not a consequence of them. The horizon conditions matter: without connectedness, the uniqueness result allows the larger Weinstein family. If nondegeneracy is also dropped, the Majumdar--Papapetrou solutions \citep{Majumdar1947,Papapetrou1947} provide examples with several extremal black holes in static equilibrium. Strict subextremality means a nondegenerate horizon with nonzero surface gravity. An extremal horizon has zero surface gravity and different near-horizon behavior, and the stated uniqueness theorem does not cover it. We do not use an extremal hole in the motion derivation, though we discuss the near-extremal limit in Sec.~\ref{sec:o-extremal}.
 
