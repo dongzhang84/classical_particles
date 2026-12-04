@@ -404,14 +404,14 @@ R^Z & 0 & q & 0&0&0&0& 0&0&0&0&0&0&0&-1&-1
 \end{array}
 \label{eq:matrix}
 \end{equation}}
-表中每一行给出 \eqref{eq:block-output} 中一个系数矢量对各列输入的依赖，各列的推导见附录~\ref{app:matrix}。前六行是 Einstein 方程，后三行是 Maxwell 方程。度规列在 Einstein 行中的部分（左上和中上的块）是真空中已有的结果，GW 给出过（其中两行的订正见 \S\ref{sec:struct-gauge}）。电磁列 $E^0$、$E^C$，Maxwell 三行，以及数据列中正比于 $q$ 的项，是电真空中新出现的，由本文算出。各项的来源是：$E^0$、$E^C$ 列在 Einstein 行中是 Coulomb 场与均匀电场的交叉应力，在 Maxwell 行中是均匀电场在 $O(M)$ 背景中的散度。$D$ 列在 Maxwell 行中是 Coulomb 场在被 $D$ 弯曲的度规中的散度。$E^0$、$E^C$ 两列在每一行中都大小相等、符号相反，所以电磁数据只通过近区看到的均匀电场 $E^{\rm eff}\equiv E^0-E^C$ 进入。这是电磁规范不变性的直接反映：近区的电磁规范变换 $\chi=\bar t\,(c\cdot\bar x)$ 使 $E^0$、$E^C$ 平移同一个常矢量，$E^{\rm eff}$ 不变。
+表中每一行给出 \eqref{eq:block-output} 中一个系数矢量对各列输入的依赖，各列的推导见附录~\ref{app:matrix}。前六行是 Einstein 方程，后三行是 Maxwell 方程。度规数据列和度规未知列在 Einstein 行中的部分是真空中已有的结果，GW 给出过（其中两行的订正见 \S\ref{sec:struct-gauge}）。电磁列 $E^0$、$E^C$，Maxwell 三行，以及数据列中正比于 $q$ 的项，是电真空中新出现的，由本文算出。各项的来源是：$E^0$、$E^C$ 列在 Einstein 行中是 Coulomb 场与均匀电场的交叉应力，在 Maxwell 行中是均匀电场在 $O(M)$ 背景中的散度。$D$ 列在 Maxwell 行中是 Coulomb 场在被 $D$ 弯曲的度规中的散度。$E^0$、$E^C$ 两列在每一行中都大小相等、符号相反，所以电磁数据只通过近区看到的均匀电场 $E^{\rm eff}\equiv E^0-E^C$ 进入。这是电磁规范不变性的直接反映：近区的电磁规范变换 $\chi=\bar t\,(c\cdot\bar x)$ 使 $E^0$、$E^C$ 平移同一个常矢量，$E^{\rm eff}$ 不变。
 
 记远区数据为 $d$，未知齐次项为 $u$，源项（\eqref{eq:hier} 的右边在这一块中的投影）为 $s$，这一块的方程就是
 \begin{equation}
 \mathsf A\,d+\mathsf U\,u=s,
 \label{eq:matrixform}
 \end{equation}
-$\mathsf A$、$\mathsf U$ 分别是 \eqref{eq:matrix} 中竖线左、右两部分。未知项 $u$ 由近区方程本身确定，不能事先给出，所以能约束远区数据的只有那些消去全部未知项的组合：若行向量 $w$ 满足 $w\,\mathsf U=0$，则
+$\mathsf A$、$\mathsf U$ 分别是 \eqref{eq:matrix} 中的数据列和未知列。未知项 $u$ 由近区方程本身确定，不能事先给出，所以能约束远区数据的只有那些消去全部未知项的组合：若行向量 $w$ 满足 $w\,\mathsf U=0$，则
 \begin{equation}
 w\,\mathsf A\,d=w\,s.
 \label{eq:solv}
@@ -438,7 +438,7 @@ w_4=(Y)+3(Z),
 
 \subsection{纯规范扰动的检验}\label{sec:struct-gauge}
 
-纯规范扰动，即 $(h,\mathcal A)=(\mathcal L_\xi g^{(0)},\mathcal L_\xi A^{(0)}+\dd\chi)$，是线性化方程的精确解，所以由场方程推出的任何关系都必须对它成立。取若干个生成元，例如 $\xi_0=\bar t\,(\boldsymbol c\cdot\bar{\boldsymbol x})$ 以及空间方向的线性和二次生成元，算出它们在 \eqref{eq:block-input} 中给出的各个输入矢量，代入 \eqref{eq:matrixform}，必须恒为零。这要求每个规范扰动对应的列组合落在矩阵的零空间中。以 $\xi_0=\bar t\,(\boldsymbol c\cdot\bar{\boldsymbol x})$ 为例，它给出 $D^A=2c$、$D^C=c$、$\dot K^B=-2Mc$，势的部分 $\mathcal L_\xi A^{(0)}$ 给出 $H'=qc$、$\dot K'^C=qc$。代入 (A) 行得 $3Mc-Mc-2Mc=0$，代入 (X) 行得 $qc-2qc+qc=0$，其余各行同样为零。代入 \eqref{eq:master} 的左边得 $4Mc-4Mc=0$，所以运动方程本身是规范不变的。电磁规范变换 $\chi=\bar t\,(\boldsymbol c\cdot\bar{\boldsymbol x})$ 给出 $E^0=E^C=c$，只通过 $E^{\rm eff}=0$ 进入，自动满足。
+纯规范扰动，即 $(h,\mathcal A)=(\mathcal L_\xi g^{(0)},\mathcal L_\xi A^{(0)}+\dd\chi)$，是线性化方程的精确解，所以由场方程推出的任何关系都必须对它成立。取若干个生成元，例如 $\xi_0=\bar t\,(\boldsymbol c\cdot\bar{\boldsymbol x})$ 以及空间方向的线性和二次生成元，算出它们在 \eqref{eq:block-input} 中给出的各个输入矢量，代入 \eqref{eq:matrixform}，必须恒为零。这要求每个规范扰动给出的输入矢量落在整个矩阵 $(\mathsf A\,|\,\mathsf U)$ 的右零空间中。以 $\xi_0=\bar t\,(\boldsymbol c\cdot\bar{\boldsymbol x})$ 为例，它给出 $D^A=2c$、$D^C=c$、$\dot K^B=-2Mc$，势的部分 $\mathcal L_\xi A^{(0)}$ 给出 $H'=qc$、$\dot K'^C=qc$。代入 (A) 行得 $3Mc-Mc-2Mc=0$，代入 (X) 行得 $qc-2qc+qc=0$，其余各行同样为零。代入 \eqref{eq:master} 的左边得 $4Mc-4Mc=0$，所以运动方程本身是规范不变的。电磁规范变换 $\chi=\bar t\,(\boldsymbol c\cdot\bar{\boldsymbol x})$ 给出 $E^0=E^C=c$，只通过 $E^{\rm eff}=0$ 进入，自动满足。
 
 这个检验不依赖具体的计算方法，可以逐列核对矩阵。我们的矩阵对所有生成元都满足它。用同样的检验，我们发现 GW 中真空情形的对应矩阵有两行不满足。我们核对的是 arXiv:0806.3293 的第 5 版，即 2011 年 4 月修订的版本。GW 同年的勘误 \citep{GrallaWald2011erratum} 订正了若干式子，但没有涉及这一矩阵。例如代入第一个生成元，其中一行给出非零的结果。对照直接计算，这两行是排印错误，它们不进入运动方程，所以 GW 的运动方程不受影响。在用线性化方程直接核对真空二阶的过程中，我们还发现 \citet{Gralla2012} 中近区二阶潮汐解和一个规范变换中的若干系数需要订正。这些订正的细节见附录~\ref{app:corr}。
 
@@ -448,13 +448,13 @@ w_4=(Y)+3(Z),
 
 \emph{量纲。}决定运动的那一块中，相应 $\bar r$ 幂次的系数是无量纲的。远区数据 $D$、$E$ 的量纲为长度的倒数，背景场 $F$ 和加速度 $a$ 也是长度的倒数，$M$、$q$ 是长度。所以线性依赖远区数据的项只能是（数据）$\times(M\ \text{或}\ q)$。不含数据的项只能是 $(M,q)^2$ 乘一个量纲为长度倒数平方的背景量：$\partial F$、背景曲率、$\dot a$，或 $a$、$F$ 中两个的乘积。
 
-\emph{宇称与时间指标。}这一块中，$\ell=1$ 电宇称的 $Q_{00}$、$Q_{ij}$ 和 Maxwell 方程的时间分量在 $x\to-x$ 下为奇，线性化算子保持这一宇称。近区一阶场分两类：由 $\boldsymbol a$、$\boldsymbol E$ 引起的电型部分（在 $h_{00}$、$h_{ij}$、$A_0$ 中，宇称为奇），以及由 $\boldsymbol B$ 引起的磁型部分（在 $h_{0i}$、$A_i$ 中，计入指标变号后宇称为偶）。此外还有常数部分 $c_{\alpha\beta}$，其中 $c_{00}$、$c_{ij}$ 宇称为偶，$c_{0i}$ 计入指标变号后宇称为奇。由此，电型乘电型、磁型乘磁型的宇称为偶，不进入。电型乘磁型的时间指标数为奇，也不进入。能进入的只有 $c_{00}$、$c_{ij}$ 乘电型，或 $c_{0i}$ 乘磁型。不含数据的 $(M,q)^2\partial F$ 项和 $(M,q)^2$ 乘曲率的项来自 $x$ 的二次式，宇称为偶，不进入。$a$、$F$ 中两个的乘积也被同样的宇称排除。$\dot a$ 只与因子 $\bar t$ 一起出现，被时间反演排除在这一块之外。
+\emph{宇称与时间指标。}这一块中，$(R-8\pi T)_{00}$、$(R-8\pi T)_{ij}$ 和 $\M^0$ 的 $\ell=1$ 电宇称部分在 $x\to-x$ 下为奇，线性化算子保持这一宇称。近区一阶场分两类：由 $\boldsymbol a$、$\boldsymbol E$ 引起的电型部分（在 $h_{00}$、$h_{ij}$、$A_0$ 中，宇称为奇），以及由 $\boldsymbol B$ 引起的磁型部分（在 $h_{0i}$、$A_i$ 中，计入指标变号后宇称为偶）。此外还有常数部分 $c_{\alpha\beta}$，其中 $c_{00}$、$c_{ij}$ 宇称为偶，$c_{0i}$ 计入指标变号后宇称为奇。由此，电型乘电型、磁型乘磁型的宇称为偶，不进入。电型乘磁型的时间指标数为奇，也不进入。能进入的只有 $c_{00}$、$c_{ij}$ 乘电型，或 $c_{0i}$ 乘磁型。不含数据的 $(M,q)^2\partial F$ 项和 $(M,q)^2$ 乘曲率的项来自 $x$ 的二次式，宇称为偶，不进入。$a$、$F$ 中两个的乘积也被同样的宇称排除。$\dot a$ 只与因子 $\bar t$ 一起出现，被时间反演排除在这一块之外。
 
 由此得到本节的一个主要结论：\emph{对无自旋的带电黑洞，在决定一阶运动的那一块中，近区方程不产生不含远区数据的项。}所以除了 Lorentz 力以外，一阶运动中的所有力都通过正则场的远区数据进入。ZP 方程中的局部项，包括正比于 $qM$ 的混合项，其系数全部来自正则场在世界线附近的展开，而不来自物体的近区结构（第~\ref{sec:o-first} 节）。这正是点粒子方法中“驱动运动的只是正则场”这一假设在一阶上的场方程依据。二阶的情形不同：在决定二阶运动的近区三阶方程中，只含背景场的局部项确实会出现，它们的归属在第~\ref{sec:o-second} 节讨论。
 
 \subsection{二次项与微分同胚恒等式}\label{sec:struct-Q}
 
-剩下的一类二次项，是常数场 $c$ 与外场型一阶场的乘积。常数场是 RN 背景的规范变换：取线性的生成元 $\xi$ 使 $\mathcal L_\xi\eta=c$，则近区一阶场中的常数部分及其响应就是 $\mathcal L_\xi G_0$，$G_0$ 为 RN 背景。这样，二次项可以用一个恒等式化成线性算子的作用，不需要直接计算二阶展开。
+剩下的一类二次项，是近区一阶场的常数部分 $c_{\alpha\beta}$（连同它在 RN 上的响应）与外场驱动部分的乘积。这一常数部分是 RN 背景的规范变换：取线性的生成元 $\xi$ 使 $\mathcal L_\xi\eta=c$，则近区一阶场中的常数部分及其响应就是 $\mathcal L_\xi G_0$，$G_0$ 为 RN 背景。这样，二次项可以用一个恒等式化成线性算子的作用，不需要直接计算二阶展开。
 
 沿用 \S\ref{sec:struct-hier} 的记号 $\mathcal E$、$\mathcal E^{(1)}$、$\mathcal Q$，$G_0$ 为 RN 背景。设 $G_2$ 是外场型的一阶场，满足 $\mathcal E^{(1)}[G_2]=0$。场方程在微分同胚下协变，$\mathcal E[\phi^*G]=\phi^*\mathcal E[G]$。取 $G=G_0+\mu_2G_2$，$\phi$ 为 $\xi$ 生成的流，参数为 $\mu_1$，则
 \begin{equation*}
