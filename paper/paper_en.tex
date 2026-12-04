@@ -96,7 +96,7 @@ We use the signature $(-,+,+,+)$ and set $G=c=1$. Electromagnetic quantities are
 4\pi T_{ab}=F_{ac}F_b{}^c-\tfrac14g_{ab}F_{cd}F^{cd}.
 \label{eq:T}
 \end{equation}
-The field equations have two parts. Einstein's equation, $G_{ab}=8\pi T_{ab}$, determines the metric, while the source-free Maxwell equation, $\nabla_bF^{ab}=0$, determines the electromagnetic field. Its covariant derivative depends on the metric. The other Maxwell equation, $\dd F=0$, follows automatically from $F=\dd A$. Einstein's equation alone is not enough. The Bianchi identity then gives only $4\pi\nabla^aT_{ab}=F_{bc}\nabla_aF^{ac}=0$. When $F$ is degenerate, this is weaker than Maxwell's equation, which must therefore be imposed separately. Together these are the Einstein--Maxwell equations. We write their left-hand sides as
+The field equations have two parts. Einstein's equation, $G_{ab}=8\pi T_{ab}$, determines the metric, while the source-free Maxwell equation, $\nabla_bF^{ab}=0$, determines the electromagnetic field. The covariant derivative in the Maxwell equation depends on the metric. The other Maxwell equation, $\dd F=0$, follows automatically from $F=\dd A$. Einstein's equation alone is not enough, because the Bianchi identity gives only $4\pi\nabla^aT_{ab}=F_{bc}\nabla_aF^{ac}=0$. When $F$ is degenerate, this is weaker than Maxwell's equation, which must therefore be imposed separately. Together these are the Einstein--Maxwell equations. We write their left-hand sides as
 \begin{equation}
 E_{ab}\equiv G_{ab}-8\pi T_{ab},\qquad \M^a\equiv\nabla_bF^{ab},
 \label{eq:EMdef}
@@ -110,7 +110,7 @@ Both $E_{ab}$ and $\M^a$ are nonlinear functionals of $(g,A)$. Their expansions 
 
 \subsection{Solution family and scaling}\label{sec:family}
 
-Describing an ever smaller body with a family of solutions goes back to \citet{GerochJang1975}. \citet{EhlersGeroch2004} also allowed the metric to vary with $\lambda$ and imposed Einstein's equation, but their conditions effectively make the mass shrink faster than the body's size, so they do not capture self-force. GW instead made size and mass both proportional to $\lambda$, retaining the body's own gravity and its self-force. We consider a family of Einstein--Maxwell solutions $(g_{ab}(\lambda),A_a(\lambda))$ with $\lambda\ge0$. The body's size, mass, and charge shrink together: its mass is $\lambda M$ and its charge is $\lambda q$, while the charge-to-mass ratio $|q|/M$ stays fixed. Here $M$ and $q$ are the mass and charge parameters of the leading near-zone black hole, not the mass of the entire spacetime. As $\lambda\to0$, the body shrinks to a worldline and leaves a background without the body.
+Describing an ever smaller body with a family of solutions goes back to \citet{GerochJang1975}. \citet{EhlersGeroch2004} also allowed the metric to vary with $\lambda$ and imposed Einstein's equation, but their conditions effectively make the mass shrink faster than the body's size, so they do not capture self-force. GW instead made size and mass both proportional to $\lambda$, retaining the body's own gravity and its self-force. We consider a family of Einstein--Maxwell solutions $(g_{ab}(\lambda),A_a(\lambda))$ with $\lambda\ge0$. The body's size, mass, and charge shrink together: its mass is $\lambda M$ and its charge is $\lambda q$, while the charge-to-mass ratio $|q|/M$ stays fixed. Here $M$ and $q$ are the mass and charge parameters of the leading near-zone solution, not the mass of the entire spacetime. As $\lambda\to0$, the body shrinks to a worldline and leaves a background without the body.
 
 The near-zone scaling follows from a symmetry of the Einstein--Maxwell equations. For any nonzero constant $c$,
 \begin{equation}
@@ -129,8 +129,6 @@ In the new coordinates, their components are simply the original components eval
 \label{eq:scaled-comp}
 \end{equation}
 By \eqref{eq:scaling-sym}, $(\bar g,\bar A)$ still solves the Einstein--Maxwell equations. In the near zone, the body's size, mass, and charge are all $O(1)$. The far and near zones are two limits of the same solution family (Fig.~\ref{fig:zones}). At fixed $(t,x^i)$, sending $\lambda$ to zero shrinks the body onto its worldline. At fixed $(\bar t,\bar x^i)$, the same limit shows a body of finite size in an approximately uniform external field. The two descriptions match in the overlap region $\lambda\ll r\ll1$. We make the order-by-order correspondence precise in Sec.~\ref{sec:consequences}.
-
-
 
 \begin{figure}[!t]
 \centering
@@ -205,7 +203,7 @@ Finally, (i)--(iii) are imposed at fixed $|q|/M$. The constant $\bar R$ and the 
 
 \subsection*{Notation}
 
-The table lists symbols used across sections. Auxiliary symbols used within a single subsection are defined locally and not listed. Near-zone quantities carry a bar, which is dropped in Appendix~\ref{app:matrix}.
+The table lists symbols used across sections. Auxiliary symbols used within a single subsection are defined locally and not listed. Near-zone quantities carry a bar. Section~\ref{sec:o-dipole} instead uses Schwarzschild-like coordinates without a bar, and Appendices~\ref{app:matrix} and \ref{app:second} drop the bar where stated.
 
 {\small
 \renewcommand{\arraystretch}{1.2}
@@ -229,7 +227,7 @@ $G=(g,A)$, $\mathcal E[G]$ & the fields and the field equations written together
 $\mathcal E^{(1)}$, $\mathcal Q$, $\mathcal C$ & linear, quadratic, and cubic parts of $\mathcal E$ about the near-zone background & \eqref{eq:Eexpand}\\
 \multicolumn{3}{l}{\emph{Family of solutions and the two zones}}\\
 $\lambda$ & family parameter, to which the body's size, mass $\lambda M$, and charge $\lambda q$ are proportional & Sec.~\ref{sec:family}\\
-$M$, $q$ & mass and charge parameters of the near-zone black hole, with charge-to-mass ratio $|q|/M$ & Sec.~\ref{sec:family}\\
+$M$, $q$ & mass and charge parameters of the leading near-zone solution, with charge-to-mass ratio $|q|/M$ & Sec.~\ref{sec:family}\\
 $t_0$, $(\bar t,\bar x^i)$, $\bar r$ & time of the near zone and near-zone coordinates $\bar t=(t-t_0)/\lambda$, $\bar x^i=x^i/\lambda$ & \eqref{eq:scaled}\\
 $\bar g$, $\bar A$, $\bar G^{(m)}$ & near-zone fields $\lambda^{-2}g$, $\lambda^{-1}A$ and their $m$th order & \eqref{eq:scaled}, \eqref{eq:nearexp}\\
 $\alpha$, $\beta$, $g^{[ij]}$ & variables $\alpha=r$, $\beta=\lambda/r$ of the double expansion and its coefficients & Sec.~\ref{sec:conditions}, \eqref{eq:double-exp}\\

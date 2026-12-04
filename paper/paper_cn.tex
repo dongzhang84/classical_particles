@@ -118,7 +118,7 @@ $E_{ab}$ 和 $\M^a$ 都是 $(g,A)$ 的非线性泛函。后面把场按小参数
 
 \subsection{解族与标度}\label{sec:family}
 
-用一族解来描述“越来越小的物体”，这一思路来自 \citet{GerochJang1975}。\citet{EhlersGeroch2004} 让度规也随 $\lambda$ 变化并满足 Einstein 方程，但他们的条件实际上要求质量比尺寸更快地趋于零，因而得不到自力。GW 改为让尺寸和质量都与 $\lambda$ 成正比，保留了物体的自身引力及其自力效应。我们考虑 Einstein--Maxwell 方程的一族解 $(g_{ab}(\lambda),A_a(\lambda))$，参数 $\lambda\ge0$ 同时控制物体的尺寸、质量和电荷：物体的质量为 $\lambda M$，电荷为 $\lambda q$，荷质比 $|q|/M$ 在整族解中保持不变。这里的 $M$、$q$ 是近区黑洞（零阶近区解）的质量和电荷参数，不是整个时空的质量。$\lambda\to0$ 时物体缩成一条世界线，留下一个不含物体的背景。
+用一族解来描述“越来越小的物体”，这一思路来自 \citet{GerochJang1975}。\citet{EhlersGeroch2004} 让度规也随 $\lambda$ 变化并满足 Einstein 方程，但他们的条件实际上要求质量比尺寸更快地趋于零，因而得不到自力。GW 改为让尺寸和质量都与 $\lambda$ 成正比，保留了物体的自身引力及其自力效应。我们考虑 Einstein--Maxwell 方程的一族解 $(g_{ab}(\lambda),A_a(\lambda))$，参数 $\lambda\ge0$ 同时控制物体的尺寸、质量和电荷：物体的质量为 $\lambda M$，电荷为 $\lambda q$，荷质比 $|q|/M$ 在整族解中保持不变。这里的 $M$、$q$ 是零阶近区解的质量和电荷参数，不是整个时空的质量。$\lambda\to0$ 时物体缩成一条世界线，留下一个不含物体的背景。
 
 近区的标度由 Einstein--Maxwell 方程的一个对称性确定：对任意非零常数 $c$，变换
 \begin{equation}
@@ -212,7 +212,7 @@ g_{\mu\nu}=\sum_{i,j\ge0}\alpha^i\beta^j\,g^{[ij]}_{\mu\nu}(t,\theta,\phi)=\sum_
 %======================================================================
 \subsection*{记号表}
 
-下表列出跨节使用的记号。只在一个小节内使用的辅助记号在当地定义，不列入。近区的量带横线，附录~\ref{app:matrix} 中省略横线。
+下表列出跨节使用的记号。只在一个小节内使用的辅助记号在当地定义，不列入。近区的量带横线。\S\ref{sec:o-dipole} 改用不带横线的 Schwarzschild 型坐标，附录~\ref{app:matrix} 和附录~\ref{app:second} 在注明处省略横线。
 
 {\small
 \renewcommand{\arraystretch}{1.2}
@@ -236,7 +236,7 @@ $G=(g,A)$，$\mathcal E[G]$ & 场与场方程的合写 & \S\ref{sec:struct-hier}
 $\mathcal E^{(1)}$，$\mathcal Q$，$\mathcal C$ & $\mathcal E$ 在近区背景附近的线性、二次、三次部分 & \eqref{eq:Eexpand}\\
 \multicolumn{3}{l}{\emph{解族与两区展开}}\\
 $\lambda$ & 解族参数，物体的尺度、质量 $\lambda M$、电荷 $\lambda q$ 都正比于它 & \S\ref{sec:family}\\
-$M$，$q$ & 近区黑洞的质量和电荷参数，荷质比为 $|q|/M$ & \S\ref{sec:family}\\
+$M$，$q$ & 零阶近区解的质量和电荷参数，荷质比为 $|q|/M$ & \S\ref{sec:family}\\
 $t_0$，$(\bar t,\bar x^i)$，$\bar r$ & 近区所对应的时刻，近区坐标 $\bar t=(t-t_0)/\lambda$、$\bar x^i=x^i/\lambda$ & \eqref{eq:scaled}\\
 $\bar g$，$\bar A$，$\bar G^{(m)}$ & 近区场 $\lambda^{-2}g$、$\lambda^{-1}A$ 及其第 $m$ 阶 & \eqref{eq:scaled}，\eqref{eq:nearexp}\\
 $\alpha$，$\beta$，$g^{[ij]}$ & 双参数展开的变量 $\alpha=r$、$\beta=\lambda/r$ 与展开系数 & \S\ref{sec:conditions}，\eqref{eq:double-exp}\\
