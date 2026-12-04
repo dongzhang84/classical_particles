@@ -6,6 +6,12 @@
 
 ## 2026-11-27
 
+### 引言重排、新增表 1、图 1 改为三维（经作者审查）
+
+- 引言按“空白 → 问题 → 解决与新意 → 方法 → 各节安排”重排（中英两版）：空白段不再宣布结果；“Our question is” 一次提出一阶与二阶两个问题和对与切分无关检验的需要；随后 “In this paper, we address both questions” 给出一阶、二阶的原创性和精确解检验；方法三段以 “Neither question can be answered with a point-particle model alone” 开头。一阶保留作者写的 “To our knowledge, this paper gives the first derivation…”，二阶为 “This is also, to our knowledge, the first derivation…”。
+- 新增表 1（`tab:literature`）：行为只有引力、只有电磁、耦合，列为一阶处方或重正化、一阶场方程推导、二阶场方程推导，“本文”加粗；Gralla 2010/2013、FHI 2008 与各静态检验写在表注；行距 1.25 倍加行后留白，行间不画横线。
+- 图 1 改为三维视角（倾斜轨道平面、透视网格、有明暗的球、图上标注加底部图例，线型与图一致），脚本 `paper/figcode/fig_setup.py`。表号、图号顺延，依赖图重新生成。
+
 ### 新增图 1：物理图像（经作者审查）
 
 - 先出两个候选（三维弯曲面、二维场与力）给作者审查，作者选二维版并经两轮修改后同意入文。
