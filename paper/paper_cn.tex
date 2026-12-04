@@ -57,20 +57,20 @@
 
 \citet{FutamaseHoganItoh2008} 也从 Einstein--Maxwell 场方程出发推导了小带电黑洞的运动方程，但对度规和势按到世界线距离的幂次展开的形式作了具体假设，作者也承认这限制了模型的普遍性。他们的结果含 Lorentz 力、电磁辐射反作用和一个正比于背景场平方的外场项，尾巴项中留有未定的积分函数。这项工作早于 ZP，也没有讨论引力自力。我们在第~\ref{sec:o-first} 节把本文的一阶结果与它比较。另有一些工作采用了不同的途径：Kozameh、Newman 等人从无穷远处的渐近场读出物体的运动 \citep{KozamehNewmanOrtegaSilva2009}，得到的是 Abraham--Lorentz 型的方程，其不稳定性能否被引力项消除，作者留作开放问题。这一路线中常用的 Robinson--Trautman--Maxwell 特解也被证明不构成适定的初值问题 \citep{KozamehKreissReula2008}。\citet{BurtonOsburn2020} 在 RN 背景上计算了带电紧致天体圆轨道的引力与电磁能流，用绝热近似给出旋近，没有计算自力本身。这些工作都没有给出一个一般的、从场方程推出并同时包含电磁自力、引力自力及其耦合的运动方程。
 
-因此，纯引力情形（GW）和平直时空中的纯电磁情形（GHW）的一阶运动方程都已经从场方程推出，耦合情形则还没有（表~\ref{tab:literature}）。LFW 在结论中也指出，纯电磁和纯引力情形中基于匹配渐近展开的论证，还没有推广到耦合的场。他们认为几种重整化处方彼此等价，所以预期不会出现意外。这个空缺一直没有补上，一个可能的原因是：自力研究的主要驱动力是极端质量比旋近，而那里的大黑洞不带电。从 ZP 的方程可以直接看出，在不带电的 Schwarzschild 或 Kerr 背景上，问题在一阶上自动解耦：扰动方程中把引力和电磁扰动联系起来的系数来自背景场 $F$，所以 $F=0$ 时两种扰动各自传播。降阶后的局部项（包括混合项）都正比于 $F$ 或 $\nabla F$，此时全部消失，尾巴项中的混合部分也消失。只有在带电背景上，耦合才真正出现，而带电黑洞在通常的天体物理环境中会被中和。暗 $U(1)$ 电荷是一个例外 \citep{Cardoso2016}。
+因此，纯引力情形（\citet{MinoSasakiTanaka1997} 和 GW）和平直时空中的纯电磁情形（GHW）的一阶运动方程都已经从场方程推出，耦合情形则还没有（表~\ref{tab:literature}）。LFW 在结论中也指出，纯电磁和纯引力情形中基于匹配渐近展开的论证，还没有推广到耦合的场。他们认为几种重整化处方彼此等价，所以预期不会出现意外。这个空缺一直没有补上，一个可能的原因是：自力研究的主要驱动力是极端质量比旋近，而那里的大黑洞不带电。从 ZP 的方程可以直接看出，在不带电的 Schwarzschild 或 Kerr 背景上，问题在一阶上自动解耦：扰动方程中把引力和电磁扰动联系起来的系数来自背景场 $F$，所以 $F=0$ 时两种扰动各自传播。降阶后的局部项（包括混合项）都正比于 $F$ 或 $\nabla F$，此时全部消失，尾巴项中的混合部分也消失。只有在带电背景上，耦合才真正出现，而带电黑洞在通常的天体物理环境中会被中和。暗 $U(1)$ 电荷是一个例外 \citep{Cardoso2016}。
 
 \begin{table}[t]
 \centering\small
 \setlength{\tabcolsep}{4pt}
-\caption{已有工作与本文。行是所涉及的场，列是阶次和推导方式，耦合情形中，Gralla 2010、2013 \citep{Gralla2010,Gralla2013} 只做到零阶，即不含自力的 Lorentz 力。Futamase、Hogan、Itoh 2008 \citep{FutamaseHoganItoh2008} 预先假定了场的幂级数形式，也不含引力自力。耦合情形中的静态检验有检验体 \citep{Bonnor1993}、一阶扰动 \citep{BiniGeralicoRuffini2007}、支杆构型 \citep{KrtousZelnikov2020,LaHayePoisson2020}，以及 Alekseev 与 Belinski 的精确平衡解 \citep{AlekseevBelinski2007}。\textbf{本文}把最后这个解写成不变量形式并展开到检验体阶以外，由此得到二阶检验。}
+\caption{已有工作与本文。行是所涉及的场，列是阶次和推导方式，耦合情形中，Gralla 2010、2013 \citep{Gralla2010,Gralla2013} 只做到零阶，即不含自力的 Lorentz 力。Futamase、Hogan、Itoh 2008 \citep{FutamaseHoganItoh2008} 预先假定了场的幂级数形式，也不含引力自力。耦合情形中的静态检验有检验体 \citep{Bonnor1993}、一阶扰动 \citep{BiniGeralicoRuffini2007}、支杆构型 \citep{KrtousZelnikov2020,LaHayePoisson2020}，以及 Alekseev 与 Belinski 的精确平衡解 \citep{AlekseevBelinski2007}。\textbf{本文}把最后这个解写成不变量形式并展开到检验体阶以外，由此得到二阶检验。一般电真空中的二阶结论依赖 P 规范对只含背景项的归属原则，交叉项是在静态均匀背景下直接计算的（\S\ref{sec:second-ev}）。}
 \label{tab:literature}
 \renewcommand{\arraystretch}{1.25}
 \begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm}*{3}{>{\raggedright\arraybackslash}p{4.0cm}}}
 \hline
  & 一阶：点粒子处方或重正化 & 一阶：从场方程推出 & 二阶：从场方程推出 \\
 \hline
-只有引力（真空） & MiSaTaQuWa 方程：Mino、Sasaki、Tanaka 1997 \citep{MinoSasakiTanaka1997}，Quinn、Wald 1997 \citep{QuinnWald1997} & Gralla、Wald 2008 \citep{GrallaWald2008} & Pound 2012、2017 \citep{Pound2012,Pound2017}，Gralla 2012 \citep{Gralla2012} \\[8pt]
-只有电磁（平直时空） & Abraham--Lorentz--Dirac \citep{Abraham1905,Lorentz1909,Dirac1938}，DeWitt、Brehme 1960 \citep{DeWittBrehme1960}（弯曲时空，不含物体自身的引力） & Gralla、Harte、Wald 2009 \citep{GrallaHarteWald2009} & Moxon、Flanagan 2018 \citep{MoxonFlanagan2018} \\[8pt]
+只有引力（真空） & MiSaTaQuWa 方程：Quinn、Wald 1997 \citep{QuinnWald1997}，公理化方法 & Mino、Sasaki、Tanaka 1997 \citep{MinoSasakiTanaka1997}，匹配渐近展开。Gralla、Wald 2008 \citep{GrallaWald2008} & Pound 2012、2017 \citep{Pound2012,Pound2017}，Gralla 2012 \citep{Gralla2012} \\[8pt]
+只有电磁（不含物体自身的引力） & Abraham--Lorentz--Dirac \citep{Abraham1905,Lorentz1909,Dirac1938}，DeWitt、Brehme 1960 \citep{DeWittBrehme1960}（弯曲时空） & Gralla、Harte、Wald 2009 \citep{GrallaHarteWald2009} & Moxon、Flanagan 2018 \citep{MoxonFlanagan2018} \\[8pt]
 引力与电磁耦合（电真空） & Zimmerman、Poisson 2014 \citep{ZimmermanPoisson2014}，Detweiler--Whiting 处方。Linz、Friedman、Wiseman 2014 \citep{LinzFriedmanWiseman2014b}，重正化。Zimmerman 2015 \citep{Zimmerman2015}，有效场论 & \textbf{本文} & \textbf{本文，并在加速 Fermi 坐标中写出显式形式} \\
 \hline
 \end{tabular}
