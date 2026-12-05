@@ -1,6 +1,6 @@
 # docs 目录说明
 
-这里放项目的文档。论文本身在 `paper/`，计算程序在 `derivations/`，Lean 证明在 `lean/`。
+这里放项目的文档。论文本身在 `papers/`，计算程序在 `derivations/`，Lean 证明在 `lean/`。
 
 ## 先读哪几份
 

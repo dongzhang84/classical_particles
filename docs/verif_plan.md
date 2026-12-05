@@ -1,6 +1,6 @@
 # 形式化验证计划
 
-论文：*The Motion of a Small Charged Black Hole in Electrovacuum*（英文定稿 `paper/paper_en.tex`，中文 `paper/paper_cn.tex`）
+论文：*The Motion of a Small Charged Black Hole in Electrovacuum*（英文定稿 `papers/paper_en.tex`，中文 `papers/paper_cn.tex`）
 起草：2026-11-29，在 Claude Console 初稿的基础上修订。式号用 LaTeX 标签写（如 `eq:matrix`），避免两版编号不一致。
 
 ---
@@ -17,7 +17,7 @@
 | 4″ 第五轮盲算 | **完成**（2026-12-02，全新子代理，认知盲算）：`B2`（规格订正 $R$ 后，$B_1$ 逐位一致，$B_2$ 在 MP 处的斜率一致）、`bgX`（$X$ 表达式逐项相同，12 个生成元下不变）、`mpX`（三个值相同），升为 🔵。依赖图不再有 🟡 节点。我们一方从头重跑 $X$ 链（修正 `ck2iii_struct.py` 读取的文件名），复现正文数值。见 `docs/verif_blind5_report.md` | `docs/verif_blind5_spec.md` |
 | 5 系数 1/5 | **完成到固定 $Q$**（2026-11-30）。六个有理 $Q$ 下 $R$ 依赖精确推出，$R^{-3}$ 系数都是 $(Q^2-1)^2/5$。一般 $Q$ 的闭式 `eq:Deltapfull` 是由这些精确结果归纳、再精确抽查的，尚非符号 $Q$ 推导（Codex 2026-11-30 指出），正文已按此措辞。符号 $Q$ 推导试过一次未跑通（见阶段 5 结果段），保留“归纳”措辞 | `derivations/p1/code/ab_fifth_*` |
 | 6 Lean（v2） | **大部分完成**（2026-12-02）。按“能进 Lean 的都进”，陆续加入标度对称、近区逐阶方程与唯一性、一阶远区数据、规范协变、AB 视界与 $B_1$、$g_{00}$ 三阶系数、二阶显式方程 `eq:eom2x`–`eq:Nhh`（含逆度规与平方根的接口）、`ℓ = 1` 结构完备性 `eq:harm` 等，现共 94 条定理，`check.sh` 通过；依赖图 35 个节点 ✅ | `lean/README.md`、`lean/ChargedBH/Statement.lean` |
-| 附录 D | **完成**，随 Lean 与依赖图同步更新（现为 97 个节点、94 条定理） | `paper/paper_cn.tex`、`paper/paper_en.tex` 附录 D |
+| 附录 D | **完成**，随 Lean 与依赖图同步更新（现为 97 个节点、94 条定理） | `papers/paper_cn.tex`、`papers/paper_en.tex` 附录 D |
 
 每一步的经过记在仓库根目录的 `CHANGELOG.md`。
 
