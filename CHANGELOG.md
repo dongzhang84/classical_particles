@@ -6,6 +6,11 @@
 
 ## 2026-12-05
 
+### 式 (24)、(25) 加 label，挂到节点 `null`
+
+- 左零空间的基 $w_1,\dots,w_4$（式 (24)、(25)）原有式号但无 label，主表挂不上，标记版里空着。中英两版各加 `eq:wnull1`、`eq:wnull2`，全部式号不变（编译前后逐条比对）。节点 `null` 的陈述改为“可解条件见式 (22)、(23)，……基见式 (24)、(25)”，主表与依赖图重新生成，只有这一行变化。标记版里这两式现标“Lean 已证”。
+- 英文通读的语法修订（bookkeeping、多余的 therefore、quadratically、附录 B.2 公式后的分号改句号、Abraham–Lorentz–Dirac 统一），中文对应处同步。
+
 ### 目录 `paper/` 改名为 `papers/`
 
 - `git mv paper papers`，README、docs、CHANGELOG、`derivations/p1` 中的路径同步改为 `papers/`，依赖图生成脚本的路径一并更新后重新生成主表（页码随近期修改更新）。两版论文在新目录下编译通过，无未定义引用。

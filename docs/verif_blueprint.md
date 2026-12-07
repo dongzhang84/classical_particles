@@ -114,7 +114,7 @@
 | `mat_U` | 矩阵块三：未知列 $H,\dot K,H',\dot K'$（全部 9 行） | §3.3 `eq:matrix`，附录 A.2、A.4 | `sector`、`RN` | C | 🔵 | 🔵 | 同上；Maxima ctensor 独立实现，逐元一致，见 `docs/verif_blind_report.md` |
 | `mat_Mx` | 矩阵块四：度规数据列 × Maxwell 行（$qD$ 项） | §3.3 `eq:matrix`，附录 A.4 | `sector`、`RN`、`conv` | C | 🔵 | 🔵 | 同上；Maxima ctensor 独立实现，逐元一致，见 `docs/verif_blind_report.md` |
 | `gauge3` | 纯规范检验：生成元给出的列组合落在零空间（表 6） | §3.4，附录 A.5 | `mat_Dg`、`mat_De`、`mat_U`、`mat_Mx` | A | ✅ | ✅ | level2.py；Lean L5；Lean 已证（`lean/ChargedBH/Statement.lean`，Codex 复查通过）：L5（11 条，9 条非平凡） |
-| `null` | 未知块秩 5，左零空间 4 维，基 $w_1\dots w_4$（`eq:matrixform`、`eq:solv`） | §3.3 | `mat_U` | A | ✅ | ✅ | Codex 另行核算；Lean L1、L2；Lean 已证（`lean/ChargedBH/Statement.lean`，Codex 复查通过）：L1、L2a、L2b |
+| `null` | 可解条件见 `eq:matrixform`、`eq:solv`，未知块秩 5，左零空间 4 维，基 $w_1\dots w_4$ 见 `eq:wnull1`、`eq:wnull2` | §3.3 | `mat_U` | A | ✅ | ✅ | Codex 另行核算；Lean L1、L2；Lean 已证（`lean/ChargedBH/Statement.lean`，Codex 复查通过）：L1、L2a、L2b |
 | `master` | 主关系 `eq:master`：$2MD^A-4MD^C+4q\,E^{\rm eff}=w_1s$ | §3.3 | `null`、`mat_Dg`、`mat_De`、`classify` | A | ✅ | ✅ | level2.py；Codex 复跑；Lean L3；Lean 已证（`lean/ChargedBH/Statement.lean`，Codex 复查通过）：L3 |
 | `mxfree` | Maxwell 行不给独立约束，$w_2,w_3,w_4$ 为恒等式 | §3.3 | `null`、`mat_Mx`、`mat_U`、`mat_Dg`、`mat_De` | A | ✅ | ✅ | Lean L4；Lean 已证（`lean/ChargedBH/Statement.lean`，Codex 复查通过）：L4 |
 | `lor0` | 零阶 Lorentz 力 $M\boldsymbol a=q\boldsymbol E$ 是近区一阶的可解条件 | §3.3 | `master` | A | ✅ | ✅ | Lean L6；Lean 已证（`lean/ChargedBH/Statement.lean`，Codex 复查通过）：L6 |
@@ -239,7 +239,7 @@ eq0$），视界发散的判断也由阶段 4 第一轮盲算方独立分析非 
 | `mat_De` | 🟦 独立复算 | 矩阵块二：电磁数据列 $E^0,E^C$（全部 9 行） | 3.3 系数矩阵与可解条件 | (21) `eq:matrix` | 17 / 18 | 原则上可以，未做：近区场随 $\bar r$ 变化，需在 Laurent 多项式上建立求导、球谐投影与逐阶求解（一点处的曲率已进 Lean，障碍不在曲率本身），工作量大。已独立重算 |
 | `mat_U` | 🟦 独立复算 | 矩阵块三：未知列 $H,\dot K,H',\dot K'$（全部 9 行） | 3.3 系数矩阵与可解条件 | (21) `eq:matrix` | 17 / 18 | 原则上可以，未做：近区场随 $\bar r$ 变化，需在 Laurent 多项式上建立求导、球谐投影与逐阶求解（一点处的曲率已进 Lean，障碍不在曲率本身），工作量大。已独立重算 |
 | `mat_Mx` | 🟦 独立复算 | 矩阵块四：度规数据列 × Maxwell 行（$qD$ 项） | 3.3 系数矩阵与可解条件 | (21) `eq:matrix` | 17 / 18 | 原则上可以，未做：近区场随 $\bar r$ 变化，需在 Laurent 多项式上建立求导、球谐投影与逐阶求解（一点处的曲率已进 Lean，障碍不在曲率本身），工作量大。已独立重算 |
-| `null` | 🟩 Lean 已证 | 未知块秩 5，左零空间 4 维，基 $w_1\dots w_4$（式 (22)、式 (23)） | 3.3 系数矩阵与可解条件 | (22) `eq:matrixform`、(23) `eq:solv` | 17 / 18 | 已证 |
+| `null` | 🟩 Lean 已证 | 可解条件见 式 (22)、式 (23)，未知块秩 5，左零空间 4 维，基 $w_1\dots w_4$ 见 式 (24)、式 (25) | 3.3 系数矩阵与可解条件 | (22) `eq:matrixform`、(23) `eq:solv`、(24) `eq:wnull1`、(25) `eq:wnull2` | 17 / 18 | 已证 |
 | `master` | 🟩 Lean 已证 | 主关系 式 (26)：$2MD^A-4MD^C+4q\,E^{\rm eff}=w_1s$ | 3.3 系数矩阵与可解条件 | (26) `eq:master` | 17 / 18 | 已证 |
 | `gauge3` | 🟩 Lean 已证 | 纯规范检验：生成元给出的列组合落在零空间（表 6） | 3.4 纯规范扰动的检验 | — | 19 / 19 | 已证 |
 | `dimpar` | 🟨 文中论证 | 对无自旋带电黑洞，决定运动的块中近区不产生不含远区数据的项（量纲、宇称、时间反演） | 3.5 量纲与宇称：哪些项能进入 | — | 19 / 20 | 部分已证：宇称与时间反演的乘法表 `parity_table`。各类近区一阶场的宇称归属、线性化算子与二次项保持宇称、量纲计数中的阶次约束是结构性论证，留在文中 |
