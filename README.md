@@ -12,9 +12,9 @@
 
 | 文件 | 说明 |
 |---|---|
-| [`papers/paper_cn.pdf`](papers/paper_cn.pdf) | 中文版（xelatex，源文件 `papers/paper_cn.tex`）：摘要、目录、正文七节、附录 A–E、五张图、九个表 |
-| [`papers/paper_en.pdf`](papers/paper_en.pdf) | 英文版（pdflatex，源文件 `papers/paper_en.tex`）：摘要、目录、正文七节、附录 A–E，五张图、九个表（附录 D 为结论的核验，附录 E 为计算的实现） |
-| [`papers/refs.bib`](papers/refs.bib) | 两版共用的文献库，66 篇被引用，62 条带 Crossref 核对过的 DOI |
+| [`papers/charged_bh_motion/paper_cn.pdf`](papers/charged_bh_motion/paper_cn.pdf) | 中文版（xelatex，源文件 `papers/charged_bh_motion/paper_cn.tex`）：摘要、目录、正文七节、附录 A–E、五张图、九个表 |
+| [`papers/charged_bh_motion/paper_en.pdf`](papers/charged_bh_motion/paper_en.pdf) | 英文版（pdflatex，源文件 `papers/charged_bh_motion/paper_en.tex`）：摘要、目录、正文七节、附录 A–E，五张图、九个表（附录 D 为结论的核验，附录 E 为计算的实现） |
+| [`papers/charged_bh_motion/refs.bib`](papers/charged_bh_motion/refs.bib) | 两版共用的文献库，66 篇被引用，62 条带 Crossref 核对过的 DOI |
 | [`derivations/p1/calc.pdf`](derivations/p1/calc.pdf) | 验证计算工作文档：记录每一步的中间式子和检验 |
 | [`derivations/p1/code/`](derivations/p1/code/) | 全部符号与数值计算程序（附录 D 的表列出每个结果对应的脚本） |
 | [`docs/problem.md`](docs/problem.md) | 问题陈述与新颖性核查 |

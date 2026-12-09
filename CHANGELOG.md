@@ -6,9 +6,15 @@
 
 ## 2026-12-08
 
+### `papers/` 按文章分文件夹
+
+- 主论文移到 `papers/charged_bh_motion/`（中英文稿、`refs.bib`、`latexmkrc`、自己的 `figures/`、`figcode/`、`drafts/`），形式化边界短文移到 `papers/formalization_limits/`（稿件、`lean_limits.bib`、6 张 `lim_*` 图及其脚本，另配一份 `latexmkrc` 和图脚本说明）。两篇的图与文献库没有交叉。全部用 `git mv`，历史可追溯。
+- 随之更新：README、`docs/` 各文档、`derivations/p1/calc.tex` 中的路径，`fig_mp_check.py` 引用计算程序的相对路径，标记版脚本读主表的路径，依赖图生成脚本读 `.aux` 的路径。主表与依赖图重新生成，只有路径变化。CHANGELOG 中描述已不存在文件的历史条目保留原样。
+- 三篇在新位置编译：中文 63 页、英文 66 页、短文 19 页，均无错误、无未定义引用、无 Overfull。英文 PDF 是 12 月 8 日的版本，与 dongxiv:2612.0001v1 正文一致。
+
 ### 英文版发布于 dongxiv
 
-- 英文版发布为 dongxiv:2612.0001v1（<https://dongxiv.org/abs/2612.0001>），分类 General Relativity and Quantum Cosmology，交叉 Classical Physics。Formal proof 一栏：Lean 4 + Mathlib，the algebraic steps of the derivation (94 formal statements)，源码指向本仓库 `lean/`。发布的 PDF 与本仓库 `papers/paper_en.pdf` 文字一致。
+- 英文版发布为 dongxiv:2612.0001v1（<https://dongxiv.org/abs/2612.0001>），分类 General Relativity and Quantum Cosmology，交叉 Classical Physics。Formal proof 一栏：Lean 4 + Mathlib，the algebraic steps of the derivation (94 formal statements)，源码指向本仓库 `lean/`。发布的 PDF 与本仓库 `papers/charged_bh_motion/paper_en.pdf` 文字一致。
 - 发布时 dongxiv 后台只识别出 1 个图（矢量图里的文字标注和图注接在同一行），已在 dongxiv 仓库修正识别规则。页面上 Comments 改为 5 figures、摘要里的 near-zone 补回连字符。
 - 尚欠：本仓库已公开，但附录 D 末句和附录 E 末句仍写代码“可向作者索取”，需改为公开地址，再发 v2。
 
@@ -32,7 +38,7 @@
 ### 目录 `paper/` 改名为 `papers/`
 
 - `git mv paper papers`，README、docs、CHANGELOG、`derivations/p1` 中的路径同步改为 `papers/`，依赖图生成脚本的路径一并更新后重新生成主表（页码随近期修改更新）。两版论文在新目录下编译通过，无未定义引用。
-- 同期在本地生成了带验证状态标记的中英文版 `papers/paper_cn_marked.tex`、`papers/paper_en_marked.tex`（脚本 `papers/figcode/mark_paper.py`，按主表“节点与论文的对应”在页边标出第 2–6 章各式、各段的状态），未入库。
+- 同期在本地生成了带验证状态标记的中英文版 `papers/charged_bh_motion/paper_cn_marked.tex`、`papers/charged_bh_motion/paper_en_marked.tex`（脚本 `papers/charged_bh_motion/figcode/mark_paper.py`，按主表“节点与论文的对应”在页边标出第 2–6 章各式、各段的状态），未入库。
 
 ## 2026-12-03 至 12-04
 
@@ -55,12 +61,12 @@
 
 - 引言按“空白 → 问题 → 解决与新意 → 方法 → 各节安排”重排（中英两版）：空白段不再宣布结果；“Our question is” 一次提出一阶与二阶两个问题和对与切分无关检验的需要；随后 “In this paper, we address both questions” 给出一阶、二阶的原创性和精确解检验；方法三段以 “Neither question can be answered with a point-particle model alone” 开头。一阶保留作者写的 “To our knowledge, this paper gives the first derivation…”，二阶为 “This is also, to our knowledge, the first derivation…”。
 - 新增表 1（`tab:literature`）：行为只有引力、只有电磁、耦合，列为一阶处方或重正化、一阶场方程推导、二阶场方程推导，“本文”加粗；Gralla 2010/2013、FHI 2008 与各静态检验写在表注；行距 1.25 倍加行后留白，行间不画横线。
-- 图 1 改为三维视角（倾斜轨道平面、透视网格、有明暗的球、图上标注加底部图例，线型与图一致），脚本 `papers/figcode/fig_setup.py`。表号、图号顺延，依赖图重新生成。
+- 图 1 改为三维视角（倾斜轨道平面、透视网格、有明暗的球、图上标注加底部图例，线型与图一致），脚本 `papers/charged_bh_motion/figcode/fig_setup.py`。表号、图号顺延，依赖图重新生成。
 
 ### 新增图 1：物理图像（经作者审查）
 
 - 先出两个候选（三维弯曲面、二维场与力）给作者审查，作者选二维版并经两轮修改后同意入文。
-- 图 1（`papers/figures/setup.pdf`，脚本 `papers/figcode/fig_setup.py`）：两个同号电荷叠加场的数值积分场线、渐淡的内旋世界线、双臂螺旋引力波前与单臂螺旋电磁波前（透明度按 $1/r$）、检验体力与自力箭头、近区插图（RN 黑洞在均匀场 $\boldsymbol E$ 中、加速度 $\boldsymbol a$，方向与小黑洞所在处一致）、图例。放在引言“最自然的例子”一段，中英两版共用，原图 1–4 顺延为图 2–5。依赖图按新页码重新生成。
+- 图 1（`papers/charged_bh_motion/figures/setup.pdf`，脚本 `papers/charged_bh_motion/figcode/fig_setup.py`）：两个同号电荷叠加场的数值积分场线、渐淡的内旋世界线、双臂螺旋引力波前与单臂螺旋电磁波前（透明度按 $1/r$）、检验体力与自力箭头、近区插图（RN 黑洞在均匀场 $\boldsymbol E$ 中、加速度 $\boldsymbol a$，方向与小黑洞所在处一致）、图例。放在引言“最自然的例子”一段，中英两版共用，原图 1–4 顺延为图 2–5。依赖图按新页码重新生成。
 
 ### 自旋解用 $J$ 写出（Codex 最终意见）
 
@@ -90,11 +96,11 @@
 
 - `lean_formalization_limits_en.tex` 用 `iftex` 区分引擎：pdflatex 下把 Lean 代码中的 11 个 Unicode 字符映射为数学符号，xelatex 下用 Menlo。`latexmk -pdf`、`latexmk -xelatex`、`latexmk` 均通过，无 Overfull。
 
-### 形式化边界短文改写（`papers/lean_formalization_limits_en.tex`）
+### 形式化边界短文改写（`papers/formalization_limits/lean_formalization_limits_en.tex`）
 
 - 在 Codex 初稿基础上重写为完整短文（18 页）：背景（Lean、物理问题）、四个“验证”问题、方法（依赖图、五次重算、Lean 的四种手法与三段真实 Lean 陈述、公理检查与 CI）、三条路径、检查发现的错误（表 2，含发现者与性质）、62 个非 Lean 节点的障碍分类（表 3，每类附例）、物理与数学的差别、报告建议、附录（五次重算、Lean 开发）。
-- 六幅图：四个问题 × 证据（`lim_questions`）、一阶方程上游 42 节点依赖图（`lim_eom1_graph`）、状态与障碍计数（`lim_counts`）、条件定理流水线（`lim_pipeline`）、截断代数示意（`lim_jets`）、三层结构（`lim_layers`）。脚本 `papers/figcode/lim_fig_graph.py`、`lim_fig_schematics.py`，数据 `lim_nodes.json`。
-- 参考文献 `papers/lean_limits.bib`（19 条，逐条核实），xelatex 编译，无 Overfull，无分号。审阅时订正：电真空的两条前提（归属规则本身与其推广）、epistemically blind、ACL 出处、解族存在性改为“作为假设，耦合理论中就我们所知未证明”。
+- 六幅图：四个问题 × 证据（`lim_questions`）、一阶方程上游 42 节点依赖图（`lim_eom1_graph`）、状态与障碍计数（`lim_counts`）、条件定理流水线（`lim_pipeline`）、截断代数示意（`lim_jets`）、三层结构（`lim_layers`）。脚本 `papers/formalization_limits/figcode/lim_fig_graph.py`、`lim_fig_schematics.py`，数据 `lim_nodes.json`。
+- 参考文献 `papers/formalization_limits/lean_limits.bib`（19 条，逐条核实），xelatex 编译，无 Overfull，无分号。审阅时订正：电真空的两条前提（归属规则本身与其推广）、epistemically blind、ACL 出处、解族存在性改为“作为假设，耦合理论中就我们所知未证明”。
 
 ### Codex 终审两处
 
@@ -320,7 +326,7 @@
 ### 式 (34)(35) 进 Lean；paper-notes 补 N6
 
 - `data2` 拆为 `dataalg`（✅）与 `data2`（📝，只剩“奇异场不进入”）。Lean（`FirstOrder.lean`）：`data_DA`（$D^A$）、`pullback_i0` 与 `data_DC`（$D^C$）、`pullback_F` 与 `data_e`（$e$ 由场强 $\bar F_{i0}$ 的张量变换读出，与背景势的规范无关）。共 69 条定理，`check.sh` 通过。
-- `papers/paper-notes.tex` 新增 N6：近区坐标的 Jacobian 与张量变换、$D^A$、$D^C$、$e$ 的逐项读出、势的读法中两半的来源、奇异场为什么不进入。`notes_check.py` 加 N6：一般二次背景势加任意二次规范函数，由势直接算出 $E^0-E^C=\zeta^k\partial_kF_{i0}+F_{ij}\dot\zeta^j$。这两个文件按现状不入库。
+- `papers/charged_bh_motion/paper-notes.tex` 新增 N6：近区坐标的 Jacobian 与张量变换、$D^A$、$D^C$、$e$ 的逐项读出、势的读法中两半的来源、奇异场为什么不进入。`notes_check.py` 加 N6：一般二次背景势加任意二次规范函数，由势直接算出 $E^0-E^C=\zeta^k\partial_kF_{i0}+F_{ij}\dot\zeta^j$。这两个文件按现状不入库。
 - 依赖图：共 94 个节点，Lean 28 个，`eom1` 上游 41 个。附录 D（中英）：第四组 13 条，补写远区数据的五条定理，数字更新。
 
 ### 近区一阶解的两式编号
@@ -344,7 +350,7 @@
 
 ### 式 (18)–(20) 的推导写进 paper-notes（N4）
 
-- 用户问 (18)(19)(20) 为什么不进 Lean。判断：内容是标准的矢量、张量球谐分解，风险低，不进 Lean，改为在 `papers/paper-notes.tex` 新增 N4 写出完整推导（原 N4 顺延为 N5）：对称性分块、$\ell=1$ 电宇称的一般形式与计数检验（无迹张量的电宇称模式在 $\ell=1$ 时为零）、时间反演、计阶（$\mathcal E_0$ 把 $\bar r^p$ 变为 $\bar r^{p-2}$，$\mathcal E_1$ 变为 $\bar r^{p-3}$）、数据必须是 $\bar x$ 的多项式、输出的形式。`notes_check.py` 加 N4 的机械验算（结构张成三维、多项式条件、平直 Laplace 的作用）。这两个文件按现状不入库。
+- 用户问 (18)(19)(20) 为什么不进 Lean。判断：内容是标准的矢量、张量球谐分解，风险低，不进 Lean，改为在 `papers/charged_bh_motion/paper-notes.tex` 新增 N4 写出完整推导（原 N4 顺延为 N5）：对称性分块、$\ell=1$ 电宇称的一般形式与计数检验（无迹张量的电宇称模式在 $\ell=1$ 时为零）、时间反演、计阶（$\mathcal E_0$ 把 $\bar r^p$ 变为 $\bar r^{p-2}$，$\mathcal E_1$ 变为 $\bar r^{p-3}$）、数据必须是 $\bar x$ 的多项式、输出的形式。`notes_check.py` 加 N4 的机械验算（结构张成三维、多项式条件、平直 Laplace 的作用）。这两个文件按现状不入库。
 - 依赖图 `sector`：依据栏写明盲算规格直接给出了 (19)，矩阵的独立重算不检验拟设本身；“能否进 Lean”改为逐项说明。
 
 ### 措辞：磁型系数不按式 (18) 的调和基
@@ -441,7 +447,7 @@
 ### 英文附录 D、E（Codex 翻译）检查；中文附录 E 恢复为无表格版本
 
 - Codex 把附录 D、E 译入 `paper_en.tex`，并去掉了程序对照表（提交 7c007c3、376c52a、69ea1d4）。核对译文与中文版一致，两处小改：`Colours` 改为美式拼写，`a proposed solution of an equation` 改为 `an explicit solution satisfying an equation`。
-- 中文版附录 E“计算的实现”按英文版恢复为只有文字、没有程序表的版本，`papers/drafts/app_code_cn.tex` 删除。
+- 中文版附录 E“计算的实现”按英文版恢复为只有文字、没有程序表的版本，`papers/charged_bh_motion/drafts/app_code_cn.tex` 删除。
 - 两版编译无 Overfull、无未定义引用。
 
 ### 附录 D 按 Codex 复查订正；`ddecay` 升为 🔵
@@ -451,21 +457,21 @@
 - D.3 补 S6（$I_1$ 与极端不变量）与 S11（质量通量的条件式代数），并写清降阶第二解只检验了降阶方程与 $v'=D^{-2}$ 的代入。
 - 依赖图：`ddecay` 由 🟡 升为 🔵，依据是阶段 4 第一轮盲算方独立分析了视界奇性，结论一致（`docs/verif_blind2_report.md` V2）。真空二阶上游不再有 🟡。D.1 的统计相应更新（🟡 15、🔵 15）。
 - “节点与论文的对应”表：保留节点原文，标签换成式号；页码优先取节点位置栏中的方程，否则取小节首页（如 `eom1alg` 为 21 / 22）；小节标题去掉 `\texorpdfstring`。
-- `papers/drafts/app_code_cn.tex`：把“每个结果都有独立的核对方式”收窄，注明放回时要区分独立实现与内部一致性检验。
+- `papers/charged_bh_motion/drafts/app_code_cn.tex`：把“每个结果都有独立的核对方式”收窄，注明放回时要区分独立实现与内部一致性检验。
 
 ### 去掉附录“计算的实现”；图 4 放大
 
-- 按用户要求，附录“计算的实现”（含程序对照表，原表 8）从 `paper_cn.tex` 移到 `papers/drafts/app_code_cn.tex`，代码公开后再放回。附录 D 末句改为“全部计算程序目前没有公开，可以向作者索取”。
+- 按用户要求，附录“计算的实现”（含程序对照表，原表 8）从 `paper_cn.tex` 移到 `papers/charged_bh_motion/drafts/app_code_cn.tex`，代码公开后再放回。附录 D 末句改为“全部计算程序目前没有公开，可以向作者索取”。
 - 图 4：图例移入图题，节点字号加大，图宽 0.85 倍版心，和正文同页。
 
 ### 附录 D 加简化依赖图；依赖图文档加节点对应表
 
-- 附录 D 加图 `figures/verif_chain_cn.pdf`（由 `papers/figcode/fig_verif_chain.py` 生成，英文版 `verif_chain_en.pdf` 同时生成）：一阶运动方程的依赖链，14 个节点，按证据种类上色。
+- 附录 D 加图 `figures/verif_chain_cn.pdf`（由 `papers/charged_bh_motion/figcode/fig_verif_chain.py` 生成，英文版 `verif_chain_en.pdf` 同时生成）：一阶运动方程的依赖链，14 个节点，按证据种类上色。
 - `docs/verif_blueprint.md` 在图下新增“节点与论文的对应”表：84 个节点各自的小节标题、方程编号与中英两版页码（由 `.aux` 读出）。
 
 ### 附录 D“结论的核验”（中文初稿）
 
-- `papers/paper_cn.tex` 新增附录 D（原“计算的实现”顺延为附录 E）：依赖图（84 个节点的证据分类，一阶上游无只经我们程序计算的节点）、两轮独立重算（做法、访问审计、比对结果与限制）、Lean 中的 38 条定理（两组，“给定计算结果之后的代数”）、剩余量闭式的范围、没有机器检验的分析步骤。待用户审阅，英文版随后。
+- `papers/charged_bh_motion/paper_cn.tex` 新增附录 D（原“计算的实现”顺延为附录 E）：依赖图（84 个节点的证据分类，一阶上游无只经我们程序计算的节点）、两轮独立重算（做法、访问审计、比对结果与限制）、Lean 中的 38 条定理（两组，“给定计算结果之后的代数”）、剩余量闭式的范围、没有机器检验的分析步骤。待用户审阅，英文版随后。
 
 ### 阶段 5：符号 $Q$ 推导的尝试（未完成）
 
@@ -818,7 +824,7 @@
 
 ### 论文改名为 paper_cn.tex，清理旧文件
 
-- `papers/paper.tex` 改名为 `papers/paper_cn.tex`（git mv，保留历史），重新编译出 `papers/paper_cn.pdf`（49 页，无错误、无溢出）。
+- `papers/paper.tex` 改名为 `papers/charged_bh_motion/paper_cn.tex`（git mv，保留历史），重新编译出 `papers/charged_bh_motion/paper_cn.pdf`（49 页，无错误、无溢出）。
 - 删除旧的 `papers/paper.pdf`、全部 `paper.*` 编译中间文件，以及 `papers/archive/`（2026-11-24 的旧稿，git 历史中仍可取回）。
 - README 与 calc.tex 中指向旧文件名的地方相应更新。`paper-notes.*` 是另一份推导笔记，未删除。
 
@@ -848,7 +854,7 @@
 - §4.1 引理：Hörmander、Dencker 原书读不到（付费墙），依据 Fewster 2025（arXiv:2503.12544，逐条转述 Dencker 的定义与定理）和 Sahlmann--Verch 2001（Rev. Math. Phys. 13, 1203）的整理，改写为：normally hyperbolic 方程组（主象征为实标量乘单位矩阵）满足 Dencker 定理的条件，偏振集沿零双特征线传播。原来“尚待核实”的规范一步补上论证：源是相对 $\gamma$ 的余法分布，波前集在余法丛中，对类时 $\gamma$ 与特征集不相交，推迟解出的规范矢量在 $\gamma$ 外光滑。正文如实说明依据的是二手整理；第 7 节相应措辞更新。
 - Geroch--Traschen：APS 摘要明确写点粒子和弦不能由该类度规描述，正文无需改。
 - Carter $g=2$：摘要未提，补引 Adamo--Newman 2014 综述，并注明 §5.1 独立给出 $g=2$。
-- 新增条目 Fewster 2025、Sahlmann--Verch 2001、Adamo--Newman 2014（arXiv 核实）。`papers/drafts/todo.md` 更新：只剩摘要、英文版、代码公开。
+- 新增条目 Fewster 2025、Sahlmann--Verch 2001、Adamo--Newman 2014（arXiv 核实）。`papers/charged_bh_motion/drafts/todo.md` 更新：只剩摘要、英文版、代码公开。
 
 ### 作者、$G\to0$ 极限、附录 D 放回
 
@@ -859,7 +865,7 @@
 ### 论文清理
 
 - 删去草稿状态框、目录、“投稿前必须完成的事项”一节、“题目与摘要（草稿）”一节，以及不再使用的 `rev` 环境和 `\status` 命令；日期改为 2026 年 11 月 28 日。
-- 移出的内容没有丢：待办清单（按今天的状态更新）存为 `papers/drafts/todo.md`，摘要要点存为 `papers/drafts/abstract_notes.tex`。
+- 移出的内容没有丢：待办清单（按今天的状态更新）存为 `papers/charged_bh_motion/drafts/todo.md`，摘要要点存为 `papers/charged_bh_motion/drafts/abstract_notes.tex`。
 - 导言加 `\emergencystretch`，消除全部 Overfull（此前几处 2--5pt 的行内公式溢出）。论文现为 48 页。
 - 删除本轮在 /tmp 下的临时文件。
 
@@ -881,7 +887,7 @@
 
 ### 附录 D（计算的实现）暂时移出
 
-- 按作者要求，等代码公开后再加入。原文完整保存在 `papers/drafts/app_code.tex`（含环境、程序对照表、$\sqrt{-g}$ 截断错误的记录）；放回时把末句改为代码的公开地址，并核对脚本名。正文中无对它的引用。
+- 按作者要求，等代码公开后再加入。原文完整保存在 `papers/charged_bh_motion/drafts/app_code.tex`（含环境、程序对照表、$\sqrt{-g}$ 截断错误的记录）；放回时把末句改为代码的公开地址，并核对脚本名。正文中无对它的引用。
 
 ### 插图调整：加概念图，删 $B_1$、$B_2$ 图
 
@@ -892,7 +898,7 @@
 ### 论文图 2、图 3
 
 - 图 2（§6.1）：AB 不变量 $-B_1$（闭式）与 $B_2$（60 位数值展开）随 $R$ 的变化，$e_2/m_2=1.2,1.5,2$，双对数坐标，从 $R=10$ 画起避开 $R=e_2^2/m_2$ 的极点；脚本中断言 $B_1<0$、$B_2>0$，并用闭式核对数值的 $B_1$。正文补一句大距离极限 $B_1\to-e(e_2^2-m_2^2)/(e_2m_2^2)$。
-- 图 3（§6.3，§6.4 引用）：MP 检验，$R=11$ 时 $|B_1|$、$|B_2|$ 线性趋零，朴素切分 $|\Delta|\to0.0049$，MP 适配切分 $|\Delta'|\propto(e_2-m_2)^2$；数据表 `papers/figures/mp_check_data.txt` 一并输出，数值与 calc.tex 记录一致。
+- 图 3（§6.3，§6.4 引用）：MP 检验，$R=11$ 时 $|B_1|$、$|B_2|$ 线性趋零，朴素切分 $|\Delta|\to0.0049$，MP 适配切分 $|\Delta'|\propto(e_2-m_2)^2$；数据表 `papers/charged_bh_motion/figures/mp_check_data.txt` 一并输出，数值与 calc.tex 记录一致。
 - 去掉“只用 ZP”的对照（定义未定）。图表计划一节删除。
 - 发现：calc.tex 记录 $e_2=1.5$、$R=11$ 处 $B_2/e^2=4.5443$，而按正文定义（$e_1=\varepsilon e$）数值展开得 $4.42213$（拟合阶数 3--6 不变）；差别可能来自展开参数的不同取法，正文未用此数，待查。
 
@@ -902,7 +908,7 @@
 
 ### 论文图 1（AB 平衡构型）
 
-- 沿用 geometry-research 的做法：`papers/figcode/` 中一图一个 matplotlib 脚本，输出 PDF 到 `papers/figures/`，`\includegraphics` 引入；附 README。项目 `.venv` 中安装了 matplotlib。
+- 沿用 geometry-research 的做法：`papers/charged_bh_motion/figcode/` 中一图一个 matplotlib 脚本，输出 PDF 到 `papers/charged_bh_motion/figures/`，`\includegraphics` 引入；附 README。项目 `.venv` 中安装了 matplotlib。
 - 图 1 放在 §6.1：(a) 小黑洞静止在 RN 裸奇点外，引力与电斥力平衡、无支杆，标出面积、电荷、表面引力与 $\mu$、$N$；(b) Weyl 坐标中小黑洞视界为长 $2\sigma_1$ 的棒，大源 $\sigma_2^2<0$，距离 $\ell$。
 
 ### 论文正文加入两张总结表
@@ -1333,10 +1339,10 @@
 
 ### `calc.tex` 第 2 节补出处
 - 远区展开中的式子原来直接写出，没有来源。现在逐个交代：Fermi 坐标中的背景度规写出显式形式，引 Manasse–Misner 1963；一阶扰动写成点源推迟解的积分，尾巴部分写成 MiSaTaQuWa、DeWitt–Brehme 的尾巴积分，引 Poisson–Pound–Vega 2011；近线展开中各项（领头项、O(r⁰) 正比于加速度、O(r) 曲率项）说明来自 Hadamard 分解；近区背景写出 Reissner–Nordström 各向同性坐标的精确形式再展开（展开已用 sympy 核对）；线性化 Maxwell 方程、应力张量的线性化指向论文第 3 节和附录 A。
-- `papers/refs.bib` 新增 ManasseMisner1963、PoissonPoundVega2011。
+- `papers/charged_bh_motion/refs.bib` 新增 ManasseMisner1963、PoissonPoundVega2011。
 
 ### `calc.tex` 改写成连贯推导
-- 原稿逐处写"按 GW 式 (98)""代入 GW 式 (109)"等，依赖外文献的式子编号，不像正式论文。参照 GW 第 VI 节自身的写法重写：第 2 节在文中写出远区展开、近区展开、平移、远区数据 `D`、`E` 的定义及其 ℓ = 1 分解；第 3、4 节从这些定义出发推出矩阵、消元，再代回定义得到运动方程。外文献只在比较结果时引用（用 natbib 引 `papers/refs.bib`）。GW 矩阵的排印错误放在第 3 节末的一条"注"里。
+- 原稿逐处写"按 GW 式 (98)""代入 GW 式 (109)"等，依赖外文献的式子编号，不像正式论文。参照 GW 第 VI 节自身的写法重写：第 2 节在文中写出远区展开、近区展开、平移、远区数据 `D`、`E` 的定义及其 ℓ = 1 分解；第 3、4 节从这些定义出发推出矩阵、消元，再代回定义得到运动方程。外文献只在比较结果时引用（用 natbib 引 `papers/charged_bh_motion/refs.bib`）。GW 矩阵的排印错误放在第 3 节末的一条"注"里。
 - "级"改称"情形"；代码、脚本、用时移到附录 A。内容和结论不变。9 页。
 
 ### 第 3 级计划的一处修正
@@ -1379,7 +1385,7 @@
 - 提交：`58b6fd3`
 
 ### 论文可以用默认设置编译
-- `paper.tex` 用 `ctexart`，只能用 xelatex 编译；编辑器默认的 pdflatex 会报错。加了 `% !TEX program = xelatex` 和 `papers/latexmkrc`。
+- `paper.tex` 用 `ctexart`，只能用 xelatex 编译；编辑器默认的 pdflatex 会报错。加了 `% !TEX program = xelatex` 和 `papers/charged_bh_motion/latexmkrc`。
 - 提交：`caf78c5`
 
 ### 论文转为 LaTeX，补齐第 3–6 节

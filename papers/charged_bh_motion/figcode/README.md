@@ -1,6 +1,6 @@
 # 论文作图脚本
 
-在本目录下运行（`../../.venv/bin/python 脚本名.py`），图输出到 `../figures/`，论文用 `\includegraphics` 引入。依赖：matplotlib（已装在项目的 `.venv` 中）；需要数据的图调用 `derivations/p1/code/` 中的计算。图上文字一律用英文，由 matplotlib 调用 LaTeX 排版（`text.usetex`，Computer Modern），与正文公式字体一致；需要本机装有 LaTeX。
+在本目录下运行（`../../../.venv/bin/python 脚本名.py`），图输出到 `../figures/`，论文用 `\includegraphics` 引入。依赖：matplotlib（已装在项目的 `.venv` 中）；需要数据的图调用 `derivations/p1/code/` 中的计算。图上文字一律用英文，由 matplotlib 调用 LaTeX 排版（`text.usetex`，Computer Modern），与正文公式字体一致；需要本机装有 LaTeX。
 
 | 脚本 | 输出 | 内容 | 论文位置 |
 |---|---|---|---|

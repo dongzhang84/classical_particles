@@ -1,6 +1,6 @@
 # 物理论文的形式化：做到了什么，做不到什么，为什么
 
-内部报告，2026-12-02。对象是论文 *The Motion of a Small Charged Black Hole in Electrovacuum*（`papers/paper_cn.tex`、`papers/paper_en.tex`）的验证工作。依赖图见 `docs/verif_blueprint.md`，Lean 源文件在 `lean/ChargedBH/`，五次独立重算的规格与报告在 `docs/verif_blind*_*.md`。本报告不重复这些文件中的细节，只回答一个问题：一篇物理论文为什么不能像一篇数学论文那样整篇写进 Lean，做不进去的部分各是什么性质，要补上需要什么。
+内部报告，2026-12-02。对象是论文 *The Motion of a Small Charged Black Hole in Electrovacuum*（`papers/charged_bh_motion/paper_cn.tex`、`papers/charged_bh_motion/paper_en.tex`）的验证工作。依赖图见 `docs/verif_blueprint.md`，Lean 源文件在 `lean/ChargedBH/`，五次独立重算的规格与报告在 `docs/verif_blind*_*.md`。本报告不重复这些文件中的细节，只回答一个问题：一篇物理论文为什么不能像一篇数学论文那样整篇写进 Lean，做不进去的部分各是什么性质，要补上需要什么。
 
 ---
 
@@ -388,4 +388,4 @@ Lean 和独立重算检验的是不同的东西。Lean 检验推理，独立重�
 - 验证计划与进度：`docs/verif_plan.md`
 - 五次独立重算：`docs/verif_blind_spec.md`、`docs/verif_blind_report.md`（第一次），`docs/verif_blind2_*`、`docs/verif_blind3_*`、`docs/verif_blind4_*`、`docs/verif_blind5_*`
 - Lean 源文件：`lean/ChargedBH/`，总陈述 `lean/ChargedBH/Statement.lean`，检查脚本 `lean/check.sh`
-- 论文附录 D（验证）：`papers/paper_cn.tex`、`papers/paper_en.tex`
+- 论文附录 D（验证）：`papers/charged_bh_motion/paper_cn.tex`、`papers/charged_bh_motion/paper_en.tex`

@@ -5,7 +5,7 @@ MP 适配切分下的剩余量 Delta'（在 psi_1 = 1/sqrt(H)、psi_2 = Phi/sqrt
 数据来自 derivations/p1/code/ab_numeric.py、ab_residual_scan.py、ab_rule3p.py（60 位精度）。
 运行：python fig_mp_check.py → ../figures/mp_check.pdf"""
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '../../derivations/p1/code'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '../../../derivations/p1/code'))
 import numpy as np, mpmath as mp
 import matplotlib
 matplotlib.use('Agg')

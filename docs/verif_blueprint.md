@@ -101,7 +101,7 @@
 | `hier` | 逐阶近区方程 `eq:hier`：若截断到三阶的近区场使 `eq:Eexpand` 左边为 $O(\lambda^4)$，则各阶系数为零（渐近展开的唯一性） | §3.1 | `conv`、`scaling`、`conseq`、`A_fam`、`nearexp`、`hieralg` | A | ✅ | ✅ | Lean `hier_unique`（`lean/ChargedBH/Hierarchy.lean`）。前提 $O(\lambda^4)$ 来自 $\mathcal E[\bar G]=0$ 与展开的余项（`nearexp`：假设 (ii) 与场方程的有理性），不在 Lean 中 |
 | `classify` | 输入分为远区数据与未知齐次项，可解条件为必要条件 | §3.1 | `ordmatch`、`hier` | E | 📝 | 📝 | — |
 | `harmalg` | 代数引理：`eq:harm` 中 $\ell=1$ 电宇称结构的完备性（标量、矢量、对称张量；系数张量在无穷小转动下不变、$|n|=1$），`eq:block-output` 同理 | §3.2 `eq:harm`、`eq:block-output` | — | A | ✅ | ✅ | Lean `harm_scalar`、`harm_vector`、`harm_tensor`（`lean/ChargedBH/Isotropy.lean`）：精确有理消元给出证书 |
-| `sector` | 约化到 $\ell=1$ 电型时间偶块 `eq:harm`、`eq:block-input`、`eq:block-output` | §3.2 | `RN`、`hier`、`harmalg` | E | 📝 | 📝 | 推导见 `papers/paper-notes.pdf` 的 N4。阶段 2 的盲算规格直接给出了 (19) 这个拟设，所以矩阵的独立重算检验的是拟设给定以后的计算，不检验拟设本身 |
+| `sector` | 约化到 $\ell=1$ 电型时间偶块 `eq:harm`、`eq:block-input`、`eq:block-output` | §3.2 | `RN`、`hier`、`harmalg` | E | 📝 | 📝 | 推导见 `papers/charged_bh_motion/paper-notes.pdf` 的 N4。阶段 2 的盲算规格直接给出了 (19) 这个拟设，所以矩阵的独立重算检验的是拟设给定以后的计算，不检验拟设本身 |
 | `dimpar` | 对无自旋带电黑洞，决定运动的块中近区不产生不含远区数据的项（量纲、宇称、时间反演） | §3.5 | `sector`、`A_H` | E | 📝 | 📝 | — |
 | `Qid` | 微分同胚恒等式 `eq:Qident`：$\mu_1\mu_2$ 系数为 $\mathcal E^{(1)}[\mathcal L_\xi G_2]+2\mathcal Q[\mathcal L_\xi G_0,G_2]$，由协变性为零 | §3.6 | `hier`、`conv` | A | ✅ | ✅ | Lean `qident_coeff`、`qident`（`lean/ChargedBH/FirstOrder.lean`）；前提“场方程的微分同胚协变”是理论本身的性质（`conv`），不在 Lean 中；Codex 验算因子 2 |
 
