@@ -8,23 +8,23 @@
 
 **带电小黑洞在电磁自力、引力自力及其耦合同时存在时的运动**：用 Gralla–Wald 型单参数解族与匹配渐近展开，从 Einstein–Maxwell 场方程推出一阶运动方程（据我们所知首次），推进到二阶，并用 Alekseev–Belinski 精确解做与切分约定无关的检验。
 
-**论文已完成（2026-11-29）**，中英两版：
+**论文已完成（2026-11-29）**，中英两版。英文版已发布于 dongxiv：[dongxiv:2612.0001](https://dongxiv.org/abs/2612.0001)（2026-12-08）。
 
 | 文件 | 说明 |
 |---|---|
-| [`papers/paper_cn.pdf`](papers/paper_cn.pdf) | 中文版（xelatex，源文件 `papers/paper_cn.tex`）：摘要、目录、正文七节、附录 A–D、三张图、八个表 |
-| [`papers/paper_en.pdf`](papers/paper_en.pdf) | 英文版（pdflatex，源文件 `papers/paper_en.tex`）：摘要、目录、正文七节、附录 A–E（附录 D 为结论的核验，附录 E 为计算的实现） |
+| [`papers/paper_cn.pdf`](papers/paper_cn.pdf) | 中文版（xelatex，源文件 `papers/paper_cn.tex`）：摘要、目录、正文七节、附录 A–E、五张图、九个表 |
+| [`papers/paper_en.pdf`](papers/paper_en.pdf) | 英文版（pdflatex，源文件 `papers/paper_en.tex`）：摘要、目录、正文七节、附录 A–E，五张图、九个表（附录 D 为结论的核验，附录 E 为计算的实现） |
 | [`papers/refs.bib`](papers/refs.bib) | 两版共用的文献库，66 篇被引用，62 条带 Crossref 核对过的 DOI |
 | [`derivations/p1/calc.pdf`](derivations/p1/calc.pdf) | 验证计算工作文档：记录每一步的中间式子和检验 |
 | [`derivations/p1/code/`](derivations/p1/code/) | 全部符号与数值计算程序（附录 D 的表列出每个结果对应的脚本） |
 | [`docs/problem.md`](docs/problem.md) | 问题陈述与新颖性核查 |
 | [`CHANGELOG.md`](CHANGELOG.md) | 每一步做了什么、得到什么、还欠什么 |
 
-形式化验证（进行中）：计划与进度见 [`docs/verif_plan.md`](docs/verif_plan.md)，结论依赖图见 [`docs/verif_blueprint.md`](docs/verif_blueprint.md)，盲重算的规格与比对报告见 [`docs/verif_blind_spec.md`](docs/verif_blind_spec.md)、[`docs/verif_blind_report.md`](docs/verif_blind_report.md)。形式化做到了什么、做不到什么，见内部报告 [`docs/verif_formalization_limits.md`](docs/verif_formalization_limits.md)。
+验证已完成（2026-12-02）：97 个结论节点中 35 个在 Lean 中证明（94 条定理，GitHub Actions 自动检查），24 个经五轮独立复算，其余为假设、文献和文中论证，没有只经我们自己程序计算的节点。计划与进度见 [`docs/verif_plan.md`](docs/verif_plan.md)，结论依赖图见 [`docs/verif_blueprint.md`](docs/verif_blueprint.md)，盲重算的规格与比对报告见 [`docs/verif_blind_spec.md`](docs/verif_blind_spec.md)、[`docs/verif_blind_report.md`](docs/verif_blind_report.md)。形式化做到了什么、做不到什么，见内部报告 [`docs/verif_formalization_limits.md`](docs/verif_formalization_limits.md)。
 
 审阅：中文版第 1–7 节和附录经 Codex 逐节复核、订正；英文版由 Codex 翻译，逐节与中文对照过公式、表格、标号和引用。
 
-尚未做的（可选）：公开代码（附录 D 末句届时改为公开地址，公开前先确认）。
+尚未做的：本仓库已公开，但附录 D、E 末句仍写代码“可向作者索取”，需改为公开地址后在 dongxiv 发 v2。
 
 ## 早期内容
 
