@@ -354,6 +354,8 @@ The second is method. A mathematics paper aims for every step to be a proof. A p
 
 The third is computational scale. The calculations in this project produce intermediate expressions with thousands of terms. Mathematics papers sometimes contain computations of this size, and the formal proof of the Kepler conjecture is the standard example of checking them with a proof assistant~\cite{Hales2017}, but it is the norm in physics. Formalizing such calculations needs certificate-checking infrastructure for the relevant algebraic structures.
 
+PhysLean~\cite{ToobySmith2025} takes the route that this comparison suggests: it first writes physical objects as mathematical definitions in Lean and then proves theorems about them. A library of this kind can narrow the second and third differences, as more of the needed mathematics becomes available and large computations acquire certificate checking. It cannot remove the first, because the step from a physical system to its mathematical model lies outside any formal system.
+
 It is worth adding that most mathematics papers are not formalized either. The difference is that, for a mathematics paper, enough effort would in principle suffice. For a physics paper, the first difference would remain whatever the effort, and the second would remain until mathematicians proved what physicists assume.
 
 %======================================================================

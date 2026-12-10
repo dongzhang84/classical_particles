@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-09
+
+### 形式化边界短文：第 6 节补 PhysLean
+
+- `papers/formalization_limits/lean_formalization_limits_en.tex` 第 6 节 "Physics and mathematics" 在三条差别之后补一段：PhysLean 走的是“先把物理对象写成数学定义，再证明”的路线，能缩小第二、第三条差别（数学工具和计算的证书检查），但消除不了第一条（从物理系统到数学模型那一步不在任何形式系统之内）。编译 19 页，无错误、无未定义引用、无 Overfull。
+
 ## 2026-12-08
 
 ### `papers/` 按文章分文件夹
