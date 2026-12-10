@@ -4,7 +4,7 @@
 
 > 版本：v4 · 2026-10-23 · 草稿
 > 状态：第 0 步（文献核查）已完成五轮，下一步是第 1 步。所有"结果"仍为待检验的猜想。
-> 文献核查的过程记录见 [`docs/literature-review.md`](literature-review.md)（下称"调研记录"）。旧版本见第 9 节。
+> 文献核查的过程记录见 [`docs/charged_bh_motion/literature-review.md`](literature-review.md)（下称"调研记录"）。旧版本见第 9 节。
 
 ---
 
@@ -409,13 +409,13 @@ Delucchi 2026 把 $\ell=1$ 当作纯规范剔除，在 Einstein–Maxwell 中不
 - M. D'Andrea, M. A. Luty, C. B. Verhaaren, arXiv:1909.00960 (2019).【已核】
 - G. Dotti, R. J. Gleiser, J. Pullin, *Phys. Lett. B* 644, 289 (2007), arXiv:gr-qc/0607052；Delucchi, *Class. Quantum Grav.* 43, 195008 (2026), arXiv:2602.19015.【已核】
 - A. Di Piazza, C. Müller, K. Z. Hatsagortsyan, C. H. Keitel, *Rev. Mod. Phys.* 84, 1177 (2012)；A. Gonoskov, T. Blackburn, M. Marklund, S. S. Bulanov, *Rev. Mod. Phys.* 94, 045001 (2022).【已核】
-- 其余（带电壳层、Kiessling 一系的其他工作、量子引力方向等）见 v3 的参考文献表（`git show 07ac3ad:docs/roadmap.md`）和调研记录。
+- 其余（带电壳层、Kiessling 一系的其他工作、量子引力方向等）见 v3 的参考文献表（`git show 07ac3ad:docs/charged_bh_motion/roadmap.md`）和调研记录。
 
 ---
 
 ## 9. 版本记录
 
-旧版本保存在 git 历史中，可用 `git show <commit>:docs/roadmap.md` 查看。
+旧版本保存在 git 历史中，可用 `git show <commit>:docs/charged_bh_motion/roadmap.md` 查看。
 
 | 版本 | commit | 主要内容 |
 |---|---|---|

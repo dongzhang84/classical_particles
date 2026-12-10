@@ -17,10 +17,11 @@
 | [`papers/charged_bh_motion/refs.bib`](papers/charged_bh_motion/refs.bib) | 两版共用的文献库，66 篇被引用，62 条带 Crossref 核对过的 DOI |
 | [`derivations/p1/calc.pdf`](derivations/p1/calc.pdf) | 验证计算工作文档：记录每一步的中间式子和检验 |
 | [`derivations/p1/code/`](derivations/p1/code/) | 全部符号与数值计算程序（附录 D 的表列出每个结果对应的脚本） |
-| [`docs/problem.md`](docs/problem.md) | 问题陈述与新颖性核查 |
+| [`docs/charged_bh_motion/problem.md`](docs/charged_bh_motion/problem.md) | 问题陈述与新颖性核查 |
+| [`docs/README.md`](docs/README.md) | 全部文档的索引：按主题分两个文件夹，`charged_bh_motion/`（第一篇的问题、背景、验证材料）和 `numerics/`（第二篇耦合自力数值的计划书） |
 | [`CHANGELOG.md`](CHANGELOG.md) | 每一步做了什么、得到什么、还欠什么 |
 
-验证已完成（2026-12-02）：97 个结论节点中 35 个在 Lean 中证明（94 条定理，GitHub Actions 自动检查），24 个经五轮独立复算，其余为假设、文献和文中论证，没有只经我们自己程序计算的节点。计划与进度见 [`docs/verif_plan.md`](docs/verif_plan.md)，结论依赖图见 [`docs/verif_blueprint.md`](docs/verif_blueprint.md)，盲重算的规格与比对报告见 [`docs/verif_blind_spec.md`](docs/verif_blind_spec.md)、[`docs/verif_blind_report.md`](docs/verif_blind_report.md)。形式化做到了什么、做不到什么，见内部报告 [`docs/verif_formalization_limits.md`](docs/verif_formalization_limits.md)。
+验证已完成（2026-12-02）：97 个结论节点中 35 个在 Lean 中证明（94 条定理，GitHub Actions 自动检查），24 个经五轮独立复算，其余为假设、文献和文中论证，没有只经我们自己程序计算的节点。计划与进度见 [`docs/charged_bh_motion/verification/verif_plan.md`](docs/charged_bh_motion/verification/verif_plan.md)，结论依赖图见 [`docs/charged_bh_motion/verification/verif_blueprint.md`](docs/charged_bh_motion/verification/verif_blueprint.md)，盲重算的规格与比对报告见 [`docs/charged_bh_motion/verification/blind/verif_blind_spec.md`](docs/charged_bh_motion/verification/blind/verif_blind_spec.md)、[`docs/charged_bh_motion/verification/blind/verif_blind_report.md`](docs/charged_bh_motion/verification/blind/verif_blind_report.md)。形式化做到了什么、做不到什么，见内部报告 [`docs/charged_bh_motion/verification/verif_formalization_limits.md`](docs/charged_bh_motion/verification/verif_formalization_limits.md)。
 
 审阅：中文版第 1–7 节和附录经 Codex 逐节复核、订正；英文版由 Codex 翻译，逐节与中文对照过公式、表格、标号和引用。
 

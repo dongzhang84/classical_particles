@@ -9,12 +9,12 @@
 
 | 阶段 | 状态 | 文档 |
 |---|---|---|
-| 1 依赖图 | 完成（2026-11-29，Codex 两轮复查） | `docs/verif_blueprint.md`、`docs/verif_blueprint.pdf` |
-| 2 盲重算 | **完成，验收通过**（2026-11-29）。Maxima ctensor 独立实现与我们的程序逐元一致：B0 RN 展开、B1 矩阵 135 元、B2 近区一阶解、B3 源项九行与 $w_1Q$；B5 与 `eq:dip-ode` 一致。依赖图 7 个节点升为 🔵 | `docs/verif_blind_spec.md`、`docs/verif_blind_report.md`、`derivations/p1/code/blind_compare.py` |
+| 1 依赖图 | 完成（2026-11-29，Codex 两轮复查） | `docs/charged_bh_motion/verification/verif_blueprint.md`、`docs/charged_bh_motion/verification/verif_blueprint.pdf` |
+| 2 盲重算 | **完成，验收通过**（2026-11-29）。Maxima ctensor 独立实现与我们的程序逐元一致：B0 RN 展开、B1 矩阵 135 元、B2 近区一阶解、B3 源项九行与 $w_1Q$；B5 与 `eq:dip-ode` 一致。依赖图 7 个节点升为 🔵 | `docs/charged_bh_motion/verification/blind/verif_blind_spec.md`、`docs/charged_bh_motion/verification/blind/verif_blind_report.md`、`derivations/p1/code/blind_compare.py` |
 | 3 Lean | **完成**（2026-11-29）。L1–L10 共 23 条定理，`check.sh` 通过（零警告，只依赖三条标准公理），`numeric_check.py` 通过，Codex 复查陈述通过。依赖图 8 个节点升为 ✅，`eom1` 上游不再有 🟡 | `lean/README.md`、`lean/ChargedBH/Statement.lean` |
-| 4 第 5 节（二阶） | **完成**（2026-11-30）。独立复算两轮：V1–V3 通过（V1 限 $q\neq0$），V4 运动条件通过（三条辅助条件不做规范映射，见问题记录）。Lean S1–S8、S11、S12 经 Codex 复查通过（共 38 条定理）；S6 不含 $I_2,I_3$ 的方程组；S9、S10 暂不做 | `docs/verif_blind2_*.md`、`docs/verif_blind3_*.md`、`lean/ChargedBH/Statement.lean` |
-| 4′ 第三轮盲算 | **最终交付**（2026-12-02，Codex；程序隔离、非认知盲算）：`T1`、`naive`、`psi`、`Gcorr`、`l0mass` 一致，升为 🔵（`l0mass` 在同一规范下一致，附录 B.5 补写规范与 Misner–Sharp 平均方式）；`B2` 因规格中 $R$ 的定义写错、`bgX`、`mpX` 因规格缺规范输入未完成，仍为 🟡（pending）。见 `docs/verif_blind4_report.md` | `docs/verif_blind4_spec.md` |
-| 4″ 第五轮盲算 | **完成**（2026-12-02，全新子代理，认知盲算）：`B2`（规格订正 $R$ 后，$B_1$ 逐位一致，$B_2$ 在 MP 处的斜率一致）、`bgX`（$X$ 表达式逐项相同，12 个生成元下不变）、`mpX`（三个值相同），升为 🔵。依赖图不再有 🟡 节点。我们一方从头重跑 $X$ 链（修正 `ck2iii_struct.py` 读取的文件名），复现正文数值。见 `docs/verif_blind5_report.md` | `docs/verif_blind5_spec.md` |
+| 4 第 5 节（二阶） | **完成**（2026-11-30）。独立复算两轮：V1–V3 通过（V1 限 $q\neq0$），V4 运动条件通过（三条辅助条件不做规范映射，见问题记录）。Lean S1–S8、S11、S12 经 Codex 复查通过（共 38 条定理）；S6 不含 $I_2,I_3$ 的方程组；S9、S10 暂不做 | `docs/charged_bh_motion/verification/blind/verif_blind2_*.md`、`docs/charged_bh_motion/verification/blind/verif_blind3_*.md`、`lean/ChargedBH/Statement.lean` |
+| 4′ 第三轮盲算 | **最终交付**（2026-12-02，Codex；程序隔离、非认知盲算）：`T1`、`naive`、`psi`、`Gcorr`、`l0mass` 一致，升为 🔵（`l0mass` 在同一规范下一致，附录 B.5 补写规范与 Misner–Sharp 平均方式）；`B2` 因规格中 $R$ 的定义写错、`bgX`、`mpX` 因规格缺规范输入未完成，仍为 🟡（pending）。见 `docs/charged_bh_motion/verification/blind/verif_blind4_report.md` | `docs/charged_bh_motion/verification/blind/verif_blind4_spec.md` |
+| 4″ 第五轮盲算 | **完成**（2026-12-02，全新子代理，认知盲算）：`B2`（规格订正 $R$ 后，$B_1$ 逐位一致，$B_2$ 在 MP 处的斜率一致）、`bgX`（$X$ 表达式逐项相同，12 个生成元下不变）、`mpX`（三个值相同），升为 🔵。依赖图不再有 🟡 节点。我们一方从头重跑 $X$ 链（修正 `ck2iii_struct.py` 读取的文件名），复现正文数值。见 `docs/charged_bh_motion/verification/blind/verif_blind5_report.md` | `docs/charged_bh_motion/verification/blind/verif_blind5_spec.md` |
 | 5 系数 1/5 | **完成到固定 $Q$**（2026-11-30）。六个有理 $Q$ 下 $R$ 依赖精确推出，$R^{-3}$ 系数都是 $(Q^2-1)^2/5$。一般 $Q$ 的闭式 `eq:Deltapfull` 是由这些精确结果归纳、再精确抽查的，尚非符号 $Q$ 推导（Codex 2026-11-30 指出），正文已按此措辞。符号 $Q$ 推导试过一次未跑通（见阶段 5 结果段），保留“归纳”措辞 | `derivations/p1/code/ab_fifth_*` |
 | 6 Lean（v2） | **大部分完成**（2026-12-02）。按“能进 Lean 的都进”，陆续加入标度对称、近区逐阶方程与唯一性、一阶远区数据、规范协变、AB 视界与 $B_1$、$g_{00}$ 三阶系数、二阶显式方程 `eq:eom2x`–`eq:Nhh`（含逆度规与平方根的接口）、`ℓ = 1` 结构完备性 `eq:harm` 等，现共 94 条定理，`check.sh` 通过；依赖图 35 个节点 ✅ | `lean/README.md`、`lean/ChargedBH/Statement.lean` |
 | 附录 D | **完成**，随 Lean 与依赖图同步更新（现为 97 个节点、94 条定理） | `papers/charged_bh_motion/paper_cn.tex`、`papers/charged_bh_motion/paper_en.tex` 附录 D |
@@ -67,7 +67,7 @@ GW 型三条极限假设与 (H)；解族存在与匹配渐近展开的合法性�
 - 状态：⚠️ 假设 · 📖 文献 · 🟡 仅我们的程序算过· 🔵 独立工具链复算一致 · ✅ Lean 已证
 
 ### 工具与交付
-节点写在 `docs/verif_blueprint.md`（表格），依赖图用 graphviz 生成后同样放在 `docs/`。阶段 3 有了 Lean 项目后再考虑迁到 `leanblueprint`。
+节点写在 `docs/charged_bh_motion/verification/verif_blueprint.md`（表格），依赖图用 graphviz 生成后同样放在 `docs/`。阶段 3 有了 Lean 项目后再考虑迁到 `leanblueprint`。
 
 **验收**：正文每个带编号的结论都在图里；从假设到 `eq:eom1`、`eq:eom2` 的每条路径上，没有“🟡 且未计划升级”的节点，例外须写明理由。
 
@@ -108,7 +108,7 @@ B0–B3 是比对对象。B4 和 B5 不直接比对：B4 是盲算方的自检�
 - **退路**：如果 Maxima 在合理时间内（一天）走不通，改用盲算方自写的 SymPy 程序。这时只能查前两层错误，写进论文时如实说明“独立实现（同一计算机代数系统）”。
 - **不用**：SageMath（安装体积大）；Mathematica 加 xAct（本机没有许可）。
 
-### 2.4 规格文件 `docs/verif_blind_spec.md`
+### 2.4 规格文件 `docs/charged_bh_motion/verification/blind/verif_blind_spec.md`
 
 由 CC 从论文摘出定义，补齐隐含约定，**不写任何结果**。内容如下。
 
@@ -171,8 +171,8 @@ B0–B3 是比对对象。B4 和 B5 不直接比对：B4 是盲算方的自检�
 
 | 文件 | 内容 |
 |---|---|
-| `docs/verif_blind_spec.md` | 规格（经 Codex 审查无泄露） |
-| `docs/verif_blind_report.md` | 比对报告：逐元比对表、差异与处理、B4 和 B5 的结论、访问审计 |
+| `docs/charged_bh_motion/verification/blind/verif_blind_spec.md` | 规格（经 Codex 审查无泄露） |
+| `docs/charged_bh_motion/verification/blind/verif_blind_report.md` | 比对报告：逐元比对表、差异与处理、B4 和 B5 的结论、访问审计 |
 | 报告附件 | 盲算方的 JSON 与 Maxima 源文件、我们一方的 JSON 与导出脚本；放在 `derivations/p1/code/` 下，用 `blind_` 前缀命名，不新开文件夹 |
 
 ### 2.8 验收
@@ -180,7 +180,7 @@ B0–B3 是比对对象。B4 和 B5 不直接比对：B4 是盲算方的自检�
 - B0–B3 全部一致，或经明确列出的约定变换后一致；
 - 两边的纯规范检验都通过；
 - 访问审计干净；
-- 依赖图中 `RN`、`mat_Dg`、`mat_De`、`mat_U`、`mat_Mx`、`near1`、`w1s` 从 🟡 改为 🔵，并在“依据”栏写明“Maxima ctensor 独立实现，比对报告见 `docs/verif_blind_report.md`”。
+- 依赖图中 `RN`、`mat_Dg`、`mat_De`、`mat_U`、`mat_Mx`、`near1`、`w1s` 从 🟡 改为 🔵，并在“依据”栏写明“Maxima ctensor 独立实现，比对报告见 `docs/charged_bh_motion/verification/blind/verif_blind_report.md`”。
 
 ### 2.9 步骤与时间
 
@@ -351,7 +351,7 @@ lean/
 
 S1–S3 只依赖已有矩阵与 V1，S4–S9 依赖 V2 独立推出的方程，S10 依赖我们自己程序给出的 $X$ 公式（V5 若做，再改为依赖独立复算的公式；V5 不做时，$X$ 的来源仍只有原程序），S11 依赖 V3，S12 依赖 V4。
 
-**参数范围与分母**：每条定理把所需前提写进陈述，供 `field_simp` 使用。一般前提是 $M\neq0$；有 $1/q$ 时加 $q\neq0$ 或改参数化；涉及视界的陈述区分非极端（$M>0$，$|q|<M$）与极端（$q=M$）。这些定理放进 `lean/ChargedBH/Statement.lean` 的新一节，证明放新文件 `Second.lean`，照阶段 3 的检查（`check.sh`、`numeric_check.py`、Codex 复查陈述）。依赖图中新增对应的代数引理节点。独立复算完成后，升级的是相应的**计算节点** `ck15`、`dmag`、`dinv`、`mass`、`cross0`、`l2tid`（做了 V5、V6 时再加 `bgX`、`mpX`、`gdiff`）。`ddecay` 中视界发散的判断原定不升级，后来因第一轮盲算方独立分析了视界奇性（`docs/verif_blind2_report.md` V2），2026-11-30 升为 🔵。`dip0`、`eom2vac`、`eom2ev`、`eom2` 等含视界或协变论证的**物理结论节点**保持“文中论证”，不因独立复算或 Lean 而升级。
+**参数范围与分母**：每条定理把所需前提写进陈述，供 `field_simp` 使用。一般前提是 $M\neq0$；有 $1/q$ 时加 $q\neq0$ 或改参数化；涉及视界的陈述区分非极端（$M>0$，$|q|<M$）与极端（$q=M$）。这些定理放进 `lean/ChargedBH/Statement.lean` 的新一节，证明放新文件 `Second.lean`，照阶段 3 的检查（`check.sh`、`numeric_check.py`、Codex 复查陈述）。依赖图中新增对应的代数引理节点。独立复算完成后，升级的是相应的**计算节点** `ck15`、`dmag`、`dinv`、`mass`、`cross0`、`l2tid`（做了 V5、V6 时再加 `bgX`、`mpX`、`gdiff`）。`ddecay` 中视界发散的判断原定不升级，后来因第一轮盲算方独立分析了视界奇性（`docs/charged_bh_motion/verification/blind/verif_blind2_report.md` V2），2026-11-30 升为 🔵。`dip0`、`eom2vac`、`eom2ev`、`eom2` 等含视界或协变论证的**物理结论节点**保持“文中论证”，不因独立复算或 Lean 而升级。
 
 ### 4.3 仍只能靠文中论证的部分
 
@@ -359,7 +359,7 @@ P 规范的存在、协变论证 `eq:eom2`、诱导偶极为零中关于视界�
 
 ### 4.4 交付与验收
 
-- 第一轮：规格 `docs/verif_blind2_spec.md`，比对报告 `docs/verif_blind2_report.md`，存档以 `blind2_` 为前缀。第二轮：`docs/verif_blind3_spec.md`、`docs/verif_blind3_report.md`，存档以 `blind3_` 为前缀。存档都放 `derivations/p1/code/`。
+- 第一轮：规格 `docs/charged_bh_motion/verification/blind/verif_blind2_spec.md`，比对报告 `docs/charged_bh_motion/verification/blind/verif_blind2_report.md`，存档以 `blind2_` 为前缀。第二轮：`docs/charged_bh_motion/verification/blind/verif_blind3_spec.md`、`docs/charged_bh_motion/verification/blind/verif_blind3_report.md`，存档以 `blind3_` 为前缀。存档都放 `derivations/p1/code/`。
 - 验收：V1–V3（及所做的 V4–V6）与我们一方逐项一致，访问审计干净；S1–S12 通过 `check.sh` 与 Codex 复查；依赖图中只升级计算节点与代数引理节点，物理结论节点不变；进度表更新。
 
 ### 4.5 步骤与时间

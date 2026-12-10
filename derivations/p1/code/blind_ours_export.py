@@ -1,5 +1,5 @@
-"""Export our own results (stage 2 of docs/verif_plan.md) in the JSON format of
-docs/verif_blind_spec.md, for the comparison with the blind recomputation.
+"""Export our own results (stage 2 of docs/charged_bh_motion/verification/verif_plan.md) in the JSON format of
+docs/charged_bh_motion/verification/blind/verif_blind_spec.md, for the comparison with the blind recomputation.
 
 B1: the matrix as written by level2.py (level2_matrix.txt; rerun level2.py to refresh).
 B2: printed by level4_l1.py.  B3: printed by level4_Q.py (x components, R^-2 rows;

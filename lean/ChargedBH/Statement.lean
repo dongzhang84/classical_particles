@@ -21,7 +21,7 @@ public import ChargedBH.Isotropy
 # 形式陈述 L1–L10
 
 论文：D. Zhang, *The Motion of a Small Charged Black Hole in Electrovacuum*。
-计划：`docs/verif_plan.md` 第 3 节。本文件只放陈述，证明在 `Matrix.lean`、`Motion.lean`、
+计划：`docs/charged_bh_motion/verification/verif_plan.md` 第 3 节。本文件只放陈述，证明在 `Matrix.lean`、`Motion.lean`、
 `Literature.lean`。数据在 `Data.lean`，由 `lean_gen.py` 生成：系数矩阵与盲算 B4 的七组规范输入
 取自阶段 2 的 `blind_results.json`；附录 A 表 6 的四组规范输入、§3.3 的左零向量 `w₁ … w₄`、
 附录 C 的文献印值由生成器按论文写入（来源在 `lean_gen.py` 中注明）。
@@ -178,7 +178,7 @@ theorem L9 :
 
 /-! ## 第 5 节（二阶）：给定条件或方程之后的代数验证（S1–S8、S11、S12）
 
-这些定理都以某个已由计算得到的条件或方程为前提（见 `docs/verif_plan.md` 阶段 4）：`eq:ck15` 来自
+这些定理都以某个已由计算得到的条件或方程为前提（见 `docs/charged_bh_motion/verification/verif_plan.md` 阶段 4）：`eq:ck15` 来自
 三阶近区计算（阶段 4 第一轮独立复算，限 `q ≠ 0`），`eq:dip-mag`、`eq:dip-ode` 来自完整 RN 背景上的
 线性化方程（第一轮独立推出）。它们不证明这些条件或方程本身，也不证明解的完备性、视界正则性或
 任何物理结论。导数用 `LP.d` 写出，`LP.hasDerivAt` 证明它就是通常的导数（`r ≠ 0`）。 -/

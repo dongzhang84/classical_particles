@@ -1,6 +1,6 @@
 # P1 推导：带电黑洞一阶运动方程的严格推导
 
-主线问题见 [`docs/problem.md`](../../docs/problem.md) 的 P1。走 Gralla–Wald 路线：以 Gralla 2010 的 Einstein–Maxwell 框架为起点，从零阶推广到一阶。
+主线问题见 [`docs/charged_bh_motion/problem.md`](../../docs/charged_bh_motion/problem.md) 的 P1。走 Gralla–Wald 路线：以 Gralla 2010 的 Einstein–Maxwell 框架为起点，从零阶推广到一阶。
 
 ## 分工
 

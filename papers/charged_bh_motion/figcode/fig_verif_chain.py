@@ -1,5 +1,5 @@
 """Simplified dependency graph of the first-order equation of motion (App. D).
-Condensed from docs/verif_blueprint.md (eom1 upstream); colours = kind of evidence.
+Condensed from docs/charged_bh_motion/verification/verif_blueprint.md (eom1 upstream); colours = kind of evidence.
 Writes figures/verif_chain_cn.pdf and figures/verif_chain_en.pdf (needs graphviz `dot`)."""
 import subprocess, pathlib
 here = pathlib.Path(__file__).resolve().parent

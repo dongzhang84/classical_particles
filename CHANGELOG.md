@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-12-10
+
+### docs/ 按主题整理
+
+- 原来 24 个文件平铺在 `docs/` 一层，改为一个主题一个文件夹：`docs/charged_bh_motion/`（问题、路线图、文献核查、归档，`verification/` 放验证总览，`verification/blind/` 放五次独立重算的规格、报告和数据包）和 `docs/numerics/`（第二篇的计划书 `proposal-numerics.md`，首次提交）。都用 `git mv`，历史不断。
+- `docs/README.md` 重写为全部文档的索引，包括 docs 以外的论文、程序、Lean、视频的位置。根目录 README 加一行指向它。
+- 全仓库引用旧路径的地方同步改掉：README、CHANGELOG、`derivations/p1/` 的说明和导出脚本、`lean/` 的说明和生成脚本、`Statement.lean` 注释、作图与标记版脚本（`fig_verif_chain.py`、`mark_paper.py`）、视频代码，以及 docs 内文件之间的相对链接。检查过全部相对链接，没有断的。
+
 ## 2026-12-09
 
 ### 形式化边界短文：新增附录 C "Lean and PhysLean for physicists"
@@ -172,7 +180,7 @@
 
 ### 内部报告：物理论文的形式化做到了什么、做不到什么
 
-- 新增 `docs/verif_formalization_limits.md`（初稿）：分界线是“有限代数 / 分析 / 建模与解释”，而不是“数学 / 物理”。讲进 Lean 的四种手法（一点处的 jet、截断幂级数、证书、条件定理）与陈述忠实性的缝隙，62 个非 Lean 节点按障碍性质分九类（定义、建模、约定、未证明的数学、库中没有的已知数学、函数空间上的对称性、大规模有限代数、数值、无误差估计的近似、文献、汇总与解释），独立重算的作用与实例，数学与物理论文的差别，附逐节点分类表。
+- 新增 `docs/charged_bh_motion/verification/verif_formalization_limits.md`（初稿）：分界线是“有限代数 / 分析 / 建模与解释”，而不是“数学 / 物理”。讲进 Lean 的四种手法（一点处的 jet、截断幂级数、证书、条件定理）与陈述忠实性的缝隙，62 个非 Lean 节点按障碍性质分九类（定义、建模、约定、未证明的数学、库中没有的已知数学、函数空间上的对称性、大规模有限代数、数值、无误差估计的近似、文献、汇总与解释），独立重算的作用与实例，数学与物理论文的差别，附逐节点分类表。
 
 ### 附录 D.3 缩短，D.5 更新
 
@@ -182,10 +190,10 @@
 
 ### 第五次独立重算：`B2`、`bgX`、`mpX` 一致，依赖图不再有 🟡
 
-- 新启动的子代理做认知盲算。`B2`：订正 $R$ 定义后，$B_1$ 四点与 `eq:ABB1` 逐位一致，$B_2/(e_2-m_2)$ 的 MP 极限与 §6.4 一致。`bgX`：规格（`docs/verif_blind5_spec.md`，另一子代理读程序起草、审查无泄露）补齐三阶输入；$X$ 表达式与我们从头重跑的结果逐项相同，12 个生成元下全部不变。`mpX`：三个值相同。三节点升为 🔵，🟡 归零（🔵 24）。
+- 新启动的子代理做认知盲算。`B2`：订正 $R$ 定义后，$B_1$ 四点与 `eq:ABB1` 逐位一致，$B_2/(e_2-m_2)$ 的 MP 极限与 §6.4 一致。`bgX`：规格（`docs/charged_bh_motion/verification/blind/verif_blind5_spec.md`，另一子代理读程序起草、审查无泄露）补齐三阶输入；$X$ 表达式与我们从头重跑的结果逐项相同，12 个生成元下全部不变。`mpX`：三个值相同。三节点升为 🔵，🟡 归零（🔵 24）。
 - 可复现性：`ck2iii_struct.py` 改为优先读现行 `*_light.pkl`；从头重跑 $X$ 链复现正文数值。
 - 比对 $B_2$ 精确值时发现 `ab_closed2.py` 级数截断少一阶（`NN = K + 1`），其 $B_2$ 解析式错约 3%；改为 `NN = K + 2`，在盲算参数点数值复核一致。修正后的全符号重跑在 $m_1$ 四阶处耗尽内存，已停止，旧输出文件头注明 $B_2$ 行不可用。正文 $B_2$ 数值来自 `ab_numeric.py`，不受影响；$B_1$ 不受影响。
-- 附录 D（中英）加第五次一段、更新统计；报告 `docs/verif_blind5_report.md`，交付包 `docs/verif_blind5_bundle.tar.gz`；计划进度行。
+- 附录 D（中英）加第五次一段、更新统计；报告 `docs/charged_bh_motion/verification/blind/verif_blind5_report.md`，交付包 `docs/charged_bh_motion/verification/blind/verif_blind5_bundle.tar.gz`；计划进度行。
 
 ### 第四次独立重算：最终交付的比对（程序隔离，非认知盲算）
 
@@ -193,7 +201,7 @@
 - Codex 说明它审查规格时读过论文：依赖图、附录 D、报告都注明这一次是“程序隔离、非认知盲算”，与前三次区分。附录 D 第四次一段改写为最终状态。
 - 仍为 🟡（pending）：`B2`（规格中 $R$ 定义已订正，待重算）、`bgX`、`mpX`（规格缺三阶 Fermi 数据与规范输入）。依赖图：🟡 3，🔵 21。
 
-### 第四次独立重算：部分结果比对（`docs/verif_blind4_report.md`）
+### 第四次独立重算：部分结果比对（`docs/charged_bh_motion/verification/blind/verif_blind4_report.md`）
 
 - Codex 交回 A 部分与 B4 的一部分。`T1`、`naive`、`psi` 与我们一致（$\Delta'$ 与 `eq:Deltapfull` 一致到全部位数，趋近极端幂次 2），由 🟡 升为 🔵；`Gcorr` 的潮汐解订正系数 $-\tfrac32$、$+4$ 与磁型 $-\tfrac16$ 一致，$a_{22}$ 与规范矢量 pending。
 - `B2`（A1）不一致，原因是我们规格第一版把 Bonnor 半径 $R$ 写成固定的 $\ell+m_2$（应由红移 $N$ 定出），已订正规格，待重算。`bgX`、`mpX`、`l0mass` 进行中。依赖图中未完成者标为“独立复算 pending”。
@@ -208,11 +216,11 @@
 ### 依赖图说明文字更新
 
 - 开头“Lean 形式化的现状与限制”删去“不在 Lean 里定义曲率、不做线性化计算”，加“进展”一段：一点处的曲率已在 `FermiCubic`、`Eom2` 中进 Lean，剩下张量计算的障碍是场随位置变化（Laurent 多项式上的求导、球谐投影与逐阶求解），不是缺洛伦兹几何。
-- “能否进 Lean”的默认理由同步改写（原 14 处“Mathlib 缺洛伦兹几何”）；八个 🟡 节点注明第三轮盲算已发出。`docs/verif_plan.md` 进度表加“4′ 第三轮盲算”一行。
+- “能否进 Lean”的默认理由同步改写（原 14 处“Mathlib 缺洛伦兹几何”）；八个 🟡 节点注明第三轮盲算已发出。`docs/charged_bh_motion/verification/verif_plan.md` 进度表加“4′ 第三轮盲算”一行。
 
 ### 盲重算规格：第三轮（八个 🟡 节点）
 
-- `docs/verif_blind4_spec.md`：A 部分（AB 精确解：`B2`、`T1`、`naive`、`psi`）与 B 部分（近区：`bgX`、`mpX`、`l0mass`、`Gcorr`）的定义、约定、参数点与交付格式，不含结果；方括号注明英文版出处，供 Codex 审查泄露。交 Codex 盲算。
+- `docs/charged_bh_motion/verification/blind/verif_blind4_spec.md`：A 部分（AB 精确解：`B2`、`T1`、`naive`、`psi`）与 B 部分（近区：`bgX`、`mpX`、`l0mass`、`Gcorr`）的定义、约定、参数点与交付格式，不含结果；方括号注明英文版出处，供 Codex 审查泄露。交 Codex 盲算。
 
 ### Lean：单极修正与宇称计数（92 条定理）
 
@@ -230,7 +238,7 @@
 
 - 用户指出许多节点先被标为“只有我们的程序 / 文中论证”，要逐个追问才做。逐个重审剩余 🟡/📝 节点后，从 `sector` 开始补做。
 - `lean/ChargedBH/Isotropy.lean`：`harm_scalar`、`harm_vector`、`harm_tensor`。对常矢量 $V$ 线性、角向依赖为 $n$ 的三次以内多项式、系数张量在无穷小转动下不变的标量、矢量、对称张量，在 $|n|=1$ 下只有 `eq:harm` 的结构，见证系数显式给出；`eq:block-output` 同理。证书由精确有理消元求出（`lean/iso_gen.py`、`iso_certs.py`、`iso_mklean.py`，可重新生成）。
-- 依赖图新增 `harmalg`（✅），`sector` 的“能否进 Lean”写明：(18)(20) 已证；(19) 中数据为多项式来自光滑性，各块互不混合依赖算子的对称性，留在文中。共 97 个节点、33 条 Lean。附录 D（中英）第二组 6 条、总数 87；`lean/README.md`、`docs/verif_plan.md` 同步。
+- 依赖图新增 `harmalg`（✅），`sector` 的“能否进 Lean”写明：(18)(20) 已证；(19) 中数据为多项式来自光滑性，各块互不混合依赖算子的对称性，留在文中。共 97 个节点、33 条 Lean。附录 D（中英）第二组 6 条、总数 87；`lean/README.md`、`docs/charged_bh_motion/verification/verif_plan.md` 同步。
 
 ### 编号补全与旧记号残留（中英）
 
@@ -281,13 +289,13 @@
 - 荷质比不再用 $\xi$，写作 $|q|/M$。AB 参数 $\gamma\to\varpi$。§5.3：$\mathcal L_i\to\mathcal K_i$，$N\to\mathcal N$，Schwarzschild 核对写作 $1-2m_{\rm S}/r$。
 - §5.3 显式方程前补定义：$Z^{(1)},Z^{(2)}$，$\zeta=Z^{(1)}$（以质量偶极为零为前提），一阶、二阶正则场，$k^{\rm R}=\mathrm d\mathcal A^{(2)\rm R}$。
 - §2 末尾加不编号的“记号表”（`longtable`，表后计数器减一，表号不变），八组约 50 项，表后一段说明一字多用的区分。
-- 式号、表号、节号均不变。Lean 注释与 `lean/README.md`、`docs/verif_plan.md`、依赖图同步，附新旧记号对照，Lean 定理名（如 `data_e`）保留。
+- 式号、表号、节号均不变。Lean 注释与 `lean/README.md`、`docs/charged_bh_motion/verification/verif_plan.md`、依赖图同步，附新旧记号对照，Lean 定理名（如 `data_e`）保留。
 
 ### §5.3 加二阶方程的结构示意与来源表（中英）
 
 - (44) 之后加不编号的 Hessian 块矩阵示意：把坐标时加速度写成 $\mathcal F_i(x,\dot x;g,F)$，(44) 是它的二阶 Taylor 展开。$\mathcal L$、$\mathcal P$ 为一阶变分，$N^{ZZ}$、$N^{Zh}$、$N^{hh}$ 为二阶变分的三块。
 - 新表 `tab:Nterms`（表 2）：行为五类来源（背景曲率、背景电磁场梯度、一阶场取在位移处、扰动度规升指标、坐标时与固有时之差），列为三块，每项恰好出现一次。原来逐类说明来源的一段相应改短。
-- 其后表号后移一位（原表 2/5/7 → 3/6/8）。Lean 注释、`lean_gen.py`、`lean/README.md`、`docs/verif_plan.md`、依赖图中写死的表号同步。式号不变。
+- 其后表号后移一位（原表 2/5/7 → 3/6/8）。Lean 注释、`lean_gen.py`、`lean/README.md`、`docs/charged_bh_motion/verification/verif_plan.md`、依赖图中写死的表号同步。式号不变。
 
 ### §5.3 两处措辞（Codex 复查）
 
@@ -343,11 +351,11 @@
 ### 近区一阶解的两式编号
 
 - §4.2（中英）：电宇称部分的解 $H^A$、$H^D+H^F$、$H'$ 编为 `eq:near1`（现为 (31)），与远区奇异场对照的 $h_{00}$、$h_{ij}$、$a_0$ 编为 `eq:near1-S`（现为 (32)）。其后式号整体后移两位（如 `eq:eom1` 由 (36) 变为 (38)），两版一致。
-- 图 4 按新式号重新生成；依赖图由 `.aux` 重新生成，`near1` 指向 (31)，`match1` 指向 (32)；`docs/verif_plan.md` 中写死的 `cconst` 式号改为 (33)；paper-notes N5 中引用的 `eq:xic` 改为“现为 (36)”。
+- 图 4 按新式号重新生成；依赖图由 `.aux` 重新生成，`near1` 指向 (31)，`match1` 指向 (32)；`docs/charged_bh_motion/verification/verif_plan.md` 中写死的 `cconst` 式号改为 (33)；paper-notes N5 中引用的 `eq:xic` 改为“现为 (36)”。
 
 ### 式 (29) 独立核对通过，`Sr0` 升为 🔵
 
-- Codex 以 ZP 公布的奇异势通式 (6.19) 与电真空 Hadamard 系数 (8.4) 为输入，在 Fermi 同时面独立取出 $r^0$ 阶、降指标、迹反转，五项全部一致，含 Lorenz 规范下 $h_{ij}$ 两种结构的分配。ZP 的 Hadamard 系数本身未重新推导。报告存为 `docs/verif_sr0_check.md`。
+- Codex 以 ZP 公布的奇异势通式 (6.19) 与电真空 Hadamard 系数 (8.4) 为输入，在 Fermi 同时面独立取出 $r^0$ 阶、降指标、迹反转，五项全部一致，含 Lorenz 规范下 $h_{ij}$ 两种结构的分配。ZP 的 Hadamard 系数本身未重新推导。报告存为 `docs/charged_bh_motion/verification/verif_sr0_check.md`。
 - 依赖图：`Sr0` 升为 🔵，依据栏写明范围。共 93 个节点：我们的程序 11、独立复算 16；`eom1` 上游 40 个，没有 🟡。
 - 附录 D（中英）：统计改为“16 条经独立实现重算或独立核对”；一阶上游一句改回“没有只经我们自己计算的节点”，并说明 (29) 的核对方式。
 - Codex 另指出：正文说 $a^{\rm S}_0$ 中 $-q^2E\cdot n/(2M)$ 来自“Coulomb 势乘红移因子”抓住了来源，更精确地说是光锥距离因子、平行移动与 Fermi 坐标下降指标的净结果。正文未改，待用户决定。
@@ -438,7 +446,7 @@
 
 ### 文中论证节点再分类；标度对称进 Lean；依赖图开头加“Lean 形式化的现状与限制”
 
-- 27 个 📝 节点逐个分类（`docs/verif_plan.md`“文中论证节点的再分类”）：纯代数可进 Lean 7 个，其实是定义 2 处，手算计算 1 个，真正的分析论证或汇总 18 个。
+- 27 个 📝 节点逐个分类（`docs/charged_bh_motion/verification/verif_plan.md`“文中论证节点的再分类”）：纯代数可进 Lean 7 个，其实是定义 2 处，手算计算 1 个，真正的分析论证或汇总 18 个。
 - `lean/ChargedBH/Scaling.lean`：坐标 jet 层面的标度对称，联络、Ricci、Einstein 张量、$4\pi T$ 不变，$\nabla_bF^{ab}$ 乘 $c^{-3}$，场方程逐点保持，近区分量关系 `eq:scaled-comp`。`Statement.lean` 新增 6 条，`check.sh` 通过，共 44 条定理。`lean/scaling_defs_check.py` 用同样的式子验证 RN 满足方程、Schwarzschild 的 Ricci 为零，反例不满足。
 - 依赖图：`scaling` 拆为 `scaled`（🏁 定义 `eq:scaled`）、`scalealg`（✅）、`scaling`（📝 从 jet 到场）；`Rdef` 改归 🏁。共 86 个节点：出发点 3、假设 5、文献 9、文中论证 26、我们的程序 15、独立复算 15、Lean 13。文档开头新增“Lean 形式化的现状与限制”（Mathlib 没有洛伦兹几何，以及本计划的分工）。
 - 附录 D（中英）：节点与 Lean 定理的数字更新，Lean 一节加标度对称一组并说明 Mathlib 的限制；“一阶上游凡属计算或代数的都已检验”收紧为“由程序完成的计算都已独立重算，从计算到结论的代数在 Lean 中证明”，并注明还有几步手写代数留在文中。
@@ -466,7 +474,7 @@
 - “对每条定理做随机核对”改为“对部分陈述”（`numeric_check.py` 只抽查代表性陈述）。
 - D.2 改写为三次独立重算（阶段 2 一次，阶段 4 的 V1–V3 与 V4 各一次），与比对报告的轮次一致。
 - D.3 补 S6（$I_1$ 与极端不变量）与 S11（质量通量的条件式代数），并写清降阶第二解只检验了降阶方程与 $v'=D^{-2}$ 的代入。
-- 依赖图：`ddecay` 由 🟡 升为 🔵，依据是阶段 4 第一轮盲算方独立分析了视界奇性，结论一致（`docs/verif_blind2_report.md` V2）。真空二阶上游不再有 🟡。D.1 的统计相应更新（🟡 15、🔵 15）。
+- 依赖图：`ddecay` 由 🟡 升为 🔵，依据是阶段 4 第一轮盲算方独立分析了视界奇性，结论一致（`docs/charged_bh_motion/verification/blind/verif_blind2_report.md` V2）。真空二阶上游不再有 🟡。D.1 的统计相应更新（🟡 15、🔵 15）。
 - “节点与论文的对应”表：保留节点原文，标签换成式号；页码优先取节点位置栏中的方程，否则取小节首页（如 `eom1alg` 为 21 / 22）；小节标题去掉 `\texorpdfstring`。
 - `papers/charged_bh_motion/drafts/app_code_cn.tex`：把“每个结果都有独立的核对方式”收窄，注明放回时要区分独立实现与内部一致性检验。
 
@@ -478,7 +486,7 @@
 ### 附录 D 加简化依赖图；依赖图文档加节点对应表
 
 - 附录 D 加图 `figures/verif_chain_cn.pdf`（由 `papers/charged_bh_motion/figcode/fig_verif_chain.py` 生成，英文版 `verif_chain_en.pdf` 同时生成）：一阶运动方程的依赖链，14 个节点，按证据种类上色。
-- `docs/verif_blueprint.md` 在图下新增“节点与论文的对应”表：84 个节点各自的小节标题、方程编号与中英两版页码（由 `.aux` 读出）。
+- `docs/charged_bh_motion/verification/verif_blueprint.md` 在图下新增“节点与论文的对应”表：84 个节点各自的小节标题、方程编号与中英两版页码（由 `.aux` 读出）。
 
 ### 附录 D“结论的核验”（中文初稿）
 
@@ -528,14 +536,14 @@
 - 盲算方（全新子代理，仓库外 `blind3/`，可复用上一轮盲算目录副本）约 17 分钟完成，自检全部通过，包括极化恒等式（14 个分量、$\varepsilon^0$–$\varepsilon^3$ 一致且非空）。
 - 盲算方指出上一轮 `lib.mac` 的逆度规级数只在扰动从 $\varepsilon^1$ 开始时正确；本轮已延长。上一轮 V3.2 的外场部分从 $\varepsilon^0$ 开始，请 Codex 比对时核对。
 - 访问审计：48 次 Bash，路径只在盲算目录与 Maxima 安装目录内（另读了它自己后台任务的输出文件），无网络访问。
-- 存档 `blind3_*`；我们一方 `blind3_ours.txt`（`ck2nz.py` 的低阶场与三阶方程、条件）。报告 `docs/verif_blind3_report.md` 第 1–3 节已填，比对交 Codex。
+- 存档 `blind3_*`；我们一方 `blind3_ours.txt`（`ck2nz.py` 的低阶场与三阶方程、条件）。报告 `docs/charged_bh_motion/verification/blind/verif_blind3_report.md` 第 1–3 节已填，比对交 Codex。
 
 ### V4 规格按 Codex 审查补正
 
 - Codex：无泄露。补两处：“自由参数取零”依赖消元顺序，要求盲算方逐个列出置零的系数并交付完整的 $U_b$、$U_1$ 与所用规范，比对时先对齐低阶场规范；$\varepsilon^0\bar r$ 上除三项数据外的九个结构作为规范选择直接取零。自检改为必做的极化恒等式（直接取 $\mu_1\mu_2$ 系数与 $Q[U_b+U_1]-Q[U_b]-Q[U_1]$ 逐分量一致），带 $\mu_1\mu_2$ 的规范检验保留为可选，并注明只检验齐次算子。
 - 交付版生成，上一轮盲算目录复制到其 `round1/` 下。
 
-### 阶段 4 第二轮（V4）盲算规格草稿（docs/verif_blind3_spec.md）
+### 阶段 4 第二轮（V4）盲算规格草稿（docs/charged_bh_motion/verification/blind/verif_blind3_spec.md）
 
 - 设定：背景只保留均匀场 $\boldsymbol E,\boldsymbol B$ 与加速度 $\boldsymbol a_0$，一阶数据 $\boldsymbol f,\boldsymbol b,\boldsymbol a_1$；用 $\mu_1,\mu_2$ 区分两类数据，只取 $\mu_1\mu_2$（双线性）部分。近区一阶场 $U_b$、二阶场 $U_1$ 的自由参数取零；三阶双线性场取最一般 $\ell=1$ 拟设，二阶数据按上一轮命名；只考虑静态。
 - 任务：报告全部三阶条件、含 $\boldsymbol a_2$ 的条件是否含双线性源、其余含双线性源的条件；交付原始方程、变量划分与行最简形。
@@ -552,14 +560,14 @@
 
 - 盲算方（全新子代理，仓库外 `blind2/` 目录，Maxima ctensor）约 37 分钟完成 V2、V3、V1，自检全部通过，12 处自行判断记在 notes。它发现 ctensor 的 `ctayswitch` 截断模式有误（只对 $N-1$ 阶正确），因此没有使用，改为自行截断；阶段 2 的盲算也没有用这个模式。
 - 访问审计：113 次工具调用（112 Bash、1 Read 读规格），路径只在盲算目录与 Maxima 安装目录，无网络访问。
-- 存档：`blind2_results.json`、V1 的原始方程与行最简形、`blind2_maxima_run.tar.gz`；我们一方的结果 `blind2_ours.txt` 及导出脚本 `blind2_ours_export.sh`。报告 `docs/verif_blind2_report.md` 第 1–3 节已填（含两边变量的命名对应），比对交 Codex。
+- 存档：`blind2_results.json`、V1 的原始方程与行最简形、`blind2_maxima_run.tar.gz`；我们一方的结果 `blind2_ours.txt` 及导出脚本 `blind2_ours_export.sh`。报告 `docs/charged_bh_motion/verification/blind/verif_blind2_report.md` 第 1–3 节已填（含两边变量的命名对应），比对交 Codex。
 
 ### 第一轮盲算规格按 Codex 审查补正
 
 - Codex：无泄露（规范矢量形式与 2/3 是输入约定）。按其意见补：V1 中数据替换通用拟设的相应系数（按命名写明 `A_1_1` 等），时间导数只对独立数据与自由参数引入新符号，已解出的系数按解求导，$m=2$ 的条件求导后在 $m=3$ 施加；V3 只取 P 规范的一阶外场部分（不含常数场与单极修正），先独立求出加速度再代入，并报告代入前的表达式；V1 另交原始方程、变量顺序、数据与未知列划分及行最简形矩阵，供按行空间比对；$\ell=2$ 输出包含 $\bar g_{ij}$；$q=0$ 单独处理。
 - 交付版重新生成。
 
-### 阶段 4 第一轮盲算规格草稿（docs/verif_blind2_spec.md）
+### 阶段 4 第一轮盲算规格草稿（docs/charged_bh_motion/verification/blind/verif_blind2_spec.md）
 
 - V2：完整 RN 背景上的 $\ell=1$ 磁宇称与电宇称（方程、Laurent 多项式通解、规范不变量的构造与取值、$H_0$ 方程的两个解及视界行为），以及近区 $\ell=2$ 潮汐响应（数据归一化与我们的程序一致，要求给出含规范参数的通解，供 Codex 判断我们的解是否属于其中）。
 - V3：平直背景上 $\ell=0$ 时间奇扰动的通量恒等式与 ADM 质量，以及一阶外场部分乘积的 $\ell=0$ 源。
@@ -614,7 +622,7 @@
 
 ### 阶段 3（Lean）的计划写细
 
-- 重写 docs/verif_plan.md 阶段 3：目标与边界；环境与版本（安装时记下 Lean 与 Mathlib 版本）；输入由 `lean_gen.py` 从 `blind_results.json` 自动生成；只用标准自动化；L1–L10 的精确陈述；项目结构；Codex 复查定理陈述；`#print axioms` 验收；步骤与风险。
+- 重写 docs/charged_bh_motion/verification/verif_plan.md 阶段 3：目标与边界；环境与版本（安装时记下 Lean 与 Mathlib 版本）；输入由 `lean_gen.py` 从 `blind_results.json` 自动生成；只用标准自动化；L1–L10 的精确陈述；项目结构；Codex 复查定理陈述；`#print axioms` 验收；步骤与风险。
 - L1、L2 改为不经过“秩”：证明 $w_kU=0$、线性无关，并证明任一左零向量是它们的组合（显式系数），等价于秩为 5，避开 Mathlib 中由子式推秩的困难。
 - L5 的输入写明两组：附录 A 表 5 的 4 个生成元与盲算 B4 的 7 组输入；L8 写明 GW 原印值与残差 $R^A$ 行 $Mc$、$R^F$ 行 $\tfrac12Mc$；L7、L10 写明前提与变量。删去“阶段 2 未完成时”的旧说明。
 
@@ -628,7 +636,7 @@
 
 - 盲算方（全新子代理，仓库外目录，Maxima 5.50.0 + ctensor）约 13 分钟完成 B0–B5，B4 的 7 个生成元全部通过，8 处自行判断记在 notes。
 - 访问审计：31 次工具调用全部是 Bash，路径只在盲算目录和 Maxima 安装目录内，无网络访问。
-- 存档：`blind_results.json`、`blind_maxima_run.tar.gz`（全部源文件与日志）；我们一方的同格式结果 `blind_ours.json` 及导出脚本 `blind_ours_export.py`。报告 `docs/verif_blind_report.md` 第 1–3 节已填，比对（第 4、5 节）交 Codex。
+- 存档：`blind_results.json`、`blind_maxima_run.tar.gz`（全部源文件与日志）；我们一方的同格式结果 `blind_ours.json` 及导出脚本 `blind_ours_export.py`。报告 `docs/charged_bh_motion/verification/blind/verif_blind_report.md` 第 1–3 节已填，比对（第 4、5 节）交 Codex。
 
 ### 阶段 2 第 3 步：规格经 Codex 审查定稿
 
@@ -638,7 +646,7 @@
 ### 阶段 2 第 1、2 步：Maxima 试跑，规格草稿
 
 - Maxima 5.50.0 已安装，ctensor 试跑通过：Schwarzschild 度规的 Ricci 张量全为零，RN 的 Ricci 分量正常给出。
-- 起草 `docs/verif_blind_spec.md`：工作规则（只用 Maxima ctensor，不读仓库、不联网）、约定、背景（只给 RN 原始形式与各向同性半径的定义）、$\ell=1$ 块的输入输出分解、B1–B5 的任务与 B3 中 $w_1$ 的归一化、JSON 输出格式。全文不含任何结果，每条约定注明论文出处，待 Codex 审查有无泄露。
+- 起草 `docs/charged_bh_motion/verification/blind/verif_blind_spec.md`：工作规则（只用 Maxima ctensor，不读仓库、不联网）、约定、背景（只给 RN 原始形式与各向同性半径的定义）、$\ell=1$ 块的输入输出分解、B1–B5 的任务与 B3 中 $w_1$ 的归一化、JSON 输出格式。全文不含任何结果，每条约定注明论文出处，待 Codex 审查有无泄露。
 
 ### 阶段 2 方案按 Codex 意见修正三处
 
@@ -648,7 +656,7 @@
 
 ### 阶段 2（盲重算）的详细方案
 
-- 在 docs/verif_plan.md 中把阶段 2 写细：为什么要盲重算（三层可能的错误）、六个对象 B0–B5（B0–B3 比对，B4 自检，B5 交 Codex 对照）、工具 Maxima ctensor（退路为盲算方自写 SymPy，届时如实说明）、规格内容与“不写结果”的要求、盲算方在仓库外目录运行并做工具调用审计、Codex 的比对协议、交付物、验收、步骤与风险。作者同意此方案。
+- 在 docs/charged_bh_motion/verification/verif_plan.md 中把阶段 2 写细：为什么要盲重算（三层可能的错误）、六个对象 B0–B5（B0–B3 比对，B4 自检，B5 交 Codex 对照）、工具 Maxima ctensor（退路为盲算方自写 SymPy，届时如实说明）、规格内容与“不写结果”的要求、盲算方在仓库外目录运行并做工具调用审计、Codex 的比对协议、交付物、验收、步骤与风险。作者同意此方案。
 
 ### 依赖图记账精度（Codex 第二次复查）
 
@@ -667,19 +675,19 @@
 
 ### 依赖图改用 Graphviz 竖排
 
-- Mermaid 图太小看不清，改用 Graphviz（brew 安装）生成竖排的 `docs/verif_blueprint.pdf`（矢量）和 `docs/verif_blueprint.png`（预览），Markdown 里嵌入预览、链接 PDF。
+- Mermaid 图太小看不清，改用 Graphviz（brew 安装）生成竖排的 `docs/charged_bh_motion/verification/verif_blueprint.pdf`（矢量）和 `docs/charged_bh_motion/verification/verif_blueprint.png`（预览），Markdown 里嵌入预览、链接 PDF。
 - 版面：按章节分块从上到下排，每块每行 4 个节点；节点写 id、中文短名、目标状态；只画传递约简后的边；对假设与文献的依赖不画箭头，写进节点的“依据”一行，避免长线交叉。
 
-### 验证阶段 1：结论依赖图（docs/verif_blueprint.md）
+### 验证阶段 1：结论依赖图（docs/charged_bh_motion/verification/verif_blueprint.md）
 
 - 76 个节点：假设 5、文献 9、文中论证 25、只有我们的程序算过 36、独立核算 1（左零空间，Codex 另算）。矩阵按四块列节点。正文全部公式标签都已覆盖。节点表加 Mermaid 依赖图，GitHub 直接渲染。
 - 一阶主结果 `eom1` 上游 33 个节点，其中 10 个只有我们的程序算过，全部有升级计划。为此对计划增补两点：`RN` 由阶段 2 的盲 agent 顺带确认，阶段 3 增加 Lean 定理 L10（最后一步代入）。
 - 二阶 `eom2` 上游有 16 个只有我们的程序算过的节点，计划不升级，理由写在图中。待 Codex 复查。
 
-### 形式化验证计划（docs/verif_plan.md）
+### 形式化验证计划（docs/charged_bh_motion/verification/verif_plan.md）
 
 - 在 Claude Console 初稿基础上写成正式计划，分四个阶段（作者取消了冻结复跑的阶段 0，不把第一次物理形式化搞得太复杂）：1 结论依赖图；2 盲重算（矩阵、近区一阶解的 $\bar r^0$ 系数、源项 $w_1s$）；3 Lean 4 检验有限代数（L1–L9）；4 系数 1/5 的解析推导；5（v2）显式解的 Lean 检验。
-- 按作者要求不新开文件夹：计划放在 docs/verif_plan.md，各阶段的交付物也写成 docs/ 下的文件；Lean 项目必须独立成目录，位置开工前再定。
+- 按作者要求不新开文件夹：计划放在 docs/charged_bh_motion/verification/verif_plan.md，各阶段的交付物也写成 docs/ 下的文件；Lean 项目必须独立成目录，位置开工前再定。
 - 相对初稿的修订：改正 L3 的陈述，L9 按附录 C.2 实际内容重写，按本机工具选定 Maxima+ctensor 作为独立工具链，盲 agent 的独立性用隔离目录加访问审计保证。
 
 ### Claude Console 最后意见
@@ -1379,12 +1387,12 @@
 - GW 勘误：没有找到。本地的 arXiv v5（2011-04-29，最终版）中式 (106) 的错仍在；期刊版是否有勘误未能确认。
 - 新颖性补查：在 INSPIRE 上检索引用 GW 2008、GHW 2009、Gralla 2010 的论文。找到 Futamase–Hogan–Itoh 2008（PRD 78, 104014），是最接近的前人工作，11-18 的核查漏掉了它。
   - 他们从 Einstein–Maxwell 真空方程推出外场中小带电黑洞的运动方程，不出现发散；但依赖对展开形式的具体假设（Bondi 型零坐标），尾巴项含未定函数，看不到引力自力项，背景场为零时尾巴消失，没有与 ZP 对照。
-  - 已写入论文引言，"空缺"的表述随之收窄；`docs/problem.md` 补了说明。
+  - 已写入论文引言，"空缺"的表述随之收窄；`docs/charged_bh_motion/problem.md` 补了说明。
   - 第 2 级（背景不带电、物体带电）：FHI 的结果在这一情形只剩 ALD 项，没有尾巴，所以第 2 级的完整推导仍然没有人做过。
 - 新增待办：把 FHI 式 (3.73)、(3.74) 与 ZP 方程放到统一约定下逐项对照。
 
 ### 归档旧的 TODO
-- 根目录的 `TODO.md`（从未进 git）是 2026-09 笔记线的待办，主线转向后已不适用。移到 `docs/archive/todo-2026-09-notes-line.md` 并加了归档说明；其中附录 A.3 的核对仍是开放问题，笔记线恢复时从这里接着做。
+- 根目录的 `TODO.md`（从未进 git）是 2026-09 笔记线的待办，主线转向后已不适用。移到 `docs/charged_bh_motion/archive/todo-2026-09-notes-line.md` 并加了归档说明；其中附录 A.3 的核对仍是开放问题，笔记线恢复时从这里接着做。
 
 ### 验证计算第 1 级：复现 GW，并发现 GW 式 (106) 两行有误
 - 新建 `derivations/p1/calc.tex`（验证计算工作文档）和 `derivations/p1/code/`（sympy 代码；共用工具 `series.py`）。
@@ -1434,5 +1442,5 @@
 ## 2026-11-18
 
 ### 问题陈述与新颖性核查
-- `docs/problem.md`：主线定为"电磁与引力辐射反作用同时存在时的运动"，对象是带电小黑洞。对照 ZP、LFW、Gralla 2010 和 2013、Harte–Blanco–Flanagan 2025 的原文，确认耦合情形还没有人严格推导过。
+- `docs/charged_bh_motion/problem.md`：主线定为"电磁与引力辐射反作用同时存在时的运动"，对象是带电小黑洞。对照 ZP、LFW、Gralla 2010 和 2013、Harte–Blanco–Flanagan 2025 的原文，确认耦合情形还没有人严格推导过。
 - 提交：`b4ea336`

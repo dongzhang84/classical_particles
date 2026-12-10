@@ -4,7 +4,7 @@
 
 每条约定后面的方括号注明它在本项目程序或论文英文版中的出处（`文件:行号` 指 `derivations/p1/code/` 下的程序，`paper_en.tex` 指 `papers/charged_bh_motion/paper_en.tex`），供审查时对照。交给盲算方的版本删去方括号和本段。
 
-对应依赖图节点：B1 `bgX`，B2 `mpX`。第四轮规格（`docs/verif_blind4_spec.md` 的 B1、B2）缺三阶 Fermi 数据、完整拟设、12 个规范生成元与低阶规范代表，本规格补齐。
+对应依赖图节点：B1 `bgX`，B2 `mpX`。第四轮规格（`docs/charged_bh_motion/verification/blind/verif_blind4_spec.md` 的 B1、B2）缺三阶 Fermi 数据、完整拟设、12 个规范生成元与低阶规范代表，本规格补齐。
 
 ---
 

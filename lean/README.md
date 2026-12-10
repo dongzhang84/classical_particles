@@ -2,7 +2,7 @@
 
 [![Lean](https://github.com/dongzhang84/classical_particles/actions/workflows/lean.yml/badge.svg)](https://github.com/dongzhang84/classical_particles/actions/workflows/lean.yml)
 
-用 Lean 4 + Mathlib 检验论文 *The Motion of a Small Charged Black Hole in Electrovacuum* 中的有限代数。计划见 [`../docs/verif_plan.md`](../docs/verif_plan.md)，结论依赖图见 [`../docs/verif_blueprint.md`](../docs/verif_blueprint.md)（开头一节“Lean 形式化的现状与限制”说明哪些能进 Lean、哪些不能）。
+用 Lean 4 + Mathlib 检验论文 *The Motion of a Small Charged Black Hole in Electrovacuum* 中的有限代数。计划见 [`../docs/charged_bh_motion/verification/verif_plan.md`](../docs/charged_bh_motion/verification/verif_plan.md)，结论依赖图见 [`../docs/charged_bh_motion/verification/verif_blueprint.md`](../docs/charged_bh_motion/verification/verif_blueprint.md)（开头一节“Lean 形式化的现状与限制”说明哪些能进 Lean、哪些不能）。
 
 ## 形式化了什么、没有形式化什么
 
@@ -20,7 +20,7 @@
 
 **不在 Lean 中**：
 
-- **大规模张量计算本身**：系数矩阵、近区解、第 5 节的可解条件与偶极方程、交叉项方程组。Mathlib 已有黎曼流形上的 Levi-Civita 联络，但缺少可直接用于洛伦兹时空 Einstein–Maxwell 方程的整套形式化，这些计算靠独立实现重算（`docs/verif_blind*_report.md`），Lean 把结果当作输入。
+- **大规模张量计算本身**：系数矩阵、近区解、第 5 节的可解条件与偶极方程、交叉项方程组。Mathlib 已有黎曼流形上的 Levi-Civita 联络，但缺少可直接用于洛伦兹时空 Einstein–Maxwell 方程的整套形式化，这些计算靠独立实现重算（`docs/charged_bh_motion/verification/blind/verif_blind*_report.md`），Lean 把结果当作输入。
 - **分析论证与假设**：解族的极限与光滑性、渐近展开的存在与余项、匹配渐近展开、引理 B（微局部分析）、视界正则性与解的完备性、二阶的协变论证与归属原则、量纲与宇称论证。它们在依赖图中标为“文中论证”或“假设”。
 - **精确解一节（第 6 节）的数值结果**（$B_2$、各切分下的剩余量）与 AB 解本身，以及正则场局部项的系数（取自 ZP）。
 - 依赖图“节点与论文的对应”表中标“可以，待做”“原则上可以”的节点，是还没写进 Lean 的代数步骤。

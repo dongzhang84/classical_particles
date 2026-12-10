@@ -1,11 +1,11 @@
 # 第五次独立重算的比对报告
 
-2026-12-02。补齐第四次未完成的三个节点 `B2`、`bgX`、`mpX`。计算方是本会话新启动的子代理（每项一个），从未接触论文与程序，只拿到交付版规格，在隔离目录中计算（认知盲算，与第一至三次相同；第四次是程序隔离、非认知盲算）。交付材料打包为 `docs/verif_blind5_bundle.tar.gz`（`blind5a/`：A1；`blind5b/`：bgX、mpX）。
+2026-12-02。补齐第四次未完成的三个节点 `B2`、`bgX`、`mpX`。计算方是本会话新启动的子代理（每项一个），从未接触论文与程序，只拿到交付版规格，在隔离目录中计算（认知盲算，与第一至三次相同；第四次是程序隔离、非认知盲算）。交付材料打包为 `docs/charged_bh_motion/verification/blind/verif_blind5_bundle.tar.gz`（`blind5a/`：A1；`blind5b/`：bgX、mpX）。
 
 ## 规格
 
 - `B2`：沿用第四次规格的 A1，订正 Bonnor 半径 $R$ 的定义（由红移 $N$ 定出，$\varepsilon=0$ 时等于 $\ell+m_2$）。
-- `bgX`、`mpX`：`docs/verif_blind5_spec.md`。由另一个子代理读我们的程序起草（带出处方括号），我们审查无结果泄露后删去出处交付。补齐了第四次缺的三阶 Fermi 数据、拟设、12 个规范生成元与低阶规范代表（RREF 列序）。
+- `bgX`、`mpX`：`docs/charged_bh_motion/verification/blind/verif_blind5_spec.md`。由另一个子代理读我们的程序起草（带出处方括号），我们审查无结果泄露后删去出处交付。补齐了第四次缺的三阶 Fermi 数据、拟设、12 个规范生成元与低阶规范代表（RREF 列序）。
 
 起草时发现我们一方的可复现性问题：`ck2iii_struct.py --radial` 读的是旧缓存文件名，现行 `ckpt2_axi.py --light --radial` 的输出名带 `_light` 后缀；已改为优先读新名。规范检验（`ck2iii_gauge.py`）用变体 N，$X$ 用变体 R，规格照实写明。我们一方随后从头重跑 `ckpt2_axi.py --light --radial` → `ck2iii_struct.py --radial` → `ck2iii_mp.py` → `ck2iii_Xmp.py`，复现正文的三个 MP 值。
 

@@ -1,6 +1,6 @@
 # 盲重算比对报告（阶段 2）
 
-计划见 `docs/verif_plan.md` 阶段 2，规格见 `docs/verif_blind_spec.md`。本报告的第 1、2 节由 CC 填写，第 3–5 节由 Codex 填写。CC 不参与比对。
+计划见 `docs/charged_bh_motion/verification/verif_plan.md` 阶段 2，规格见 `docs/charged_bh_motion/verification/blind/verif_blind_spec.md`。本报告的第 1、2 节由 CC 填写，第 3–5 节由 Codex 填写。CC 不参与比对。
 
 ## 1. 运行记录（CC）
 
@@ -91,4 +91,4 @@ $$r^2D H_0''+2r(rD'-D)H_0'-2(rD'-D)H_0=0,\qquad D=r^2-2Mr+q^2.$$
 
 按照阶段 2.8 的标准，本轮盲重算**验收通过**：B0 与正文一致，B1 的 135 个元素全部一致，B2 的固定系数和自由度一致，B3 的九行及 $w_1Q$ 一致；双方纯规范检验通过。访问独立性依据第 2 节由 CC 完成的访问审计。B5 作为附加对照也与正文一致。没有发现需要裁决的差异，没有修改论文或原计算代码。
 
-依赖图可按计划把 `RN`、`mat_Dg`、`mat_De`、`mat_U`、`mat_Mx`、`near1`、`w1s` 从 🟡 升为 🔵，依据写明“Maxima ctensor 独立实现；见 `docs/verif_blind_report.md`”。这表示计算得到独立重算的支持；它不把分析前提或整篇论文升级为 Lean 已证。
+依赖图可按计划把 `RN`、`mat_Dg`、`mat_De`、`mat_U`、`mat_Mx`、`near1`、`w1s` 从 🟡 升为 🔵，依据写明“Maxima ctensor 独立实现；见 `docs/charged_bh_motion/verification/blind/verif_blind_report.md`”。这表示计算得到独立重算的支持；它不把分析前提或整篇论文升级为 Lean 已证。

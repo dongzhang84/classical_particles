@@ -1,6 +1,6 @@
 # 第四次独立重算的比对报告
 
-2026-12-02。盲算方：Codex，在仓库外的隔离目录 `/tmp/cp_blind4/` 中按 `docs/verif_blind4_spec.md` 计算，交回 `results.json`、源文件与日志（打包为 `docs/verif_blind4_bundle.tar.gz`）。比对由我们一方完成，盲算方没有看到我们的结果。
+2026-12-02。盲算方：Codex，在仓库外的隔离目录 `/tmp/cp_blind4/` 中按 `docs/charged_bh_motion/verification/blind/verif_blind4_spec.md` 计算，交回 `results.json`、源文件与日志（打包为 `docs/charged_bh_motion/verification/blind/verif_blind4_bundle.tar.gz`）。比对由我们一方完成，盲算方没有看到我们的结果。
 
 状态（最终交付）：A1–A4、B3、B4 算出，B1、B2 未算（规格未给出三阶 Fermi 数据、完整拟设、12 个规范生成元与低阶规范代表）。
 

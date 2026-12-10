@@ -2,7 +2,7 @@
 
 > 记号对照（2026-12-01）：论文现将电磁势扰动记为 $\mathcal A$（一阶 $\mathcal A^{(1)}$，二阶 $\mathcal A^{(2)}$），远区数据 $e$ 记为 $E^{\rm eff}$，荷质比写作 $|q|/M$。本文件是历史记录，保留原记号：$a\to\mathcal A^{(1)}$，$b\to\mathcal A^{(2)}$，$e\to E^{\rm eff}$。
 
-计划见 `docs/verif_plan.md` 阶段 4，规格见 `docs/verif_blind2_spec.md`。第 1–3 节由 CC 填写，第 4、5 节由 Codex 填写。CC 不参与比对。
+计划见 `docs/charged_bh_motion/verification/verif_plan.md` 阶段 4，规格见 `docs/charged_bh_motion/verification/blind/verif_blind2_spec.md`。第 1–3 节由 CC 填写，第 4、5 节由 Codex 填写。CC 不参与比对。
 
 ## 1. 运行记录（CC）
 

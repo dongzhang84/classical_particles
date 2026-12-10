@@ -1,5 +1,5 @@
 #!/bin/sh
-# Collect our own results for the round-1 blind comparison (stage 4, docs/verif_plan.md).
+# Collect our own results for the round-1 blind comparison (stage 4, docs/charged_bh_motion/verification/verif_plan.md).
 # Runs the existing scripts unchanged and concatenates their outputs into blind2_ours.txt.
 # Run from derivations/p1/code with the project venv:  sh blind2_ours_export.sh
 PY=../../../.venv/bin/python

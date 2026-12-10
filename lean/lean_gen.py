@@ -1,7 +1,7 @@
 """Generate ChargedBH/Data.lean from the blind-recomputation results.
 
 Input: ../derivations/p1/code/blind_results.json (Maxima ctensor, stage 2; agrees element by
-element with our own SymPy results, see docs/verif_blind_report.md).
+element with our own SymPy results, see docs/charged_bh_motion/verification/blind/verif_blind_report.md).
 Table 5 generators and the printed literature values (Appendix C) are transcribed from the
 paper below and marked as such.  Run:  python3 lean_gen.py  (writes ChargedBH/Data.lean)."""
 import json, re, pathlib

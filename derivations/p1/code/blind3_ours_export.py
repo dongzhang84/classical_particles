@@ -3,7 +3,7 @@ blind recomputation.  Reads the pickles written by ck2nz.py (run it first):
 ck2nz_lower.pkl (order-1 background response solb and order-2 solution sol1, free parameters
 set to zero as in P gauge) and ck2nz_ii.pkl (order-3 bilinear equations, conditions,
 solution, free set).  Writes blind3_ours.txt.  Naming as in ckpt15_l1.py (see
-docs/verif_blind2_report.md section 3)."""
+docs/charged_bh_motion/verification/blind/verif_blind2_report.md section 3)."""
 import pickle, sympy as sp
 out = []
 low = pickle.load(open('ck2nz_lower.pkl', 'rb'))

@@ -1,6 +1,6 @@
 # 结论依赖图（blueprint）
 
-论文：*The Motion of a Small Charged Black Hole in Electrovacuum*。对应计划 `docs/verif_plan.md` 的阶段 1。节点的位置用节号和 LaTeX 标签写，中英两版共用。2026-11-29 起草，待 Codex 复查。
+论文：*The Motion of a Small Charged Black Hole in Electrovacuum*。对应计划 `docs/charged_bh_motion/verification/verif_plan.md` 的阶段 1。节点的位置用节号和 LaTeX 标签写，中英两版共用。2026-11-29 起草，待 Codex 复查。
 
 ## Lean 形式化的现状与限制
 
@@ -14,7 +14,7 @@
 
 **内容**：论文里大量步骤本来就不是代数，例如解族的极限与光滑性、匹配渐近展开、推迟解的微局部分析、视界正则性与解的完备性、二阶的协变论证。这些即使有了几何库，也要另做大量分析学的形式化，不在本计划内。
 
-**因此本计划的分工**：大规模张量计算由独立实现重算（🔵），从计算结果出发的有限代数在 Lean 中证明（✅），Lean 定理都写成“给定某个计算结果或方程之后的代数结论”。分析论证（📝）、假设（⚠️）和文献结果（📖）留在文中，在依赖图中如实标出。“文中论证”节点的再分类（哪些其实是代数、哪些其实是定义）见 `docs/verif_plan.md` 的“文中论证节点的再分类”。
+**因此本计划的分工**：大规模张量计算由独立实现重算（🔵），从计算结果出发的有限代数在 Lean 中证明（✅），Lean 定理都写成“给定某个计算结果或方程之后的代数结论”。分析论证（📝）、假设（⚠️）和文献结果（📖）留在文中，在依赖图中如实标出。“文中论证”节点的再分类（哪些其实是代数、哪些其实是定义）见 `docs/charged_bh_motion/verification/verif_plan.md` 的“文中论证节点的再分类”。
 
 ## 文中论证节点：为什么留在文中
 
@@ -95,7 +95,7 @@
 | id | 陈述 | 位置 | 依赖 | 类别 | 当前 | 目标 | 依据 |
 |---|---|---|---|---|---|---|---|
 | `RNalg` | 代数引理：各向同性坐标中 RN 闭式（$r=\bar r+M+(M^2-q^2)/(4\bar r)$）展开到 $1/\bar r^2$ 即 `eq:RN`，差为 $\bar r^{-3}$ 乘正则有理式 | §3.1 | `A_H` | A | ✅ | ✅ | Lean `rn_iso`（`lean/ChargedBH/Hierarchy.lean`）；闭式本身是已知解 |
-| `RN` | RN 各向同性展开 `eq:RN` 与线性阶背景 `eq:bgOM` | §3.1 | `A_H`、`RNalg` | B | 🔵 | 🔵 | level2.py；Codex 验算三个系数；阶段 2 盲 agent 独立给出完整的 `eq:RN`（含 $1/\bar r^2$ 系数）和 `eq:bgOM`；Maxima ctensor 独立实现，逐元一致，见 `docs/verif_blind_report.md` |
+| `RN` | RN 各向同性展开 `eq:RN` 与线性阶背景 `eq:bgOM` | §3.1 | `A_H`、`RNalg` | B | 🔵 | 🔵 | level2.py；Codex 验算三个系数；阶段 2 盲 agent 独立给出完整的 `eq:RN`（含 $1/\bar r^2$ 系数）和 `eq:bgOM`；Maxima ctensor 独立实现，逐元一致，见 `docs/charged_bh_motion/verification/blind/verif_blind_report.md` |
 | `nearexp` | 近区展开 `eq:nearexp` 的系数 $\bar G^{(m)}$ 与场方程展开 `eq:Eexpand` 中 $\mathcal E^{(1)}$、$\mathcal Q$、$\mathcal C$ 的定义 | §3.1 | — | O | 🏁 | 🏁 | 出发点：定义（2026-11-30 由 `hier` 拆出）。`eq:nearexp` 作为逐有限阶渐近展开的存在依赖假设 (ii)；`eq:Eexpand` 成立是因为场方程是场及其导数的有理式 |
 | `hieralg` | 代数引理：把 $\delta=\lambda G_1+\lambda^2G_2+\lambda^3G_3$ 代入 `eq:Eexpand`，$\lambda$、$\lambda^2$、$\lambda^3$ 的系数即 `eq:hier` 三行（含对称性给出的因子 2），其余为 $\lambda^4$ 乘多项式 | §3.1 | `nearexp` | A | ✅ | ✅ | Lean `hier`（`lean/ChargedBH/Hierarchy.lean`） |
 | `hier` | 逐阶近区方程 `eq:hier`：若截断到三阶的近区场使 `eq:Eexpand` 左边为 $O(\lambda^4)$，则各阶系数为零（渐近展开的唯一性） | §3.1 | `conv`、`scaling`、`conseq`、`A_fam`、`nearexp`、`hieralg` | A | ✅ | ✅ | Lean `hier_unique`（`lean/ChargedBH/Hierarchy.lean`）。前提 $O(\lambda^4)$ 来自 $\mathcal E[\bar G]=0$ 与展开的余项（`nearexp`：假设 (ii) 与场方程的有理性），不在 Lean 中 |
@@ -109,10 +109,10 @@
 
 | id | 陈述 | 位置 | 依赖 | 类别 | 当前 | 目标 | 依据 |
 |---|---|---|---|---|---|---|---|
-| `mat_Dg` | 矩阵块一：度规数据列 $D^A,D^C,D^E,D^F$ × Einstein 行 | §3.3 `eq:matrix`，附录 A.3 | `sector`、`RN` | C | 🔵 | 🔵 | level2.py、level2_detail.py（分解与直接两种算法）；Codex 复跑；Maxima ctensor 独立实现，逐元一致，见 `docs/verif_blind_report.md` |
-| `mat_De` | 矩阵块二：电磁数据列 $E^0,E^C$（全部 9 行） | §3.3 `eq:matrix`，附录 A.4 | `sector`、`RN`、`conv` | C | 🔵 | 🔵 | 同上；Maxima ctensor 独立实现，逐元一致，见 `docs/verif_blind_report.md` |
-| `mat_U` | 矩阵块三：未知列 $H,\dot K,H',\dot K'$（全部 9 行） | §3.3 `eq:matrix`，附录 A.2、A.4 | `sector`、`RN` | C | 🔵 | 🔵 | 同上；Maxima ctensor 独立实现，逐元一致，见 `docs/verif_blind_report.md` |
-| `mat_Mx` | 矩阵块四：度规数据列 × Maxwell 行（$qD$ 项） | §3.3 `eq:matrix`，附录 A.4 | `sector`、`RN`、`conv` | C | 🔵 | 🔵 | 同上；Maxima ctensor 独立实现，逐元一致，见 `docs/verif_blind_report.md` |
+| `mat_Dg` | 矩阵块一：度规数据列 $D^A,D^C,D^E,D^F$ × Einstein 行 | §3.3 `eq:matrix`，附录 A.3 | `sector`、`RN` | C | 🔵 | 🔵 | level2.py、level2_detail.py（分解与直接两种算法）；Codex 复跑；Maxima ctensor 独立实现，逐元一致，见 `docs/charged_bh_motion/verification/blind/verif_blind_report.md` |
+| `mat_De` | 矩阵块二：电磁数据列 $E^0,E^C$（全部 9 行） | §3.3 `eq:matrix`，附录 A.4 | `sector`、`RN`、`conv` | C | 🔵 | 🔵 | 同上；Maxima ctensor 独立实现，逐元一致，见 `docs/charged_bh_motion/verification/blind/verif_blind_report.md` |
+| `mat_U` | 矩阵块三：未知列 $H,\dot K,H',\dot K'$（全部 9 行） | §3.3 `eq:matrix`，附录 A.2、A.4 | `sector`、`RN` | C | 🔵 | 🔵 | 同上；Maxima ctensor 独立实现，逐元一致，见 `docs/charged_bh_motion/verification/blind/verif_blind_report.md` |
+| `mat_Mx` | 矩阵块四：度规数据列 × Maxwell 行（$qD$ 项） | §3.3 `eq:matrix`，附录 A.4 | `sector`、`RN`、`conv` | C | 🔵 | 🔵 | 同上；Maxima ctensor 独立实现，逐元一致，见 `docs/charged_bh_motion/verification/blind/verif_blind_report.md` |
 | `gauge3` | 纯规范检验：生成元给出的列组合落在零空间（表 6） | §3.4，附录 A.5 | `mat_Dg`、`mat_De`、`mat_U`、`mat_Mx` | A | ✅ | ✅ | level2.py；Lean L5；Lean 已证（`lean/ChargedBH/Statement.lean`，Codex 复查通过）：L5（11 条，9 条非平凡） |
 | `null` | 可解条件见 `eq:matrixform`、`eq:solv`，未知块秩 5，左零空间 4 维，基 $w_1\dots w_4$ 见 `eq:wnull1`、`eq:wnull2` | §3.3 | `mat_U` | A | ✅ | ✅ | Codex 另行核算；Lean L1、L2；Lean 已证（`lean/ChargedBH/Statement.lean`，Codex 复查通过）：L1、L2a、L2b |
 | `master` | 主关系 `eq:master`：$2MD^A-4MD^C+4q\,E^{\rm eff}=w_1s$ | §3.3 | `null`、`mat_Dg`、`mat_De`、`classify` | A | ✅ | ✅ | level2.py；Codex 复跑；Lean L3；Lean 已证（`lean/ChargedBH/Statement.lean`，Codex 复查通过）：L3 |
@@ -134,15 +134,15 @@
 | `gaugedef` | 两种规范变换 `eq:gauge1` 的定义：$h\to h-\mathcal L_\xi g$，$a\to a-\mathcal L_\xi A-\mathrm d\chi$ | §4.1 | — | O | 🏁 | 🏁 | 出发点：定义（2026-12-01 由 `far1` 拆出） |
 | `LieA` | 代数引理：$\mathcal L_\xi A=\xi\cdot F+\mathrm d(\xi\cdot A)$（坐标 jet 层面） | §4.1 | `gaugedef` | A | ✅ | ✅ | Lean `lie_A`（`lean/ChargedBH/FirstOrder.lean`）；paper-notes N5(a) 的 SymPy 验算 |
 | `far1` | 远区一阶场为点源分布解，等于推迟解加光滑场（引理 B） | §4.1 | `conseq`、`lor0`、`L_micro`、`gaugedef` | E | 📝 | 📝 | — |
-| `Sr0` | 远区奇异场的 $r^0$ 项 `eq:Sr0` | §4.1 | `far1`、`L_ZPhad`、`L_Fermi` | C | 🔵 | 🔵 | 由 Hadamard 展开手算。独立核对（2026-12-01，Codex，`docs/verif_sr0_check.md`）：以 ZP 公布的奇异势通式 (6.19) 与电真空 Hadamard 系数 (8.4) 为输入，在 Fermi 同时面独立取出 $r^0$ 阶、降指标、迹反转，五项均一致，含 Lorenz 规范下 $h_{ij}$ 两种结构的分配；ZP 的 Hadamard 系数本身未重新推导。另有交叉检验：由方程定出的系数与独立重算的近区一阶解逐项一致（`match1`） |
+| `Sr0` | 远区奇异场的 $r^0$ 项 `eq:Sr0` | §4.1 | `far1`、`L_ZPhad`、`L_Fermi` | C | 🔵 | 🔵 | 由 Hadamard 展开手算。独立核对（2026-12-01，Codex，`docs/charged_bh_motion/verification/verif_sr0_check.md`）：以 ZP 公布的奇异势通式 (6.19) 与电真空 Hadamard 系数 (8.4) 为输入，在 Fermi 同时面独立取出 $r^0$ 阶、降指标、迹反转，五项均一致，含 Lorenz 规范下 $h_{ij}$ 两种结构的分配；ZP 的 Hadamard 系数本身未重新推导。另有交叉检验：由方程定出的系数与独立重算的近区一阶解逐项一致（`match1`） |
 | `testbody` | 检验体 Lorentz 力方程的线性化 `eq:testbody`：给定文中列出的联络、红移与场强（含扰动），在零阶方程下一次项即 `eq:testbody` | §4.1 | `L_Fermi` | A | ✅ | ✅ | Lean `testbody`（`lean/ChargedBH/FirstOrder.lean`）。成分本身（Fermi 坐标中的联络与红移、扰动的修正）取自文献与文中，不在 Lean 中 |
-| `near1` | 近区一阶解的 $\bar r^0$ 系数 `eq:near1`（$H^A=5q\boldsymbol E$ 等，含磁型） | §4.2 `eq:near1` | `mat_Dg`、`mat_De`、`mat_U`、`mat_Mx`、`lor0` | C | 🔵 | 🔵 | level4_l1.py；Maxima ctensor 独立实现，逐元一致，见 `docs/verif_blind_report.md` |
+| `near1` | 近区一阶解的 $\bar r^0$ 系数 `eq:near1`（$H^A=5q\boldsymbol E$ 等，含磁型） | §4.2 `eq:near1` | `mat_Dg`、`mat_De`、`mat_U`、`mat_Mx`、`lor0` | C | 🔵 | 🔵 | level4_l1.py；Maxima ctensor 独立实现，逐元一致，见 `docs/charged_bh_motion/verification/blind/verif_blind_report.md` |
 | `match1` | 近区一阶解与远区奇异场逐项一致：`eq:Sr0` 的电型部分按调和基 `eq:harm` 分解，系数等于近区解的 $H^A$、$H^D+H^F$、$H\prime$；磁型部分按 $(\boldsymbol B\times n)_i$ 的系数对照，$2q$、$M$ 等于近区解的磁宇称系数 | §4.2 `eq:near1-S` | `near1`、`Sr0` | A | ✅ | ✅ | Lean `sr0_harm`（电型）、`sr0_mag`（磁型）（`lean/ChargedBH/FirstOrder.lean`）；两侧的数值（近区解已独立重算，`eq:Sr0` 为手算）作为输入；level4_l1.py |
 | `cconst` | 近区一阶场的常数度规 `eq:cconst`：$g_{00}=-(1+a\cdot x)^2$ 在位移点的展开与 $dx^i$ 的变换给出 $-2a\cdot\zeta$、$\dot\zeta_i$ | §4.2 | `near1`、`L_Fermi` | A | ✅ | ✅ | Lean `cconst`（`lean/ChargedBH/FirstOrder.lean`）；近区一阶场分成四部分的说明留在文中 |
 | `dataalg` | 代数引理：近区坐标的张量变换与远区场在 $\gamma$ 附近的展开，读出 `eq:DAC` 的 $D^A$、$D^C$ 与 `eq:e2` 的 $E^{\rm eff}$（$E^{\rm eff}$ 由场强 $\bar F_{i0}$ 读出，与背景势的规范无关） | §4.3 | `L_Fermi`、`cconst` | A | ✅ | ✅ | Lean `data_DA`、`pullback_i0`、`data_DC`、`pullback_F`、`data_e`（`lean/ChargedBH/FirstOrder.lean`）；推导见 paper-notes N6。远区场的展开形式（`eq:fermiacc`、正则场的 Taylor 展开）是输入 |
 | `data2` | 近区二阶的远区数据只含正则场：奇异场不进入决定运动的那一块 | §4.3 | `far1`、`Sr0`、`L_ZPhad`、`sector`、`dataalg` | E | 📝 | 📝 | 依据 ZP 的 Hadamard 表示：奇异场的 $O(r)$ 项只有 $x^ix^j/s$ 型与 $s$ 乘常数型，在 $h_{00}$、$h_{ij}$、$\mathcal A_0$ 中为偶，在 $h_{0i}$、$\mathcal A_i$ 中静态，再由 (18)–(20) 的宇称与时间反演分类排除 |
 | `mono` | 单极修正只重定义 $M$、$q$ | §4.4 | `master` | A | ✅ | ✅ | Lean `mono_coeff`（背景沿参数变化时线性化算子的一次项为 $2\mathcal Q[\delta G,X]$）、`mono_matrix`（$w_1\cdot AD(\delta M,\delta q)\cdot d_0=4(\delta q E-\delta M a)$）；矩阵已独立重算 |
-| `w1s` | 源项 `eq:w1s`：$w_1s=2q\,c_{00}\boldsymbol E$（经规范矢量 `eq:xic`） | §4.4，附录 B.1 | `Qid`、`cconst`、`near1`、`master`、`dimpar`、`mono` | C | 🔵 | 🔵 | level4_Q.py、level4_checks.py（恒等式与直接计算两法）；Codex 复跑；Lean L7 检验相消一步；Maxima ctensor 独立实现，逐元一致，见 `docs/verif_blind_report.md` |
+| `w1s` | 源项 `eq:w1s`：$w_1s=2q\,c_{00}\boldsymbol E$（经规范矢量 `eq:xic`） | §4.4，附录 B.1 | `Qid`、`cconst`、`near1`、`master`、`dimpar`、`mono` | C | 🔵 | 🔵 | level4_Q.py、level4_checks.py（恒等式与直接计算两法）；Codex 复跑；Lean L7 检验相消一步；Maxima ctensor 独立实现，逐元一致，见 `docs/charged_bh_motion/verification/blind/verif_blind_report.md` |
 | `eom1alg` | 代数引理：把 `eq:DAC`、`eq:e2`、`eq:cconst`、`eq:w1s` 代入 `eq:master` 恰好化成 `eq:eom1` | §4.5 | `master`、`data2`、`cconst`、`w1s`、`lor0` | A | ✅ | ✅ | Codex 复得；Lean L10 只证这一步代入；Lean 已证（`lean/ChargedBH/Statement.lean`，Codex 复查通过）：L10 |
 | `eom1` | 一阶运动方程 `eq:eom1`（主结果，物理推导） | §4.5 | `eom1alg`、`data2`、`cconst`、`w1s`、`testbody`、`lor0` | E | 📝 | 📝 | 由上游节点组合而成，本身不做机器检验 |
 | `gcov1` | 一阶方程的规范协变 | §4.6 | `eom1` | A | ✅ | ✅ | Lean `gauge_cov`（规范模式满足 `eq:eom1` 的齐次方程，jet 层面，背景取 Fermi 坐标在 $\gamma$ 上的值）与 `gauge_cov_coeff`（耦合项系数换成 $c$ 时残差为 $(c+\tfrac12)qE_i(\mathcal L_\xi g)_{00}$，故只有 $-\tfrac12$ 协变）（`lean/ChargedBH/GaugeCov.lean`）；level4_gauge.py |
@@ -154,26 +154,26 @@
 | id | 陈述 | 位置 | 依赖 | 类别 | 当前 | 目标 | 依据 |
 |---|---|---|---|---|---|---|---|
 | `dipsol` | 代数引理：磁型三个解满足 `eq:dip-mag`，$H_0=r$ 与降阶第二解（及极端闭式）满足 `eq:dip-ode`，$I_1$ 满足该方程，$q=M$ 时三个不变量的形式；不含 $I_2,I_3$ 各自的方程组 | §5.1，附录 B.2 | `RN` | B | ✅ | ✅ | Codex 代入残差为零；Lean S4–S8（S4 三个磁型解、S5 H₀ 方程与降阶、S6 不变量、S7 代数部分、S8 极端闭式）已写成，待 Codex 复查陈述；Lean 已证（Codex 复查通过）：S4–S8 |
-| `dmag` | 磁型扇区只有三个视界正则解，$\chi=0$，$g=2$ `eq:dip-mag`（含完备性与视界条件） | §5.1，附录 B.2 | `dipsol`、`RN` | C | 🔵 | 🔵 | l1_response.py、l1_solve.py；阶段 4 独立复算；Maxima ctensor 独立实现（阶段 4 第一轮），方程与三个解一致，见 `docs/verif_blind2_report.md` |
-| `dinv` | 电型规范不变量 $I_1,I_2,I_3$ 为有限多项式 | §5.1，附录 B.2 | `dipsol`、`RN` | C | 🔵 | 🔵 | l1_gauge.py；Codex 代入残差为零；阶段 4 独立复算；Maxima ctensor 独立实现（阶段 4 第一轮），不变量与通解一致，见 `docs/verif_blind2_report.md` |
+| `dmag` | 磁型扇区只有三个视界正则解，$\chi=0$，$g=2$ `eq:dip-mag`（含完备性与视界条件） | §5.1，附录 B.2 | `dipsol`、`RN` | C | 🔵 | 🔵 | l1_response.py、l1_solve.py；阶段 4 独立复算；Maxima ctensor 独立实现（阶段 4 第一轮），方程与三个解一致，见 `docs/charged_bh_motion/verification/blind/verif_blind2_report.md` |
+| `dinv` | 电型规范不变量 $I_1,I_2,I_3$ 为有限多项式 | §5.1，附录 B.2 | `dipsol`、`RN` | C | 🔵 | 🔵 | l1_gauge.py；Codex 代入残差为零；阶段 4 独立复算；Maxima ctensor 独立实现（阶段 4 第一轮），不变量与通解一致，见 `docs/charged_bh_motion/verification/blind/verif_blind2_report.md` |
 | `ddecay` | 衰减解 $H_0=r\int D^{-2}$ 在视界发散 `eq:dip-ode` | §5.1，附录 B.2 | `dipsol`、`RN` | E | 🔵 | 🔵 | l1_decaying.py；Codex 检验。方程 `eq:dip-ode` 由盲算方从完整 RN 背景独立推出（$q
-eq0$），视界发散的判断也由阶段 4 第一轮盲算方独立分析非 Laurent 解在非极端与极端情形的视界奇性得到，结论与正文一致（`docs/verif_blind2_report.md` V2），2026-11-30 升为 🔵。方程由 Einstein 与 Maxwell 方程的组合得到（正文已订正措辞） |
+eq0$），视界发散的判断也由阶段 4 第一轮盲算方独立分析非 Laurent 解在非极端与极端情形的视界奇性得到，结论与正文一致（`docs/charged_bh_motion/verification/blind/verif_blind2_report.md` V2），2026-11-30 升为 🔵。方程由 Einstein 与 Maxwell 方程的组合得到（正文已订正措辞） |
 | `dip0` | 诱导电偶极与磁偶极严格为零（含极端，MP 解释） | §5.1 | `dmag`、`dinv`、`ddecay`、`lor0` | E | 📝 | 📝 | — |
 | `Pg` | 电真空中 P 规范存在 | §5.2 | `dip0`、`master`、`L_G12` | E | 📝 | 📝 | — |
 | `Rdef` | 二阶正则场定义 `eq:Rdef` | §5.2 | `Pg` | O | 🏁 | 🏁 | 出发点：定义（2026-11-30 由文中论证改归） |
-| `mass` | 质量到所需阶不变（通量恒等式加零源） | §5.3 | `hier`、`near1` | C | 🔵 | 🔵 | mass_flux_identity.py、mass_flux_l0.py；Codex 复跑；阶段 4 独立复算；Maxima ctensor 独立实现（阶段 4 第一轮），通量系数与 $(0i)$ 零源一致，见 `docs/verif_blind2_report.md` |
+| `mass` | 质量到所需阶不变（通量恒等式加零源） | §5.3 | `hier`、`near1` | C | 🔵 | 🔵 | mass_flux_identity.py、mass_flux_l0.py；Codex 复跑；阶段 4 独立复算；Maxima ctensor 独立实现（阶段 4 第一轮），通量系数与 $(0i)$ 零源一致，见 `docs/charged_bh_motion/verification/blind/verif_blind2_report.md` |
 | `g00cubic` | $g_{00}$ 在加速 Fermi 坐标中的三阶系数 `eq:g00cubic` | §5.3 `eq:g00cubic` | `L_Fermi` | A | ✅ | ✅ | fermi_g00_cubic.py（SymPy）、fermi_g00_cubic_schw.py（Schwarzschild 静止观测者的精确 Fermi $g_{00}$ 沿任意方向）；Lean `g00_cubic`、`fermi_riem_E`（`lean/ChargedBH/FermiCubic.lean`）：jet 层面，Riemann 与其协变导数由度规 jet 写成定义，Fermi 形式不确定的三阶分量任意，前提只有 Riemann 张量的代数对称性 |
 | `eom2x` | 二阶运动方程的显式形式：`eq:LP`（算子 $\mathcal K_i$、$\mathcal P_i$）、`eq:eom2x`（方程）、`eq:NZZ`、`eq:NZh`、`eq:Nhh`（三块二次项）；Lorentz 力方程在正则场中展开到 $\lambda^2$（加速 Fermi 坐标） | §5.3 `eq:LP`、`eq:eom2x`、`eq:NZZ`、`eq:NZh`、`eq:Nhh` | `eom2`、`testbody`、`L_Fermi`、`g00cubic` | C | ✅ | ✅ | Lean `eom2x`、`eom2x_c0`、`eom2x_c1`、`nzz_nabla`、`eom2x_inverse`、`eom2x_sqrt`（`lean/ChargedBH/Eom2.lean`；后两条证明展开所用的逆度规与平方根确满足定义式）：截断代数中展开坐标时 Lorentz 力方程，$\lambda^2$ 系数等于正文，$\lambda^1$ 即 `eq:eom1`；前提只有零阶方程与 Riemann 对称性。另：eom2_explicit_derive.py（SymPy 展开）、eom2_explicit_verify.py（与写出的式子逐项一致，用到 $M\boldsymbol a=q\boldsymbol E$ 与 Riemann 对称性；背景系数含 $\dot R_{0jik}$；$q=0$ 真空极限不用 $M\boldsymbol a=q\boldsymbol E$ 单独核对；Codex 复查补出 $\tfrac23\dot R_{0jik}Z^jZ^k$；$g_{00}$ 三阶系数 `eq:g00cubic` 由 fermi_g00_cubic.py 推出，fermi_g00_cubic_schw.py 用 Schwarzschild 静止观测者的精确 Fermi $g_{00}$ 沿任意方向核对）；$\lambda^1$ 给出 `eq:eom1`；P 规范、$Z=0$ 时化为 $\mathcal P[j^{\rm H},k^{\rm H}]=0$ |
 | `eom2vac` | 真空背景中二阶运动由 `eq:eom2` 给出 | §5.3–5.4 | `Rdef`、`Pg`、`mass`、`L_G12`、`vacprem` | E | 📝 | 📝 | — |
 | `eom2ev` | 一般电真空中二阶运动由 `eq:eom2` 给出（以归属原则为前提） | §5.3、§5.5 | `Rdef`、`Pg`、`mass`、`L_G12`、`evprem` | E | 📝 | 📝 | — |
 | `eom2` | 二阶结论汇总：`eq:eom2`，真空直接确立，电真空以归属原则为前提 | §5.3，第 5 节末小结 | `eom2vac`、`eom2ev` | E | 📝 | 📝 | 汇总节点，两条路径各自成立 |
-| `ck15` | 真空 $m=3$ 条件 `eq:ck15`、`eq:ck15a2` | §5.4，附录 B.3 | `master`、`RN` | C | 🔵 | 🔵 | ckpt15_l1.py、ckpt15_l1_order3.py、ckpt15_analyse3.py（对 $M,q$ 符号求解）；Codex 数值行空间检验；阶段 4 独立复算；Maxima ctensor 独立实现（阶段 4 第一轮），$q\neq0$ 时三阶条件按行空间一致，含 $\boldsymbol a_2$ 的条件即 `eq:ck15`；$q=0$ 尚未单独消元，见 `docs/verif_blind2_report.md` |
+| `ck15` | 真空 $m=3$ 条件 `eq:ck15`、`eq:ck15a2` | §5.4，附录 B.3 | `master`、`RN` | C | 🔵 | 🔵 | ckpt15_l1.py、ckpt15_l1_order3.py、ckpt15_analyse3.py（对 $M,q$ 符号求解）；Codex 数值行空间检验；阶段 4 独立复算；Maxima ctensor 独立实现（阶段 4 第一轮），$q\neq0$ 时三阶条件按行空间一致，含 $\boldsymbol a_2$ 的条件即 `eq:ck15`；$q=0$ 尚未单独消元，见 `docs/charged_bh_motion/verification/blind/verif_blind2_report.md` |
 | `ck15alg` | 代数引理：`eq:ck15` 的规范依赖抵消，`h_E=h_F=0` 时化为 `eq:ck15a2`，且 `eq:ck15a2` 即主关系（S1–S3） | §5.4 | `ck15`、`master` | A | ✅ | ✅ | Lean S1–S3 已写成，待 Codex 复查陈述；Lean 已证（Codex 复查通过）：S1–S3 |
 | `massalg` | 代数引理：给定通量系数与 ADM 质量，源为零推出质量不变（S11） | §5.3 | `mass` | A | ✅ | ✅ | Lean S11 已写成，待 Codex 复查陈述；Lean 已证（Codex 复查通过）：S11 |
 | `crosscert` | 代数引理：盲算三阶双线性方程组中五条不含源的方程线性组合出 $a_2$ 条件（S12 证书） | §5.5，附录 B.4 | `cross0` | A | ✅ | ✅ | Lean S12 已写成，待 Codex 复查陈述；Lean 已证（Codex 复查通过）：S12 |
 | `vacprem` | 真空中前提成立，近区无局部项 | §5.4 | `ck15`、`master` | E | 📝 | 📝 | — |
-| `l2tid` | $\ell=2$ 潮汐解与已知闭式解一致 | §5.4，附录 B.3 | `RN` | C | 🔵 | 🔵 | ckpt15_l2.py、rn_l2_known_*.py；与 Cardoso 等 2017、Rai–Santoni 2024 一致；阶段 4 第一轮（V2）独立求解并比较；Maxima ctensor 独立实现（阶段 4 第一轮），通解经规范参数映射后十组系数一致，见 `docs/verif_blind2_report.md` |
-| `cross0` | 背景场与物体一阶场的交叉项为零（电、磁、加速度，静态） | §5.5，附录 B.4 | `dip0`、`ck15` | C | 🔵 | 🔵 | ck2nz.py；阶段 4 独立复算；Maxima ctensor 独立实现（阶段 4 第二轮）：$\boldsymbol a_2$ 的运动条件逐系数一致、无双线性源，另 18 条条件一致；三条 Maxwell 辅助条件（约束远区 $r^2$ 数据，不进入 $a_2$）因低阶场代表不同尚未做规范映射，见 `docs/verif_blind3_report.md` |
+| `l2tid` | $\ell=2$ 潮汐解与已知闭式解一致 | §5.4，附录 B.3 | `RN` | C | 🔵 | 🔵 | ckpt15_l2.py、rn_l2_known_*.py；与 Cardoso 等 2017、Rai–Santoni 2024 一致；阶段 4 第一轮（V2）独立求解并比较；Maxima ctensor 独立实现（阶段 4 第一轮），通解经规范参数映射后十组系数一致，见 `docs/charged_bh_motion/verification/blind/verif_blind2_report.md` |
+| `cross0` | 背景场与物体一阶场的交叉项为零（电、磁、加速度，静态） | §5.5，附录 B.4 | `dip0`、`ck15` | C | 🔵 | 🔵 | ck2nz.py；阶段 4 独立复算；Maxima ctensor 独立实现（阶段 4 第二轮）：$\boldsymbol a_2$ 的运动条件逐系数一致、无双线性源，另 18 条条件一致；三条 Maxwell 辅助条件（约束远区 $r^2$ 数据，不进入 $a_2$）因低阶场代表不同尚未做规范映射，见 `docs/charged_bh_motion/verification/blind/verif_blind3_report.md` |
 | `bgX` | 只含背景项 $X\neq0$（静态轴对称纯电），12 个规范生成元下不变 | §5.5，附录 B.4 | `dip0`、`ck15` | C | 🔵 | 🔵 | 第五次独立重算（全新代理，认知盲算）：$X$ 作为背景数据的表达式与我们从头重跑的结果逐项相同；12 个生成元下含 $a_2$ 的条件全部不变（变体 N 与 R）；另：ckpt2_axi.py --light、ck2iii_struct.py、ck2iii_gauge.py |
 | `mpX` | MP 检验：朴素约定下 $X\neq0$，$X$ 依赖约定 | §5.5，附录 B.4 | `bgX` | C | 🔵 | 🔵 | 第五次独立重算（全新代理，认知盲算）：$L=3,5,9$ 的 $X/M^3$ 为 $-\tfrac{221}{20480}$、$-\tfrac{19}{14580}$、$-\tfrac{47}{500000}$，与正文逐个相同；另：ck2iii_mp.py；Codex 复现三个分数 |
 | `evprem` | 一般电真空中前提成立（依赖归属原则） | §5.5，表 3 | `cross0`、`bgX`、`mpX`、`A_Prule`、`A_ext` | E | 📝 | 📝 | — |
@@ -188,8 +188,8 @@ eq0$），视界发散的判断也由阶段 4 第一轮盲算方独立分析非 
 | `ABinv` | AB 解的不变量表述：棒上 $\kappa_1$ 的公式（由度规函数取极限）、$\kappa_1A_1=4\pi\sigma_1$、$r_+$、$\mu$、$N$ 的定义；$\kappa_1$ 沿视界为常数 | §6.1 `eq:rplus` | `L_AB`、`ABinvalg` | C | ✅ | ✅ | Lean `ab_kappa_ratio`、`ab_kappa_rod`（`lean/ChargedBH/ABHorizon.lean`）：由 AB 原文式 (5)(7) 的 $H$、$f$ 推出棒上 $\kappa_1$ 的公式，前提为 $\kappa^2=\lim H/(\rho^2f)$；与 `ABinvalg` 合起来覆盖本节点的代数。另：ab_invariants.py（$\kappa^2=\lim H/(\rho^2f)$，在 Schwarzschild 上核对）、ab_numeric.py；Codex 复跑。“为常数”与 $r_+^2$ 的代数在 `ABinvalg` 中由 Lean 证明；公式的推导与面积关系不在 Lean 中 |
 | `Bon0` | 检验体极限回到 Bonnor 条件（`eq:Bexp` 零阶 $B=1$） | §6.1 | `ABinv`、`L_Bonnor` | A | ✅ | ✅ | Lean `bonnor_limit`（`lean/ChargedBH/ABExact.lean`）：在 ab_closed2.py 的有理参数化下，由平衡条件一阶解与各量首项（`Real.sqrt`）算出 $B_0=1$。AB 解本身、不变量定义与首项的读出不在 Lean 中；ab_numeric.py |
 | `B1` | $B_1$ 闭式 `eq:ABB1` | §6.1 | `ABinv` | A | ✅ | ✅ | Lean `ab_B1`（`lean/ChargedBH/ABExact.lean`）：各量的一阶系数按积、商与 $\sqrt x$ 的求导规则写成定义，平衡条件解到二阶，Lean 检验由这些定义导出 `eq:ABB1` 的有理恒等式；求导规则及其应用（这些定义确是各量关于 $\varepsilon$ 的导数）未形式化。AB 解与不变量定义不在 Lean 中；ab_closed2.py（解析与 60 位数值一致）；Codex 复现 |
-| `B2` | $B_2$ 数值，MP 处线性消失 | §6.1、§6.4 | `ABinv` | D | 🔵 | 🔵 | 第五次独立重算（全新代理，认知盲算，`docs/verif_blind5_report.md`）：$B_1$ 在四个参数点与 `eq:ABB1` 逐位一致；$B_2/(e_2-m_2)$ 在 $R=11,21,41,81$ 的极限为 2.904、2.4255、2.2063、2.1016，与正文一致；另：ab_B2_mp_slope.py |
-| `T1` | 一阶检验：检验体在正则场中静止（静态），偏差 `eq:Tdef` | §6.2 `eq:Tdef` | `ABinv`、`eom1` | D | 🔵 | 🔵 | ab_first_num.py；第四次独立重算（程序隔离，复算者读过论文，非认知盲算）（2026-12-02，`docs/verif_blind4_report.md`）：$T/\varepsilon=0.146334\ldots$、$T/\varepsilon^2=-0.059772\ldots$，与我们一致 |
+| `B2` | $B_2$ 数值，MP 处线性消失 | §6.1、§6.4 | `ABinv` | D | 🔵 | 🔵 | 第五次独立重算（全新代理，认知盲算，`docs/charged_bh_motion/verification/blind/verif_blind5_report.md`）：$B_1$ 在四个参数点与 `eq:ABB1` 逐位一致；$B_2/(e_2-m_2)$ 在 $R=11,21,41,81$ 的极限为 2.904、2.4255、2.2063、2.1016，与正文一致；另：ab_B2_mp_slope.py |
+| `T1` | 一阶检验：检验体在正则场中静止（静态），偏差 `eq:Tdef` | §6.2 `eq:Tdef` | `ABinv`、`eom1` | D | 🔵 | 🔵 | ab_first_num.py；第四次独立重算（程序隔离，复算者读过论文，非认知盲算）（2026-12-02，`docs/charged_bh_motion/verification/blind/verif_blind4_report.md`）：$T/\varepsilon=0.146334\ldots$、$T/\varepsilon^2=-0.059772\ldots$，与我们一致 |
 | `naive` | 朴素切分：$\Delta\to0.0049$，MP 检验失败 | §6.3 | `ABinv` | D | 🔵 | 🔵 | ab_second_num.py；第四次独立重算（程序隔离，复算者读过论文，非认知盲算）：$\Delta=0.011003\ldots$，MP 极限 $0.0049314\ldots$，与我们一致 |
 | `psi` | $\psi$ 切分：MP 极限严格闭合，非极端残余 | §6.3、图 3 | `ABinv` | D | 🔵 | 🔵 | ab_rule3p.py、ab_mp_limit.py；第四次独立重算（程序隔离，复算者读过论文，非认知盲算）：$\Delta'=4.563942\ldots\times10^{-4}$，与 `eq:Deltapfull` 一致，趋近极端的幂次为 2 |
 | `fifth` | 剩余量的闭式 `eq:Deltapfull` 与大距离首项系数 1/5 `eq:Deltap`（🔵 限六个有理 $e_2$，$R$ 依赖精确推出；一般 $e_2$ 的闭式是归纳，尚无符号 $e_2$ 推导） | §6.3 | `psi` | D | 🔵 | 🔵 | ab_rule3p_asym.py（数值外推）；阶段 5 符号推导 ab_fifth_symbolic.py（截断级数，精确有理运算，CC 自写，非盲算）：六个有理 $Q$ 下 $l$ 取符号得精确闭式，$R^{-3}$ 系数均为 $(Q^2-1)^2/5$；在 $Q=3/2,R=11$ 与数值程序 18 位一致；一般 $Q$ 的闭式由点值归纳，另在三个新点精确检验（ab_fifth_check.py） |
@@ -208,7 +208,7 @@ eq0$），视界发散的判断也由阶段 4 第一轮盲算方独立分析非 
 
 “状态”一栏的色块与依赖图的填色对应（填色 = 当前状态）：🟪 出发点，🟥 假设，⬜ 文献，🟨 文中论证，🟧 只有我们的程序算过，🟦 独立复算，🟩 Lean 已证。
 
-“能否进 Lean”一栏说明每个节点为什么能或不能写成 Lean 定理。理由见文档开头“Lean 形式化的现状与限制”，以及 `docs/verif_plan.md` 的“文中论证节点的再分类”。
+“能否进 Lean”一栏说明每个节点为什么能或不能写成 Lean 定理。理由见文档开头“Lean 形式化的现状与限制”，以及 `docs/charged_bh_motion/verification/verif_plan.md` 的“文中论证节点的再分类”。
 
 | 节点 | 状态 | 内容 | 论文中的位置 | 方程 | 页码（中 / 英） | 能否进 Lean |
 |---|---|---|---|---|---|---|
