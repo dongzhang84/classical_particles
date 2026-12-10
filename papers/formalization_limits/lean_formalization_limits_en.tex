@@ -19,6 +19,7 @@
   \newunicodechar{→}{\ensuremath{\to}}
   \newunicodechar{∀}{\ensuremath{\forall}}
   \newunicodechar{∧}{\ensuremath{\wedge}}
+  \newunicodechar{↔}{\ensuremath{\leftrightarrow}}
 \else
   \usepackage{fontspec}
   \setmonofont{Menlo}[Scale=0.82]
@@ -72,7 +73,7 @@ Section~\ref{sec:background} gives the necessary background on Lean and on the p
 
 \subsection{Lean and Mathlib}
 
-Lean~4 is a functional programming language and interactive theorem prover based on dependent type theory~\cite{deMoura2021}. A proof is a term whose type is the statement being proved, and a small trusted kernel checks every such term. Automation, such as the tactic \lean{linear\_combination} used throughout this project, constructs proof terms but is not itself trusted: whatever it produces is checked by the kernel. Mathlib is the community library of formalized mathematics on which most Lean work builds~\cite{Mathlib2020}. It covers algebra, analysis, topology, and parts of differential geometry, and it grows continually.
+Lean~4 is a functional programming language and interactive theorem prover based on dependent type theory~\cite{deMoura2021}. A proof is a term whose type is the statement being proved, and a small trusted kernel checks every such term. Automation, such as the tactic \lean{linear\_combination} used throughout this project, constructs proof terms but is not itself trusted: whatever it produces is checked by the kernel. Mathlib is the community library of formalized mathematics on which most Lean work builds~\cite{Mathlib2020}. Appendix~\ref{app:primer} gives a short introduction for physicists, with an example from our development and an account of PhysLean. It covers algebra, analysis, topology, and parts of differential geometry, and it grows continually.
 
 Two features matter for this paper. First, a theorem can depend on axioms beyond Lean's foundations, either standard ones or new ones declared by the user, and on the escape hatch \lean{sorry} that admits an unproved statement. The command \lean{\#print axioms} lists exactly what a theorem depends on. In our development every theorem depends only on the three standard axioms \lean{propext}, \lean{Classical.choice}, and \lean{Quot.sound}, or on a subset of them. A script runs this check for all 94 theorems, and a continuous-integration job runs the script on every change to the Lean code. Second, Lean checks the statement that was written, not the statement that was meant. Whether a Lean statement says what the paper says is a question for human readers.
 
@@ -414,6 +415,25 @@ Run & Scope & Calculator and method & Outcome \\
 %======================================================================
 
 The development uses Lean~4 and Mathlib. Its 94 theorems fall into six groups. Seven concern the solution family and its scaling, six the structure of the near-zone equations (including the asymptotic uniqueness theorem and the completeness of the $\ell=1$ structures), 24 the coefficient matrix and the first-order equation, 18 hand calculations in the first-order derivation, 29 the second-order results (including the twelve theorems on the explicit equation), and 10 the exact solution and the near-extremal limit. A script compiles the project with warnings treated as errors, searches the sources for declared axioms and unsafe code, and runs \lean{\#print axioms} on every theorem, requiring that each depend only on \lean{propext}, \lean{Classical.choice}, and \lean{Quot.sound}. A continuous-integration job runs this script on every change to the Lean sources.
+
+%======================================================================
+\section{Lean and PhysLean for physicists}\label{app:primer}
+%======================================================================
+
+This appendix is for readers who have not used a proof assistant. It shows what a Lean theorem looks like, what Mathlib provided for this project, and what PhysLean contains at the time of writing.
+
+\paragraph{What a Lean theorem looks like.} The zeroth-order Lorentz force of Sec.~\ref{sec:path-first} is the following theorem in our development:
+\begin{Verbatim}
+theorem L6 (M q a E : ℚ) :
+    masterLHS M q ![-2 * a, 0, 0, 0, E, 0] = 0 ↔ M * a = q * E
+\end{Verbatim}
+The first line names the theorem and declares four rational numbers: the mass $M$, the charge $q$, and one component each of the acceleration $a$ and the electric field $E$. The expression \lean{masterLHS M q d} is the left-hand side of the master relation, defined from the coefficient matrix, and \lean{![...]} is the vector of far-zone data at first near-zone order. The symbol \lean{↔} means ``if and only if''. The statement therefore says that, for these data, the master relation holds exactly when $Ma=qE$. The proof computes the left-hand side as $-4Ma+4qE$ and concludes. If any step were wrong, the kernel would reject the file. Nothing in the statement mentions physics. Whether \lean{masterLHS} really is the master relation of the paper is the first question of Sec.~\ref{sec:levels}, and it is answered by reading the definitions, not by Lean.
+
+\paragraph{What Mathlib provided.} Our development imports Mathlib and uses a small part of it: exact rational arithmetic, vectors and matrices indexed by finite sets, polynomial identities proved with the tactics \lean{ring} and \lean{linear\_combination}, and, in one theorem, the asymptotic notation $O(\cdot)$. It does not use Mathlib's differential geometry. A direct statement of the field equations would need a Lorentzian metric on a manifold together with its curvature and Maxwell's equations, and Mathlib does not yet contain these (Sec.~\ref{sec:lean}).
+
+\paragraph{What PhysLean contains.} PhysLean, now developed as Physlib within the Lean community, builds physics on top of Mathlib. As of December 2026 its stable part includes the Lorentz group and Lorentz algebra, a typed index notation for tensors in which contractions are checked by the type system, physical units and dimensions, structures of the Standard Model and some of its extensions such as anomaly cancellation conditions, the CKM matrix and the Higgs potential, and algebraic parts of perturbative quantum field theory such as Wick contractions. Its experimental part has begun general relativity on a single coordinate chart, with a metric field and its inverse, Christoffel symbols, the Riemann, Ricci and Einstein tensors, and the vacuum Einstein equations. It does not yet contain Maxwell's equations in curved spacetime, the electromagnetic stress tensor, the coupled Einstein--Maxwell system or perturbative expansions in a small parameter. We therefore built directly on Mathlib. Our theorems are statements about finite algebra at a point and would not have gained from these definitions. Restating them on PhysLean's coordinate metric, once it covers the Einstein--Maxwell system, is a natural next step.
+
+\paragraph{Getting started.} Lean and its documentation are at \url{https://lean-lang.org}, Mathlib and its documentation at \url{https://leanprover-community.github.io}, and PhysLean (Physlib) at \url{https://github.com/leanprover-community/physlib}. In the project repository, \lean{lake build} compiles all 94 theorems in under a minute, and the script \lean{check.sh} then uses \lean{\#print axioms} to confirm that each depends only on the three standard axioms.
 
 \bibliographystyle{unsrtnat}
 \bibliography{lean_limits}

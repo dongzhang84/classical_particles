@@ -6,6 +6,11 @@
 
 ## 2026-12-09
 
+### 形式化边界短文：新增附录 C "Lean and PhysLean for physicists"
+
+- 给没用过证明助手的物理读者：以零阶 Lorentz 力的定理 `L6` 为例讲一条 Lean 定理怎么读、证明做了什么、哪些问题 Lean 回答不了；我们用到的 Mathlib 部分（有理数运算、有限维向量与矩阵、`ring`/`linear_combination`、一处渐近记号），以及 Mathlib 缺洛伦兹流形上的场方程；PhysLean（现为 Physlib）截至 2026 年 12 月的内容（洛伦兹群、带类型的张量指标、单位与量纲、标准模型结构、Wick 收缩；实验区已有坐标图上的度规场、曲率与真空 Einstein 方程，尚无弯曲时空的 Maxwell 方程和 Einstein–Maxwell 耦合），以及我们为什么直接建在 Mathlib 上；入门链接与本仓库的检查命令。内容逐项对照 Physlib 仓库核实。
+- 第 2.1 节加一句指向附录 C。pdflatex 分支补 `↔` 的字符映射。xelatex 与 pdflatex 均编译通过，20 页，无 Overfull。
+
 ### 形式化边界短文：第 6 节补 PhysLean
 
 - `papers/formalization_limits/lean_formalization_limits_en.tex` 第 6 节 "Physics and mathematics" 在三条差别之后补一段：PhysLean 走的是“先把物理对象写成数学定义，再证明”的路线，能缩小第二、第三条差别（数学工具和计算的证书检查），但消除不了第一条（从物理系统到数学模型那一步不在任何形式系统之内）。编译 19 页，无错误、无未定义引用、无 Overfull。
