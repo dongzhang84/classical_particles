@@ -11,6 +11,7 @@
 - 原来 24 个文件平铺在 `docs/` 一层，改为一个主题一个文件夹：`docs/charged_bh_motion/`（问题、路线图、文献核查、归档，`verification/` 放验证总览，`verification/blind/` 放五次独立重算的规格、报告和数据包）和 `docs/numerics/`（第二篇的计划书 `proposal-numerics.md`，首次提交）。都用 `git mv`，历史不断。
 - `docs/README.md` 重写为全部文档的索引，包括 docs 以外的论文、程序、Lean、视频的位置。根目录 README 加一行指向它。
 - 全仓库引用旧路径的地方同步改掉：README、CHANGELOG、`derivations/p1/` 的说明和导出脚本、`lean/` 的说明和生成脚本、`Statement.lean` 注释、作图与标记版脚本（`fig_verif_chain.py`、`mark_paper.py`）、视频代码，以及 docs 内文件之间的相对链接。检查过全部相对链接，没有断的。
+- 路径变长后 `Statement.lean` 第 24 行注释超过 100 字符，Lean linter 报警告，GitHub Actions 的 `check.sh`（不许有警告）失败。把两行注释折行，本地 `check.sh` 全部通过（94 条定理）。
 
 ## 2026-12-09
 
