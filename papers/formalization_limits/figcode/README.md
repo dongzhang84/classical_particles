@@ -1,6 +1,6 @@
 # 短文作图脚本
 
-《What a Lean Formalization Establishes About a Physics Derivation》的六幅图。在本目录下运行（`../../../.venv/bin/python 脚本名.py`），图输出到 `../figures/`。
+《Can Physics Derivations Be Formally Verified? The Case of a Small Charged Black Hole》的六幅图。在本目录下运行（`../../../.venv/bin/python 脚本名.py`），图输出到 `../figures/`。
 
 | 脚本 | 输出 |
 |---|---|

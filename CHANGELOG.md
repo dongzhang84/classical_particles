@@ -6,9 +6,9 @@
 
 ## 2026-12-10
 
-### 形式化边界短文：标题断行
+### 形式化边界短文：改标题
 
-- 标题原来自动换行，"Hole" 单独落在第三行。改为在意群处手动断成三行："What a Lean Formalization Establishes / About a Physics Derivation: / Lessons from the Motion of a Small Charged Black Hole"，字号保持默认的 `\LARGE`，和主论文一致（中间试过两行加 `\Large`，已撤回）。xelatex 编译，20 页，无 Overfull。
+- 原标题 "What a Lean Formalization Establishes About a Physics Derivation: Lessons from the Motion of a Small Charged Black Hole" 太长，排版时 "Hole" 单独落在第三行。改为问句："Can Physics Derivations Be Formally Verified? / The Case of a Small Charged Black Hole"，两行，默认 `\LARGE`。问句不对某个工具的能力下断言，副标题表明答案来自一个完整做下来的案例。`figcode/README.md` 里的标题同步改。xelatex 编译，20 页，无 Overfull。
 
 ### docs/ 按主题整理
 
