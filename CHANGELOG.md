@@ -8,7 +8,7 @@
 
 ### 形式化边界短文：标题断行
 
-- 标题原来自动换行，"Hole" 单独落在第三行。改为在意群处手动断成三行："What a Lean Formalization Establishes / About a Physics Derivation: / Lessons from the Motion of a Small Charged Black Hole"。xelatex 编译，20 页，无 Overfull。
+- 标题原来自动换行，"Hole" 单独落在第三行。改为两行，在冒号处断开："What a Lean Formalization Establishes About a Physics Derivation: / Lessons from the Motion of a Small Charged Black Hole"。第一行在默认字号下放不下，标题字号降一档（`\Large`）。xelatex 编译，20 页，无 Overfull。
 
 ### docs/ 按主题整理
 
