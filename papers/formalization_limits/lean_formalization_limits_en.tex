@@ -29,6 +29,11 @@
 \usepackage[margin=2.6cm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs,array,longtable}
+\usepackage{caption}
+% Table layout for every table: a gap between the caption and the table, and more room between rows.
+\captionsetup[table]{position=top,skip=8pt}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\extrarowheight}{1pt}
 \usepackage{graphicx}
 \usepackage{fancyvrb}
 \usepackage{xcolor}
@@ -72,7 +77,6 @@ A third line asks whether language models can formalize physics. On LeanPhysBenc
 \setlength{\tabcolsep}{4pt}
 \caption{Formalization work and this paper. Rows give what is formalized, and columns give how the physics enters and what is done with the parts that the prover does not check. All entries use Lean unless Isabelle is stated. The perspective of Ref.~\cite{Krippendorf2026} names the problem addressed by the right column but does not carry out a case.}
 \label{tab:landscape}
-\renewcommand{\arraystretch}{1.25}
 \begin{tabular}{>{\raggedright\arraybackslash}p{2.2cm}*{3}{>{\raggedright\arraybackslash}p{4.1cm}}}
 \hline
  & Defined in the prover and proved there & Physical input as axioms or named premises, consequences proved in the prover & Every claim assigned its strongest evidence, and different checks compared \\
