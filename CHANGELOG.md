@@ -6,6 +6,10 @@
 
 ## 2026-12-10
 
+### 形式化边界短文：标题断行
+
+- 标题原来自动换行，"Hole" 单独落在第三行。改为在意群处手动断成三行："What a Lean Formalization Establishes / About a Physics Derivation: / Lessons from the Motion of a Small Charged Black Hole"。xelatex 编译，20 页，无 Overfull。
+
 ### docs/ 按主题整理
 
 - 原来 24 个文件平铺在 `docs/` 一层，改为一个主题一个文件夹：`docs/charged_bh_motion/`（问题、路线图、文献核查、归档，`verification/` 放验证总览，`verification/blind/` 放五次独立重算的规格、报告和数据包）和 `docs/numerics/`（第二篇的计划书 `proposal-numerics.md`，首次提交）。都用 `git mv`，历史不断。
