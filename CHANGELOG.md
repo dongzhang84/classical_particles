@@ -6,6 +6,10 @@
 
 ## 2026-12-10
 
+### 形式化边界短文：引言第一段补引用
+
+- 第一段原来没有引用，按讨论加 6 处：证明助手检查什么（Avigad–Harrison 2014）、数学形式化成功的含义（Gonthier 2008 四色定理、Hales 等 2017 Kepler 猜想）、物理与数学严格性的差别（Jaffe–Quinn 1993）、小黑洞运动的近似方案（Barack–Pound 2019）、从物理系统到形式陈述要经过模型（Frigg–Hartmann，斯坦福哲学百科 "Models in Science"，2025 修订）。新增 4 条均经 Crossref、AMS 或 SEP 原页核对。xelatex 与 pdflatex 均通过，22 页（参考文献多出一页），无 Overfull，无未定义引用。
+
 ### 形式化边界短文：引言重写为小综述
 
 - 引言从六段改为八段，按讨论定的结构：标题的问句、先亮三条结论、为什么是现在（AI 让形式化规模变化、AI 参与物理推导）、底座与缺口（Lean/Mathlib、Isabelle 中的相对论和 ODE、Lorentz 流形上的场方程仍缺）、物理层（Physlib 及其量子信息部分、量纲类型、Douglas 的命名前提，以及它们解决不了模型与物理系统是否相符）、AI 自动形式化物理（LeanPhysBench、PhysProver、FormalPhysics 的语义漂移、专家审查案例、Krippendorf 等的观点文章）、空白与本文的三点新意（覆盖全部节点的证据记录、62 个非 Lean 节点按障碍分类计数、同一推导上形式证明与独立重算的比较），并说明与 Douglas 的差别。路线图段不变。第 2.1 节未动。
