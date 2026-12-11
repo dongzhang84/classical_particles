@@ -6,6 +6,12 @@
 
 ## 2026-12-11
 
+### 形式化边界短文：引言调整顺序，案例和结论移到表 1 之后
+
+- 删去原第 2 段（点名本文案例、97 个结论、三条结论），第 1 段末尾改为一句不点名的预告："We address this question through one complete research derivation, and the answer is that it can be verified in part, and that the part can be located precisely."
+- 表 1 之后的长段拆成三段：表格与空白、案例（新写：带电黑洞论文从 Einstein–Maxwell 场方程推出一阶方程、推进到二阶、用 Alekseev–Belinski 解检验，再说明拆成 97 个结论和各类证据，数字只在这里出现一次）、结论与新意（原第 2 段的三条结论，接原有的三点新意和与 Douglas 的区别）。前五段只有提问和综述。
+- 中文版同步。两版均 23 页，无 Overfull，无未定义引用，不用分号。
+
 ### 形式化边界短文：引言第一段删去对本文案例的提前点名
 
 - 删去 "here the motion of a small black hole~\cite{Barack2019}"，中文版同步删去"这里是小黑洞的运动"。Barack–Pound 2019 在第 2.2 节仍被引用。两版均重新编译，23 页，无 Overfull。
