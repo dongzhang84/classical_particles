@@ -6,6 +6,12 @@
 
 ## 2026-12-10
 
+### 形式化边界短文：引言重写为小综述
+
+- 引言从六段改为八段，按讨论定的结构：标题的问句、先亮三条结论、为什么是现在（AI 让形式化规模变化、AI 参与物理推导）、底座与缺口（Lean/Mathlib、Isabelle 中的相对论和 ODE、Lorentz 流形上的场方程仍缺）、物理层（Physlib 及其量子信息部分、量纲类型、Douglas 的命名前提，以及它们解决不了模型与物理系统是否相符）、AI 自动形式化物理（LeanPhysBench、PhysProver、FormalPhysics 的语义漂移、专家审查案例、Krippendorf 等的观点文章）、空白与本文的三点新意（覆盖全部节点的证据记录、62 个非 Lean 节点按障碍分类计数、同一推导上形式证明与独立重算的比较），并说明与 Douglas 的差别。路线图段不变。第 2.1 节未动。
+- 新引 13 篇，每篇都用 arXiv 元数据核对过作者、年份和摘要中引用的数字（LeanPhysBench 16% 与 35%）：Hariharan 等 2026、Hubert 等 2025（AlphaProof，Nature）、Achim 等 2025（Aristotle）、Krippendorf–Sarra–Tooby-Smith 2026、Schmoetten 等 2022、Chow 等 2026、Meiburg 等 2025、Foster–Wolff 2023、Bobbin 等 2025 与 2022、Li 等 2025（Lean4PHYS，注意其 "PhysLib" 与社区 Physlib 不是同一项目，文中未混用）、Zhang 等 2026（PhysProver）、Ilin–Nugent 2026。
+- xelatex 与 pdflatex 均编译通过，21 页（原 20 页），无 Overfull，无未定义引用。
+
 ### 形式化边界短文：改标题
 
 - 原标题 "What a Lean Formalization Establishes About a Physics Derivation: Lessons from the Motion of a Small Charged Black Hole" 太长，排版时 "Hole" 单独落在第三行。改为问句："Can Physics Derivations Be Formally Verified? / The Case of a Small Charged Black Hole"，两行，默认 `\LARGE`。问句不对某个工具的能力下断言，副标题表明答案来自一个完整做下来的案例。`figcode/README.md` 里的标题同步改。xelatex 编译，20 页，无 Overfull。
