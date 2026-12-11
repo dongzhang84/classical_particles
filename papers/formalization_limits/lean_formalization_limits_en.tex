@@ -33,7 +33,11 @@
 % Table layout for every table: a gap between the caption and the table, and more room between rows.
 \captionsetup[table]{position=top,skip=8pt}
 \renewcommand{\arraystretch}{1.35}
-\setlength{\extrarowheight}{1pt}
+\setlength{\extrarowheight}{6pt}
+% Let taller tables stay near their first mention.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.7}
 \usepackage{graphicx}
 \usepackage{fancyvrb}
 \usepackage{xcolor}

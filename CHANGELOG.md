@@ -8,6 +8,7 @@
 
 ### 形式化边界短文：所有表格统一加大间距
 
+- 行间距仍嫌紧：`\arraystretch` 对多行格子作用很小，改把 `\extrarowheight` 从 1pt 加到 6pt，每行上方统一多出一段固定间隔。表格变高后表 3、表 4 被推到文末，全局调浮动参数（`topfraction` 0.9、`textfraction` 0.08、`floatpagefraction` 0.7），各表回到首次引用附近。23 页，无 Overfull。
 - 导言区加 `caption` 包，`\captionsetup[table]{position=top,skip=8pt}`，表题与表格之间留出间隔。全局 `\arraystretch` 设为 1.35、`\extrarowheight` 设为 1pt，行间距加大，对全文 5 张表都生效。表 1 里原来单独设的 `\arraystretch` 删掉，改由全局设置控制。xelatex 与 pdflatex 均通过，23 页，无 Overfull。
 
 ### 形式化边界短文：引言加表 1（形式化工作与本文）
