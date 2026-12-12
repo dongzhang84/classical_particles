@@ -6,6 +6,10 @@
 
 ## 2026-12-11
 
+### 形式化边界短文：缺口写成举例
+
+- 引言第一条线末句 "Field equations on a Lorentzian manifold and the analysis of their solutions are not yet available." 改为 "Much of what such a calculation needs is not yet available, such as field equations on a Lorentzian manifold and the theory of hyperbolic partial differential equations that governs their solutions."，表明只是举例。中文版同步。两版 23 页，无 Overfull。
+
 ### 形式化边界短文：Isabelle 例子后加 "and so on"
 
 - 引言第一条线中 Isabelle/HOL 的三个例子之后加 "and so on"，中文版加"等等"，表明不止这三个。两版 23 页，无 Overfull。
