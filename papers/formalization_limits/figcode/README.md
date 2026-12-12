@@ -1,6 +1,6 @@
 # 短文作图脚本
 
-《Can Physics Derivations Be Formally Verified? The Case of a Small Charged Black Hole》的六幅图。在本目录下运行（`../../../.venv/bin/python 脚本名.py`），图输出到 `../figures/`。
+《Can Physics Derivations Be Formally Verified? The Case of a Small Charged Black Hole》的七幅图。其中 `lim_setup.pdf`（图 1，物理图像）直接复制自主论文 `papers/charged_bh_motion/figures/setup.pdf`，不由本目录脚本生成。在本目录下运行（`../../../.venv/bin/python 脚本名.py`），图输出到 `../figures/`。
 
 | 脚本 | 输出 |
 |---|---|
