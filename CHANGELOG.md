@@ -6,6 +6,10 @@
 
 ## 2026-12-11
 
+### 形式化边界短文：明确第一条工作线
+
+- 第一条线那段原以 "Most of this work uses Lean 4 ..." 开头，没有交代共有三条线，也没点明第一条，后文却出现 "A second line"。段首加 "Work bearing on this question falls into three lines. The first formalizes mathematics and physics directly in general-purpose proof assistants."，原句改为 "Most of it uses ..."。中文版同步。两版 23 页，无 Overfull。
+
 ### 形式化边界短文：缺口写成举例
 
 - 引言第一条线末句 "Field equations on a Lorentzian manifold and the analysis of their solutions are not yet available." 改为 "Much of what such a calculation needs is not yet available, such as field equations on a Lorentzian manifold and the theory of hyperbolic partial differential equations that governs their solutions."，表明只是举例。中文版同步。两版 23 页，无 Overfull。
