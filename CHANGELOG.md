@@ -6,6 +6,10 @@
 
 ## 2026-12-11
 
+### 形式化边界短文：引言第二段第二句
+
+- "Long calculations in physics contain algebraic errors, and published coefficients are sometimes wrong." 容易被读成暗指他人，改为 "Long calculations in physics can contain errors that are hard to catch by checking them by hand."，中文版"物理中的长计算可能含有错误，而这些错误很难靠个人验算发现。"两版 23 页，无 Overfull。
+
 ### 形式化边界短文：引言第一段末句和第二段首句
 
 - 第一段已不提黑洞，末句 "... does not by itself show that a black hole moves in a particular way" 改为 "A verified identity between mathematical expressions does not by itself show that the body moves in that way."，接前一句的 "how a body moves"。
