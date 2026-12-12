@@ -6,6 +6,10 @@
 
 ## 2026-12-11
 
+### 形式化边界短文：引言第一段一句改写
+
+- "The paper claims something about a physical system, and the route ..." 意思太虚，改为 "Such a paper makes claims about a physical system, such as how a body moves, not about mathematical objects. Before such a claim can be stated formally, one has to choose a model, an approximation scheme, and conventions, and to import results from other work." 中文版同步。两版 23 页，无 Overfull。
+
 ### 形式化边界短文：引言调整顺序，案例和结论移到表 1 之后
 
 - 删去原第 2 段（点名本文案例、97 个结论、三条结论），第 1 段末尾改为一句不点名的预告："We address this question through one complete research derivation, and the answer is that it can be verified in part, and that the part can be located precisely."
