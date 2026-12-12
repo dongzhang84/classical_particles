@@ -6,6 +6,10 @@
 
 ## 2026-12-11
 
+### 形式化边界短文：引言第二段的 AI 例子
+
+- 加 "For example"，表明球堆积和 IMO 只是举例。"AI systems that write Lean proofs perform at the level of olympiad medalists" 写具体为 "AI systems have written Lean proofs, checked by the Lean kernel, for problems of the International Mathematical Olympiad at the level of medalists"（AlphaProof、Aristotle）。中文版同步。两版 23 页，无 Overfull。
+
 ### 形式化边界短文：引言第二段第二句
 
 - "Long calculations in physics contain algebraic errors, and published coefficients are sometimes wrong." 容易被读成暗指他人，改为 "Long calculations in physics can contain errors that are hard to catch by checking them by hand."，中文版"物理中的长计算可能含有错误，而这些错误很难靠个人验算发现。"两版 23 页，无 Overfull。
