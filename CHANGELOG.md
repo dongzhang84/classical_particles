@@ -6,6 +6,12 @@
 
 ## 2026-12-11
 
+### 形式化边界短文：引言第一段末句和第二段首句
+
+- 第一段已不提黑洞，末句 "... does not by itself show that a black hole moves in a particular way" 改为 "A verified identity between mathematical expressions does not by itself show that the body moves in that way."，接前一句的 "how a body moves"。
+- 第二段首句 "This does not make formalization decorative." 指代不清且语气防守，改为正面的 "Formal verification nevertheless matters for physics."，后文不动。
+- 中文版同步（"数学表达式之间的一条恒等式被验证了，本身并不说明这个物体就这样运动。""形式验证对物理仍然重要。"）。两版 23 页，无 Overfull。
+
 ### 形式化边界短文：引言第一段一句改写
 
 - "The paper claims something about a physical system, and the route ..." 意思太虚，改为 "Such a paper makes claims about a physical system, such as how a body moves, not about mathematical objects. Before such a claim can be stated formally, one has to choose a model, an approximation scheme, and conventions, and to import results from other work." 中文版同步。两版 23 页，无 Overfull。
