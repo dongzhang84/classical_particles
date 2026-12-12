@@ -24,21 +24,21 @@ def fig_questions():
     T = ['Human and\nAI review', 'Independent\nrecomputation', 'Lean\nproof', 'Analysis, exact\nsolutions, limits']
     # 2 = primary, 1 = partial, 0 = none
     M = [[2, 0, 0, 1], [1, 2, 1, 0], [1, 0, 2, 0], [1, 0, 0, 2]]
-    fig, ax = plt.subplots(figsize=(7.2, 3.6))
+    fig, ax = plt.subplots(figsize=(7.2, 3.9))
     for i in range(4):
         for j in range(4):
             v = M[i][j]; x, y = j, 3 - i
-            if v == 2: ax.scatter(x, y, s=260, color='#1155cc', zorder=3)
-            elif v == 1: ax.scatter(x, y, s=260, facecolor='white', edgecolor='#1155cc', lw=1.6, zorder=3)
+            if v == 2: ax.scatter(x, y, s=300, color='#1155cc', zorder=3)
+            elif v == 1: ax.scatter(x, y, s=300, facecolor='white', edgecolor='#1155cc', lw=1.6, zorder=3)
             else: ax.scatter(x, y, s=18, color='#cccccc', zorder=3)
-    ax.set_xticks(range(4)); ax.set_xticklabels(T, fontsize=9.5)
-    ax.set_yticks(range(4)); ax.set_yticklabels(Q[::-1], fontsize=9.5)
+    ax.set_xticks(range(4)); ax.set_xticklabels(T, fontsize=11.5)
+    ax.set_yticks(range(4)); ax.set_yticklabels(Q[::-1], fontsize=11.5)
     ax.xaxis.tick_top(); ax.tick_params(length=0)
     for s in ax.spines.values(): s.set_visible(False)
     ax.set_xlim(-0.6, 3.6); ax.set_ylim(-0.6, 3.6)
     ax.grid(color='#eeeeee', lw=0.8); ax.set_axisbelow(True)
     ax.scatter([], [], s=90, color='#1155cc', label='main check'); ax.scatter([], [], s=90, facecolor='white', edgecolor='#1155cc', lw=1.4, label='partial check')
-    ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.04), ncol=2, frameon=False, fontsize=9)
+    ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.04), ncol=2, frameon=False, fontsize=11)
     fig.tight_layout(); fig.savefig('../figures/lim_questions.pdf'); plt.close(fig)
 
 # ---------- Fig. 3: statuses and obstacles ----------

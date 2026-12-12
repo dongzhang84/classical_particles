@@ -6,6 +6,13 @@
 
 ## 2026-12-11
 
+### 形式化边界短文：第 3 节并入第 2 节，图 1 放大，2.3 的例子改白话
+
+- 原第 3 节 "What is being verified?" 很短，属于概念框架，改为第 2 节的 2.3 "What verification can mean"（中文"验证可以指什么"），内容不动，后续各节编号减一，结构段相应合并成一句。
+- 2.3 第一个问题的例子原写 "an identity for the coefficient of $\lambda^2$ in a truncated algebra"，λ 此处未定义，外行也看不懂。改为白话：二阶运动方程在 Lean 里变成两个代数表达式之间的恒等式，Lean 证明了它，但这两个表达式是否就是论文的方程要靠对照论文判断。λ 改在第 3.3 节截断代数处首次定义（"the parameter of the family, proportional to the size and mass of the body"）。
+- 图 1：作图脚本中字号 9.5→11.5、图例 9→11、点略大，插图宽度 0.86→1 倍版心。只重新生成了这一张图。
+- 中文版同步。英文 24 页、中文 23 页，无 Overfull，无未定义引用。
+
 ### 形式化边界短文：第 2 节背景重写，结构段补全，统一叫 Physlib
 
 - 2.1 拆成四段：Lean 是什么（原文）、Mathlib 及我们用到的部分（精确有理数、有限维向量矩阵、多项式恒等式策略、一处渐近记号，不用微分几何）、为什么直接建在 Mathlib 上而不用 Physlib（缺弯曲时空 Maxwell、电磁能动张量、Einstein–Maxwell 方程组和微扰展开，且我们的定理是一点处的有限代数）、两个特点（原文）。修掉了 "Appendix C ... It covers algebra" 的指代错位。
