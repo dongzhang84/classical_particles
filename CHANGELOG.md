@@ -6,6 +6,14 @@
 
 ## 2026-12-11
 
+### 形式化边界短文：第 2 节背景重写，结构段补全，统一叫 Physlib
+
+- 2.1 拆成四段：Lean 是什么（原文）、Mathlib 及我们用到的部分（精确有理数、有限维向量矩阵、多项式恒等式策略、一处渐近记号，不用微分几何）、为什么直接建在 Mathlib 上而不用 Physlib（缺弯曲时空 Maxwell、电磁能动张量、Einstein–Maxwell 方程组和微扰展开，且我们的定理是一点处的有限代数）、两个特点（原文）。修掉了 "Appendix C ... It covers algebra" 的指代错位。
+- 2.2 重写给不读原论文的读者：自力是什么、为什么重要（极端质量比旋近的引力波波形）；带电情形的耦合、自身场在物体处发散需切成奇异和正则部分、此前把"只受正则部分推动"当前提；原论文如何用 Gralla–Wald 解族、远区近区匹配、可解条件即运动方程推出它，推进到二阶并用 Alekseev–Belinski 解检验。最后一段（逻辑结构）不动。
+- 引言结构段改为 "The paper is organized as follows."开头，补第 10 节结论和附录 A、B、C 各一句（按 BH 论文逐个点名附录的格式）。
+- PhysLean 统一改称 Physlib：附录 C 标题和小标题、第 8 节，首次出现处交代前身。附录 C 末尾与 2.1 重复的两句删去，改为指向第 2 节。英文版加 `xurl` 使附录 C 的网址可断行（中文版已有）。
+- 中文版同步。英文 24 页（多约半页），中文 23 页，均无 Overfull，无未定义引用，pdflatex 也通过。
+
 ### 形式化边界短文：第一条结论说清分界线
 
 - "First, the dividing line is not between mathematics and physics." 没说清分的是什么、真正的线在哪里。改为先说明是"证明器检验了与没检验的部分之间的分界线"，给出两个方向的例子，再说"The line runs between finite algebra and analysis"，最后说明数学与物理之间的线只涉及定义、建模假设和物理解释这少数结论。中文版同步。两版 23 页，无 Overfull。
