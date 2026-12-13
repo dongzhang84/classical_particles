@@ -144,38 +144,42 @@ M\ddot\zeta_i=-MR_{0i0j}\zeta^j+q\big(\zeta^k\partial_kF_{i0}+F_{ij}\dot\zeta^j\
 \end{enumerate}
 In Eq.~\eqref{eq:eom1case}, $M$ and $q$ are the mass and charge of the body, $R_{0i0j}$ is the curvature of the background, $F$ is the background electromagnetic field and $E$ its electric part, and $h^{\rm R}$ and $f^{\rm R}$ are the metric perturbation and the field strength of the regular field. The first three terms are the Lorentz-force equation of a test particle, linearized about the background worldline. The other four are the self-force. The term $q\,f^{\rm R}_{i0}$ is electromagnetic, and the last two terms are gravitational. The term $-\tfrac12q\,h^{\rm R}_{00}E_i$ couples the two: the redshift of the body's own gravitational field changes the background electric field that the body feels, and this term is absent in vacuum.
 
-For this paper only the logical structure matters. The derivation consists of definitions and conventions, assumptions about the family of solutions, imported results, large symbolic calculations, finite algebra built on those calculations, analytic arguments, and physical interpretation. Each kind of step calls for a different kind of check.
-
 \subsection{What verification can mean}\label{sec:levels}
 
-``Verifying'' a physics derivation can mean four different things, and it helps to keep them apart (Fig.~\ref{fig:questions}).
+Our aim is to verify the four results of Sec.~\ref{sec:results}. None of them is obtained in one step. Each is the end of a chain of steps of different kinds: definitions and conventions, assumptions about the family of solutions, results imported from other work, large symbolic calculations, finite algebra built on those calculations, analytic arguments, and physical interpretation. To see what verifying such a result requires, we start from the result and work backward.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/lim_questions.pdf}
-\caption{Four questions that ``verification'' can mean, and which kind of evidence addresses each. A filled circle marks the main check for a question and an open circle a partial check. Lean answers the third question. The first is answered by people reading the formal statements, the second mainly by independent recomputation, and the fourth by analysis, limits, and comparison with exact solutions.}
-\label{fig:questions}
-\end{figure}
+Take the first-order equation of motion, Eq.~\eqref{eq:eom1case}. The last step of its derivation obtains it from the solvability condition of the near-zone equations, given the coefficient matrix of those equations and the far-zone data. The first thing to ask is therefore whether the conclusion follows from these inputs. The inputs are themselves the outputs of long calculations, so the next thing to ask is whether they were calculated correctly. Further back, the calculations start from premises: that a family of solutions with the assumed limits exists, that its far- and near-zone expansions are valid and match, and that the field is split into singular and regular parts in the right way. One must also ask, then, whether these premises apply to the physical system. Finally, wherever a step is checked by a machine, it has first been written in a formal language, and one must ask whether what was written is what the paper says. The same backward reading applies to the other three results.
 
-The first question is whether a formal statement expresses the intended claim. In our project, the second-order equation of motion, a formula with many terms, becomes in Lean an identity between two algebraic expressions. Lean proves the identity. Whether these expressions really are the equation of the paper, with the right fields, signs, and orders of approximation, depends on how they were written down, and only a reader comparing them with the paper can judge that. No proof assistant can settle this. We reduced the risk by checking the encoded curvature against known solutions and by having the statements reviewed, as described in Sec.~\ref{sec:lean}.
+In summary, verifying the results means answering four questions.
 
-The second question is whether the inputs were calculated correctly. A theorem that takes a coefficient matrix as given says nothing about whether that matrix is right. Independent recomputation addresses this question. A formal proof can address it too, but only if the calculation itself is formalized, which for the largest calculations we did not do.
+The first question is whether the conclusion follows from the inputs. This is the question of whether the deduction itself is correct.
 
-The third question is whether the conclusion follows from the inputs. This is exactly what Lean checks, and it checks it completely.
+The second question is whether the inputs were calculated correctly. A correct deduction from a wrong input gives a wrong conclusion, and a theorem that takes a calculated object as given says nothing about whether that object is right.
 
-The fourth question is whether the premises apply to the physical system in the regime of interest. Does the assumed family of solutions exist? Is a matched asymptotic expansion valid? Is the chosen split into singular and regular fields the physically right one? These questions are answered, when they are answered at all, by analysis, by limiting cases, and by comparison with exact solutions. A proof assistant can help only with the parts that are mathematical, and only after someone has proved them.
+The third question is whether the premises apply to the physical system in the regime of interest. Does the assumed family of solutions exist? Is a matched asymptotic expansion valid? Is the chosen split into singular and regular fields the physically right one? If the deduction and the calculations are correct but a premise fails, the conclusion holds only for a model that does not describe the system. The exact-solution test of Sec.~\ref{sec:results} shows that the last of these questions is a real one at second order.
 
-The rest of the paper is organized around this separation. When we say that a node of the dependency graph has ``Lean status,'' we mean that its third question has been answered by a Lean proof, not that all four have.
+The fourth question is whether a formal statement expresses the intended claim. In our project, the second-order equation of motion, a formula with many terms, becomes in Lean an identity between two algebraic expressions. Whether these expressions really are the equation of the paper, with the right fields, signs, and orders of approximation, depends on how they were written down. A proof of the identity does not answer this.
+
+The four questions call for different kinds of evidence. Section~\ref{sec:method} describes how each was addressed in this project.
 
 %======================================================================
 \section{How the evidence was produced}\label{sec:method}
 %======================================================================
 
+Figure~\ref{fig:questions} summarizes which kind of evidence addresses each of the four questions of Sec.~\ref{sec:levels} in this project. Lean answers the first question. Independent recomputation answers mainly the second. Analysis, limiting cases, and comparison with exact solutions answer the third. People reading the formal statements against the paper answer the fourth. The three subsections below describe the dependency graph, the recomputations, and the Lean development.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/lim_questions.pdf}
+\caption{The four questions of Sec.~\ref{sec:levels} and the kinds of evidence that address them in this project. A filled circle marks the main check for a question and an open circle a partial check.}
+\label{fig:questions}
+\end{figure}
+
 \subsection{The dependency graph}\label{sec:graph}
 
 We divided the paper into claims small enough that each has one kind of evidence. When a result had parts with different evidence, we split it. For example, the induced-dipole result of the paper consists of an algebraic statement, that certain explicit functions satisfy the ordinary differential equations of the dipole problem, and an analytic statement, that these are the only solutions regular at the horizon. The algebraic statement is proved in Lean for the three magnetic-parity solutions, for the electric-parity solution $H_0=r$ and the reduced second solution, and for the invariant $I_1$, but not for the separate systems satisfied by the other two invariants, which were independently recomputed. The analytic statement needs a completeness argument and boundary conditions, so it is a separate node. An edge from node $A$ to node $B$ means that the argument for $B$ uses $A$.
 
-Each node carries one status, the strongest check it has received. The six statuses and their counts are listed in Table~\ref{tab:status} and shown in Fig.~\ref{fig:counts}(a). A status is not a probability that the claim is true. It records what kind of evidence exists and therefore what kind of error remains possible.
+Each node carries one status, the strongest check it has received. The six statuses and their counts are listed in Table~\ref{tab:status} and shown in Fig.~\ref{fig:counts}(a). A status is not a probability that the claim is true. It records what kind of evidence exists and therefore what kind of error remains possible. When we say that a node has ``Lean status,'' we mean that its first question in the sense of Sec.~\ref{sec:levels} has been answered by a Lean proof, not that all four have.
 
 \begin{table}[t]
 \centering
@@ -271,7 +275,7 @@ theorem eom2x (P : Eom2.Fields) (tr : Eom2.Traj) (qM : ℝ)
 \end{Verbatim}
 Its premises are visible in the statement: the zeroth-order Lorentz force ($a_k=(q/M)E_k$), the symmetry of the cubic coefficient $T$ of $g_{00}$, and two algebraic symmetries of the curvature. Everything else, including the perturbations and the third-order components of the background metric that the Fermi form leaves free, is arbitrary.
 
-Two further safeguards concern the first question of Sec.~\ref{sec:levels}. The definitions of curvature were tested on known solutions, as mentioned above, and selected statements were also evaluated at random rational values in a separate script to catch a statement that is provable but wrong. The statements of the earlier theorem groups were reviewed line by line against the paper by a second AI system. These measures reduce, but cannot remove, the risk that a correct proof establishes the wrong statement.
+Two further safeguards concern the fourth question of Sec.~\ref{sec:levels}. The definitions of curvature were tested on known solutions, as mentioned above, and selected statements were also evaluated at random rational values in a separate script to catch a statement that is provable but wrong. The statements of the earlier theorem groups were reviewed line by line against the paper by a second AI system. These measures reduce, but cannot remove, the risk that a correct proof establishes the wrong statement.
 
 %======================================================================
 \section{Three paths through the derivation}\label{sec:cases}
@@ -486,7 +490,7 @@ This appendix is for readers who have not used a proof assistant. It shows what 
 theorem L6 (M q a E : ℚ) :
     masterLHS M q ![-2 * a, 0, 0, 0, E, 0] = 0 ↔ M * a = q * E
 \end{Verbatim}
-The first line names the theorem and declares four rational numbers: the mass $M$, the charge $q$, and one component each of the acceleration $a$ and the electric field $E$. The expression \lean{masterLHS M q d} is the left-hand side of the master relation, defined from the coefficient matrix, and \lean{![...]} is the vector of far-zone data at first near-zone order. The symbol \lean{↔} means ``if and only if''. The statement therefore says that, for these data, the master relation holds exactly when $Ma=qE$. The proof computes the left-hand side as $-4Ma+4qE$ and concludes. If any step were wrong, the kernel would reject the file. Nothing in the statement mentions physics. Whether \lean{masterLHS} really is the master relation of the paper is the first question of Sec.~\ref{sec:levels}, and it is answered by reading the definitions, not by Lean.
+The first line names the theorem and declares four rational numbers: the mass $M$, the charge $q$, and one component each of the acceleration $a$ and the electric field $E$. The expression \lean{masterLHS M q d} is the left-hand side of the master relation, defined from the coefficient matrix, and \lean{![...]} is the vector of far-zone data at first near-zone order. The symbol \lean{↔} means ``if and only if''. The statement therefore says that, for these data, the master relation holds exactly when $Ma=qE$. The proof computes the left-hand side as $-4Ma+4qE$ and concludes. If any step were wrong, the kernel would reject the file. Nothing in the statement mentions physics. Whether \lean{masterLHS} really is the master relation of the paper is the fourth question of Sec.~\ref{sec:levels}, and it is answered by reading the definitions, not by Lean.
 
 \paragraph{What Mathlib provided.} Our development imports Mathlib and uses a small part of it: exact rational arithmetic, vectors and matrices indexed by finite sets, polynomial identities proved with the tactics \lean{ring} and \lean{linear\_combination}, and, in one theorem, the asymptotic notation $O(\cdot)$. It does not use Mathlib's differential geometry. A direct statement of the field equations would need a Lorentzian metric on a manifold together with its curvature and Maxwell's equations, and Mathlib does not yet contain these (Sec.~\ref{sec:lean}).
 

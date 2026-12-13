@@ -19,11 +19,11 @@ def arrow(ax, p, q, text=None, rad=0.0):
 
 # ---------- Fig. 1: four questions x four kinds of evidence ----------
 def fig_questions():
-    Q = ['Does the formal statement\nexpress the intended claim?', 'Are the inputs\ncorrectly calculated?',
-         'Does the conclusion follow\nfrom the stated premises?', 'Do the premises apply to\nthe physical system and regime?']
+    Q = ['Does the conclusion follow\nfrom the inputs?', 'Are the inputs\ncorrectly calculated?',
+         'Do the premises apply to\nthe physical system and regime?', 'Does the formal statement\nexpress the intended claim?']
     T = ['Human and\nAI review', 'Independent\nrecomputation', 'Lean\nproof', 'Analysis, exact\nsolutions, limits']
     # 2 = primary, 1 = partial, 0 = none
-    M = [[2, 0, 0, 1], [1, 2, 1, 0], [1, 0, 2, 0], [1, 0, 0, 2]]
+    M = [[1, 0, 2, 0], [1, 2, 1, 0], [1, 0, 0, 2], [2, 0, 0, 1]]
     fig, ax = plt.subplots(figsize=(7.2, 3.9))
     for i in range(4):
         for j in range(4):
