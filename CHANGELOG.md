@@ -6,6 +6,10 @@
 
 ## 2026-12-12
 
+### 形式化边界短文：2.3 前三条结论写清楚
+
+- 第 1 条标签改为 "First-order motion of the small black hole"，主语改为 the small black hole。第 2 条解释什么是诱导偶极（均匀外场中物体被极化，如导体球获得电偶极，偶极在二阶上带来额外的力），再说论文证明带电黑洞在均匀电场或磁场中按所需加速度运动时没有诱导偶极。第 3 条标签改为 "Second-order motion of the small black hole"，点明这是引力和电磁耦合时带电小黑洞的第一个二阶运动方程，在 Fermi 坐标中显式写出，并且正是 Lean 检验的对象。不用 "to our knowledge" 一类措辞。第 4 条待讨论。中文版同步。两版 25 页，无 Overfull。
+
 ### 形式化边界短文：2.3 四条结论改为编号列表
 
 - 按方案三：四条主要结论写成编号列表，每条以斜体短标签开头（First-order motion、No induced dipole、Second-order motion、Exact-solution test），式 (1) 放在第 1 条内，对各项的解释移到列表之后单独成段。这是全文唯一的列表，其余仍为段落。中文版同步（标签为"一阶运动""没有诱导偶极""二阶运动""精确解检验"）。两版 25 页，无 Overfull，pdflatex 也通过。
