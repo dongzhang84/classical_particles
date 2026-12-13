@@ -6,6 +6,10 @@
 
 ## 2026-12-12
 
+### 形式化边界短文：主论文引用改为 dongxiv
+
+- `ZhangMotion` 原为 "Companion manuscript"，改为 dongxiv:2612.0001，附网址 https://dongxiv.org/abs/2612.0001/。标题与 dongxiv 上一致。中英两版重新编译，均无 Overfull、无未定义引用。
+
 ### 形式化边界短文：2.2 加物理图像，主要结论单列 2.3
 
 - 2.2 借用主论文图 1（复制为 `figures/lim_setup.pdf`）作为新的图 1：大带电黑洞背景、小带电黑洞在引力加 Lorentz 力和自力下旋近、辐射引力波和电磁波，插图为近区。图中有 λ，图注交代 λ 是解族参数、物体质量和电荷为 λM、λq、近区按 1/λ 放大后是质量 M 电荷 q 的 RN 黑洞，并注明取自主论文。方法段补"labeled by a parameter λ … as λ→0 (Fig. 1)"。
