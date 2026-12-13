@@ -6,6 +6,10 @@
 
 ## 2026-12-12
 
+### 形式化边界短文：2.3 首句点明并引用案例论文
+
+- "The paper reaches four main conclusions." 改为 "The case-study paper [ZhangMotion] reaches four main conclusions."，中文"案例论文 [ZhangMotion] 得到四条主要结论。"两版重新编译，无 Overfull。
+
 ### 形式化边界短文：主论文引用改为 dongxiv
 
 - `ZhangMotion` 原为 "Companion manuscript"，改为 dongxiv:2612.0001，附网址 https://dongxiv.org/abs/2612.0001/。标题与 dongxiv 上一致。中英两版重新编译，均无 Overfull、无未定义引用。
