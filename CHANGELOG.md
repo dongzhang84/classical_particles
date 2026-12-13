@@ -6,6 +6,10 @@
 
 ## 2026-12-12
 
+### 形式化边界短文：2.3 四条结论改为编号列表
+
+- 按方案三：四条主要结论写成编号列表，每条以斜体短标签开头（First-order motion、No induced dipole、Second-order motion、Exact-solution test），式 (1) 放在第 1 条内，对各项的解释移到列表之后单独成段。这是全文唯一的列表，其余仍为段落。中文版同步（标签为"一阶运动""没有诱导偶极""二阶运动""精确解检验"）。两版 25 页，无 Overfull，pdflatex 也通过。
+
 ### 形式化边界短文：2.3 首句点明并引用案例论文
 
 - "The paper reaches four main conclusions." 改为 "The case-study paper [ZhangMotion] reaches four main conclusions."，中文"案例论文 [ZhangMotion] 得到四条主要结论。"两版重新编译，无 Overfull。
