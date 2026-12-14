@@ -3,6 +3,8 @@ status, after transitive reduction. Part a: solution family, near-zone structure
 first order. Part b: second order, exact solution, corrections; dashed boxes are part-a nodes it uses.
 Writes ../figures/lim_full_graph_a.pdf and lim_full_graph_b.pdf via graphviz (dot, tred, unflatten)."""
 import json, subprocess, sys
+from lim_legend import legend
+OUTDIR = sys.argv[1] if len(sys.argv) > 1 else '../figures'
 FC=''
 src=open('lim_fig_fullgraph_labels.py').read()
 # reuse labels and colours from the full-graph script
@@ -26,7 +28,7 @@ for i in ('A_Prule','A_ext'):
     A.discard(i); Bp.add(i)
 UNF=4
 main={'eom1','dip0','eom2','T1','psi'}
-def draw(nodes, stubs, out, fs):
+def draw(nodes, stubs, out, fs, dashed=False):
     L=['digraph G {','rankdir=TB; nodesep=0.08; ranksep=0.20; splines=true;',
        f'node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize={fs}, margin="0.05,0.02", penwidth=1.0];',
        'edge [color="#9a9a9a", arrowsize=0.45, penwidth=0.7];']
@@ -41,11 +43,12 @@ def draw(nodes, stubs, out, fs):
         if x['id'] in nodes:
             for d in x['deps']:
                 if d in allowed: L.append(f'"{d}" -> "{x["id"]}";')
+    L.append(legend(fs, main=True, dashed=dashed, per_row=4))
     L.append('}')
     red=subprocess.run(['tred'],input='\n'.join(L),capture_output=True,text=True).stdout
     red=subprocess.run(['unflatten','-l',str(UNF),'-f','-c','4'],input=red,capture_output=True,text=True).stdout if UNF else red
     print(out, 'edges drawn', red.count('->'))
     subprocess.run(['dot','-Tpdf','-o',out],input=red,text=True,check=True)
 stubsB={d for x in N if x['id'] in Bp for d in x['deps'] if d in A}
-draw(A,set(),'../figures/lim_full_graph_a.pdf',11); draw(Bp,stubsB,'../figures/lim_full_graph_b.pdf',11)
+draw(A,set(),OUTDIR+'/lim_full_graph_a.pdf',11); draw(Bp,stubsB,OUTDIR+'/lim_full_graph_b.pdf',11,dashed=True)
 print('A',len(A),'B',len(Bp),'stubs',len(stubsB), sorted(stubsB))

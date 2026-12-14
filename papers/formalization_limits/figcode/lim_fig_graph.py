@@ -1,7 +1,9 @@
 """Fig. 2 of lean_formalization_limits_en: the 42 upstream nodes of the first-order equation of motion,
 coloured by evidence status. Reads lim_nodes.json (exported from the dependency graph), writes
 ../figures/lim_eom1_graph.pdf via graphviz (dot + tred)."""
-import json, subprocess, os
+import json, subprocess, os, sys
+from lim_legend import legend
+OUT = sys.argv[1] if len(sys.argv) > 1 else '../figures/lim_eom1_graph.pdf'
 N = json.load(open('lim_nodes.json')); B = {x['id']: x for x in N}
 def up(n, a):
     if n in a: return
@@ -32,9 +34,10 @@ for i in order:
 for i in order:
     for d in B[i]['deps']:
         if d in S: L.append(f'"{d}" -> "{i}";')
+L.append(legend(16, main=True, per_row=4))
 L.append('}')
 src = '\n'.join(L)
 red = subprocess.run(['tred'], input=src, capture_output=True, text=True).stdout
 os.makedirs('../figures', exist_ok=True)
-subprocess.run(['dot', '-Tpdf', '-o', '../figures/lim_eom1_graph.pdf'], input=red, text=True, check=True)
+subprocess.run(['dot', '-Tpdf', '-o', OUT], input=red, text=True, check=True)
 print('nodes', len(S))

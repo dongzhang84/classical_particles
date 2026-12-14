@@ -5,6 +5,7 @@
 | 脚本 | 输出 |
 |---|---|
 | lim_fig_fullgraph.py | lim_full_graph_a.pdf、lim_full_graph_b.pdf（全部 97 个节点的依赖图，分两页：一阶部分 53 个节点，二阶与精确解 44 个节点；需要 graphviz 的 dot、tred、unflatten） |
+| lim_legend.py | 三张依赖图顶部共用的图例（各证据状态的彩色圆点、粗边框、虚线框） |
 | lim_fig_fullgraph_labels.py | 97 个节点的英文短标签与配色，供 lim_fig_fullgraph.py 读取 |
 | lim_fig_graph.py | lim_eom1_graph.pdf（一阶方程上游的依赖图，需要 graphviz 的 dot 与 tred） |
 | lim_fig_schematics.py | lim_questions.pdf、lim_counts.pdf、lim_pipeline.pdf、lim_jets.pdf、lim_layers.pdf |

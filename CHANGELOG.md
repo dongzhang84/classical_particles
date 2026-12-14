@@ -6,6 +6,10 @@
 
 ## 2026-12-14
 
+### 形式化边界短文：三张依赖图顶部加图例
+
+- 图 3、图 4（完整依赖图两页）和图 7（一阶方程上游 42 个节点）在图顶加两行图例：六种证据状态各一个彩色圆点（取节点边框色）加文字，再加"heavy border: main result"，图 4 另加"dashed: node of part 1"。图注里的颜色说明保留。图例由新的 `figcode/lim_legend.py` 统一生成，`lim_fig_graph.py`、`lim_fig_fullgraph.py` 调用它。中英两版重新编译，无 Overfull。
+
 ### 形式化边界短文：第 4 节改为"沿依赖图跟踪三条结论"
 
 - 节标题由 "Three paths through the derivation" 改为 "Three results followed through the graph"（中文"沿依赖图跟踪三条结论"），开头新增一段：第 3 节讲工具，本节跟踪 2.3 的第 1、3、4 条结论，三条路径分别代表重算与 Lean 接力、Lean 检了公式但物理结论靠前提、与方法无关的检验揭示形式化去不掉的界限；第 2 条已在 3.1 作为拆分例子。
