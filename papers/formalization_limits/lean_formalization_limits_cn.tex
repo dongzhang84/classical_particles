@@ -19,6 +19,7 @@
 \renewcommand{\floatpagefraction}{0.7}
 \usepackage{graphicx}
 \usepackage{rotating}
+\usepackage{float}
 \usepackage{fancyvrb}
 \usepackage{xcolor}
 \usepackage[numbers,sort&compress]{natbib}
@@ -315,7 +316,7 @@ theorem eom2x (P : Eom2.Fields) (tr : Eom2.Traj) (qM : ℝ)
 
 第~\ref{sec:method} 节一般性地介绍了各种检查。本节沿依赖图跟踪第~\ref{sec:results} 节四条结论中的三条，从它们的输入一直走到结论，说明每种证据在哪里进入，检查又在哪里停止。三条路径代表三种不同的情形。对一阶运动方程，重算和 Lean 沿着链条接力完成。对显式二阶方程，Lean 检查了公式，但物理断言依赖于它之外的前提。精确解检验与近区方法无关，它揭示了一个任何形式化都去不掉的界限。第二条结论，即没有诱导偶极，已在第~\ref{sec:graph} 节作为拆分结论的例子讲过。表~\ref{tab:results} 按证据状态统计了每条主要结论上游的节点。
 
-\begin{table}[!b]
+\begin{table}[H]
 \centering\small
 \setlength{\tabcolsep}{5pt}
 \caption{第~\ref{sec:results} 节每条主要结论（含其自身）上游的节点，按证据状态分类：Lean 定理、独立重算、论文中的论证、假设、文献输入和起始定义。}

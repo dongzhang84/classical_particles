@@ -40,6 +40,7 @@
 \renewcommand{\floatpagefraction}{0.7}
 \usepackage{graphicx}
 \usepackage{rotating}
+\usepackage{float}
 \usepackage{fancyvrb}
 \usepackage{xcolor}
 \usepackage[numbers,sort&compress]{natbib}
@@ -334,7 +335,7 @@ Two further safeguards concern the fourth question of Sec.~\ref{sec:levels}. The
 
 Section~\ref{sec:method} described the checks in general. This section follows three of the four results of Sec.~\ref{sec:results} through the dependency graph, from their inputs to the result, and shows where each kind of evidence enters and where the checks stop. The three paths show three different situations. For the first-order equation of motion, recomputation and Lean hand the result from one to the other along the chain. For the explicit second-order equation, Lean checks the formula, but the physical claim rests on premises outside it. The exact-solution test is independent of the near-zone method and exposes a boundary that no formalization removes. The second result, the absence of an induced dipole, served as the example of splitting a claim in Sec.~\ref{sec:graph}. Table~\ref{tab:results} counts, for each main result, the nodes upstream of it by evidence status.
 
-\begin{table}[!b]
+\begin{table}[H]
 \centering\small
 \setlength{\tabcolsep}{5pt}
 \caption{The nodes upstream of each main result of Sec.~\ref{sec:results}, including the result itself, by evidence status: Lean theorem, independent recomputation, argument in the paper, assumption, literature input, and starting definition.}
