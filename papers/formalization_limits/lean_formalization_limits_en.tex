@@ -332,7 +332,26 @@ Two further safeguards concern the fourth question of Sec.~\ref{sec:levels}. The
 \section{Three results followed through the graph}\label{sec:cases}
 %======================================================================
 
-Section~\ref{sec:method} described the checks in general. This section follows three of the four results of Sec.~\ref{sec:results} through the dependency graph, from their inputs to the result, and shows where each kind of evidence enters and where the checks stop. The three paths show three different situations. For the first-order equation of motion, recomputation and Lean hand the result from one to the other along the chain. For the explicit second-order equation, Lean checks the formula, but the physical claim rests on premises outside it. The exact-solution test is independent of the near-zone method and exposes a boundary that no formalization removes. The second result, the absence of an induced dipole, served as the example of splitting a claim in Sec.~\ref{sec:graph}.
+Section~\ref{sec:method} described the checks in general. This section follows three of the four results of Sec.~\ref{sec:results} through the dependency graph, from their inputs to the result, and shows where each kind of evidence enters and where the checks stop. The three paths show three different situations. For the first-order equation of motion, recomputation and Lean hand the result from one to the other along the chain. For the explicit second-order equation, Lean checks the formula, but the physical claim rests on premises outside it. The exact-solution test is independent of the near-zone method and exposes a boundary that no formalization removes. The second result, the absence of an induced dipole, served as the example of splitting a claim in Sec.~\ref{sec:graph}. Table~\ref{tab:results} counts, for each main result, the nodes upstream of it by evidence status.
+
+\begin{table}[!b]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\caption{The nodes upstream of each main result of Sec.~\ref{sec:results}, including the result itself, by evidence status: Lean theorem, independent recomputation, argument in the paper, assumption, literature input, and starting definition.}
+\label{tab:results}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm}rrrrrrr}
+\toprule
+Result & Nodes & Lean & Recomp. & Argument & Assump. & Lit. & Start \\
+\midrule
+First-order equation of motion & 42 & 15 & 8 & 9 & 3 & 3 & 4 \\
+No induced dipole & 29 & 10 & 7 & 6 & 3 & 0 & 3 \\
+Second-order motion, vacuum & 38 & 10 & 11 & 9 & 3 & 1 & 4 \\
+Second-order motion, electrovacuum & 43 & 10 & 14 & 9 & 5 & 1 & 4 \\
+Exact solution, first-order test & 46 & 17 & 9 & 9 & 3 & 4 & 4 \\
+Exact solution, second-order test of the split & 4 & 2 & 1 & 0 & 0 & 1 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{First-order motion: from the coefficient matrix to the equation of motion}\label{sec:path-first}
 
