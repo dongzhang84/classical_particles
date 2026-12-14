@@ -336,7 +336,16 @@ Section~\ref{sec:method} described the checks in general. This section follows t
 
 \subsection{First-order motion: from the coefficient matrix to the equation of motion}\label{sec:path-first}
 
-This path leads to the first result of Sec.~\ref{sec:results}. At each near-zone order, the equations in the electric-parity, time-even sector with angular momentum $\ell=1$ can be written as
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/lim_eom1_graph.pdf}
+\caption{The 42 nodes upstream of the first-order equation of motion, after transitive reduction. Colors give the evidence status: purple for starting definitions, red for assumptions, gray for literature inputs, yellow for arguments in the paper, blue for independent recomputations, and green for Lean theorems. The equation itself is a yellow node: it is the combination of its upstream nodes, and its own status is ``argument.'' Edges are dependencies of the argument, not hypotheses of a Lean statement: a green node's theorem may contain its inputs as definitions, as the coefficient matrix is contained in the theorems about it. Blue nodes have been independently recomputed or checked, in one case (the singular-field terms) by an independent extraction from published Hadamard coefficients.}
+\label{fig:graph}
+\end{figure}
+
+This path leads to the first result of Sec.~\ref{sec:results}, and Fig.~\ref{fig:graph} shows it in full. The first-order equation of motion has 42 upstream nodes including itself: 15 Lean nodes, 8 independently recomputed nodes, 9 arguments in the paper, 3 assumptions, 3 literature inputs, and 4 starting points. The statement ``every calculation upstream of the first-order equation has been independently checked'' is true and useful. It is also much weaker than ``the first-order equation has been formally proved,'' because 19 of the 42 nodes are outside every mechanical check.
+
+At each near-zone order, the equations in the electric-parity, time-even sector with angular momentum $\ell=1$ can be written as
 \begin{equation}
 \mathsf A\,d+\mathsf U\,u=s ,
 \label{eq:matrixform}
@@ -346,15 +355,6 @@ where $d$ collects six vectors of far-zone data, $u$ nine unknown vectors, and $
 The evidence on this path is layered. The 135 entries of the matrix were computed by our program and recomputed blind in Maxima, entry by entry. The source $w_1s$ was computed in two different ways in our code and also recomputed blind. The pure-gauge test, which requires that a gauge perturbation produce data in the null space, was passed for the four generators used in the paper and for seven further generators chosen by the blind recomputation, and these checks are themselves Lean theorems. Lean then proves that $w_1,\dots,w_4$ span the left null space, that the master relation has the stated coefficients, that the other three null vectors give only identities, that the solvability condition is necessary, and that substituting the data and source into the master relation gives exactly the first-order equation. No step from the matrix to the equation of motion is done by hand.
 
 What this path does not check is equally specific. That the equations reduce to one angular sector rests on smoothness and on the symmetry of the linearized operator, an argument on function spaces. That the far-zone field is a retarded solution plus a smooth field rests on propagation of singularities for normally hyperbolic systems. That only the regular field enters the data rests on the published Hadamard form of the singular field. And the reading of a solvability condition as an equation of motion rests on the assumed family of solutions. All of these appear as upstream nodes in Fig.~\ref{fig:graph}, colored yellow, gray, or red.
-
-Figure~\ref{fig:graph} shows the whole path. The first-order equation of motion has 42 upstream nodes including itself: 15 Lean nodes, 8 independently recomputed nodes, 9 arguments in the paper, 3 assumptions, 3 literature inputs, and 4 starting points. The statement ``every calculation upstream of the first-order equation has been independently checked'' is true and useful. It is also much weaker than ``the first-order equation has been formally proved,'' because 19 of the 42 nodes are outside every mechanical check.
-
-\begin{figure}[p]
-\centering
-\includegraphics[width=\textwidth]{figures/lim_eom1_graph.pdf}
-\caption{The 42 nodes upstream of the first-order equation of motion, after transitive reduction. Colors give the evidence status: purple for starting definitions, red for assumptions, gray for literature inputs, yellow for arguments in the paper, blue for independent recomputations, and green for Lean theorems. The equation itself is a yellow node: it is the combination of its upstream nodes, and its own status is ``argument.'' Edges are dependencies of the argument, not hypotheses of a Lean statement: a green node's theorem may contain its inputs as definitions, as the coefficient matrix is contained in the theorems about it. Blue nodes have been independently recomputed or checked, in one case (the singular-field terms) by an independent extraction from published Hadamard coefficients.}
-\label{fig:graph}
-\end{figure}
 
 \subsection{Second-order motion: the explicit equation}\label{sec:path-second}
 
