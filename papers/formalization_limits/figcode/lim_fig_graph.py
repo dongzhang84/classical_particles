@@ -34,7 +34,7 @@ for i in order:
 for i in order:
     for d in B[i]['deps']:
         if d in S: L.append(f'"{d}" -> "{i}";')
-L.append(legend(16, main=True, per_row=4))
+L.append(legend(17))
 L.append('}')
 src = '\n'.join(L)
 red = subprocess.run(['tred'], input=src, capture_output=True, text=True).stdout

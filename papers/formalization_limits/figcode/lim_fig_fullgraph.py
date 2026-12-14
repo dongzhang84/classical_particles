@@ -43,7 +43,7 @@ def draw(nodes, stubs, out, fs, dashed=False):
         if x['id'] in nodes:
             for d in x['deps']:
                 if d in allowed: L.append(f'"{d}" -> "{x["id"]}";')
-    L.append(legend(fs, main=True, dashed=dashed, per_row=4))
+    L.append(legend(16))
     L.append('}')
     red=subprocess.run(['tred'],input='\n'.join(L),capture_output=True,text=True).stdout
     red=subprocess.run(['unflatten','-l',str(UNF),'-f','-c','4'],input=red,capture_output=True,text=True).stdout if UNF else red
