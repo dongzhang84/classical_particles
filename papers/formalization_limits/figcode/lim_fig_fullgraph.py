@@ -29,7 +29,7 @@ for i in ('A_Prule','A_ext'):
 UNF=4
 main={'eom1','dip0','eom2','T1','psi'}
 import textwrap
-def draw(nodes, stubs, out, fs, dashed=False, wrap=None, legend_cols=3):
+def draw(nodes, stubs, out, fs, dashed=False, wrap=None, with_legend=True):
     lab = {k: '\n'.join(textwrap.wrap(v.replace('\n', ' '), wrap, break_long_words=False, break_on_hyphens=False)) for k, v in LAB.items()} if wrap else LAB
     L=['digraph G {','rankdir=TB; nodesep=0.06; ranksep=0.14; splines=true;',
        f'node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize={fs}, margin="0.06,0.025", penwidth=1.0];',
@@ -45,7 +45,7 @@ def draw(nodes, stubs, out, fs, dashed=False, wrap=None, legend_cols=3):
         if x['id'] in nodes:
             for d in x['deps']:
                 if d in allowed: L.append(f'"{d}" -> "{x["id"]}";')
-    L.append(legend(16, per_row=legend_cols))
+    if with_legend: L.append(legend(16))
     L.append('}')
     red=subprocess.run(['tred'],input='\n'.join(L),capture_output=True,text=True).stdout
     red=subprocess.run(['unflatten','-l',str(UNF),'-f','-c','4'],input=red,capture_output=True,text=True).stdout if UNF else red
@@ -53,6 +53,8 @@ def draw(nodes, stubs, out, fs, dashed=False, wrap=None, legend_cols=3):
     subprocess.run(['dot','-Tpdf','-o',out],input=red,text=True,check=True)
 stubsB={d for x in N if x['id'] in Bp for d in x['deps'] if d in A}
 # narrower labels make part a fit the portrait page and part b the landscape page
-# part a: a legend in two columns, so that the legend is no wider than the graph below it
-draw(A,set(),OUTDIR+'/lim_full_graph_a.pdf',11,wrap=13,legend_cols=2); draw(Bp,stubsB,OUTDIR+'/lim_full_graph_b.pdf',11,dashed=True,wrap=16)
+# part a: no legend inside the layout (it pushed the graph to the right). The legend is a separate
+# file, lim_legend.pdf, placed above the graph in LaTeX.
+draw(A,set(),OUTDIR+'/lim_full_graph_a.pdf',11,wrap=16,with_legend=False)
+subprocess.run(['dot','-Tpdf','-o',OUTDIR+'/lim_legend.pdf'],input='digraph L {\ngraph [margin=0, pad=0];\n'+legend(16)+'\n}',text=True,check=True); draw(Bp,stubsB,OUTDIR+'/lim_full_graph_b.pdf',11,dashed=True,wrap=16)
 print('A',len(A),'B',len(Bp),'stubs',len(stubsB), sorted(stubsB))
