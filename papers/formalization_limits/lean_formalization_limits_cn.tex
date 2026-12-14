@@ -317,9 +317,9 @@ theorem eom2x (P : Eom2.Fields) (tr : Eom2.Traj) (qM : ℝ)
 
 \subsection{一阶运动：从系数矩阵到运动方程}\label{sec:path-first}
 
-\begin{figure}[!t]
+\begin{figure}[p]
 \centering
-\includegraphics[width=0.9\textwidth]{figures/lim_eom1_graph.pdf}
+\includegraphics[width=\textwidth]{figures/lim_eom1_graph.pdf}
 \caption{一阶运动方程上游的 42 个节点，已做传递约化。颜色表示证据状态：紫色为起始定义，红色为假设，灰色为文献输入，黄色为论文中的论证，蓝色为独立重算，绿色为 Lean 定理。方程本身是黄色节点：它是其上游节点的组合，自身状态为“论证”。边表示论证中的依赖，而不是 Lean 陈述的假设：绿色节点的定理可以把它的输入作为定义包含进来，就像系数矩阵包含在关于它的定理中一样。蓝色节点经过了独立重算或核对，其中一个（奇异场的各项）是从已发表的 Hadamard 系数独立提取的。}
 \label{fig:graph}
 \end{figure}

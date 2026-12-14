@@ -336,9 +336,9 @@ Section~\ref{sec:method} described the checks in general. This section follows t
 
 \subsection{First-order motion: from the coefficient matrix to the equation of motion}\label{sec:path-first}
 
-\begin{figure}[!t]
+\begin{figure}[p]
 \centering
-\includegraphics[width=0.9\textwidth]{figures/lim_eom1_graph.pdf}
+\includegraphics[width=\textwidth]{figures/lim_eom1_graph.pdf}
 \caption{The 42 nodes upstream of the first-order equation of motion, after transitive reduction. Colors give the evidence status: purple for starting definitions, red for assumptions, gray for literature inputs, yellow for arguments in the paper, blue for independent recomputations, and green for Lean theorems. The equation itself is a yellow node: it is the combination of its upstream nodes, and its own status is ``argument.'' Edges are dependencies of the argument, not hypotheses of a Lean statement: a green node's theorem may contain its inputs as definitions, as the coefficient matrix is contained in the theorems about it. Blue nodes have been independently recomputed or checked, in one case (the singular-field terms) by an independent extraction from published Hadamard coefficients.}
 \label{fig:graph}
 \end{figure}
