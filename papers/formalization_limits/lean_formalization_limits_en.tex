@@ -98,7 +98,7 @@ Our case is the derivation of the motion of a small nonspinning charged black ho
 
 The case leads to three conclusions. First, the line between what a proof assistant checked and what it did not is not the line between mathematics and physics. Lean checked the finite algebra that builds on the large calculations, including steps that are clearly physics, such as the explicit second-order equation of motion, and it did not check several steps that are clearly mathematics, such as propagation of singularities or the existence of a gauge, because they are analysis and the necessary libraries do not exist. The line runs between finite algebra and analysis. A line between mathematics and physics does exist, but only for a minority of claims, the definitions, modeling assumptions, and physical interpretation, where what is at issue is whether the model and its reading fit the physical system, which no formal proof can settle. Second, independent recomputation and formal proof check different things, and in this project recomputation found more errors. Third, the most useful product is not the label ``formally verified'' but the dependency graph, which shows a reader exactly which premises each conclusion still rests on. Three things in this paper are new. The record covers every claim of the derivation, not only those that could be formalized. The 62 claims outside Lean are classified and counted by the obstacle that keeps them out. And because the same derivation was checked both by formal proof and by independent recomputation, we can compare which errors each check found. Douglas's postulates and our dependency graph share the aim of making every premise visible. The difference is that his derivation from the postulates lies entirely in Lean, while ours mostly does not, so our graph has to record evidence of several kinds and state how strong each is.
 
-The paper is organized as follows. Section~\ref{sec:background} gives the necessary background on Lean and on the physics problem, and separates four questions that ``verification'' can mean. Section~\ref{sec:method} describes the dependency graph, the recomputations, and the Lean development. Section~\ref{sec:cases} follows three paths through the derivation in detail. Section~\ref{sec:findings} lists the errors that the checks found and which check found each. Section~\ref{sec:limits} classifies the claims that are not in Lean by their obstacle. Section~\ref{sec:physmath} compares physics with mathematics on this point, Sec.~\ref{sec:recommend} proposes how to report such work, and Sec.~\ref{sec:conclusion} concludes. Appendix~\ref{app:recompute} summarizes the five recomputations, Appendix~\ref{app:lean} describes the Lean development, and Appendix~\ref{app:primer} gives a short introduction to Lean and Physlib for physicists.
+The paper is organized as follows. Section~\ref{sec:background} gives the necessary background on Lean and on the physics problem, and separates four questions that ``verification'' can mean. Section~\ref{sec:method} describes the dependency graph, the recomputations, and the Lean development. Section~\ref{sec:cases} follows three paths through the derivation in detail. Section~\ref{sec:findings} lists the errors that the checks found and which check found each. Section~\ref{sec:limits} classifies the claims that are not in Lean by their obstacle. Section~\ref{sec:physmath} compares physics with mathematics on this point, Sec.~\ref{sec:recommend} proposes how to report such work, and Sec.~\ref{sec:conclusion} concludes. Appendix~\ref{app:lean} describes the Lean development, and Appendix~\ref{app:primer} gives a short introduction to Lean and Physlib for physicists.
 
 %======================================================================
 \section{Background}\label{sec:background}
@@ -238,36 +238,51 @@ The first-order equation of motion has 42 upstream nodes including itself: 15 Le
 
 \subsection{Independent recomputation}\label{sec:recompute}
 
-This subsection answers the second question of Sec.~\ref{sec:levels}, whether the inputs were calculated correctly. The inputs are the large calculations of the derivation. All of them are finite algebra or numerics and could in principle be checked in Lean.\footnote{The exception is the closed form of the second-order residual in the exact-solution test, which was inferred from exact results at six parameter values and has not been derived for general parameters.} We did not check them in Lean because the definitions they need exist neither in Mathlib nor in Physlib: near-zone fields written as Laurent polynomials in the radius times angular structures, the Einstein--Maxwell equations acting on them together with a proof that this representation is faithful, and the projection onto angular sectors. The calculations also produce expressions with thousands of terms, which Lean can check only through certificates. Building all this is a large task, and we checked the calculations by independent recomputation instead.
+This subsection answers the second question of Sec.~\ref{sec:levels}, whether the inputs were calculated correctly. The inputs are the large calculations of the derivation. All of them are finite algebra or numerics and could in principle be checked in Lean.\footnote{The exception is the closed form of the second-order residual in the exact-solution test, Eq.~(57) of Ref.~\cite{ZhangMotion}, which was inferred from exact results at six parameter values and has not been derived for general parameters.} We did not check them in Lean because the definitions they need exist neither in Mathlib nor in Physlib: near-zone fields written as Laurent polynomials in the radius times angular structures, the Einstein--Maxwell equations acting on them together with a proof that this representation is faithful, and the projection onto angular sectors. The calculations also produce expressions with thousands of terms, which Lean can check only through certificates. Building all this is a large task, and we checked the calculations by independent recomputation instead.
 
 Independent recomputation is not only a substitute for a formal proof, because the two check different things. A Lean proof guarantees that a result follows from its definitions, but it cannot tell whether the definitions represent the physics. In mathematics this gap is small: the definitions are the objects of study, most are taken from a library that the community has reviewed, and a proof accepted by Lean seldom needs a second check. In physics, writing the problem down as definitions, with its field equations, conventions, and form of expansion, is the step most likely to go wrong, and no reviewed library covers it. An independent recomputation, in which a second calculator implements the problem from a written specification, checks this step. In our project it found more errors than the formalization did, most of them in specifications and descriptions (Sec.~\ref{sec:findings}). Even if the calculations were formalized, recomputation would remain useful as a check of the definitions.
 
-Table~\ref{tab:split} lists, node by node, which results were independently recomputed and which were proved in Lean. The two are chained. The recomputed outputs, such as the coefficient matrix, enter the Lean development as definitions, and Lean proves the finite algebra built on them (Fig.~\ref{fig:pipeline}). A result was proved in Lean when it reduces to finite algebra that needs only the basic algebra of Mathlib and the small framework of jets and truncated series that we built ourselves (Sec.~\ref{sec:lean}). The weak point of these proofs, whether their definitions are right, was checked separately, as described in Sec.~\ref{sec:lean}.
+Table~\ref{tab:split} summarizes how each kind of step was checked. The two checks are chained. The recomputed outputs, such as the coefficient matrix, enter the Lean development as definitions, and Lean proves the finite algebra built on them (Fig.~\ref{fig:pipeline}). A result was proved in Lean when it reduces to finite algebra that needs only the basic algebra of Mathlib and the small framework of jets and truncated series that we built ourselves (Sec.~\ref{sec:lean}). The weak point of these proofs, whether their definitions are right, was checked separately, as described in Sec.~\ref{sec:lean}.
 
 \begin{table}[!tbp]
 \centering\small
 \setlength{\tabcolsep}{4pt}
-\caption{Which results were independently recomputed and which were proved in Lean, by part of the derivation (24 and 35 nodes). Recomputed outputs enter the Lean theorems of the same row as definitions. The remaining 38 nodes are definitions, assumptions, literature inputs, and arguments in the paper.}
+\caption{How each kind of step was checked. The reasons are given in the text. The remaining 38 nodes are definitions, assumptions, literature inputs, and arguments in the paper, discussed in Sec.~\ref{sec:limits}.}
 \label{tab:split}
-\begin{tabular}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{6.6cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{6.4cm}r}
 \toprule
-Part of the derivation & Independently recomputed & Proved in Lean \\
+Kind of step & Check & Examples & Nodes \\
 \midrule
-Solution family and near-zone structure & RN background expansion & Scaling of solutions. Reindexing of orders. RN expansion as algebra. Order-by-order coefficients and the near-zone hierarchy. Completeness of the $\ell=1$ structures. Diffeomorphism identity \\
-Coefficient matrix & The four blocks of the matrix: metric data, electromagnetic data, unknowns, Maxwell rows & Pure-gauge test. Left null space. Master relation. Maxwell rows give no new constraint. Zeroth-order Lorentz force \\
-First order & $r^0$ terms of the singular field. First-order near-zone solution. Source $w_1s$ & Linearized test-body equation. Near--far matching. Constant metric of the near field. Reading off far-zone data. Monopole correction. Lie derivative of the potential. Substitution identity giving Eq.~\eqref{eq:eom1case}. Gauge covariance. Limits of the self-force \\
-Second order & Completeness of the magnetic dipole solutions. Electric gauge invariants. Decaying dipole solution singular at the horizon. Mass unchanged to the required order. Vacuum $m=3$ condition. $\ell=2$ tidal solution. No cross terms with uniform fields. Background-only term and its Majumdar--Papapetrou test. $\ell=0$ second-order response & Dipole solutions satisfy their equations. The $m=3$ condition reduces to the master relation. Mass flux. Cross-term certificate. Cubic Fermi coefficient of $g_{00}$. Explicit second-order equation. Difference from Gralla's definition \\
-Exact solution & First-order test. $B_2$. Naive split fails the Majumdar--Papapetrou test. Adapted split closes it. Residual away from extremality & Invariant form of the solution. Invariance of the surface gravity. Test-body limit (Bonnor condition). Closed form of $B_1$. Near-extremal test-body Lagrangian \\
-Corrections to earlier work & Corrections to Gralla 2012 & Corrections to the GW matrix. Gralla's tidal coefficients \\
+Symbolic calculation & Independent recomputation & Coefficient matrix, near-zone solutions, solutions of the dipole equations & 19 \\
+Numerical calculation & Independent recomputation & $B_2$, residuals of the two splits & 5 \\
+Finite algebra, including two calculations reduced to algebra at a point & Lean & Left null space, master relation, Eq.~\eqref{eq:eom1case} from the data, explicit second-order equation & 35 \\
+Definitions used in the Lean statements & Tests on known solutions, random evaluation, review & Curvature tested on the RN solution & -- \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The large calculations were recomputed five times (Appendix~\ref{app:recompute}). In the first three runs and the fifth, the recomputation was done by a newly started AI agent. The agent received only a written specification of conventions and tasks, with no results. It worked in a separate directory, could not read the paper, our code, or the internet, and afterward we inspected every tool call to confirm this. In the first three runs it used Maxima's \lean{ctensor} package to compute curvature and the Maxwell equations from the metric and potential components, in exact rational arithmetic, without any prederived linearized formulas. We call such a run \emph{epistemically blind}: the calculator did not know the answer. The fourth run was done by a different AI system whose programs were isolated from the project but which had read the paper while reviewing the specification, so it is an independent implementation but not blind. The fifth run completed three items left open by the fourth. Two of them were near-zone calculations done in Maxima with exact arithmetic, and one was a high-precision numerical coefficient of an exact solution, computed in Python.
+The large calculations were recomputed five times (Table~\ref{tab:runs}). In the first three runs and the fifth, the recomputation was done by a newly started AI agent. The agent received only a written specification of conventions and tasks, with no results. It worked in a separate directory, could not read the paper, our code, or the internet, and afterward we inspected every tool call to confirm this. In the first three runs it used Maxima's \lean{ctensor} package to compute curvature and the Maxwell equations from the metric and potential components, in exact rational arithmetic, without any prederived linearized formulas. We call such a run \emph{epistemically blind}: the calculator did not know the answer. The fourth run was done by a different AI system whose programs were isolated from the project but which had read the paper while reviewing the specification, so it is an independent implementation but not blind. The fifth run completed three items left open by the fourth. Two of them were near-zone calculations done in Maxima with exact arithmetic, and one was a high-precision numerical coefficient of an exact solution, computed in Python.
 
 The outputs were compared by someone other than the calculator, a second AI system in the first three runs and, in the last two, the AI assistant that ran the project with the author. For exact outputs the comparison was entry by entry, or, where two calculations used different bases for a solution space, by equality of row spaces. For numerical outputs we recorded parameter values and precision. Passing a gauge identity was treated as a necessary consistency check, never as a way to decide between two different results.
 
 The point of blindness is that two implementations of the same specification can share any error the specification contains, and a calculator who has seen the expected answer can be drawn toward it. The first happened in this project, as Sec.~\ref{sec:findings} describes. The second is a risk that we have no evidence materialized, but it is the reason we distinguish the fourth run from the others.
+
+\begin{table}[!tbp]
+\centering\small
+\caption{The five independent recomputations.}
+\label{tab:runs}
+\begin{tabular}{p{0.04\textwidth}p{0.31\textwidth}p{0.25\textwidth}p{0.27\textwidth}}
+\toprule
+Run & Scope & Calculator and method & Outcome \\
+\midrule
+1 & Background expansion, the 135-entry coefficient matrix, first-order near-zone solution and source & New AI agent, blind, Maxima \lean{ctensor} with exact rationals & All entries agree \\
+2 & Dipole equations and solutions, vacuum second-order condition, $\ell=2$ tidal solution, mass flux & New AI agent, blind, Maxima with exact arithmetic & All agree, and one misattributed equation in the paper was found \\
+3 & Cross terms between background fields and first-order data in electrovacuum & New AI agent, blind, Maxima with exact arithmetic & The condition containing the second-order acceleration agrees exactly \\
+4 & Exact-solution tests, corrections to earlier work, second-order monopole response & Another AI system with isolated programs that had read the paper, exact and high-precision numerics & Agree after one specification error and one unstated gauge were fixed, with three items left open \\
+5 & The three open items: a background-only near-zone term, its Majumdar--Papapetrou test, a second-order coefficient of the exact solution & New AI agents, blind, Maxima exact and Python high precision & All agree, and a truncation error in an auxiliary program was found \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{The Lean development}\label{sec:lean}
 
@@ -493,29 +508,6 @@ This is the sense in which a Lean formalization cannot cover an entire physics d
 The dependency graph, the Lean sources, the specifications and reports of the five recomputations, and the calculation programs are part of the project repository of Ref.~\cite{ZhangMotion}. They are not yet public and can be requested from the author.
 
 \appendix
-
-%======================================================================
-\section{The five recomputations}\label{app:recompute}
-%======================================================================
-
-Table~\ref{tab:runs} summarizes the five recomputations. In every run the calculator received a specification without results, and the comparison was made by a party other than the calculator.
-
-\begin{table}[h]
-\centering\small
-\caption{The five independent recomputations.}
-\label{tab:runs}
-\begin{tabular}{p{0.04\textwidth}p{0.31\textwidth}p{0.25\textwidth}p{0.27\textwidth}}
-\toprule
-Run & Scope & Calculator and method & Outcome \\
-\midrule
-1 & Background expansion, the 135-entry coefficient matrix, first-order near-zone solution and source & New AI agent, blind, Maxima \lean{ctensor} with exact rationals & All entries agree \\
-2 & Dipole equations and solutions, vacuum second-order condition, $\ell=2$ tidal solution, mass flux & New AI agent, blind, Maxima with exact arithmetic & All agree, and one misattributed equation in the paper was found \\
-3 & Cross terms between background fields and first-order data in electrovacuum & New AI agent, blind, Maxima with exact arithmetic & The condition containing the second-order acceleration agrees exactly \\
-4 & Exact-solution tests, corrections to earlier work, second-order monopole response & Another AI system with isolated programs that had read the paper, exact and high-precision numerics & Agree after one specification error and one unstated gauge were fixed, with three items left open \\
-5 & The three open items: a background-only near-zone term, its Majumdar--Papapetrou test, a second-order coefficient of the exact solution & New AI agents, blind, Maxima exact and Python high precision & All agree, and a truncation error in an auxiliary program was found \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 %======================================================================
 \section{The Lean development}\label{app:lean}
