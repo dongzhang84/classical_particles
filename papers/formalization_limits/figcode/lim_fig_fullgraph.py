@@ -9,7 +9,7 @@ FC=''
 src=open('lim_fig_fullgraph_labels.py').read()
 # reuse labels and colours from the full-graph script
 ns={}; exec(src.split("miss=")[0].replace("FC=''","FC='%s'"%FC), ns)
-N,B,lab=ns['N'],ns['B'],ns['lab']
+N,B,LAB=ns['N'],ns['B'],ns['lab']
 col={'O':('#e1d5e7','#9673a6'),'F':('#f4cccc','#a61c00'),'G':('#e6e6e6','#666666'),'E':('#fff2cc','#bf9000'),'B':('#cfe2f3','#1155cc'),'V':('#d9ead3','#38761d')}
 partB_groups={'§5 二阶','§6 精确解'}
 A=set(); Bp=set()
@@ -28,9 +28,11 @@ for i in ('A_Prule','A_ext'):
     A.discard(i); Bp.add(i)
 UNF=4
 main={'eom1','dip0','eom2','T1','psi'}
-def draw(nodes, stubs, out, fs, dashed=False):
-    L=['digraph G {','rankdir=TB; nodesep=0.08; ranksep=0.20; splines=true;',
-       f'node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize={fs}, margin="0.05,0.02", penwidth=1.0];',
+import textwrap
+def draw(nodes, stubs, out, fs, dashed=False, wrap=None):
+    lab = {k: '\n'.join(textwrap.wrap(v.replace('\n', ' '), wrap, break_long_words=False, break_on_hyphens=False)) for k, v in LAB.items()} if wrap else LAB
+    L=['digraph G {','rankdir=TB; nodesep=0.06; ranksep=0.14; splines=true;',
+       f'node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize={fs}, margin="0.06,0.025", penwidth=1.0];',
        'edge [color="#9a9a9a", arrowsize=0.45, penwidth=0.7];']
     for i in sorted(stubs):
         L.append(f'"{i}" [label="{lab[i]}", fillcolor="white", color="#999999", style="rounded,dashed", fontcolor="#666666"];')
@@ -50,5 +52,6 @@ def draw(nodes, stubs, out, fs, dashed=False):
     print(out, 'edges drawn', red.count('->'))
     subprocess.run(['dot','-Tpdf','-o',out],input=red,text=True,check=True)
 stubsB={d for x in N if x['id'] in Bp for d in x['deps'] if d in A}
-draw(A,set(),OUTDIR+'/lim_full_graph_a.pdf',11); draw(Bp,stubsB,OUTDIR+'/lim_full_graph_b.pdf',11,dashed=True)
+# narrower labels make part a fit the portrait page and part b the landscape page
+draw(A,set(),OUTDIR+'/lim_full_graph_a.pdf',11,wrap=13); draw(Bp,stubsB,OUTDIR+'/lim_full_graph_b.pdf',11,dashed=True,wrap=16)
 print('A',len(A),'B',len(Bp),'stubs',len(stubsB), sorted(stubsB))
