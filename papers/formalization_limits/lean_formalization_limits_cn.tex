@@ -561,20 +561,63 @@ Lean 证明了代数部分：三个磁宇称解、电宇称解 $H_0=r$ 和约化
 \addcontentsline{toc}{section}{附录：写给物理学家的 Lean 与 Physlib}
 %======================================================================
 
-本附录写给没有用过证明助手的读者。它展示一条 Lean 定理是什么样子，Mathlib 为本项目提供了什么，以及 Physlib 在本文写作时包含哪些内容。
+本附录写给没有用过证明助手的物理学家。它说明 Lean 检查什么、这种检查为什么可信，怎样读一条定理、怎样写一个证明，Mathlib 和 Physlib 包含什么、是怎样发展起来的，AI 系统在哪里起作用，以及怎样开始。
 
-\paragraph{一条 Lean 定理是什么样子。} 第~\ref{sec:path-first} 节的零阶 Lorentz 力，在我们的开发中是下面这条定理：
+\subsection*{证明助手做什么}
+
+Lean 既是一种编程语言，也是一个证明助手。一个数学陈述写成一个类型，这个陈述的证明是该类型的一个项。一个很小的程序，即内核，检查这个项确实具有这个类型。其余的一切，从帮助写证明的策略，到搜索证明的自动化工具和 AI 系统，都只是提出候选的项，错误的候选会被内核拒绝。所以，对一条已检验定理的信任，建立在内核和定理所用的公理之上，而不在于写出证明的人或程序。在类型论之外，Lean 的数学用到三条公理：命题外延性（\lean{propext}）、选择公理（\lean{Classical.choice}）和商的可靠性（\lean{Quot.sound}）。命令 \lean{\#print axioms T} 列出定理 \lean{T} 所依赖的公理。用占位符 \lean{sorry} 未经证明就承认的陈述会出现在这个列表里，因此不会被忽略。在我们的开发中，94 条定理中的每一条都只依赖这三条标准公理中的若干条。这种检查不能确立的，是定义是否表达了作者的本意。这正是第~\ref{sec:levels} 节的第四个问题。
+
+\subsection*{怎样读一条定理}
+
+第~\ref{sec:path-first} 节的零阶 Lorentz 力，在我们的开发中是下面这条定理：
 \begin{Verbatim}
 theorem L6 (M q a E : ℚ) :
     masterLHS M q ![-2 * a, 0, 0, 0, E, 0] = 0 ↔ M * a = q * E
 \end{Verbatim}
 第一行给定理命名，并声明四个有理数：质量 $M$、电荷 $q$，以及加速度 $a$ 和电场 $E$ 的各一个分量。表达式 \lean{masterLHS M q d} 是主关系的左边，由系数矩阵定义，\lean{![...]} 是近区第一阶的远区数据向量。符号 \lean{↔} 表示“当且仅当”。所以这个陈述说的是，对这些数据，主关系成立当且仅当 $Ma=qE$。证明把左边算成 $-4Ma+4qE$，然后得出结论。如果任何一步有错，内核会拒绝这个文件。陈述中没有任何地方提到物理。\lean{masterLHS} 是否真的是论文中的主关系，是第~\ref{sec:levels} 节的第四个问题，要靠阅读定义来回答，而不是靠 Lean。
 
-\paragraph{Mathlib 提供了什么。} 我们的开发导入了 Mathlib，只用到它的一小部分：精确有理数运算、以有限集为指标的向量和矩阵、用策略 \lean{ring} 和 \lean{linear\_combination} 证明的多项式恒等式，以及在一条定理中用到的渐近记号 $O(\cdot)$。它没有用到 Mathlib 的微分几何。直接陈述场方程需要流形上的洛伦兹度规及其曲率和 Maxwell 方程，而 Mathlib 目前还没有这些（第~\ref{sec:lean} 节）。
+\subsection*{怎样写一个证明}
 
-\paragraph{Physlib 包含什么。} Physlib 前身为 HepLean，后为 PhysLean，它在 Lean 社区中、在 Mathlib 之上构建物理。截至 2026 年 12 月，它的稳定部分包括洛伦兹群和洛伦兹代数、一套带类型的张量指标记号（缩并由类型系统检查）、物理单位和量纲、标准模型及其一些推广的结构（例如反常相消条件、CKM 矩阵和 Higgs 势），以及微扰量子场论的代数部分（例如 Wick 缩并）。它的实验部分已经在单个坐标图上开始了广义相对论，包括度规场及其逆、Christoffel 符号、Riemann 张量、Ricci 张量和 Einstein 张量，以及真空 Einstein 方程。它目前还不包含弯曲时空中的 Maxwell 方程、电磁能动张量、耦合的 Einstein--Maxwell 方程组，或对一个小参数的微扰展开。我们为何直接建立在 Mathlib 之上，见第~\ref{sec:background} 节。
+证明通常用策略来写，策略是一步步变换目标、直到没有剩下需要证明的东西的命令。我们的开发主要依靠几个策略。\lean{ring} 把两边化为标准形式，证明交换环中的恒等式。\lean{field\_simp} 消去分母。\lean{norm\_num} 处理数值事实。\lean{simp} 用一个已知引理的数据库进行改写。\lean{fin\_cases} 把关于一个指标的陈述按取值拆成若干情形。\lean{linear\_combination e} 则证明形如 $X=0$ 的目标可以由前提 $h_k$ 推出，方法是用 \lean{ring} 检查 $X$ 减去前提的组合 $e$ 恒等于零。证书就是靠最后这个策略起作用的。下面这条定理来自我们的开发，它说二阶加速度 \lean{a2\_x} 的条件可以由三阶近区方程组中的五条方程推出，这五条方程都不含背景场与一阶数据的乘积（前提有删节）：
+\begin{Verbatim}
+theorem S12' (M q A_1_2_x ... a2_x : ℚ)
+    (h0 : -(2*A_1_2_x) = 0) (h6 : 2*D_1_2_x - 2*F_1_2_x = 0)
+    (h58 : ... = 0) (h60 : ... = 0) (h62 : ... = 0) :
+    M * a2_x - q * E2_x
+      + (q^2 - M^2) / 6 * (E_1_2_x + 2 * F_1_2_x) = 0 := by
+  linear_combination ((-19*M^2 + 7*q^2)/48) * h0
+    + (-((q - M)*(M + q))/16) * h6
+    + (-5/6) * h58 + (-1/6) * h60 + (1/6) * h62
+\end{Verbatim}
+这五个系数是由计算机代数系统找到的。找出它们是困难的部分，而 Lean 不需要知道它们是怎么找到的。它只检查结论减去前提的这一组合恒等于零。Mathlib 的策略 \lean{polyrith} 也是这样工作的，它调用外部系统求系数，把检查留给 Lean。
 
-\paragraph{入门。} Lean 及其文档见 \url{https://lean-lang.org}，Mathlib 及其文档见 \url{https://leanprover-community.github.io}，Physlib 见 \url{https://github.com/leanprover-community/physlib}。在项目仓库中，\lean{lake build} 在一分钟内编译全部 94 条定理，然后脚本 \lean{check.sh} 用 \lean{\#print axioms} 确认每条定理只依赖三条标准公理。
+\subsection*{Mathlib}
+
+Lean 由 Leonardo de Moura 于 2013 年在微软研究院创建。它的第四版于 2021 年发布，是一次重新实现，同时也是一门通用编程语言~\cite{deMouraUllrich2021}。自 2023 年起，Lean 的开发由 Lean 专项研究组织（Lean FRO）主持。Mathlib 是 Lean 社区在它之上建立的数学库。它于 2017 年作为 Lean~3 的库开始建设~\cite{Mathlib2020}，在 2021 至 2023 年间移植到 Lean~4，此后稳步增长。在本文写作时，它包含 143,147 个定义和 299,148 条定理，由 772 位贡献者完成~\cite{mathlibStats}。Mathlib 是一个统一的库，有统一的约定。每一项贡献在并入之前都要经过审核，而对一个定义的修改，只有在依赖它的一切仍能编译时才会被接受。正因为如此，取自 Mathlib 的定义所能获得的信任，是为一篇论文专门写的定义所不能获得的（第~\ref{sec:physmath} 节）。
+
+这个库覆盖了研究生课程中的大部分数学。代数方面，有群、环、域、模、线性代数和表示论。分析方面，有实分析与复分析、赋范空间与内积空间、Fréchet 导数、Lebesgue 积分与 Bochner 积分，以及傅里叶变换。它还有测度论与概率论、一般拓扑、数论、组合数学和范畴论。常微分方程方面，有 Picard--Lindelöf 存在定理和 Grönwall 不等式。几何方面，有光滑流形、切丛和李群。渐近分析方面，有大 $O$ 和小 $o$ 记号及其运算。
+
+Mathlib 也已经证明它能承载研究级的数学。2019 年，Buzzard、Commelin 和 Massot 在其中定义了 perfectoid 空间~\cite{BuzzardCommelinMassot2020}。2020 年，Scholze 向社区提出挑战，要求检验他与 Clausen 在凝聚态数学（condensed mathematics）中的一条核心定理，“液态张量实验”于 2022 年 7 月完成了这一证明~\cite{LTE2022}。2023 年，多项式 Freiman--Ruzsa 猜想在被证明后几周之内就完成了形式化~\cite{PFR2023}。费马大定理的形式化正在进行~\cite{FLT2023}，八维最优球堆积已经完成形式化~\cite{Hariharan2026}。这些项目都用蓝图来组织，也就是第~\ref{sec:recommend} 节所说的依赖图~\cite{Massot2021}。
+
+我们的开发只用到 Mathlib 的一小部分：精确的有理数运算、以有限集为指标的向量和矩阵、多项式恒等式，以及在一条定理中用到的 $O(\cdot)$ 记号。它没有用到 Mathlib 的微分几何。直接陈述场方程，需要流形上的洛伦兹度规及其曲率、其上的 Maxwell 方程，以及双曲型偏微分方程的理论，而 Mathlib 目前还没有这个问题所需形式的这些内容。
+
+\subsection*{Physlib}
+
+Physlib 是 Lean 社区的物理库。它由 Joseph Tooby-Smith 于 2024 年 4 月以 HepLean 之名创建，目标是把高能物理写进 Lean~\cite{ToobySmith2025}。随着范围扩展到物理的其他领域，它改名为 PhysLean，此后又更名为 Physlib，与量子信息库 Lean-QuantumInfo 合并，并由 Lean 社区托管~\cite{Physlib}。它建立在 Mathlib 之上，沿用同样的审核做法。它需要而 Mathlib 尚缺的数学，例如变分法、分布和 Levi-Civita 符号，先在 Physlib 中发展，成熟后再并入 Mathlib。
+
+Physlib 分为三部分。核心部分也叫 Physlib，收录经过严格审核的内容，并限于主流物理。PhyslibAlpha 的审核标准较低，用于快速开发，接受由人或 AI 系统写出的大规模贡献。QuantumInfo 保持自己的约定，同时正在向核心部分靠拢。核心部分按领域组织，从文件名就能看出各领域进展到了哪里。经典力学有拉格朗日力学和哈密顿力学、谐振子和阻尼振子、单摆、刚体、轨道力学、散射和波动方程。电磁学有电荷、电流和平直时空中的 Maxwell 方程，包括点粒子的分布源。量子力学有 Hilbert 空间和算符、谐振子、氢原子、无限深方势阱、方势垒和量子比特。量子场论有反常相消、带 Wick 缩并的微扰论和 QED。粒子物理有标准模型及其若干扩展、味物理和中微子。相对论有洛伦兹群和庞加莱群、SL(2,$\mathbb C$)、旋量、Clifford 代数、因果结构，以及由类型系统检查缩并的张量指标记号~\cite{ToobySmith2024}。此外还有经典场论、统计力学、热力学、宇宙学（FLRW 度规）、凝聚态、弦论、流体力学以及单位与量纲等目录。
+
+其中一些结果超出了教科书的范围。对双 Higgs 二重态势稳定性条件的形式化，发现了文献中的一个错误~\cite{ToobySmith2026}，QuantumInfo 中有广义量子 Stein 引理的证明~\cite{Meiburg2025}。Physlib 还有一个在精神上与我们的依赖图相近的机制。尚未形式化的陈述，可以作为“非形式定义”或“非形式引理”录入，用文字记录它的内容，并列出它预期依赖的结果。这样，这个库保留着一张图，标明还有什么有待形式化，以及各部分如何相连。
+
+广义相对论还处在早期阶段。核心部分对它只有一份规划。PhyslibAlpha 中有坐标卡上的度规、它的 Christoffel 符号和曲率、Einstein 张量、真空 Einstein 方程，以及球对称度规。弯曲时空中的 Maxwell 方程、耦合的 Einstein--Maxwell 方程组，以及对小参数的展开，目前还没有。用场来陈述我们的问题，需要的正是这些，这也是我们的开发直接建立在 Mathlib 之上的原因（第~\ref{sec:lean} 节）。项目网站是 \url{https://physlib.io}，新来者可以在那里找到待解决的问题和任务清单。
+
+\subsection*{AI 与 Lean}
+
+语言模型现在能以竞赛数学的水平写出 Lean 证明~\cite{Hubert2025,Achim2025}，并完成了研究级的形式化~\cite{Hariharan2026}。在物理中，它们能解出一部分教科书题目~\cite{Li2025,Zhang2026}。由于内核检查每一个证明，AI 系统写的证明和人写的证明同样可信。风险转移到了陈述和定义上，它们可能偏离原文的意思~\cite{Meadows2026}，或者在一切都能编译的情况下选错对象~\cite{Ilin2026}。所以，随着 AI 系统写出越来越多的证明，第~\ref{sec:levels} 节的第四个问题，即形式陈述是否表达了所要的断言，变得更重要，而不是更不重要。
+
+\subsection*{怎样开始}
+
+Lean 通过它的版本管理器 \lean{elan} 安装，编辑器支持在 VS Code 中运行，两者都在 \url{https://lean-lang.org} 上有说明。Natural Number Game 通过简短的练习教会策略的写法，\emph{Theorem Proving in Lean~4} 讲解这门语言，\emph{Mathematics in Lean} 教人使用 Mathlib。问题可以在 Lean 的 Zulip 聊天室中提出，那里有 Physlib 的频道。要检查我们的开发，在仓库的 \path{lean/} 目录下运行 \lean{lake exe cache get} 和 \lean{lake build}，再运行 \lean{./check.sh}。Mathlib 缓存就位后，编译全部 94 条定理不到一分钟。脚本确认编译没有警告、源码没有声明公理，并确认每条定理只依赖三条标准公理。
 
 \bibliographystyle{unsrtnat}
 \bibliography{lean_limits}
