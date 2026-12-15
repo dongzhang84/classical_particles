@@ -10,5 +10,6 @@
 | lim_fig_graph.py | lim_eom1_graph.pdf（一阶方程上游的依赖图，需要 graphviz 的 dot 与 tred） |
 | lim_fig_schematics.py | lim_questions.pdf、lim_counts.pdf、lim_pipeline.pdf、lim_jets.pdf、lim_layers.pdf |
 | lim_fig_workflow.py | lim_workflow.pdf（5.3 节的六步验证流程，读取 lim_fig_schematics_style.py 中的配色和画框函数） |
+| lim_fig_modeling.py | lim_modeling.pdf（5.3 节建模层：一句物理的话经三个建模决定变成一条定理，以本文一阶结果为例） |
 | lim_fig_schematics_style.py | 示意图共用的配色、box、arrow，从 lim_fig_schematics.py 开头抽出 |
 | lim_nodes.json | 两个脚本共用的节点数据 |
