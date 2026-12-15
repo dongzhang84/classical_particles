@@ -6,6 +6,10 @@
 
 ## 2026-12-14
 
+### 形式化边界短文：摘要第一句
+
+- 摘要第一句由"机器检验过的证明，对一篇理论物理论文到底确立了什么？"改为"一篇理论物理论文能被形式化验证吗？"，与标题、结论一致。其余不变（用户认为现有摘要比重写稿好）。英文同步。
+
 ### 形式化边界短文：附录扩写
 
 - 附录从四小段扩为七小节：证明助手做什么（内核、三条公理、#print axioms、sorry）；怎样读一条定理（原 L6 例子）；怎样写一个证明（常用策略，证书实例 S12'，取自 lean/ChargedBH/CrossCert.lean，前提有删节）；Mathlib（Lean 与 Mathlib 的历史、规模 143,147 定义/299,148 定理/772 贡献者、审核机制、覆盖领域、研究级成果 perfectoid/液态张量/PFR/FLT/球堆积、本文用了什么缺什么）；Physlib（HepLean→PhysLean→Physlib 及与 Lean-QuantumInfo 合并、三部分、各领域内容、超出教科书的结果、非形式定义/引理机制、广义相对论现状）；AI 与 Lean；怎样开始。事实均已核对：Crossref（Lean 4、Mathlib、perfectoid、HepLean）、mathlib.org 统计页、LTE 公告、Physlib 仓库目录与提交记录。新增文献 deMouraUllrich2021、BuzzardCommelinMassot2020、LTE2022、mathlibStats，Mathlib 沿用已有的 Mathlib2020。中文版同步。英文 37 页、中文 36 页，无 Overfull，无未定义引用。
