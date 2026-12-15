@@ -6,6 +6,17 @@
 
 ## 2026-12-15
 
+### 形式化边界短文：修订报告 1 第三部分按作者意见处理
+
+- 第 100 行 "while ours mostly does not" 改为 "while most of the case paper's argument does not"（中文同步）。第 72 行与 3.3 的四个黑体段首按作者意见不改。
+- 补引用：重正化假设（LinzFriedmanWiseman2014b，两处）、MiSaTaQuWa（MinoSasakiTanaka1997、QuinnWald1997）、DeWitt--Brehme--Hobbs（DeWittBrehme1960、Hobbs1968）、Gralla2012、Bonnor1993。表 1 的 Physlib 现状改引 Physlib。
+- bib：Physlib 的 note 补 HepLean；Hubert2025、Schmoetten2022 补卷号和页码；页码统一为起止页（Crossref 核对）；文件头注释改为新标题。Hariharan2026 经 arXiv 核对，题名未变，摘要写明 2026 年 2 月已完成验证，不改。
+- Lean 发现的错误计入 `rn_iso` 余项中漏掉的负号：表 6 增一行，错误总数改为十个、Lean 发现两个（摘要、4.5、结论），4.5 第三点补一句。
+- 4.1 与结论："三项不依赖于方法的检验"改为"两项不依赖于方法的检验和一项自洽检验"，纯规范检验注明为系数矩阵的自洽检验。
+- 结论中"定义是否忠实"的例子由偶极方程改为第四次重算的规格错误（固定的半径），5.2 保留偶极例子。
+- 5.3 结尾删去重复的三句，改为"接下来要做的有四件事"。结论"explicit hypotheses"改为"explicit inputs"。附录 perfectoid 改为建立在 Mathlib 之上，"都用蓝图组织"限定为其中后来的几项。
+- 中英两版同步。英文 38 页、中文 37 页，无 Overfull，无未定义引用。修订报告第三部分与第五部分清单相应打勾。
+
 ### 形式化边界短文：修订报告 1 第二部分（中文版）已改
 
 - 5.3 中指案例论文的"本文"改为"案例论文"（单位、二阶结果、解族假设、系数矩阵四处），引言"本文研究的这个推导"改为"这篇论文"。5.1 开头补"从公理到结论"，"本节"改"本小节"。
