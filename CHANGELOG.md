@@ -6,6 +6,10 @@
 
 ## 2026-12-14
 
+### 形式化边界短文：5.3 加流程图（图 10）
+
+- 新图 `figures/lim_workflow.pdf`（候选 C，用户选定，英文图中英两版共用）：自上而下六步，第 3 步分出五类检查（配色同依赖图），第 5 步红色虚线回到第 1 步（隐藏的选择成为新节点），第 6 步分出报告的四部分，最后一项"没有被任何检查覆盖的前提"标红。放在六步列表之后，正文"我们提出下面的流程"处引用。脚本 `figcode/lim_fig_workflow.py`，共用样式抽到 `figcode/lim_fig_schematics_style.py`，README 同步。英文 33 页、中文 32 页，无 Overfull，无未定义引用。
+
 ### 形式化边界短文：5.3 首段加 blueprint、六步改成编号列表
 
 - 首段补充：数学的形式化项目也用依赖图（blueprint），但那是形式化的计划，全部进 Lean 后由 Lean 检查依赖、图不再需要。我们不叫 blueprint，因为许多节点不打算进 Lean，物理中图作为证据记录保留。新增文献 Massot2021（leanblueprint）、PFR2023、FLT2023，均为 GitHub 仓库并已核实。
