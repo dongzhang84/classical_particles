@@ -6,6 +6,10 @@
 
 ## 2026-12-14
 
+### 形式化边界短文：摘要最后一句
+
+- "一张标出每一个剩余前提的依赖图"改为"一张依赖图，标出每个结论还依赖哪些没有被检验的前提"；英文 "a dependency graph that locates every remaining premise" 改为 "a dependency graph that shows, for every conclusion, which premises it still rests on without a check"。
+
 ### 形式化边界短文：中文摘要一句
 
 - "随后我们按障碍的性质，对没有进入 Lean 的 62 个结论分类。分界线并不在数学和物理之间。它把三类东西分开。"改为用户给定的"随后我们按进不了 Lean 的原因，把没有进入 Lean 的 62 个结论分成三类讨论。"，删去"分界线不在数学和物理之间"（用户认为有误导）。英文版与引言中的同一说法待用户定。
