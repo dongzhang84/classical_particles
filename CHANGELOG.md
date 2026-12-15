@@ -6,6 +6,10 @@
 
 ## 2026-12-14
 
+### 形式化边界短文：删去附录 A，唯一附录不编号
+
+- 附录 A（Lean 开发）删去：其中 94 条定理的六组分类挪到"数据与代码"一节，审计脚本与 CI 正文 2.1、3.3 已讲。原附录 B 改为不编号的"Appendix: Lean and Physlib for physicists"（中文"附录：写给物理学家的 Lean 与 Physlib"），引言结构段和 2.1 节中的引用相应改为"the Appendix / 附录"。中文版同步。
+
 ### 形式化边界短文：数据与代码改为公开地址
 
 - 原文"尚未公开，可向作者索取"已过时（仓库已公开）。改为给出仓库地址 https://github.com/dongzhang84/classical_particles 和四样材料所在目录：依赖图 verif_blueprint.md、Lean 在 lean/、规格和报告在 verification/blind/、程序在 derivations/p1/。已核对四处都在仓库中。打版本标签和加许可证待用户决定，未做。中文版同步。英文 35 页、中文 34 页，无 Overfull，无未定义引用。
