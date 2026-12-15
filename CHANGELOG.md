@@ -6,6 +6,10 @@
 
 ## 2026-12-14
 
+### 形式化边界短文：全文"机械/机器"措辞
+
+- 指形式证明或 Lean 检查的 7 处改为"形式化"（引言两处、5.1 一处 machine-checked proof → formal proof / 形式化证明，2.4 一处，3.1 与 5.3 流程第 4 步"边由 Lean 形式化地检查"，图 9 图注）。"不在任何机械检查之内"4 处（4.1–4.4，指既未进 Lean 也未重算的节点）改为"自动化检查"，因为重算是自动化而非形式化的。中文版同步。全文已无 mechanical/machine、机械/机器。
+
 ### 形式化边界短文：摘要第一句与"机械"措辞
 
 - 摘要第一句定为与标题一致的"Can a physics paper be formally verified? / 一篇物理论文能被形式化验证吗？"。摘要中"checked mechanically / 机械地检验"改为"checked formally / 形式化地检验"。全文其余"mechanical/machine、机械/机器"待用户逐条审定，未改。
