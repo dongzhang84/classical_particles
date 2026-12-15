@@ -6,6 +6,10 @@
 
 ## 2026-12-14
 
+### 形式化边界短文：5.1 一句措辞
+
+- "A physical derivation starts from assumptions of a different kind." 改为 "A physical theory is usually built from assumptions of a different kind."，中文"物理推导从另一种假设出发"改为"物理理论的建立一般需要从另一种假设出发"。
+
 ### 形式化边界短文：5.1 开头按用户的句子改写
 
 - 5.1 首段改为："为什么一篇数学论文可以用 Lean 进行形式化检验，形成一个完整的闭环？本节讨论为什么数学论文可以这样做，而物理论文却不行，需要用不同的方法来验证。差别首先在于前提。"英文版对应。两版无 Overfull。
