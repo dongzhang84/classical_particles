@@ -152,15 +152,13 @@ Our aim is to verify the four results of Sec.~\ref{sec:results}. None of them is
 
 Take the first-order equation of motion, Eq.~\eqref{eq:eom1case}. The last step of its derivation obtains it from the solvability condition of the near-zone equations, given the coefficient matrix of those equations and the far-zone data. The first thing to ask is therefore whether the conclusion follows from these inputs. The inputs are themselves the outputs of long calculations, so the next thing to ask is whether they were calculated correctly. Further back, the calculations start from premises: that a family of solutions with the assumed limits exists, that its far- and near-zone expansions are valid and match, and that the field is split into singular and regular parts in the right way. One must also ask, then, whether these premises apply to the physical system. Finally, wherever a step is checked formally, it has first been written in a formal language, and one must ask whether what was written is what the paper says. The same backward reading applies to the other three results.
 
-In summary, verifying the results means answering four questions.
-
-The first question is whether the conclusion follows from the inputs. This is the question of whether the deduction itself is correct.
-
-The second question is whether the inputs were calculated correctly. A correct deduction from a wrong input gives a wrong conclusion, and a theorem that takes a calculated object as given says nothing about whether that object is right.
-
-The third question is whether the premises apply to the physical system in the regime of interest. Does the assumed family of solutions exist? Is a matched asymptotic expansion valid? Is the chosen split into singular and regular fields the physically right one? If the deduction and the calculations are correct but a premise fails, the conclusion holds only for a model that does not describe the system. The exact-solution test of Sec.~\ref{sec:results} shows that the last of these questions is a real one at second order.
-
-The fourth question is whether a formal statement expresses the intended claim. In our project, the second-order equation of motion, a formula with many terms, becomes in Lean an identity between two algebraic expressions. Whether these expressions really are the equation of the paper, with the right fields, signs, and orders of approximation, depends on how they were written down. A proof of the identity does not answer this.
+In summary, verifying the results means answering four questions:
+\begin{itemize}
+\item The first question is whether the conclusion follows from the inputs. This is the question of whether the deduction itself is correct.
+\item The second question is whether the inputs were calculated correctly. A correct deduction from a wrong input gives a wrong conclusion, and a theorem that takes a calculated object as given says nothing about whether that object is right.
+\item The third question is whether the premises apply to the physical system in the regime of interest. Does the assumed family of solutions exist? Is a matched asymptotic expansion valid? Is the chosen split into singular and regular fields the physically right one? If the deduction and the calculations are correct but a premise fails, the conclusion holds only for a model that does not describe the system. The exact-solution test of Sec.~\ref{sec:results} shows that the last of these questions is a real one at second order.
+\item The fourth question is whether a formal statement expresses the intended claim. In our project, the second-order equation of motion, a formula with many terms, becomes in Lean an identity between two algebraic expressions. Whether these expressions really are the equation of the paper, with the right fields, signs, and orders of approximation, depends on how they were written down. A proof of the identity does not answer this.
+\end{itemize}
 
 The four questions call for different kinds of evidence. Section~\ref{sec:method} describes how each was addressed in this project.
 

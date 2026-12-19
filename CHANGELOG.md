@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-19
+
+### 形式化边界短文：2.4 节四个问题改为列表
+
+- "In summary, verifying the results means answering four questions"改为冒号，其后四段改成 itemize 列表，每条保留原文（"The first question is……"等）。中文"综上，验证这些结论要回答四个问题"同样改为冒号加列表。最后一句"这四个问题需要不同种类的证据"在列表之后单独成段。
+
 ## 2026-12-16
 
 ### 形式化边界短文：2.4 节注明案例论文的式号
