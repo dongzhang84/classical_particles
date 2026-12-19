@@ -21,10 +21,11 @@ def arrow(ax, p, q, text=None, rad=0.0):
 def fig_questions():
     Q = ['Does the conclusion follow\nfrom the inputs?', 'Are the inputs\ncorrectly calculated?',
          'Do the premises apply to\nthe physical system and regime?', 'Does the formal statement\nexpress the intended claim?']
-    T = ['Human and\nAI review', 'Independent\nrecomputation', 'Lean\nproof', 'Analysis, exact\nsolutions, limits']
+    # 列按问题的顺序排，主要检查（实心圆）落在对角线上
+    T = ['Lean\nproof', 'Independent\nrecomputation', 'Analysis,\nexact solutions,\nlimits', 'Human and\nAI review']
     # 2 = primary, 1 = partial, 0 = none
-    M = [[1, 0, 2, 0], [1, 2, 1, 0], [1, 0, 0, 2], [2, 0, 0, 1]]
-    fig, ax = plt.subplots(figsize=(7.2, 3.9))
+    M = [[2, 0, 0, 1], [1, 2, 0, 1], [0, 0, 2, 1], [0, 0, 1, 2]]
+    fig, ax = plt.subplots(figsize=(8.0, 4.1))
     for i in range(4):
         for j in range(4):
             v = M[i][j]; x, y = j, 3 - i
