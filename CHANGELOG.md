@@ -6,6 +6,10 @@
 
 ## 2026-12-19
 
+### 形式化边界短文：3.2 节"重算了五次"一句
+
+- "The large calculations were recomputed five times"改为"…recomputed in five runs, each covering a different group of them"，中文"共重算了五次"改为"分五轮重算，每轮重算其中不同的一组"，避免读成每个计算算了五遍。表 4 英文 caption 的"rounds"改为"runs"，与正文和表头一致。其余不动。
+
 ### 形式化边界短文：表 4（五轮独立重算）改写
 
 - caption 改为"五轮独立重算。每一轮重算一组不同的大计算，表中列出每轮覆盖的节点数，以及讨论这些结果的小节"，说明这是五批不同的计算，不是同一套流程。
