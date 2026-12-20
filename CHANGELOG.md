@@ -6,6 +6,10 @@
 
 ## 2026-12-19
 
+### README：加上形式化边界短文
+
+- README 加一段"形式化边界短文已完成（2026-12-19）"，列出中英 PDF 和两轮修订报告，注明计划 12-20 发布于 dongxiv。验证段"24 个经五轮独立复算"改为"24 个经独立复算或核对（其中 22 个在五轮重算中，另两个单独核对）"，与论文表 2、表 4 一致。
+
 ### 形式化边界短文：终检
 
 - 对照修订报告 1、2 和全文数字做终检，无硬伤。英文语言检查改三处：5.1 节"a step that needs something more turns it into an explicit hypothesis"改为"anything more that a step needs must be stated as an explicit hypothesis"；引言首句"changing in scale"改为"growing quickly in scale"，与中文和后文一致；摘要"have an algebraic content"去掉冠词。中文附录删一个多余空格。

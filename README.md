@@ -21,7 +21,15 @@
 | [`docs/README.md`](docs/README.md) | 全部文档的索引：按主题分两个文件夹，`charged_bh_motion/`（第一篇的问题、背景、验证材料）和 `numerics/`（第二篇耦合自力数值的计划书） |
 | [`CHANGELOG.md`](CHANGELOG.md) | 每一步做了什么、得到什么、还欠什么 |
 
-验证已完成（2026-12-02）：97 个结论节点中 35 个在 Lean 中证明（94 条定理，GitHub Actions 自动检查），24 个经五轮独立复算，其余为假设、文献和文中论证，没有只经我们自己程序计算的节点。计划与进度见 [`docs/charged_bh_motion/verification/verif_plan.md`](docs/charged_bh_motion/verification/verif_plan.md)，结论依赖图见 [`docs/charged_bh_motion/verification/verif_blueprint.md`](docs/charged_bh_motion/verification/verif_blueprint.md)，盲重算的规格与比对报告见 [`docs/charged_bh_motion/verification/blind/verif_blind_spec.md`](docs/charged_bh_motion/verification/blind/verif_blind_spec.md)、[`docs/charged_bh_motion/verification/blind/verif_blind_report.md`](docs/charged_bh_motion/verification/blind/verif_blind_report.md)。形式化做到了什么、做不到什么，见内部报告 [`docs/charged_bh_motion/verification/verif_formalization_limits.md`](docs/charged_bh_motion/verification/verif_formalization_limits.md)。
+验证已完成（2026-12-02）：97 个结论节点中 35 个在 Lean 中证明（94 条定理，GitHub Actions 自动检查），24 个经独立复算或核对（其中 22 个在五轮重算中，另两个单独核对），其余为假设、文献和文中论证，没有只经我们自己程序计算的节点。计划与进度见 [`docs/charged_bh_motion/verification/verif_plan.md`](docs/charged_bh_motion/verification/verif_plan.md)，结论依赖图见 [`docs/charged_bh_motion/verification/verif_blueprint.md`](docs/charged_bh_motion/verification/verif_blueprint.md)，盲重算的规格与比对报告见 [`docs/charged_bh_motion/verification/blind/verif_blind_spec.md`](docs/charged_bh_motion/verification/blind/verif_blind_spec.md)、[`docs/charged_bh_motion/verification/blind/verif_blind_report.md`](docs/charged_bh_motion/verification/blind/verif_blind_report.md)。形式化做到了什么、做不到什么，见内部报告 [`docs/charged_bh_motion/verification/verif_formalization_limits.md`](docs/charged_bh_motion/verification/verif_formalization_limits.md)。
+
+**形式化边界短文已完成（2026-12-19）**：*Can a Theoretical Physics Paper Be Formally Verified? The Case of a Small Charged Black Hole*（中文《理论物理论文能被形式化验证吗？以带电小黑洞为例》），以上面这篇论文为案例，讨论一篇理论物理论文能在多大程度上被形式化验证。英文 38 页，中文 37 页，计划 2026-12-20 发布于 dongxiv。
+
+| 文件 | 说明 |
+|---|---|
+| [`papers/formalization_limits/lean_formalization_limits_en.pdf`](papers/formalization_limits/lean_formalization_limits_en.pdf) | 英文版（公开版） |
+| [`papers/formalization_limits/lean_formalization_limits_cn.pdf`](papers/formalization_limits/lean_formalization_limits_cn.pdf) | 中文版 |
+| [`papers/formalization_limits/revise_report_1.md`](papers/formalization_limits/revise_report_1.md)、[`revise_report_2.md`](papers/formalization_limits/revise_report_2.md) | 两轮修订报告，全部处理完毕 |
 
 审阅：中文版第 1–7 节和附录经 Codex 逐节复核、订正；英文版由 Codex 翻译，逐节与中文对照过公式、表格、标号和引用。
 
