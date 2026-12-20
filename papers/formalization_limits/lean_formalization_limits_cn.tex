@@ -241,17 +241,17 @@ Lean 陈述所用的定义 & 已知解检验、随机数值检验、审阅 & 用
 
 \begin{table}[!tbp]
 \centering\small
-\caption{五次独立重算。}
+\caption{五轮独立重算。每一轮重算一组不同的大计算，表中列出每轮覆盖的节点数，以及讨论这些结果的小节。}
 \label{tab:runs}
-\begin{tabular}{p{0.04\textwidth}p{0.31\textwidth}p{0.25\textwidth}p{0.27\textwidth}}
+\begin{tabular}{p{0.04\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}}
 \toprule
-次 & 范围 & 计算者与方法 & 结果 \\
+轮 & 重算的计算 & 计算者与方法 & 结果 \\
 \midrule
-1 & 背景展开、135 个元素的系数矩阵、一阶近区解和源 & 新 AI 代理，盲算，Maxima \lean{ctensor}，精确有理数 & 全部元素一致 \\
-2 & 偶极方程及其解、真空二阶条件、$\ell=2$ 潮汐解、质量通量 & 新 AI 代理，盲算，Maxima 精确运算 & 全部一致，并发现论文中一个归属错误的方程 \\
-3 & 电真空中背景场与一阶数据之间的交叉项 & 新 AI 代理，盲算，Maxima 精确运算 & 含二阶加速度的条件精确一致 \\
-4 & 精确解检验、对早期工作的订正、二阶单极响应 & 另一个 AI 系统，程序隔离但读过论文，精确运算与高精度数值 & 修正一处规格错误和一处未写明的规范后一致，留下三项待完成 \\
-5 & 三个待完成项：一个只含背景的近区项、它的 Majumdar--Papapetrou 检验、精确解的一个二阶系数 & 新 AI 代理，盲算，Maxima 精确运算与 Python 高精度 & 全部一致，并发现一个辅助程序中的截断错误 \\
+1 & 一阶链：背景黑洞、135 个元素的系数矩阵、一阶近区解及其源（7 个节点，第~\ref{sec:path-first} 节） & 新 AI 代理，盲算，Maxima \lean{ctensor}，精确有理数 & 全部元素一致 \\
+2 & 黑洞对均匀外场的响应（决定是否产生诱导偶极）、真空二阶条件、对潮汐场的响应、质量通量（6 个节点，第~\ref{sec:path-dipole}、\ref{sec:path-second} 节） & 新 AI 代理，盲算，Maxima 精确运算 & 全部一致，并发现论文中一个归属错误的方程 \\
+3 & 电真空二阶：背景场与一阶数据之间的交叉项（1 个节点，第~\ref{sec:path-second} 节） & 新 AI 代理，盲算，Maxima 精确运算 & 含二阶加速度的条件精确一致 \\
+4 & 精确解检验、对早期工作的订正、二阶单极响应（5 个节点，第~\ref{sec:path-exact}、\ref{sec:findings} 节） & 另一个 AI 系统，程序隔离但读过论文，精确运算与高精度数值 & 修正一处规格错误和一处未写明的规范后一致，留下三项待完成 \\
+5 & 第 4 轮留下的三项：一个只含背景的近区项、它的 Majumdar--Papapetrou 检验、精确解的一个二阶系数（3 个节点，第~\ref{sec:path-second}、\ref{sec:path-exact} 节） & 新 AI 代理，盲算，Maxima 精确运算与 Python 高精度 & 全部一致，并发现一个辅助程序中的截断错误 \\
 \bottomrule
 \end{tabular}
 \end{table}

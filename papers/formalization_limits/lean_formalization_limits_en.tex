@@ -260,17 +260,17 @@ Two risks need to be kept apart. A calculator who has seen the expected answer c
 
 \begin{table}[!tbp]
 \centering\small
-\caption{The five independent recomputations.}
+\caption{The five rounds of independent recomputation. Each round recomputed a different group of large calculations, listed with the nodes it covers and the section where the results are discussed.}
 \label{tab:runs}
-\begin{tabular}{p{0.04\textwidth}p{0.31\textwidth}p{0.25\textwidth}p{0.27\textwidth}}
+\begin{tabular}{p{0.04\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}}
 \toprule
-Run & Scope & Calculator and method & Outcome \\
+Run & Calculations recomputed & Calculator and method & Outcome \\
 \midrule
-1 & Background expansion, the 135-entry coefficient matrix, first-order near-zone solution and source & New AI agent, blind, Maxima \lean{ctensor} with exact rationals & All entries agree \\
-2 & Dipole equations and solutions, vacuum second-order condition, $\ell=2$ tidal solution, mass flux & New AI agent, blind, Maxima with exact arithmetic & All agree, and one misattributed equation in the paper was found \\
-3 & Cross terms between background fields and first-order data in electrovacuum & New AI agent, blind, Maxima with exact arithmetic & The condition containing the second-order acceleration agrees exactly \\
-4 & Exact-solution tests, corrections to earlier work, second-order monopole response & Another AI system with isolated programs that had read the paper, exact and high-precision numerics & Agree after one specification error and one unstated gauge were fixed, with three items left open \\
-5 & The three open items: a background-only near-zone term, its Majumdar--Papapetrou test, a second-order coefficient of the exact solution & New AI agents, blind, Maxima exact and Python high precision & All agree, and a truncation error in an auxiliary program was found \\
+1 & First-order chain: the background black hole, the 135-entry coefficient matrix, the first-order near-zone solution and its source (7 nodes, Sec.~\ref{sec:path-first}) & New AI agent, blind, Maxima \lean{ctensor} with exact rationals & All entries agree \\
+2 & Response of the black hole to a uniform external field, which decides whether a dipole is induced, the vacuum second-order condition, the response to a tidal field, and the mass flux (6 nodes, Secs.~\ref{sec:path-dipole} and~\ref{sec:path-second}) & New AI agent, blind, Maxima with exact arithmetic & All agree, and one misattributed equation in the paper was found \\
+3 & Second order in electrovacuum: cross terms between the background fields and the first-order data (1 node, Sec.~\ref{sec:path-second}) & New AI agent, blind, Maxima with exact arithmetic & The condition containing the second-order acceleration agrees exactly \\
+4 & Exact-solution tests, corrections to earlier work, and the second-order monopole response (5 nodes, Secs.~\ref{sec:path-exact} and~\ref{sec:findings}) & Another AI system with isolated programs that had read the paper, exact and high-precision numerics & Agree after one specification error and one unstated gauge were fixed, with three items left open \\
+5 & The three items left open by run 4: a background-only near-zone term, its Majumdar--Papapetrou test, and a second-order coefficient of the exact solution (3 nodes, Secs.~\ref{sec:path-second} and~\ref{sec:path-exact}) & New AI agents, blind, Maxima exact and Python high precision & All agree, and a truncation error in an auxiliary program was found \\
 \bottomrule
 \end{tabular}
 \end{table}
