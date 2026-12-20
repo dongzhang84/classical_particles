@@ -6,6 +6,10 @@
 
 ## 2026-12-19
 
+### 形式化边界短文：终检
+
+- 对照修订报告 1、2 和全文数字做终检，无硬伤。英文语言检查改三处：5.1 节"a step that needs something more turns it into an explicit hypothesis"改为"anything more that a step needs must be stated as an explicit hypothesis"；引言首句"changing in scale"改为"growing quickly in scale"，与中文和后文一致；摘要"have an algebraic content"去掉冠词。中文附录删一个多余空格。
+
 ### 形式化边界短文：3.2 节"重算了五次"一句
 
 - "The large calculations were recomputed five times"改为"…recomputed in five runs, each covering a different group of them"，中文"共重算了五次"改为"分五轮重算，每轮重算其中不同的一组"，避免读成每个计算算了五遍。表 4 英文 caption 的"rounds"改为"runs"，与正文和表头一致。其余不动。
