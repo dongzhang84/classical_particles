@@ -4,7 +4,7 @@ Dec 7, 2026 · @Dong Zhang（2026-12-21 修订：核心对照、检验体系、�
 
 本项目第一次在 Reissner–Nordström（RN）黑洞背景中数值求解带电小天体的完全耦合一阶自力，给出具体数字，并回答现有做法偏了多少：迄今 RN 中的自力结果只算电磁自力，忽略了引力自力以及引力与电磁通过背景电场的耦合。运动方程本身是已知的（Zimmerman–Poisson 2014，第一篇论文从场方程推出了它），本项目的新意在于把它解出来，并用精确解、极限和 MP 平衡点严格检验。
 
-拟作为系列第三篇论文。前两篇：*The Motion of a Small Charged Black Hole in Electrovacuum*（dongxiv:2612.0001），以及以它为案例的形式化边界短文 *Can a Theoretical Physics Paper Be Formally Verified? The Case of a Small Charged Black Hole*（dongxiv，2026-12-20）。
+拟作为系列第三篇论文。前两篇：*The Motion of a Small Charged Black Hole in Electrovacuum*（dongxiv:2612.0001），以及以它为案例的形式化边界短文 *Can a Theoretical Physics Paper Be Formally Verified? The Case of a Small Charged Black Hole*（[dongxiv:2612.0003](https://dongxiv.org/abs/2612.0003)）。
 
 ## 一、问题
 

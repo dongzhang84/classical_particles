@@ -23,7 +23,7 @@
 
 验证已完成（2026-12-02）：97 个结论节点中 35 个在 Lean 中证明（94 条定理，GitHub Actions 自动检查），24 个经独立复算或核对（其中 22 个在五轮重算中，另两个单独核对），其余为假设、文献和文中论证，没有只经我们自己程序计算的节点。计划与进度见 [`docs/charged_bh_motion/verification/verif_plan.md`](docs/charged_bh_motion/verification/verif_plan.md)，结论依赖图见 [`docs/charged_bh_motion/verification/verif_blueprint.md`](docs/charged_bh_motion/verification/verif_blueprint.md)，盲重算的规格与比对报告见 [`docs/charged_bh_motion/verification/blind/verif_blind_spec.md`](docs/charged_bh_motion/verification/blind/verif_blind_spec.md)、[`docs/charged_bh_motion/verification/blind/verif_blind_report.md`](docs/charged_bh_motion/verification/blind/verif_blind_report.md)。形式化做到了什么、做不到什么，见内部报告 [`docs/charged_bh_motion/verification/verif_formalization_limits.md`](docs/charged_bh_motion/verification/verif_formalization_limits.md)。
 
-**形式化边界短文已完成（2026-12-19）**：*Can a Theoretical Physics Paper Be Formally Verified? The Case of a Small Charged Black Hole*（中文《理论物理论文能被形式化验证吗？以带电小黑洞为例》），以上面这篇论文为案例，讨论一篇理论物理论文能在多大程度上被形式化验证。英文 38 页，中文 37 页，计划 2026-12-20 发布于 dongxiv。
+**形式化边界短文已完成（2026-12-19）**：*Can a Theoretical Physics Paper Be Formally Verified? The Case of a Small Charged Black Hole*（中文《理论物理论文能被形式化验证吗？以带电小黑洞为例》），以上面这篇论文为案例，讨论一篇理论物理论文能在多大程度上被形式化验证。英文 38 页，中文 37 页。英文版已发布于 dongxiv：[dongxiv:2612.0003](https://dongxiv.org/abs/2612.0003)。
 
 | 文件 | 说明 |
 |---|---|

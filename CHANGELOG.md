@@ -23,6 +23,13 @@ Token 用量从本机会话记录算。Claude Code 只算读过或改过这篇�
 
 ## 2026-12-21
 
+### 数值项目步骤 0：文献复查（`docs/numerics/literature-check.md`）
+
+- INSPIRE 检索引用 ZP、LFW、Zimmerman 等 2013、Burton–Osburn、Zhu–Osburn、BGR、Castillo–Vega–Wardell 的全部文献，加 Osburn 2020 年后作者检索和标题关键词检索。结论：空白仍然存在，进入步骤 1 的条件满足。
+- 新发现 Lu、Gao、Gong 等 arXiv:2612.28055（2026-12-17）：固定 RN 背景、Lorenz 规范的圆轨道电磁自力，即计划书的电磁近似，结论写明下一步做耦合的度规扰动。Krtouš–Zelnikov 2020 指出静态引力自力的高阶修正不唯一，是相邻结论。
+- 核实 Léauté–Linet 1976、AB 2007、Castillo–Vega–Wardell、Zimmerman 2015。Zel'nikov–Frolov 1982 在 INSPIRE 中找不到。对计划书的六处影响列在记录末尾，待讨论后再改。
+- 计划书和 README 填上形式化边界短文的编号 dongxiv:2612.0003。
+
 ### 数值计划书修订（`docs/numerics/proposal-numerics.md`）
 
 - 核心对照从“模型 4 减模型 3”改为“模型 4 对模型 1”。qQ ≠ 0 时小天体自己的能动量不守恒（∇T = F·j），只有引力（模型 2）不是任何方程的解，简单叠加（模型 3）也没有定义，两者撤掉。模型 4 对模型 1 度量的是现有近似（只算电磁自力）的总误差，不叫耦合效应。

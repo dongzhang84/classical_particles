@@ -13,7 +13,8 @@ docs/
 │   │   └── blind/             五次独立重算
 │   └── archive/
 └── numerics/                  主题二：RN 中耦合自力的数值计算（第三篇，计划中）
-    └── proposal-numerics.md
+    ├── proposal-numerics.md
+    └── literature-check.md
 ```
 
 ## 主题一：带电小黑洞的运动（`charged_bh_motion/`）
@@ -65,6 +66,7 @@ docs/
 系列第三篇，在 Reissner–Nordström 黑洞背景中数值求解带电小天体的完全耦合自力，在规范不变量上量化只算电磁自力这一现有近似的误差。“耦合部分”没有唯一的规范不变分法，可观测的只有总量。
 
 - [`proposal-numerics.md`](numerics/proposal-numerics.md)：计划书（2026-12-21 修订）。包括问题、已有工作、为什么一直没人做、方法（静态平衡校准流程、圆轨道两个阶段）、三层检验体系、风险和交付顺序。
+- [`literature-check.md`](numerics/literature-check.md)：步骤 0 的文献复查记录（2026-12-21）。空白仍然存在。Lu 等 2026（2612.28055）已算出电磁近似的圆轨道数值，并把耦合列为下一步。
 
 ## docs 以外的文档
 
