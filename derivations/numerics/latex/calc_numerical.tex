@@ -10,6 +10,7 @@
 \emergencystretch=3em
 \newcommand{\dd}{\mathrm d}
 \newcommand{\Bon}{\mathcal B}
+\newcommand{\redbox}[1]{{\setlength{\fboxrule}{1pt}\setlength{\fboxsep}{6pt}\fcolorbox{red}{white}{$\displaystyle #1$}}}
 
 \title{RN 黑洞旁带电小天体耦合自力的数值计算：\\推导与检验\\[4pt]\large（系列第三篇，接第一篇《电真空中带电小黑洞的运动》）}
 \author{}
@@ -289,9 +290,9 @@ H=f_{M,Q+\varepsilon\alpha_Q}(r)\,(1-\varepsilon W),\qquad \Phi=\frac{Q+\varepsi
 
 \subsubsection{逐 $\ell$ 求解的数值方法（$\ell\ge2$）}\label{sec:ms-method}
 
-\paragraph{方程。}$\omega=0$ 时，两个主函数 $\psi=(h^{\rm even},a^{\rm even})^{\rm T}$ 满足
+\paragraph{方程。}这是本节数值求解的方程（红框）。$\omega=0$ 时，两个主函数 $\psi=(h^{\rm even},a^{\rm even})^{\rm T}$ 满足
 \begin{equation}
-f\,(f\psi')'+V\psi=\begin{pmatrix}S\\ Z\end{pmatrix},\qquad V=\begin{pmatrix}\alpha_\ell&\beta_\ell\\ \gamma_\ell&\sigma_\ell\end{pmatrix},
+\redbox{f\,(f\psi')'+V\psi=\begin{pmatrix}S\\ Z\end{pmatrix},\qquad V=\begin{pmatrix}\alpha_\ell&\beta_\ell\\ \gamma_\ell&\sigma_\ell\end{pmatrix}}
 \label{eq:ms-master}
 \end{equation}
 撇号表示对 $r$ 求导，系数 $\alpha_\ell,\beta_\ell,\gamma_\ell,\sigma_\ell$ 是第 \ref{sec:masterfn} 节检验过的 Burton--Osburn 系数。它们都含因子 $f$，可以写成 $V=fU$，其中 $U$ 在视界处正则。记 $\lambda=(\ell+2)(\ell-1)/2$，$P=r(3M+\lambda r)-2Q^2$。
