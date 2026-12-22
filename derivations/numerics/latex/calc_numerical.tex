@@ -247,15 +247,48 @@ H=f_{M,Q+\varepsilon\alpha_Q}(r)\,(1-\varepsilon W),\qquad \Phi=\frac{Q+\varepsi
 
 步骤 1b 用阶段二的方法计算同一构型：逐 $\ell$ 求解静态的耦合扰动方程，做模式求和正则化，必须重现第 \ref{sec:eq} 节的结果。由第 \ref{sec:reg} 节，这有两道关。$\ell\ge1$ 的部分正则化后，在粒子处的值和梯度必须为零，这检验正则化参数。$\ell=0$ 部分按第 \ref{sec:setup} 节的约定处理后，必须给出 \eqref{eq:alphaQ}，这检验低阶模式的处理。$q^2$、$qm$、$m^2$ 的记账在静态精确解中做不了，因为单独的质量源或电荷源没有静态解，它要在固定规范下用松弛方程做，也放在 1b。
 
+步骤 1b 分五步：推出逐 $\ell$ 的耦合方程和主函数形式，逐 $\ell$ 数值求解并与闭式场的各模式比较，单独处理 $\ell=0,1$，模式求和正则化，写入本文档。下面记录已完成的第一步。
+
+\subsubsection{逐 $\ell$ 的场方程与主函数}\label{sec:master}
+
+阶段二采用 Burton 和 Osburn 的有源主函数形式，它把 Moncrief 的齐次主方程推广到有源情形，频率不出现在分母上，所以 $\omega=0$ 的静态模式可以直接用。我们没有直接搬用他们的公式，而是先自己推出逐 $\ell$ 的场方程，再逐条检验他们的主函数关系。
+
+\paragraph{场方程。}取 Regge--Wheeler 规范，偶宇称，一个 $(\ell,m=0)$ 模式，时间依赖 $e^{-i\omega t}$。非零的场是 $h_{tt},h_{tr},h_{rr}$（乘 $Y_{\ell0}$）、$h_{AB}=r^2K\Omega_{AB}Y_{\ell0}$，以及电磁势 $a_t,a_r$（规范 $a^\sharp=0$）。源按标量、矢量、张量球谐分解，共十个模式函数。我们把度规和电势代入 Einstein--Maxwell 方程，对 $\epsilon$ 线性化，再按球谐投影，得到十个以场表示源的式子（\texttt{p1\_fieldeqs.py}）。在三组参数（$\ell=2,3,6$，其中一组 $\omega=0$）下，它们与 Burton 和 Osburn 给出的十个式子逐项相同。第一次比较时有三个分量对不上，原因是我们用了 $R_{ab}-8\pi T_{ab}$ 而不是 $G_{ab}-8\pi T_{ab}$。在真空中两者等价，但按源投影时差 $-\tfrac12g_{ab}R^{(1)}$，正好落在 $tt$、$rr$ 和球面迹三个分量上。
+
+\paragraph{主函数关系的检验。}Burton 和 Osburn 用一个引力主函数 $h^{\rm even}$ 和一个电磁主函数 $a^{\rm even}$ 表示全部偶宇称场，两者满足耦合的主方程
+\begin{equation}
+\left(\frac{\dd^2}{\dd r_*^2}+\omega^2+\begin{pmatrix}\alpha_\ell&\beta_\ell\\ \gamma_\ell&\sigma_\ell\end{pmatrix}\right)\begin{pmatrix}h^{\rm even}\\ a^{\rm even}\end{pmatrix}=\begin{pmatrix}S\\ Z\end{pmatrix},
+\end{equation}
+源项 $S,Z$ 由十个源模式组成。检验的办法是：任取六个场函数，用上面的场方程算出十个源，这样的源自动满足守恒律。再用他们给出的反解关系从场算出 $h^{\rm even}$、$a^{\rm even}$，逐条检查各关系式（\texttt{p3\_clean.py}）。由 $K$ 求 $h^{\rm even}$ 的关系、$a_t$ 和 $a_r$ 的重建式、主方程的四个系数和两个源项，以及他们附录中主方程的另一种写法，都精确成立。唯一不成立的是由 $K$ 和源重建 $h_{rr}$ 的那个式子。按场函数逐项展开残差，差值是 $4Q f^{-2}\left(a_t'+2a_t/r+i\omega a_r\right)$，即原式中三个电磁项的符号整体反了。正确的式子是
+\begin{equation}
+\begin{split}
+h_{rr}={}&\frac{r^2}{2f}K''+\frac{r-M}{f^2}K'+\left(\frac{r^2\omega^2}{2f^3}-\frac{(\ell+2)(\ell-1)}{2f^2}\right)K
++\frac{2Q}{f^2}a_t'+\frac{4Q}{rf^2}a_t+\frac{2i\omega Q}{f^2}a_r\\
+&+\frac{r}{2f}\mathcal Q^{\sharp\prime}+\frac{r^2}{2f}\mathcal Q^{tt}-\frac{4Q^2-r\big(12M+r(\ell(\ell+1)-4)\big)}{4r^2f^2}\mathcal Q^\sharp-\frac{r^2}{2f^3}\mathcal Q^{rr}-\frac r{f^2}\mathcal Q^r ,
+\end{split}
+\label{eq:hrr}
+\end{equation}
+我们逐字核对过原文，抄录无误，所以这是原文的印刷错误。他们的数值计算只用了主方程和能流，不涉及 $h_{rr}$ 的重建，所以不影响他们的结果，但对本篇要从主函数重建场的做法是关键的。
+
+改正后，我们做了完整的反向检验（\texttt{p2\_master.py}）：把主方程当作消去 $h^{\rm even}$、$a^{\rm even}$ 二阶导数的规则，由主函数及其一阶导数（四个独立量，取随机值）和满足守恒律的任意源重建全部场，代回十个场方程。两组参数（$\ell=2$、$\omega=2/7$ 和 $\ell=4$、$\omega=3/2$）下，十个方程都成立，残差在 30 位求值的相消底线（$10^{-14}$）以内。其中按构造恒成立的 $\mathcal Q^{tr}$ 一式残差同量级，说明这是数值底线而不是误差。改正前，五个引力分量的残差是 $O(1)$。
+
+\paragraph{静态点源的模式。}小天体静止于 $\theta=0$、$r=b$ 时，只有两个源模式非零：
+\begin{equation}
+\mathcal Q^{tt}_\ell=\frac{8\pi m}{b^2\sqrt{f(b)}}\,Y_{\ell0}(0)\,\delta(r-b),\qquad
+\mathcal J^t_\ell=\frac{4\pi q}{b^2}\,Y_{\ell0}(0)\,\delta(r-b),\qquad Y_{\ell0}(0)=\sqrt{\frac{2\ell+1}{4\pi}} .
+\label{eq:staticsrc}
+\end{equation}
+$\omega=0$ 时，偶宇称的四个守恒律中只有径向的一条不自动成立，它要求 $2Q\mathcal J^t/r^2=(Mr-Q^2)\mathcal Q^{tt}/r^3$。代入 \eqref{eq:staticsrc}，正好是 Bonnor 条件 \eqref{eq:bonnor}：只有平衡构型的源是守恒的，与第 \ref{sec:setup} 节的认识一致。主方程的源项含 $\mathcal Q^{tt}$ 和 $\mathcal J^t$ 的导数，所以 $S$、$Z$ 含 $\delta'(r-b)$，主函数在粒子处有跳跃，求解时要单独处理。这是下一步的内容。
+
 \appendix
 %======================================================================
 \section{程序}\label{app:code}
 %======================================================================
 
-程序在 \texttt{derivations/numerics/static/}，用项目根目录的 \texttt{.venv}（sympy、mpmath）运行，每个脚本数秒内完成。
+程序都在 \texttt{derivations/numerics/} 下，步骤 1a 的在子目录 \texttt{static/}，步骤 1b 的在子目录 \texttt{pipeline/}，用项目根目录的 \texttt{.venv}（sympy、mpmath）运行。
 
 \begin{center}\small
-\begin{tabular}{p{0.26\textwidth}p{0.66\textwidth}}
+\begin{tabular}{p{0.30\textwidth}p{0.62\textwidth}}
 \hline
 脚本 & 内容\\
 \hline
@@ -265,6 +298,9 @@ H=f_{M,Q+\varepsilon\alpha_Q}(r)\,(1-\varepsilon W),\qquad \Phi=\frac{Q+\varepsi
 \texttt{s1\_ab\_fields.py} & 角色互换的 Alekseev--Belinski 解的 $H$、$\Phi$ 和平衡条件，$m_1$ 与 Killing 能量的比较\\
 \texttt{s1\_ab\_weyl.py} & 在一阶度规的 Weyl 坐标中逐点比较（第 \ref{sec:ab} 节）\\
 \texttt{s1\_ab\_diff.py} & 用背景杆长取点时的失败拟合，保留作记录\\
+\texttt{pipeline/p1\_fieldeqs.py} & 自己推出 Regge--Wheeler 规范偶宇称逐 $\ell$ 场方程，与 Burton--Osburn 比较（三组参数，约 3 分钟）\\
+\texttt{pipeline/p3\_clean.py} & 任取场、算出源，逐条检验主函数关系，定位 $h_{rr}$ 重建式的符号错误\\
+\texttt{pipeline/p2\_master.py} & 由主函数和任意守恒源重建全部场，代回十个场方程（约 5 分钟）\\
 \hline
 \end{tabular}
 \end{center}
@@ -276,6 +312,10 @@ cd derivations/numerics/static
 ../../../.venv/bin/python s1_globals.py
 ../../../.venv/bin/python s1_equilibrium.py
 ../../../.venv/bin/python s1_ab_weyl.py
+cd ../pipeline
+../../../.venv/bin/python p1_fieldeqs.py
+../../../.venv/bin/python p3_clean.py
+../../../.venv/bin/python p2_master.py
 \end{verbatim}
 
 \end{document}
