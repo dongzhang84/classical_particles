@@ -4,10 +4,10 @@
 
 | 文件 | 内容 |
 |---|---|
-| [`calc_numerical.tex`](calc_numerical.tex) → [`calc_numerical.pdf`](calc_numerical.pdf) | 工作文档：每一步的设定、推导、中间结果、程序和检验，写论文时从这里取材 |
+| [`latex/calc_numerical.tex`](latex/calc_numerical.tex) → [`latex/calc_numerical.pdf`](latex/calc_numerical.pdf) | 工作文档：每一步的设定、推导、中间结果、程序和检验，写论文时从这里取材 |
 | [`static/`](static/) | 步骤 1（静态平衡）的程序，说明见工作文档附录 A |
 
-程序用项目根目录的 `.venv`（sympy、mpmath）。工作文档用 xelatex 编译：`cd derivations/numerics && latexmk calc_numerical`。
+程序用项目根目录的 `.venv`（sympy、mpmath）。工作文档及其编译文件都在 `latex/` 下，用 xelatex 编译：`cd derivations/numerics/latex && latexmk calc_numerical`。
 
 ## 进度
 

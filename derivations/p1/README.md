@@ -13,7 +13,7 @@ ZP 2014 已经给出耦合推迟 Green 函数的 Hadamard 展开、奇异场和�
 | [`c0-assumptions.md`](c0-assumptions.md) | 检查点 1：三条假设在 Einstein–Maxwell 下的写法；黑洞附加假设 (H)；为 P3 留的记号 | 草稿 |
 | [`c1-zeroth-order.md`](c1-zeroth-order.md) | 零阶洛伦兹力（复现 Gralla 2010、2013）；一阶远区耦合方程组；推迟解的来历 | 草稿 |
 | [`check_c1_identities.py`](check_c1_identities.py) | C1 式 (1)、(3)、(4) 的数值检验（任意度规、精确有理数） | 三项通过 |
-| [`calc.tex`](calc.tex) → [`calc.pdf`](calc.pdf) | C2 验证计算工作文档：一阶运动分四级推进（见下表），每级记录输入、中间式子、得到的关系、代码、是否通过 | 四级全部完成 |
+| [`latex/calc.tex`](latex/calc.tex) → [`latex/calc.pdf`](latex/calc.pdf) | C2 验证计算工作文档：一阶运动分四级推进（见下表），每级记录输入、中间式子、得到的关系、代码、是否通过 | 四级全部完成 |
 | [`code/`](code/) | sympy 代码。`series.py` 是共用工具（线性化 Ricci、按阶次取系数、ℓ = 1 拟合）；每级一个脚本，另有检验脚本 | 见下 |
 | C3 | 独立检验：Ernst 1976 精确解按 $m$ 展开 | 未开始，先查是否已有人做过 |
 
@@ -55,6 +55,6 @@ cd derivations/p1/code
 ../../../.venv/bin/python level4_gauge.py   # 第 4 级：运动方程的远区规范协变
 ```
 
-工作文档用 xelatex 编译：`cd derivations/p1 && latexmk calc`。
+工作文档及其编译文件都在 `latex/` 下，用 xelatex 编译：`cd derivations/p1/latex && latexmk calc`。
 
 `calc.tex` 的"工作总览"一章（sec:overview）汇总了全部结果、创新点分类和论文组织方案。

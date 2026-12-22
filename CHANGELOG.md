@@ -23,6 +23,11 @@ Token 用量从本机会话记录算。Claude Code 只算读过或改过这篇�
 
 ## 2026-12-21
 
+### LaTeX 文件归入 `latex/` 子文件夹；数值工作文档改写开头
+
+- `derivations/p1/` 和 `derivations/numerics/` 中的 LaTeX 文件（.tex、.pdf、latexmkrc 和编译中间文件）移入各自的 `latex/` 子文件夹，程序留在原处。`calc.tex` 的书目路径改为 `../../../papers/charged_bh_motion/refs`，编译确认可用。p1 的 PDF 保留原提交版本，因为 `refs.bib` 后来删去了 `Wald1974`、`Harte2009`，重编会多出两处未定义引用。根目录 README、两个 derivations README 和 `paper-notes.tex` 中的路径同步更新。
+- `calc_numerical.tex` 的引言改写为第 1 节“出发点：第一篇的结果”：第一篇推出的一阶运动方程（检验粒子在背景场加正则场中的 Lorentz 力），本篇的任务是在 RN 中算出耦合的正则场；静态平衡形式和第一篇的 AB 检验（小源黑洞、大源裸奇点）；本篇的步骤 1 是它的角色互换版，背景换成本篇要用的 RN 黑洞。标题注明接第一篇，第 4 节和 6.3 节与第 1 节衔接。
+
 ### 数值项目：开工作文档 `derivations/numerics/calc_numerical.tex`
 
 - 照第一篇 `calc.tex` 的做法开工作文档（文件名加 `_numerical` 以便区分），中文、xelatex。步骤 1a 写成第 2–6 节：设定与约定（通量质量与积分面无关的推导）、闭式场的检验、正则部分为零的宇称论证、ℓ = 0 整体量与 δQ_BH 的解析推导、补电荷模后的平衡修正及与 B₁ 的比较、AB 逐点检验（含 Weyl 坐标那次失误），附录为程序表。

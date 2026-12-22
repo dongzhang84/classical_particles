@@ -15,7 +15,7 @@
 | [`papers/charged_bh_motion/paper_cn.pdf`](papers/charged_bh_motion/paper_cn.pdf) | 中文版（xelatex，源文件 `papers/charged_bh_motion/paper_cn.tex`）：摘要、目录、正文七节、附录 A–E、五张图、九个表 |
 | [`papers/charged_bh_motion/paper_en.pdf`](papers/charged_bh_motion/paper_en.pdf) | 英文版（pdflatex，源文件 `papers/charged_bh_motion/paper_en.tex`）：摘要、目录、正文七节、附录 A–E，五张图、九个表（附录 D 为结论的核验，附录 E 为计算的实现） |
 | [`papers/charged_bh_motion/refs.bib`](papers/charged_bh_motion/refs.bib) | 两版共用的文献库，66 篇被引用，62 条带 Crossref 核对过的 DOI |
-| [`derivations/p1/calc.pdf`](derivations/p1/calc.pdf) | 验证计算工作文档：记录每一步的中间式子和检验 |
+| [`derivations/p1/latex/calc.pdf`](derivations/p1/latex/calc.pdf) | 验证计算工作文档：记录每一步的中间式子和检验 |
 | [`derivations/p1/code/`](derivations/p1/code/) | 全部符号与数值计算程序（附录 D 的表列出每个结果对应的脚本） |
 | [`docs/charged_bh_motion/problem.md`](docs/charged_bh_motion/problem.md) | 问题陈述与新颖性核查 |
 | [`docs/README.md`](docs/README.md) | 全部文档的索引：按主题分两个文件夹，`charged_bh_motion/`（第一篇的问题、背景、验证材料）和 `numerics/`（第二篇耦合自力数值的计划书） |
@@ -35,7 +35,7 @@
 
 尚未做的：本仓库已公开，但附录 D、E 末句仍写代码“可向作者索取”，需改为公开地址后在 dongxiv 发 v2。
 
-**数值计算（系列第三篇，2026-12-21 开始）**：在 RN 黑洞背景中数值求解带电小天体的完全耦合一阶自力，在规范不变量上量化只算电磁自力这一现有近似的误差。计划书 [`docs/numerics/proposal-numerics.md`](docs/numerics/proposal-numerics.md)，文献复查 [`docs/numerics/literature-check.md`](docs/numerics/literature-check.md)，工作文档 [`derivations/numerics/calc_numerical.pdf`](derivations/numerics/calc_numerical.pdf)。
+**数值计算（系列第三篇，2026-12-21 开始）**：在 RN 黑洞背景中数值求解带电小天体的完全耦合一阶自力，在规范不变量上量化只算电磁自力这一现有近似的误差。计划书 [`docs/numerics/proposal-numerics.md`](docs/numerics/proposal-numerics.md)，文献复查 [`docs/numerics/literature-check.md`](docs/numerics/literature-check.md)，工作文档 [`derivations/numerics/latex/calc_numerical.pdf`](derivations/numerics/latex/calc_numerical.pdf)。
 
 进度：步骤 0（文献复查）完成，空白仍在。步骤 1a（静态平衡的参考答案）完成：固定大黑洞自身通量质量和电荷时，荷质比的一阶相对修正为 −M²b²q(M²−Q²)/(Q(Mb−Q²)³)，换成总质量约定后与第一篇 B₁ 恒等，并与角色互换的 Alekseev–Belinski 精确解逐点对上。下一步 1b：数值管线在静态下复现这一结果。
 
