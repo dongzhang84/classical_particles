@@ -41,29 +41,35 @@ def setup(M, Q, lv):
     args = (r, h0, h1, a0, a1)
     fields = {k: sp.lambdify(args, v, 'mpmath') for k, v in [('K', K), ('at', at), ('Htt', Htt)]}
     rhs = sp.lambdify(args, [h1, h2, a1, a2], 'mpmath')
-    U = sp.Matrix([[al, be], [ga, si]])/f            # regular at the horizon
+    U = sp.Matrix([[al, be], [ga, si]]).applyfunc(lambda e: sp.cancel(e/f))   # factor f cancelled: regular at r+
     return dict(f=f, fp=fp, P=P, lam=lam, U=U, rhs=rhs, fields=fields, al=al, be=be, ga=ga, si=si)
 
+def horizon_coeffs(M, Q, S, nser):
+    """Taylor coefficients of f and U = V/f about r+, computed numerically with mpmath.taylor
+    (symbolic series is very slow when r+ is irrational)."""
+    with mp.workdps(60):
+        rp = mp.mpf(sp.N(M, 70)) + mp.sqrt(mp.mpf(sp.N(M, 70))**2 - mp.mpf(sp.N(Q, 70))**2)
+        ff = sp.lambdify(r, S['f'], 'mpmath')
+        Uf = [[sp.lambdify(r, S['U'][i, j], 'mpmath') for j in range(2)] for i in range(2)]
+        fk = mp.taylor(ff, rp, nser + 1)
+        Ut = [[mp.taylor(Uf[i][j], rp, nser) for j in range(2)] for i in range(2)]
+        Uk = [mp.matrix([[Ut[i][j][k] for j in range(2)] for i in range(2)]) for k in range(nser + 1)]
+    return rp, fk, Uk
+
 def horizon_solutions(M, Q, S, nser=8, x0=None):
-    rp = M + sp.sqrt(M**2 - Q**2)
-    x = sp.symbols('x')
-    fx = sp.series(S['f'].subs(r, rp + x), x, 0, nser + 2).removeO()
-    Ux = S['U'].subs(r, rp + x).applyfunc(lambda e: sp.series(e, x, 0, nser + 1).removeO())
-    fk = [sp.N(fx.coeff(x, k), 40) for k in range(nser + 2)]
-    Uk = [Ux.applyfunc(lambda e: sp.N(e.coeff(x, k), 40)) for k in range(nser + 1)]
+    rp, fk, Uk = horizon_coeffs(M, Q, S, nser)
     sols = []
-    for c0 in (sp.Matrix([1, 0]), sp.Matrix([0, 1])):
+    for c0 in (mp.matrix([1, 0]), mp.matrix([0, 1])):
         c = [c0]
         for n in range(1, nser + 1):
-            acc = sp.zeros(2, 1)
+            acc = mp.matrix(2, 1)
             for k in range(2, n + 1):
                 acc += n*fk[k]*(n - k + 1)*c[n - k + 1]
             for k in range(0, n):
                 acc += Uk[k]*c[n - 1 - k]
             c.append(-acc/(n**2*fk[1]))
         sols.append(c)
-    rpv = mp.mpf(sp.N(rp, 40))
-    return rpv, sols
+    return rp, sols
 
 def integrate(rhs, r0, y0, r1):
     sol = mp.odefun(lambda t, y: rhs(t, *y), r0, y0)
@@ -100,8 +106,8 @@ def solve_mode(Mv, Qv, bv, lv, m=1, test_r=(), Rfac=200, return_fns=False):
     x0 = (bm - rpv)*mp.mpf('0.002')
     ins = []
     for c in ser:
-        val = [sum(mp.mpf(sp.N(c[k][i], 40))*x0**k for k in range(len(c))) for i in (0, 1)]
-        der = [sum(k*mp.mpf(sp.N(c[k][i], 40))*x0**(k - 1) for k in range(1, len(c))) for i in (0, 1)]
+        val = [sum(c[k][i]*x0**k for k in range(len(c))) for i in (0, 1)]
+        der = [sum(k*c[k][i]*x0**(k - 1) for k in range(1, len(c))) for i in (0, 1)]
         y0 = [val[0], der[0], val[1], der[1]]
         ins.append(mp.odefun(lambda t, y: S['rhs'](t, *y), rpv + x0, y0))
     # outside: decaying, start at large r with leading r^-l behaviour (both components)
@@ -110,9 +116,10 @@ def solve_mode(Mv, Qv, bv, lv, m=1, test_r=(), Rfac=200, return_fns=False):
     for comp in (0, 1):
         y0 = [0, 0, 0, 0]
         y0[2*comp] = R**(-lv); y0[2*comp + 1] = -lv*R**(-lv - 1)
-        # odefun integrates forward only: use t = -r for the inward integration
-        g = mp.odefun(lambda t, y: [-v for v in S['rhs'](-t, *y)], -R, y0)
-        outs.append(lambda rv, g=g: g(-rv))
+        # inward integration in t = -ln r (odefun integrates forward only; in ln r the Taylor
+        # steps stay O(1) instead of O(r), so the long range R -> b costs few steps)
+        g = mp.odefun(lambda t, y: [-mp.exp(-t)*v for v in S['rhs'](mp.exp(-t), *y)], -mp.log(R), y0)
+        outs.append(lambda rv, g=g: g(-mp.log(rv)))
     Yin = mp.matrix([[ins[j](bm)[i] for j in range(2)] for i in range(4)])
     Yout = mp.matrix([[outs[j](bm)[i] for j in range(2)] for i in range(4)])
     # Yout c_out - Yin c_in = jump

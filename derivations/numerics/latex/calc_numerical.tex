@@ -4,6 +4,7 @@
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{xcolor}
+\usepackage{graphicx}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 
 \numberwithin{equation}{section}
@@ -344,7 +345,9 @@ $c_0$ 是任意二维矢量，取 $(1,0)^{\rm T}$ 和 $(0,1)^{\rm T}$ 得到两�
 \end{equation}
 投影到另一个衰减解上的误差无关紧要，因为我们只需要衰减解张成的二维空间，而不是某个特定的基。
 
-\paragraph{积分器与精度。}两侧都用 mpmath 的 \texttt{odefun} 积分，它用自适应阶数的 Taylor 级数法，误差由工作精度控制。工作精度取 30 位。\texttt{odefun} 只能沿自变量增大的方向积分，向内积分时改用 $t=-r$ 为自变量。
+\paragraph{积分器与精度。}程序有两个版本，方法完全相同，只是数值精度不同。高精度版用 mpmath 的 \texttt{odefun}，它用自适应阶数的 Taylor 级数法，工作精度 30 位，用于把误差压到 $10^{-14}$ 以下的检验。双精度版用 scipy 的 DOP853（8 阶 Runge--Kutta，相对容差 $10^{-13}$），用于画图和大范围扫描，精度受双精度限制，约 $10^{-14}$。\texttt{odefun} 只能沿自变量增大的方向积分，向内积分时取 $t=-\ln r$ 为自变量。用 $\ln r$ 而不用 $r$ 是因为 Taylor 法的步长受解析半径限制，大约与 $r$ 成正比，以 $r$ 为自变量从 $R=200b$ 积到 $b$ 要走五千多步（单个 $\ell$ 约 9 分钟），以 $\ln r$ 为自变量步长大致不变，步数降到几十。
+
+实现中有一个必须注意的地方。视界一侧的递推用到 $U=V/f$ 的 Taylor 系数，而 $V$ 的每个元都含因子 $f$。如果程序里直接按“$V$ 除以 $f$”计算 $U$，在 $r_+$ 处就是 $0/0$，靠近 $r_+$ 时严重相消，数值求得的 Taylor 系数不准，结果是近视界的场误差到 $10^{-2}$，远处也只有 $10^{-5}$ 到 $10^{-7}$。正确做法是先用符号运算约去因子 $f$，$U$ 就是在 $r_+$ 处正则的有理函数，此时数值 Taylor 系数与精确的符号展开相差 $10^{-32}$。$r_+$ 是无理数时（例如 $Q=0.9$，$r_+=1+\sqrt{19}/10$），系数不能用符号级数求（含根式的大表达式展开极慢），所以必须用数值 Taylor 展开，也就必须先约去 $f$。
 
 \paragraph{匹配。}视界一侧的通解是两个正则解的线性组合，系数 $c^-_1,c^-_2$，无穷远一侧的通解是两个衰减解的组合，系数 $c^+_1,c^+_2$。在 $r=b$ 处，\eqref{eq:jump} 给出四个线性方程，正好定出四个系数。
 
@@ -355,12 +358,13 @@ a_t=f\left(a^{\rm even}+\frac{Q}{2r}h^{\rm even}\right)',
 \begin{equation}
 \begin{split}
 K={}&\frac{1}{2r\left[-2Q^2r(2M+\lambda r)+(\lambda+1)r^3(3M+\lambda r)+2Q^4\right]}\Big\{2f(\lambda+1)r^3P\,h^{\rm even\prime}-4r^5fQ\,a_t'\\
-&-(\lambda+1)\left[-2r^2\big(6M^2+3\lambda Mr+\lambda(\lambda+1)r^2\big)+2Q^2r\big(11M+2(\lambda-1)r\big)-8Q^4\right]h^{\rm even}\Big\},
+&-(\lambda+1)\left[-2r^2\big(6M^2+3\lambda Mr+\lambda(\lambda+1)r^2\big)\right.\\
+&\qquad\left.{}+2Q^2r\big(11M+2(\lambda-1)r\big)-8Q^4\right]h^{\rm even}\Big\},
 \end{split}
 \end{equation}
 $h_{rr}$ 由改正后的 \eqref{eq:hrr} 给出，$h_{tt}=f^2h_{rr}$。这些式子含主函数的高阶导数，我们用 \eqref{eq:ms-master}（无源时）把二阶及更高阶导数化成 $\psi$ 和 $\psi'$ 的组合，所以重建只需要数值解的值和一阶导数。
 
-\paragraph{计算量。}每个 $\ell$ 的计算约 30 到 60 秒，主要花在符号运算（系数的 Taylor 展开和重建式的化简）上，数值积分本身只占几秒。以后做大量 $\ell$ 时，可以把符号部分预先生成。
+\paragraph{计算量。}双精度版每个 $\ell$ 不到 1 秒，其中符号部分（系数、约去 $f$、重建式的生成）占大部分。高精度版改用 $\ln r$ 积分后，每个 $\ell$ 约 20 秒（改之前约 9 分钟）。
 
 \subsubsection{检验：与闭式场逐模式比较}\label{sec:ms-check}
 
@@ -374,22 +378,40 @@ W_\ell(r)=\frac{2\ell+1}{2}\int_{-1}^1W(r,\theta)\,P_\ell(\cos\theta)\,\dd\cos\t
 
 \begin{table}[htbp]
 \centering\small
-\caption{数值解与闭式场 $\ell$ 分量的最大相对误差（$M=1$，$Q=0.6$，$b=7$），以及 \eqref{eq:errR} 的估计。}
+\caption{高精度版数值解与闭式场 $\ell$ 分量的最大相对误差（对 $h_{tt}$、$K$、$a_t$ 和四个检验半径取最大），以及 \eqref{eq:errR} 的估计。第一组参数 $M=1$、$Q=0.6$、$b=7$，检验半径 $r=3,5.5,9,15$。第二组参数 $M=1$、$Q=0.9$、$b=4$，检验半径 $r=1.8,3.2,5,12$（$r_+=1.436$）。}
 \label{tab:ms-check}
-\begin{tabular}{cccc}
+\begin{tabular}{ccccc}
 \hline
-$\ell$ & $R=40b$ & $R=200b$ & 估计 \eqref{eq:errR}，$R=200b$\\
+ & \multicolumn{3}{c}{第一组（$Q=0.6$，$b=7$）} & 第二组（$Q=0.9$，$b=4$）\\
+$\ell$ & $R=40b$ & $R=200b$ & 估计，$R=200b$ & $R=200b$\\
 \hline
-2 & $6\times10^{-10}$ & $4\times10^{-14}$ & $2\times10^{-15}$\\
-3 & $3\times10^{-12}$ & $8\times10^{-18}$ & $6\times10^{-20}$\\
-4 & $8\times10^{-15}$ & $8\times10^{-22}$ & $1\times10^{-24}$\\
+2 & $6\times10^{-10}$ & $4\times10^{-14}$ & $2\times10^{-15}$ & $1\times10^{-13}$\\
+3 & $3\times10^{-12}$ & $8\times10^{-18}$ & $6\times10^{-20}$ & $1\times10^{-16}$\\
+4 & $8\times10^{-15}$ & $8\times10^{-22}$ & $1\times10^{-24}$ & --\\
+5 & -- & -- & -- & $4\times10^{-24}$\\
 \hline
 \end{tabular}
 \end{table}
 
-误差在外侧最大的那个点（$r=15$）上，随 $\ell$ 的下降和随 $R$ 的下降都与 \eqref{eq:errR} 的标度一致：$R$ 从 $40b$ 增到 $200b$，$\ell=2$ 的误差降了约 $5^{6}$ 倍的量级，$\ell=4$ 降了约 $5^{10}$ 倍的量级。实测误差比估计大一到三个量级，原因是 \eqref{eq:errR} 估计的是粒子处的误差，而最大误差出现在 $r=15$，那里比 $b$ 更靠近起点，增长解成分少压低了 $(15/7)^{2\ell+1}$ 倍，即 $\ell=2$ 时约 45 倍、$\ell=4$ 时约 950 倍，正好补上差距。粒子内侧的误差更小，因为从视界起步的级数解几乎精确。这个检验同时验证了整条链：主方程的系数和源项、由 $\delta$ 和 $\delta'$ 推出的跳跃条件 \eqref{eq:jump}、改正后的重建式 \eqref{eq:hrr}，以及两侧的边界条件和匹配。其中任何一处有错，都不可能在 $10^{-14}$ 以下与闭式场一致。第二组参数（$Q=0.9$，$b=4$，$\ell=2,5$）的复核结果待补。
+误差在外侧最大的那个点（$r=15$）上，随 $\ell$ 的下降和随 $R$ 的下降都与 \eqref{eq:errR} 的标度一致：$R$ 从 $40b$ 增到 $200b$，$\ell=2$ 的误差降了约 $5^{6}$ 倍的量级，$\ell=4$ 降了约 $5^{10}$ 倍的量级。实测误差比估计大一到三个量级，原因是 \eqref{eq:errR} 估计的是粒子处的误差，而最大误差出现在 $r=15$，那里比 $b$ 更靠近起点，增长解成分少压低了 $(15/7)^{2\ell+1}$ 倍，即 $\ell=2$ 时约 45 倍、$\ell=4$ 时约 950 倍，正好补上差距。粒子内侧的误差更小，因为从视界起步的级数解几乎精确。这个检验同时验证了整条链：主方程的系数和源项、由 $\delta$ 和 $\delta'$ 推出的跳跃条件 \eqref{eq:jump}、改正后的重建式 \eqref{eq:hrr}，以及两侧的边界条件和匹配。其中任何一处有错，都不可能在 $10^{-14}$ 以下与闭式场一致。第二组参数背景接近极端（$Q/M=0.9$），粒子离视界很近（$b=4$，$r_+=1.436$），视界一侧还要用数值 Taylor 系数（$r_+$ 是无理数），结果同样一致，最大误差也都出现在最外侧的检验半径上。
 
-（待补：各模式的径向剖面图和误差图，先交用户审阅。）
+图 \ref{fig:modes} 是各模式的径向剖面。曲线是双精度版的数值解，圆点是闭式场的 Legendre 分量，在粒子内外各取五个点，两者在所有圆点上的最大相对差是 $8\times10^{-12}$（这里受双精度和 Legendre 积分的精度限制）。三个量在 $r=b$ 处连续而有折角，导数的跳跃来自源中的 $\delta$ 函数。$\ell$ 越高，场越集中在粒子附近，向两侧衰减越快，这正是模式求和在粒子处收敛缓慢、需要正则化的原因：每个模式在 $r=b$ 处的值都是同一量级，只有减去奇异部分才收敛。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/static_modes.pdf}
+\caption{静态构型（$M=1$，$Q=0.6$，$b=7$，$m=1$）在 Regge--Wheeler 规范中 $\ell=2$--$5$ 的场。曲线：主方程 \eqref{eq:ms-master} 的数值解经重建得到的 $h_{tt}^{(\ell)}$、$K^{(\ell)}$、$a_t^{(\ell)}$（按 $Y_{\ell0}$ 归一化）。圆点：闭式场 \eqref{eq:W}、\eqref{eq:P} 的同一 $\ell$ 分量。虚线为粒子位置，灰色为视界以内。}
+\label{fig:modes}
+\end{figure}
+
+图 \ref{fig:moderr} 是误差。左图是外侧起点 $R=200b$ 时误差随 $r$ 的变化，各 $\ell$ 在整个范围内都在 $10^{-11}$ 以下，多数点在双精度底线 $10^{-14}$ 附近。远处误差缓慢上升，因为场本身在衰减，而初值中残留的增长解成分按 $(r/b)^{2\ell+1}$ 增大。近视界处 $\ell=5$ 的相对误差稍大，因为那里的场值很小（比峰值小四五个量级）。右图是 $r=9$ 处的误差随 $R$ 的变化，虚线是估计 \eqref{eq:errR} 乘以 $(r/b)^{2\ell+1}$。实测斜率在 $\ell=2$ 时约为 $-6.1$，$\ell=4$ 时约为 $-10.1$，与估计的 $-(2\ell+2)$ 一致，直到碰到双精度底线。这说明外侧起点是唯一可控的误差来源，而且它的大小可以事先算出：要达到给定精度，$R$ 应当取多大，可以直接由 \eqref{eq:errR} 定。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/static_modes_error.pdf}
+\caption{数值解与闭式场的最大相对差（对 $h_{tt}$、$K$、$a_t$ 取最大）。(a) 随 $r$ 的变化，$R=200b$，$\ell=2$--$5$。(b) $r=9$ 处随外侧起点 $R$ 的变化，虚线为估计 $(M/R)(b/R)^{2\ell+1}(r/b)^{2\ell+1}$，灰色为双精度底线。参数同图 \ref{fig:modes}。}
+\label{fig:moderr}
+\end{figure}
 
 \subsubsection{低阶模式 $\ell=0$、$1$}\label{sec:ms-low}
 
@@ -417,7 +439,7 @@ $\ell$ & $R=40b$ & $R=200b$ & 估计 \eqref{eq:errR}，$R=200b$\\
 程序都在 \texttt{derivations/numerics/} 下，第 3 章解析部分的在子目录 \texttt{static/}，第 2 章的在子目录 \texttt{pipeline/}，用项目根目录的 \texttt{.venv}（sympy、mpmath）运行。
 
 \begin{center}\small
-\begin{tabular}{p{0.30\textwidth}p{0.62\textwidth}}
+\begin{tabular}{p{0.34\textwidth}p{0.58\textwidth}}
 \hline
 脚本 & 内容\\
 \hline
@@ -430,6 +452,9 @@ $\ell$ & $R=40b$ & $R=200b$ & 估计 \eqref{eq:errR}，$R=200b$\\
 \texttt{pipeline/p1\_fieldeqs.py} & 自己推出 Regge--Wheeler 规范偶宇称逐 $\ell$ 场方程，与 Burton--Osburn 比较（三组参数，约 3 分钟）\\
 \texttt{pipeline/p3\_clean.py} & 任取场、算出源，逐条检验主函数关系，定位 $h_{rr}$ 重建式的符号错误\\
 \texttt{pipeline/p2\_master.py} & 由主函数和任意守恒源重建全部场，代回十个场方程（约 5 分钟）\\
+\texttt{pipeline/p4\_static\_modes.py} & 静态构型逐 $\ell$ 求解的高精度版（30 位），与闭式场逐模式比较\\
+\texttt{pipeline/static\_fast.py} & 同一方法的双精度版（scipy DOP853），每个 $\ell$ 不到 1 秒\\
+\texttt{pipeline/p5\_fig\_modes.py}、\texttt{p5\_fig\_error.py} & 图 \ref{fig:modes}、\ref{fig:moderr}\\
 \hline
 \end{tabular}
 \end{center}
