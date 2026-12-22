@@ -23,6 +23,10 @@ Token 用量从本机会话记录算。Claude Code 只算读过或改过这篇�
 
 ## 2026-12-21
 
+### 数值计划书：按文献复查改六处
+
+- 已有工作表加 Lu 等 2026，空白改为“电磁近似已有圆轨道数值，完全耦合仍无”。阶段二第 4 步补加速世界线正则化参数（LFW 1404.7039、Lu 等 B^r_acc）。电磁近似的数值在圆轨道上对照 Lu 等，在静态对照 Zel'nikov–Frolov 1982、Léauté–Linet 1976。风险表写明 Lu–Gong 组已把耦合列为下一步。第一节的不唯一结论引 Krtouš–Zelnikov 2020 作相邻结论。参考文献补五条，已核实的从“仅凭记忆”清单中删去。
+
 ### 数值项目步骤 0：文献复查（`docs/numerics/literature-check.md`）
 
 - INSPIRE 检索引用 ZP、LFW、Zimmerman 等 2013、Burton–Osburn、Zhu–Osburn、BGR、Castillo–Vega–Wardell 的全部文献，加 Osburn 2020 年后作者检索和标题关键词检索。结论：空白仍然存在，进入步骤 1 的条件满足。

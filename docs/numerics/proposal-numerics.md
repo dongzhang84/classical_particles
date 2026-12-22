@@ -31,7 +31,7 @@ $$\nabla_b T_{\rm particle}^{ab} = F^a{}_b\, j^b \neq 0 .$$
 
 **核心问题**：完全耦合的一阶自力在规范不变的物理量上取什么值？只算电磁自力的现有近似偏了多少，符号如何，在哪些参数区不可用？
 
-这个比较度量的是现有近似的总误差，其中同时包含"没算引力自力"和"没算耦合"两部分，不能叫"耦合效应"。纯粹的耦合部分没有唯一的、规范不变的分法，理由有两层。在轨道上，圆轨道族有 (r₀, q/m) 两个参数，固定轨道后荷质比随之确定，总修正写成 ξ²A + ξB + C（ξ = q/m）时 A、B、C 本身也随 ξ 变，这种写法不唯一。在源上，要把总源拆成各自守恒的两块，可以人为补一块虚构应力去吸收 Lorentz 力，但补法不唯一，每一种补法给一个不同的"耦合部分"。所以分离需要人为选择，没有唯一选择。这一点本身是本项目要写进论文的结论：在电真空中，可观测的只有总量。
+这个比较度量的是现有近似的总误差，其中同时包含"没算引力自力"和"没算耦合"两部分，不能叫"耦合效应"。纯粹的耦合部分没有唯一的、规范不变的分法，理由有两层。在轨道上，圆轨道族有 (r₀, q/m) 两个参数，固定轨道后荷质比随之确定，总修正写成 ξ²A + ξB + C（ξ = q/m）时 A、B、C 本身也随 ξ 变，这种写法不唯一。在源上，要把总源拆成各自守恒的两块，可以人为补一块虚构应力去吸收 Lorentz 力，但补法不唯一，每一种补法给一个不同的"耦合部分"。所以分离需要人为选择，没有唯一选择。这一点本身是本项目要写进论文的结论：在电真空中，可观测的只有总量。相邻的结论见 Krtouš–Zelnikov 2020：Schwarzschild 中静止粒子的引力自力高阶修正不唯一，依赖极限过程。
 
 ## 二、已有工作
 
@@ -52,6 +52,7 @@ $$\nabla_b T_{\rm particle}^{ab} = F^a{}_b\, j^b \neq 0 .$$
 | --- | --- | --- | --- |
 | Zel'nikov–Frolov 1982；Léauté–Linet 1976 | 1976–82 | RN 中静止电荷的电磁自力（解析） | 只有 a，没有引力部分 |
 | [Zimmerman–Vega–Poisson–Haas](https://arxiv.org/abs/1211.3889) | 2013 | RN 中径向下落电荷的电磁自力与辐射，用于超荷问题 | 只有 a；作者明确说耦合自力当时无法计算 |
+| [Lu–Gao–Gong 等](https://arxiv.org/abs/2612.28055) | 2026 | 固定 RN 背景上圆轨道带电粒子的电磁自力（Lorenz 规范、频域、模式求和），推导了加速轨道的正则化参数 B^r_acc（第 III B 节） | 只有 a，即电磁近似；结论（第 V 节）把耦合的度规扰动列为下一步 |
 | [Castillo–Vega–Wardell](https://arxiv.org/abs/1804.09224) | 2018 | RN 中圆轨道标量电荷的自力（模式求和） | 标量场，不涉及耦合 |
 | [Zhu–Osburn](https://arxiv.org/abs/1802.00836)；[Burton–Osburn](https://arxiv.org/abs/2010.12984) | 2018；2020 | 推广 Moncrief 主函数到有源情形；圆轨道带电天体的引力与电磁辐射，绝热旋近 | 只有辐射能流（耗散部分），没有自力本身；作者称自力仅有初步工作 |
 | [Bini–Geralico–Ruffini](https://arxiv.org/abs/gr-qc/0609041) | 2007–08 | RN 旁静止带电质点的耦合线性场，闭式解；与 Alekseev–Belinski 精确解的线性化一致 | 给出了场，没有做正则化、没有算自力 |
@@ -63,7 +64,7 @@ $$\nabla_b T_{\rm particle}^{ab} = F^a{}_b\, j^b \neq 0 .$$
 
 [Bozzola–Paschalidis](https://arxiv.org/abs/2104.06978)（2021）模拟了荷质比 ≤ 0.3 的带电双黑洞准圆旋近与并合。数值相对论适合质量相当的系统，质量比悬殊时代价极高；小天体绕大黑洞正是只能用自力方法的区域。
 
-**空白**：在 RN 背景中，没有任何工作给出过完全耦合自力的具体数值，也没有人量化过只算电磁自力的误差。以上判断基于 2026 年 12 月的检索，开工前需再查一次：Osburn 组 2020 年后的工作，Krtouš–Zelnikov 2020 与 LaHaye–Poisson 2020 的后续，Léauté–Linet 1976，以及 2014 年以后引用 ZP 或 LFW 的数值工作。
+**空白**：电磁近似在 RN 中已有圆轨道数值（Lu 等 2026），完全耦合仍无，也没有人量化过电磁近似的误差。2026-12-21 的复查记录见 [`literature-check.md`](literature-check.md)。
 
 ## 三、为什么一直没人做
 
@@ -105,7 +106,7 @@ $$\nabla_b T_{\rm particle}^{ab} = F^a{}_b\, j^b \neq 0 .$$
 | 电磁近似 | a（Maxwell 方程，固定 RN 背景） | Zimmerman 等 2013 |
 | 完全耦合 | 耦合的 Einstein–Maxwell 线性方程，含 a、b、c、d 及相互反馈 | ZP 方程（第一篇式 (36)） |
 
-核心输出是完全耦合对电磁近似，在规范不变量上比较，即现有近似的误差。两个模型的同一物理量要用同一不变量参数化来定义。“只有引力”和“简单叠加”不作为模型，理由见第一节。
+核心输出是完全耦合对电磁近似，在规范不变量上比较，即现有近似的误差。两个模型的同一物理量要用同一不变量参数化来定义。电磁近似在圆轨道上的数值与 Lu 等 2026 对照，在静态情形与 Zel'nikov–Frolov 1982、Léauté–Linet 1976 对照。“只有引力”和“简单叠加”不作为模型，理由见第一节。
 
 另外报告一项记账：在固定的 Lorenz 型规范下，把耦合 Green 函数对源的幂次拆成 q²、qm、m² 三部分。qm 项在 Q → 0 时为零。但 RN 中对角块本身已包含经过背景电场的回路（例如质量源先产生电磁扰动、再回到度规扰动，记在 m² 项里），所以 m² 项不等于纯引力，q² 项不等于纯电磁。单独的质量源或电荷源不守恒，各自的解只满足松弛方程，不满足规范条件，只有总解回到 Lorenz 规范。这种拆分是固定规范下的记账，不等同于物理上的耦合效应，可以报告，不作为核心结论。第一篇提取交叉项用的两个形式参数 μ₁、μ₂ 可以沿用。
 
@@ -132,7 +133,7 @@ $$\nabla_b T_{\rm particle}^{ab} = F^a{}_b\, j^b \neq 0 .$$
 1. **主方程与源**：采用 Burton–Osburn 的有源主函数形式，对每个 (ℓ, m, ω) 模式求解解耦后的两个主方程（齐次解 + 参数变易）。先复现他们的能流，并检验耗散自力与能流平衡。
 2. **场的重建**：从主函数重建度规扰动与电磁扰动，参考 Schwarzschild 中成熟的做法（Hopper–Evans；或直接在 Lorenz 规范中求解，如 Barack–Sago）。
 3. **低阶模式**：ℓ = 0 解析求解；ℓ = 1 的电磁偶极部分解主方程（ω ≠ 0 时要数值求解常微分方程），引力偶极部分是规范。用质量、电荷、质心守恒检验。
-4. **正则化**：q² 和 m² 两部分用 LFW 参数做模式求和，并证明或变换到参数适用的规范。这是 2013 年卡住的地方，也是本项目风险最大的一步。qm 部分在 LFW 验证过的阶数内（A、B 两个参数）没有交叉项，模式求和直接收敛，不需要减正则化参数。新增的 qm 这一块在正则化上反而最简单。
+4. **正则化**：q² 和 m² 两部分用 LFW 参数做模式求和，并证明或变换到参数适用的规范。这是 2013 年卡住的地方，也是本项目风险最大的一步。轨道不是测地线，正则化参数要用加速世界线的形式（LFW 2014 加速粒子一文 arXiv:1404.7039，电磁部分对照 Lu 等的 B^r_acc，第 III B 节式 (41)）。qm 部分在 LFW 验证过的阶数内（A、B 两个参数）没有交叉项，模式求和直接收敛，不需要减正则化参数。新增的 qm 这一块在正则化上反而最简单。
 5. **输出**：只用规范不变量。"固定半径处的频率修正"不是不变量（半径依赖规范），一律写成不变量之间的关系。
    - 第一个交付物只做一个不变量，在参数网格上算出来。首选带电的红移类不变量对 Ω 的函数。Detweiler 红移在带电情形下要重新定义，可能要把粒子处的电势一起放进去，对应带电情形的第一定律，这是一个子任务。若它的定义不能及早确定，第一个交付物改用 ISCO 频率移动。
    - 其后：ISCO 处的频率移动，近日点进动对 Ω 的函数。两者都要用径向自力及其对 r 的导数，难度同级。近日点进动由近圆轨道的自力和导数得到，不需要计算偏心轨道。
@@ -174,7 +175,7 @@ $$\nabla_b T_{\rm particle}^{ab} = F^a{}_b\, j^b \neq 0 .$$
 
 | 风险 | 应对 |
 | --- | --- |
-| Osburn 组或其他人已在做 | 开工前再检索一次 |
+| 其他组抢先 | Lu–Gong 组已把耦合列为下一步（2612.28055 第 V 节）。阶段一控制在一周内，阶段二尽快推进 |
 | 规范与正则化参数不匹配（阶段二第 4 步） | 首选只算规范不变量；仍不行则改在 Lorenz 规范中直接求解；再不行则只发表耗散部分 |
 | 低阶模式处理错误，且不易察觉 | Q → 0 极限、AB 与 MP 检验、守恒律检验；盲重算 |
 | 阶段一结果与 AB 展开不一致 | 停下来查明原因，不进入阶段二 |
@@ -207,6 +208,10 @@ $$\nabla_b T_{\rm particle}^{ab} = F^a{}_b\, j^b \neq 0 .$$
 - Burton, Osburn 2020：[Reissner–Nordström perturbation framework with gravitational wave applications](https://arxiv.org/abs/2010.12984)
 - Bini, Geralico, Ruffini 2007：[Charged massive particle at rest in the field of a Reissner–Nordström black hole](https://arxiv.org/abs/gr-qc/0609041)；II（2008）：[field lines and electric Meissner effect](https://arxiv.org/abs/1408.4596)
 - Bozzola, Paschalidis 2021：[Numerical-relativity simulations of the quasi-circular inspiral and merger of non-spinning, charged black holes](https://arxiv.org/abs/2104.06978)
-- Krtouš, Zelnikov 2020；LaHaye, Poisson 2020：见第一篇论文的文献表
+- Krtouš, Zelnikov 2020：[Self-force on a static particle near a black hole](https://arxiv.org/abs/1910.04290)，PRD 102, 024065；LaHaye, Poisson 2020：见第一篇论文的文献表
+- Lu, Gao, Gong, Zhang, Zhang, Zhou 2026：[Electromagnetic self-force on a charged particle in a circular orbit around a Reissner–Nordström black hole](https://arxiv.org/abs/2612.28055)
+- Linz, Friedman, Wiseman 2014：[Self force on an accelerated particle](https://arxiv.org/abs/1404.7039)
+- Zel'nikov, Frolov 1982：Sov. Phys. JETP 55, 191
+- Léauté, Linet 1976：Electrostatics in a Reissner–Nordström space-time，Phys. Lett. A 58, 5
 
-未打开原文核对、仅凭记忆引用的：Zel'nikov–Frolov 1982（RN 中静止电荷的电磁自力）、Léauté–Linet 1976（同上）、Zimmerman 2015（有效场论推导）、Alekseev–Belinski 2007（两 RN 源平衡精确解）、1804.09224 的作者署名（Castillo–Vega–Wardell）、Hopper–Evans、Barack–Sago、Detweiler 2008 的 Schwarzschild 自力方法。正式成文前需逐条核对。
+未打开原文核对的：Zel'nikov–Frolov 1982（出处已给，未读原文）、Hopper–Evans、Barack–Sago、Detweiler 2008 的 Schwarzschild 自力方法。正式成文前需逐条核对。
