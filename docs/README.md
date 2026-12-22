@@ -79,6 +79,7 @@ docs/
 | 主论文（中英两版、图、作图程序） | `papers/charged_bh_motion/` |
 | 形式化边界短文 | `papers/formalization_limits/` |
 | 推导与计算程序 | `derivations/p1/`（说明见其 `README.md`） |
+| 数值项目的推导与程序 | `derivations/numerics/`（说明见其 `README.md`） |
 | Lean 证明 | `lean/`（说明见其 `README.md`） |
 | 视频 | `videos/`（说明见其 `README.md`） |
 
