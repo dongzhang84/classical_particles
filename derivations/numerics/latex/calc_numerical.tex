@@ -275,11 +275,132 @@ H=f_{M,Q+\varepsilon\alpha_Q}(r)\,(1-\varepsilon W),\qquad \Phi=\frac{Q+\varepsi
 这个检验同时说明了三件事。线性化的精确解等于闭式场加 \eqref{eq:alphaQ} 倍的电荷模。Alekseev--Belinski 的 $m_2$、$e_2$ 正是大黑洞自身的通量质量和电荷，所以我们的约定与精确解的参数一致。精确解的平衡条件与第 \ref{sec:eq} 节的一阶平衡条件一致。
 
 %======================================================================
-\subsection{用模式求和重现}\label{sec:modesum}
+\subsection{用模式求和重现：数值方法与结果}\label{sec:modesum}
 
-本章最后用第 \ref{sec:master} 章的方法计算同一构型：逐 $\ell$ 求解静态的耦合扰动方程，做模式求和正则化，必须重现第 \ref{sec:eq} 节的结果。这是为圆轨道（第 \ref{sec:circ} 章）校准方法，因为圆轨道没有精确解可以对照。由第 \ref{sec:reg} 节，这有两道关。$\ell\ge1$ 的部分正则化后，在粒子处的值和梯度必须为零，这检验正则化参数。$\ell=0$ 部分按第 \ref{sec:setup} 节的约定处理后，必须给出 \eqref{eq:alphaQ}，这检验低阶模式的处理。逐 $\ell$ 的解还可以与闭式场 \eqref{eq:W} 的各 $\ell$ 分量逐一比较。$q^2$、$qm$、$m^2$ 的记账在这里做不了，因为单独的质量源或电荷源没有静态解，它要在固定规范下用松弛方程做，放到圆轨道一章。
+本节不用闭式场，而是用第 \ref{sec:master} 章的方法逐 $\ell$ 数值求解同一个静态构型，再把各模式加起来做正则化，看能否得到第 \ref{sec:eq} 节的平衡修正 \eqref{eq:Cown}。下面先说明要算什么、难在哪里、为什么以前没人做，再写数值方法、检验和结果。目前完成的是 $\ell\ge2$ 的逐模式求解及其检验（第 \ref{sec:ms-method}、\ref{sec:ms-check} 小节），低阶模式和正则化（第 \ref{sec:ms-low}、\ref{sec:ms-reg} 小节）尚待完成。
 
-（待写：逐 $\ell$ 求解，$\ell=0,1$，模式求和正则化，与第 \ref{sec:eq} 节的比较。）
+\subsubsection{要算什么，难在哪里}\label{sec:ms-goal}
+
+目标量是粒子处正则场的值和梯度，具体地说是 $H^{\rm R}=-g^{\rm R}_{tt}$ 和 $\Phi^{\rm R}$ 在 $r=b$ 处的值及其径向导数。有了它们，平衡条件 \eqref{eq:static-balance} 就给出荷质比的一阶修正，必须与 \eqref{eq:Cown} 一致。数值上的做法分三层。第一层，对每个 $\ell$ 求解两个主函数满足的常微分方程，由主函数重建出该模式的 $h_{tt}$、$K$、$a_t$ 等。第二层，$\ell=0$ 和 $\ell=1$ 没有完整的主函数描述，要单独求解，并在这里落实大黑洞质量和电荷的约定。第三层，把各模式在粒子处的贡献加起来。全场在粒子处发散，每个模式却是有限的，减去由奇异场决定的正则化参数之后，模式和收敛到正则场。
+
+这三层各有难处。第一层的难处在于源是点源，主方程的源项不但含 $\delta(r-b)$，还含 $\delta'(r-b)$（因为源项中有 $\mathcal Q^{tt}$ 和 $\mathcal J^t$ 的导数），所以主函数本身在粒子处就不连续，必须正确推出跳跃条件。第二层的难处在于低阶模式携带质量、电荷和质心的变化，第 \ref{sec:reg} 节已经说明，本构型的自力恰好全部来自 $\ell=0$ 齐次解的选择，所以这一层处理错了，结果就全错。第三层的难处在于规范。我们的场在 Regge--Wheeler 规范中，这个规范下的度规扰动在粒子处不光滑，甚至含 $\delta$ 函数，而现成的正则化参数（Barack--Ori 型，及其耦合推广 Linz--Friedman--Wiseman）是在 Lorenz 型规范中推导的，不能直接套用。
+
+这也是这一计算以前没人做过的原因。Zimmerman、Vega、Poisson 和 Haas 在研究 RN 中的超荷问题时明确说，耦合的扰动问题当时还没有计算自力的技术，所以只算了电磁部分。Burton 和 Osburn 建立了有源的主函数形式，但只用它算能流：能流只需要主函数在视界和无穷远处的值，用不到由主函数重建场，所以他们的场重建式中的符号错误（第 \ref{sec:masterfn} 节）没有暴露出来。Lu 等 2026 在固定的 RN 背景上用 Lorenz 规范算了电磁自力，不含度规扰动。在 RN 中把耦合的度规扰动和电磁扰动逐模式重建出来，并在粒子处做正则化，这里是第一次。静态构型的好处是每一层都有现成答案可以对照：第一层对照闭式场的各 $\ell$ 分量，第二层对照 \eqref{eq:alphaQ}，第三层对照 \eqref{eq:Cown}。
+
+\subsubsection{逐 $\ell$ 求解的数值方法（$\ell\ge2$）}\label{sec:ms-method}
+
+\paragraph{方程。}$\omega=0$ 时，两个主函数 $\psi=(h^{\rm even},a^{\rm even})^{\rm T}$ 满足
+\begin{equation}
+f\,(f\psi')'+V\psi=\begin{pmatrix}S\\ Z\end{pmatrix},\qquad V=\begin{pmatrix}\alpha_\ell&\beta_\ell\\ \gamma_\ell&\sigma_\ell\end{pmatrix},
+\label{eq:ms-master}
+\end{equation}
+撇号表示对 $r$ 求导，系数 $\alpha_\ell,\beta_\ell,\gamma_\ell,\sigma_\ell$ 是第 \ref{sec:masterfn} 节检验过的 Burton--Osburn 系数。它们都含因子 $f$，可以写成 $V=fU$，其中 $U$ 在视界处正则。记 $\lambda=(\ell+2)(\ell-1)/2$，$P=r(3M+\lambda r)-2Q^2$。
+
+\paragraph{源项。}静态点源只有 $\mathcal Q^{tt}=c_Q\,\delta(r-b)$ 和 $\mathcal J^t=c_J\,\delta(r-b)$ 两个源模式，$c_Q=8\pi mY_{\ell0}(0)/(b^2\sqrt{f(b)})$，$c_J=4\pi qY_{\ell0}(0)/b^2$（式 \eqref{eq:staticsrc}）。在 $\omega=0$ 时，Burton--Osburn 的源项化为
+\begin{equation}
+S=g_1\mathcal Q^{tt}+g_2\,\mathcal Q^{tt\prime}+g_3\mathcal J^t,\qquad
+Z=k_1\mathcal Q^{tt}+k_2\,\mathcal Q^{tt\prime}+k_3\mathcal J^t+k_4\,\mathcal J^{t\prime},
+\end{equation}
+其中
+\begin{align}
+g_1&=-\frac{f^2r\left[r^2\big(12M^2+3(\lambda-3)Mr+(\lambda-1)\lambda r^2\big)+2Q^2r(5r-8M)+4Q^4\right]}{(\lambda+1)P^2},\\
+g_2&=\frac{r^4f^3}{(\lambda+1)P},\qquad g_3=\frac{2Qr^2f^2}{(\lambda+1)P},\\
+k_1&=\frac{Qrf^2\left[r\big(2(\lambda+3)Q^2+\lambda(\lambda+1)r^2\big)-M\big(2Q^2+(\lambda+3)r^2\big)\right]}{2(\lambda+1)P^2},\\
+k_2&=-\frac{Qr^3f^3}{2(\lambda+1)P},\\
+k_3&=-\frac{f\left[Q^4+Q^2r(3r-4M)+r^2(M-r)(3M+\lambda r)\right]}{r(\lambda+1)P},\qquad
+k_4=\frac{r^2f^2}{2(\lambda+1)} .
+\end{align}
+利用 $g(r)\delta'(r-b)=g(b)\delta'(r-b)-g'(b)\delta(r-b)$，源项可以写成 $(S,Z)^{\rm T}=\mathcal A\,\delta(r-b)+\mathcal B\,\delta'(r-b)$，
+\begin{equation}
+\mathcal A=\begin{pmatrix}g_1c_Q+g_3c_J-g_2'c_Q\\ k_1c_Q+k_3c_J-k_2'c_Q-k_4'c_J\end{pmatrix}_{r=b},\qquad
+\mathcal B=\begin{pmatrix}g_2c_Q\\ k_2c_Q+k_4c_J\end{pmatrix}_{r=b}.
+\end{equation}
+
+\paragraph{跳跃条件。}把解写成 $\psi=\psi_-\,\vartheta(b-r)+\psi_+\,\vartheta(r-b)$，$\psi_\pm$ 是两侧的齐次解。记 $[\psi]=\psi_+(b)-\psi_-(b)$，$[\psi']$ 同理。代入 \eqref{eq:ms-master} 左边，$f(f\psi')'=f^2\psi''+ff'\psi'$ 中的分布部分是
+\begin{equation}
+f^2\left([\psi']\,\delta+[\psi]\,\delta'\right)+ff'[\psi]\,\delta
+=f_b^2[\psi]\,\delta'+\left(f_b^2[\psi']-2f_bf_b'[\psi]+f_bf_b'[\psi]\right)\delta ,
+\end{equation}
+其中第一步把 $f^2[\psi]\delta'$ 也按上面的规则化开，下标 $b$ 表示在 $r=b$ 取值。与 $\mathcal A\delta+\mathcal B\delta'$ 比较，得到
+\begin{equation}
+[\psi]=\frac{\mathcal B}{f_b^2},\qquad [\psi']=\frac{\mathcal A+f_bf_b'[\psi]}{f_b^2}.
+\label{eq:jump}
+\end{equation}
+两个主函数各有一个值的跳跃和一个导数的跳跃，共四个条件。
+
+\paragraph{视界一侧：正则解。}在 $r_+$ 附近，令 $x=r-r_+$，方程化为 $(f\psi')'+U\psi=0$。$f\approx f_1x$，$f_1=f'(r_+)=(r_+-r_-)/r_+^2$ 是表面引力的两倍。这是一个正则奇点，指标方程的两个根都是 0，所以一个解是 $x$ 的幂级数，另一个解含 $\ln x$，在视界上发散（对应时间对称的静态扰动在视界上的奇异解）。物理解要求在视界上正则，所以取幂级数解 $\psi=\sum_n c_nx^n$。把 $f=\sum_{k\ge1}f_kx^k$、$U=\sum_{k\ge0}U_kx^k$ 代入，比较 $x^{n-1}$ 的系数，得到递推
+\begin{equation}
+c_n=-\frac{1}{n^2f_1}\left[\,n\sum_{k=2}^{n}f_k(n-k+1)\,c_{n-k+1}+\sum_{k=0}^{n-1}U_k\,c_{n-1-k}\right],\qquad n\ge1 .
+\end{equation}
+$c_0$ 是任意二维矢量，取 $(1,0)^{\rm T}$ 和 $(0,1)^{\rm T}$ 得到两个线性无关的正则解。我们取到 $n=8$，在 $x_0=0.002\,(b-r_+)$ 处起步，级数截断误差约为 $x_0^{9}$，远小于工作精度要求。$f_k$ 和 $U_k$ 由符号运算的 Taylor 展开得到。
+
+\paragraph{无穷远一侧：衰减解。}大 $r$ 处 $\alpha_\ell\approx\sigma_\ell\approx-\ell(\ell+1)/r^2$，耦合项 $\beta_\ell,\gamma_\ell$ 是 $O(r^{-3})$，所以每个分量的行为是 $r^{\ell+1}$ 或 $r^{-\ell}$。物理解要求在无穷远衰减，取 $r^{-\ell}$ 型的两个解。我们在 $r=R$ 处取首项初值，对两个分量分别令 $\psi=r^{-\ell}$、$\psi'=-\ell r^{-\ell-1}$，另一分量为零，然后向内积分到 $r=b$。向内积分对衰减解是稳定的：增长解 $r^{\ell+1}$ 向内是减小的，初值里混入的增长解成分只会被压低。
+
+这里有一个可以事先估计的误差。首项初值忽略了衰减解的 $O(M/R)$ 修正，这部分误差投影到增长解上的系数是 $O(M/R)$。增长解与衰减解之比在 $r=R$ 处是 1，到 $r=b$ 处变为 $(b/R)^{2\ell+1}$，所以粒子处的相对误差约为
+\begin{equation}
+\epsilon_R\sim\frac MR\left(\frac bR\right)^{2\ell+1}.
+\label{eq:errR}
+\end{equation}
+投影到另一个衰减解上的误差无关紧要，因为我们只需要衰减解张成的二维空间，而不是某个特定的基。
+
+\paragraph{积分器与精度。}两侧都用 mpmath 的 \texttt{odefun} 积分，它用自适应阶数的 Taylor 级数法，误差由工作精度控制。工作精度取 30 位。\texttt{odefun} 只能沿自变量增大的方向积分，向内积分时改用 $t=-r$ 为自变量。
+
+\paragraph{匹配。}视界一侧的通解是两个正则解的线性组合，系数 $c^-_1,c^-_2$，无穷远一侧的通解是两个衰减解的组合，系数 $c^+_1,c^+_2$。在 $r=b$ 处，\eqref{eq:jump} 给出四个线性方程，正好定出四个系数。
+
+\paragraph{场的重建。}粒子以外源为零，由主函数重建场用第 \ref{sec:masterfn} 节检验过的关系。在 $\omega=0$、无源时，电势和 $K$ 是
+\begin{equation}
+a_t=f\left(a^{\rm even}+\frac{Q}{2r}h^{\rm even}\right)',
+\end{equation}
+\begin{equation}
+\begin{split}
+K={}&\frac{1}{2r\left[-2Q^2r(2M+\lambda r)+(\lambda+1)r^3(3M+\lambda r)+2Q^4\right]}\Big\{2f(\lambda+1)r^3P\,h^{\rm even\prime}-4r^5fQ\,a_t'\\
+&-(\lambda+1)\left[-2r^2\big(6M^2+3\lambda Mr+\lambda(\lambda+1)r^2\big)+2Q^2r\big(11M+2(\lambda-1)r\big)-8Q^4\right]h^{\rm even}\Big\},
+\end{split}
+\end{equation}
+$h_{rr}$ 由改正后的 \eqref{eq:hrr} 给出，$h_{tt}=f^2h_{rr}$。这些式子含主函数的高阶导数，我们用 \eqref{eq:ms-master}（无源时）把二阶及更高阶导数化成 $\psi$ 和 $\psi'$ 的组合，所以重建只需要数值解的值和一阶导数。
+
+\paragraph{计算量。}每个 $\ell$ 的计算约 30 到 60 秒，主要花在符号运算（系数的 Taylor 展开和重建式的化简）上，数值积分本身只占几秒。以后做大量 $\ell$ 时，可以把符号部分预先生成。
+
+\subsubsection{检验：与闭式场逐模式比较}\label{sec:ms-check}
+
+$\ell\ge2$ 时 Regge--Wheeler 规范是唯一的，而闭式场 \eqref{eq:W} 正是在这个规范中（第 \ref{sec:bgr} 节），所以数值解与闭式场的同一 $\ell$ 分量应当逐点相等，不只是正则化之后相等。闭式场的 $\ell$ 分量用 Legendre 投影求出：
+\begin{equation}
+W_\ell(r)=\frac{2\ell+1}{2}\int_{-1}^1W(r,\theta)\,P_\ell(\cos\theta)\,\dd\cos\theta,
+\end{equation}
+被积函数在 $r$ 接近 $b$ 时在 $\cos\theta\to1$ 附近有尖峰，积分时在 $\cos\theta=0.9,0.99,0.999$ 处加分点。按 $Y_{\ell0}$ 归一化，比较的量是 $K_\ell=W_\ell/N_\ell$、$h_{tt,\ell}=fW_\ell/N_\ell$、$a_{t,\ell}=-P_\ell/N_\ell$，其中 $N_\ell=\sqrt{(2\ell+1)/4\pi}$，$P_\ell$ 是 $\delta\Phi=P$ 的 Legendre 分量。
+
+表 \ref{tab:ms-check} 列出 $M=1$、$Q=0.6$、$b=7$ 时，在粒子内侧（$r=3$、$5.5$）和外侧（$r=9$、$15$）的最大相对误差（对 $h_{tt}$、$K$、$a_t$ 三个量取最大）。外侧起点取 $R=40b$ 和 $R=200b$ 两种。
+
+\begin{table}[htbp]
+\centering\small
+\caption{数值解与闭式场 $\ell$ 分量的最大相对误差（$M=1$，$Q=0.6$，$b=7$），以及 \eqref{eq:errR} 的估计。}
+\label{tab:ms-check}
+\begin{tabular}{cccc}
+\hline
+$\ell$ & $R=40b$ & $R=200b$ & 估计 \eqref{eq:errR}，$R=200b$\\
+\hline
+2 & $6\times10^{-10}$ & $4\times10^{-14}$ & $2\times10^{-15}$\\
+3 & $3\times10^{-12}$ & $8\times10^{-18}$ & $6\times10^{-20}$\\
+4 & $8\times10^{-15}$ & $8\times10^{-22}$ & $1\times10^{-24}$\\
+\hline
+\end{tabular}
+\end{table}
+
+误差在外侧最大的那个点（$r=15$）上，随 $\ell$ 的下降和随 $R$ 的下降都与 \eqref{eq:errR} 的标度一致：$R$ 从 $40b$ 增到 $200b$，$\ell=2$ 的误差降了约 $5^{6}$ 倍的量级，$\ell=4$ 降了约 $5^{10}$ 倍的量级。实测误差比估计大一到三个量级，原因是 \eqref{eq:errR} 估计的是粒子处的误差，而最大误差出现在 $r=15$，那里比 $b$ 更靠近起点，增长解成分少压低了 $(15/7)^{2\ell+1}$ 倍，即 $\ell=2$ 时约 45 倍、$\ell=4$ 时约 950 倍，正好补上差距。粒子内侧的误差更小，因为从视界起步的级数解几乎精确。这个检验同时验证了整条链：主方程的系数和源项、由 $\delta$ 和 $\delta'$ 推出的跳跃条件 \eqref{eq:jump}、改正后的重建式 \eqref{eq:hrr}，以及两侧的边界条件和匹配。其中任何一处有错，都不可能在 $10^{-14}$ 以下与闭式场一致。第二组参数（$Q=0.9$，$b=4$，$\ell=2,5$）的复核结果待补。
+
+（待补：各模式的径向剖面图和误差图，先交用户审阅。）
+
+\subsubsection{低阶模式 $\ell=0$、$1$}\label{sec:ms-low}
+
+（待做。）$\ell=0$ 时没有角向自由度，Regge--Wheeler 规范不能完全固定，场方程退化为关于 $h_{tt}$、$h_{rr}$、$a_t$ 的常微分方程，解中含 RN 的质量模、电荷模和规范自由度。按第 \ref{sec:setup} 节的约定，用通量质量和 Gauss 电荷 \eqref{eq:flux} 固定大黑洞自身的质量和电荷，并要求 $\Phi$ 在无穷远为零、$H$ 在无穷远归一。数值结果必须再现闭式场补上电荷模 \eqref{eq:alphaQ} 之后的 $\ell=0$ 分量。$\ell=1$ 时引力偶极部分是纯规范（对应质心平移），电磁偶极部分有主方程，需要单独写出并求解。
+
+\subsubsection{模式求和正则化}\label{sec:ms-reg}
+
+（待做。）把各模式在粒子处的值和径向导数加起来，减去正则化参数。正则化参数由奇异场在粒子附近的局部展开决定。由于场在 Regge--Wheeler 规范中，参数要针对这个规范推导：可以由闭式场的局部展开直接读出，也可以从 Lorenz 规范的参数经规范变换得到，两者应当一致。大 $\ell$ 尾部用拟合外推。结果是粒子处的 $H^{\rm R}$、$\Phi^{\rm R}$ 及其梯度，代入平衡条件，与 \eqref{eq:Cown} 比较，并在多组 $Q/M$ 和 $b$ 下画出数值值与解析值的对照。
+
+\subsubsection{小结：哪些可以搬到圆轨道}\label{sec:ms-carry}
+
+（待做。）逐 $\ell$ 求解、跳跃条件和场的重建在 $\omega\ne0$ 时形式相同，只是边界条件变为视界处入射、无穷远处出射。低阶模式和正则化在圆轨道中更难，本节的静态结果是它们的校准。
 
 %======================================================================
 \section{情形 2：圆轨道}\label{sec:circ}
