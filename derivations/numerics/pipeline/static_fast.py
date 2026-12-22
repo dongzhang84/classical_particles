@@ -81,8 +81,8 @@ class StaticMode:
 
     def fields(self, rv):
         if not hasattr(self, '_fnum'):
-            import mpmath as mp
-            self._fnum = {k: fn for k, fn in self.S['fields'].items()}
+            # numpy versions of the reconstruction formulas (the mpmath ones in setup are slow)
+            self._fnum = {k: sp.lambdify(self.S['args'], v, 'numpy') for k, v in self.S['fields_sym'].items()}
         y = self.psi(rv)
         return {k: float(fn(rv, *[float(v) for v in y])) for k, fn in self._fnum.items()}
 

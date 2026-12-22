@@ -279,7 +279,7 @@ H=f_{M,Q+\varepsilon\alpha_Q}(r)\,(1-\varepsilon W),\qquad \Phi=\frac{Q+\varepsi
 %======================================================================
 \subsection{用模式求和重现：数值方法与结果}\label{sec:modesum}
 
-本节不用闭式场，而是用第 \ref{sec:master} 章的方法逐 $\ell$ 数值求解同一个静态构型，再把各模式加起来做正则化，看能否得到第 \ref{sec:eq} 节的平衡修正 \eqref{eq:Cown}。下面先说明要算什么、难在哪里、为什么以前没人做，再写数值方法、检验和结果。目前完成的是 $\ell\ge2$ 的逐模式求解及其检验（第 \ref{sec:ms-method}、\ref{sec:ms-check} 小节），低阶模式和正则化（第 \ref{sec:ms-low}、\ref{sec:ms-reg} 小节）尚待完成。
+本节不用闭式场，而是用第 \ref{sec:master} 章的方法逐 $\ell$ 数值求解同一个静态构型，再把各模式加起来做正则化，看能否得到第 \ref{sec:eq} 节的平衡修正 \eqref{eq:Cown}。下面先说明要算什么、难在哪里、为什么以前没人做，再写数值方法、检验和结果。目前完成的是 $\ell\ge2$ 的逐模式求解及其检验（第 \ref{sec:ms-method}、\ref{sec:ms-check} 小节），以及在两种规范中的模式求和正则化（第 \ref{sec:ms-reg} 小节），两者都重现了 \eqref{eq:Cown}。$\ell=0$、$1$ 暂取闭式场的分量，用第 2 章的方法独立求解留待第 \ref{sec:ms-low} 小节。
 
 \subsubsection{要算什么，难在哪里}\label{sec:ms-goal}
 
@@ -419,13 +419,52 @@ $\ell$ & $R=40b$ & $R=200b$ & 估计，$R=200b$ & $R=200b$\\
 
 \subsubsection{模式求和正则化}\label{sec:ms-reg}
 
-（待做，先讨论。）把各模式在粒子处的值和径向导数加起来，减去正则化参数，就得到正则场。正则化参数由奇异场在粒子附近的局部展开决定，而局部展开依赖规范，所以有一个前提：\emph{所有模式必须处在同一个规范中，最多相差一个在粒子处光滑的规范变换}。如果不同 $\ell$ 的规范之间的变换在 $r=b$ 处只连续而不光滑（例如有折角），正则化后的梯度会凭空多出一项，而且这一项不会自己显露出来。
+把各模式在粒子处的值和径向导数加起来，减去正则化参数，就得到正则场。正则化参数由奇异场在粒子附近的局部展开决定，而局部展开依赖规范，所以有一个前提：\emph{所有模式必须处在同一个规范中，最多相差一个在粒子处光滑的规范变换}。如果不同 $\ell$ 的规范之间的变换在 $r=b$ 处只连续而不光滑（例如有折角），正则化后的梯度会凭空多出一项，而且这一项不会自己显露出来。这个前提在本构型中特别要紧：Regge--Wheeler 规范只对 $\ell\ge2$ 有定义，$\ell=0$、$1$ 必须另选规范，而第 \ref{sec:reg} 节说明，静态平衡的一阶修正恰好全部来自 $\ell=0$ 部分。圆轨道没有闭式场，低阶模式和正则化在什么规范中做是本篇风险最大的一步。计划书中的两种选择是：在闭式场一类的规范（$\ell\ge2$ 即 Regge--Wheeler 规范）中做，或者在 Lorenz 规范中做。我们在静态构型上把两种都试了，两者都必须给出 \eqref{eq:Cown}。
 
-这个前提在本构型中特别要紧。Regge--Wheeler 规范只对 $\ell\ge2$ 有定义，$\ell=0$、$1$ 必须另选规范。第 \ref{sec:reg} 节说明，静态平衡的一阶修正恰好全部来自 $\ell=0$ 部分，所以 $\ell=0$ 用什么规范，直接决定结果对不对。
+\paragraph{要算的量。}平衡修正可以写成粒子处正则场的组合。记 $N=\sqrt H$，$N_0=\sqrt f$，$\Phi_0=Q/r$，$\delta N$、$\delta\Phi$ 为一阶正则场，则由平衡条件 \eqref{eq:static-balance} 和红移 $N_R=N_0(b)+\delta N(b)$ 得到
+\begin{equation}
+\redbox{C_{\rm own}=\left[\frac{\delta N'}{N_0'}-\frac{\delta\Phi'}{\Phi_0'}-\left(\ln\frac{N_0'}{\Phi_0'}\right)'\frac{\delta N}{N_0'}\right]_{r=b}}
+\label{eq:Cownfields}
+\end{equation}
+符号运算确认（\texttt{p6\_cown\_formula.py}）：在任意光滑的静态径向规范变换 $\delta N\to\delta N+\xi N_0'$、$\delta\Phi\to\delta\Phi+\xi\Phi_0'$ 下，这个组合不变。代入电荷模的正则场 $\delta N=\alpha_Q\partial_Q\sqrt f$、$\delta\Phi=\alpha_Q/r$，正好得到 \eqref{eq:Cown}。所以模式求和要算的是粒子处 $\delta N$ 的值、$\delta N$ 和 $\delta\Phi$ 的径向导数，共三个正则量。
 
-静态情形有一条现成的路。闭式场 \eqref{eq:W} 是一个统一规范（空间共形平坦，$H_0=H_2=K=W$）中的整体解，它的 $\ell\ge2$ 部分正好就是 Regge--Wheeler 规范，而 $\ell=0$、$1$ 部分满足同一个形式。如果 $\ell=0$、$1$ 也在 $H_0=H_2=K$ 的形式下求解（此时 $\ell=0$ 的方程化为 $W''+2W'/r=$ 源，有简单的解析解），总场就处在闭式场的规范中。这个规范下奇异部分是“光滑函数除以 $\mathcal D$”的形式，正则化参数可以由 $1/\mathcal D$ 的 Legendre 展开（Heine 公式，按 Weyl 坐标的长球坐标展开）的大 $\ell$ 渐近解析地读出。再加上按约定补的电荷模（在粒子处光滑，规范任意），就应当重现 \eqref{eq:Cown}。
+\paragraph{模式求和的做法。}每个 $\ell$ 取三个量在 $r=b$ 两侧的极限。值在 $r=b$ 连续，导数在两侧不同，取两侧的平均，这样消去了导数中 $\pm A(2\ell+1)$ 型的奇异项（$A$ 项在两侧反号）。每个量在大 $\ell$ 时趋于常数 $B$，按标准做法拟合
+\begin{equation}
+X_\ell=B+\frac{c_1}{(2\ell-1)(2\ell+3)}+\frac{c_2}{(2\ell-3)(2\ell-1)(2\ell+3)(2\ell+5)},
+\end{equation}
+后两类项对全部 $\ell$ 求和为零，所以正则值为 $\sum_{\ell=0}^{L}(X_\ell-B)$ 加上 $\ell>L$ 的拟合尾项。这里假设正则化后不再剩余常数项（$D=0$），这一点要由结果检验。$\ell\ge2$ 的导数不用有限差分，而是对重建式符号求导后代入数值解，有限差分在这里只能给出 $10^{-6}$ 量级的精度。
 
-但这条路不能直接搬到圆轨道：圆轨道没有闭式场，也没有现成的统一规范。圆轨道的低阶模式和正则化在什么规范中做，是本篇风险最大的一步，计划书中的两种选择是：(i) 在 Regge--Wheeler 规范中求解，再由局部分析推出该规范下的正则化参数（包括由规范变换在粒子处不光滑引起的修正）；(ii) 直接在 Lorenz 规范中求解，用 Linz--Friedman--Wiseman 的参数，代价是每个模式要解十个度规分量加四个电磁分量的耦合方程。静态构型正好可以用来比较这两种做法：两者都必须给出 \eqref{eq:Cown}。
+\paragraph{做法甲：闭式场的规范（\texttt{p7\_route\_a.py}）。}$\ell\ge2$ 用第 \ref{sec:ms-method} 小节的数值解，$\ell=0$、$1$ 用闭式场在同一规范中的分量（Bini 等人给出的 $\ell=0$、$1$ 解，与闭式场的 Legendre 投影核对到 12 位）。$M=1$、$Q=0.6$、$b=7$，取到 $L=40$。结果如下。
+\begin{itemize}
+\item 值的参数 $B_N=-0.12135566323$，与解析预期 $-m\sqrt{f(b)}/b$（由 $\mathcal N/\mathcal D$ 在粒子附近的主项 $b\sqrt{f_b}/\theta$ 和 $1/(2\sin\frac\theta2)=\sum_\ell P_\ell$ 得出）在十位上相同。
+\item 闭式场部分的三个正则量为 $\delta N^{\rm R}=-4.7\times10^{-9}$、$\delta N^{\rm R\prime}=9.1\times10^{-10}$、$\delta\Phi^{\rm R\prime}=-2.0\times10^{-9}$，即在数值精度内为零，与第 \ref{sec:reg} 节的宇称论证一致，也说明这个规范下 $D=0$。
+\item 由 $\ell=0$ 模式的 Gauss 通量算出大黑洞电荷的改变 $-0.17937941173$，与 \eqref{eq:dQBH} 一致到 $10^{-11}$。按约定补上电荷模。
+\item 代入 \eqref{eq:Cownfields}，$C_{\rm own}=-0.33226258$，\eqref{eq:Cown} 给出 $-0.33226245$，相对差 $4\times10^{-7}$，由尾项拟合的精度决定。
+\end{itemize}
+做法甲在静态构型中成立，但它依赖闭式场把 $\ell=0$、$1$ 放进了与 $\ell\ge2$ 相同的规范，圆轨道没有这个条件。
+
+\paragraph{做法乙：Lorenz 规范（\texttt{p8\_gauge\_eqs.py}、\texttt{p9\_route\_b.py}）。}对每个模式求一个静态规范矢量 $\xi_a=(0,\xi_r Y,X\partial_\theta Y,0)$，使变换后的场满足 Lorenz 条件 $\nabla^a\bar h_{ab}=0$。符号运算给出，闭式场规范的场在 Lorenz 条件中只产生径向源项 $Z_r=2(Mr-Q^2)W/(r^3f)$，角向源项为零，$\xi$ 满足
+\begin{equation}
+\begin{split}
+r^4f\,\xi_r''+2r(r^2-Q^2)\xi_r'-(Lr^2+2r^2-4Mr+2Q^2)\xi_r+2rLX&=-\frac{2r(Mr-Q^2)}{f}W,\\
+r^4f\,X''+2r(Mr-Q^2)X'-(Lr^2-2Q^2)X+2r(r^2-2Mr+Q^2)\xi_r&=0,
+\end{split}
+\label{eq:gaugeLor}
+\end{equation}
+$L=\ell(\ell+1)$。源只含 $W$ 而不含 $W'$，$W$ 在粒子处连续，所以每个模式的 $\xi$ 在粒子处至少连续可微：从闭式场规范到 Lorenz 规范的变换在粒子处足够光滑。无穷远处 $\xi_r$ 的行为是 $r^{\ell-1},r^{\ell+1},r^{-\ell},r^{-\ell-2}$，取衰减的两个，视界处 $\xi_r$ 的指数是 $0,-1$，$X$ 是二重根 $0$，取解析的两个。变换后 $\delta N\to\delta N+\tfrac12\sqrt f f'\xi_r$，$\delta\Phi\to\delta\Phi-fQ\xi_r/r^2$。然后同样做模式求和、补电荷模。
+
+数值上，视界一侧取两个解析解（由主导阶的 Frobenius 条件定出起点的导数），无穷远一侧取两个衰减解（首项初值，向内积分），两侧各加一个以零初值起步的特解，在 $r=b$ 处按值和导数连续匹配。实现中遇到两个问题。一是特解的初值为零而源很小，绝对容差若取得过小（$10^{-300}$），积分器无法推进，$\ell=1$ 因此给出 $10^{58}$ 量级的错误结果，改为 $10^{-25}$ 后正常。二是规范矢量的齐次解可以任意加：在视界处奇异的齐次解和在无穷远增长的齐次解在粒子处都是光滑的，不改变 $C_{\rm own}$，只影响各模式之和是否收敛，所以边界条件的作用只是保证 $\sum_\ell\xi_\ell$ 收敛。
+
+结果（$M=1$、$Q=0.6$、$b=7$，$L=30$）：
+\begin{itemize}
+\item 各模式的 $\xi_r$ 在粒子处连续，导数也连续（跳跃 $10^{-13}$ 量级），与上面“至少连续可微”的判断一致。$\xi_r(b)$ 随 $\ell$ 按 $\ell^{-2}$ 衰减，所以三个量的大 $\ell$ 常数 $B$ 与做法甲相同（例如 $B_N=-0.12135566319$）。
+\item 正则化后（补电荷模之前）三个正则量为 $\delta N^{\rm R}=1.26\times10^{-2}$、$\delta N^{\rm R\prime}=-4.58\times10^{-3}$、$\delta\Phi^{\rm R\prime}=2.33\times10^{-3}$，都不为零，与做法甲完全不同。这是规范变换的正则部分在粒子处不为零的结果。
+\item 补上电荷模后代入 \eqref{eq:Cownfields}，$C_{\rm own}=-0.33226257$，与 \eqref{eq:Cown} 的相对差为 $3.4\times10^{-7}$，与做法甲同精度。
+\end{itemize}
+两种规范下单个的正则量不同，而不变的组合 $C_{\rm own}$ 一致，这正是规范不变性应有的表现，也说明在这两个规范中正则化后都没有剩余常数项。
+
+\paragraph{两种做法的比较与对圆轨道的含义。}两种做法都重现了 \eqref{eq:Cown}，精度都由尾项拟合限制在 $10^{-7}$ 量级，加大 $L$ 可以继续提高。需要说明的是，这里的 Lorenz 规范场是由闭式场规范的场经规范变换得到的，$\ell=0$、$1$ 的输入也来自闭式场，所以做法乙检验的是“逐模式变换到 Lorenz 规范，再按 Lorenz 规范做正则化”这一套操作，包括低阶模式的规范矢量和它的边界条件，而不是独立地在 Lorenz 规范中求解场方程。对圆轨道的含义是：从 Regge--Wheeler 规范出发逐模式求规范矢量变换到 Lorenz 规范是可行的，规范矢量满足的方程只是每个模式两个（偶宇称）常微分方程，比直接在 Lorenz 规范中解十四个分量的耦合方程简单得多；难点转移到 $\ell=0$、$1$ 在圆轨道中的求解上，那里没有闭式场可借。静态中从闭式场规范到 Lorenz 规范的变换在粒子处连续可微，Regge--Wheeler 规范到 Lorenz 规范的变换在粒子处可能更不光滑（Regge--Wheeler 规范的度规扰动在粒子处一般含 $\delta$ 函数），这一点要在圆轨道中重新检验。
+
 
 \subsubsection{小结：哪些可以搬到圆轨道}\label{sec:ms-carry}
 
@@ -461,6 +500,10 @@ $\ell$ & $R=40b$ & $R=200b$ & 估计，$R=200b$ & $R=200b$\\
 \texttt{pipeline/p4\_static\_modes.py} & 静态构型逐 $\ell$ 求解的高精度版（30 位），与闭式场逐模式比较\\
 \texttt{pipeline/static\_fast.py} & 同一方法的双精度版（scipy DOP853），每个 $\ell$ 不到 1 秒\\
 \texttt{pipeline/p5\_fig\_modes.py}、\texttt{p5\_fig\_error.py} & 图 \ref{fig:modes}、\ref{fig:moderr}\\
+\texttt{pipeline/p6\_cown\_formula.py} & 平衡修正的场表示 \eqref{eq:Cownfields}：规范不变性和电荷模检验\\
+\texttt{pipeline/p7\_route\_a.py} & 做法甲：闭式场规范中的模式求和\\
+\texttt{pipeline/p8\_gauge\_eqs.py} & 到 Lorenz 规范的规范矢量方程 \eqref{eq:gaugeLor}\\
+\texttt{pipeline/p9\_route\_b.py} & 做法乙：逐模式变换到 Lorenz 规范后的模式求和\\
 \hline
 \end{tabular}
 \end{center}

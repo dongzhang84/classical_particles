@@ -39,12 +39,13 @@ def setup(M, Q, lv):
            + 2*Q/f**2*D(at) + 4*Q/(r*f**2)*at)                                     # eq. (2.2), omega = 0, no source
     Htt = f**2*Hrr
     args = (r, h0, h1, a0, a1)
-    fields = {k: sp.lambdify(args, v, 'mpmath') for k, v in [('K', K), ('at', at), ('Htt', Htt)]}
-    dfields_sym = {'dHtt': D(Htt), 'dat': D(at)}      # radial derivatives, higher derivatives of psi eliminated
+    fields_sym = {'K': K, 'at': at, 'Htt': Htt}
+    fields = {k: sp.lambdify(args, v, 'mpmath') for k, v in fields_sym.items()}
+    dfields_sym = {'dHtt': D(Htt), 'dat': D(at), 'dK': D(K)}      # radial derivatives, higher derivatives of psi eliminated
     rhs = sp.lambdify(args, [h1, h2, a1, a2], 'mpmath')
     U = sp.Matrix([[al, be], [ga, si]]).applyfunc(lambda e: sp.cancel(e/f))   # factor f cancelled: regular at r+
     return dict(f=f, fp=fp, P=P, lam=lam, U=U, rhs=rhs, fields=fields, al=al, be=be, ga=ga, si=si,
-                dfields_sym=dfields_sym, args=args)
+                dfields_sym=dfields_sym, fields_sym=fields_sym, args=args)
 
 def horizon_coeffs(M, Q, S, nser):
     """Taylor coefficients of f and U = V/f about r+, computed numerically with mpmath.taylor
