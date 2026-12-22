@@ -23,6 +23,11 @@ Token 用量从本机会话记录算。Claude Code 只算读过或改过这篇�
 
 ## 2026-12-21
 
+### 数值项目：开工作文档 `derivations/numerics/calc_numerical.tex`
+
+- 照第一篇 `calc.tex` 的做法开工作文档（文件名加 `_numerical` 以便区分），中文、xelatex。步骤 1a 写成第 2–6 节：设定与约定（通量质量与积分面无关的推导）、闭式场的检验、正则部分为零的宇称论证、ℓ = 0 整体量与 δQ_BH 的解析推导、补电荷模后的平衡修正及与 B₁ 的比较、AB 逐点检验（含 Weyl 坐标那次失误），附录为程序表。
+- `derivations/numerics/README.md` 缩成文件表和进度表，推导移入工作文档。根目录 README 加数值项目的进度段。
+
 ### 数值项目步骤 1a：静态平衡的参考答案（`derivations/numerics/`）
 
 - 新开 `derivations/numerics/`（与 `docs/numerics/` 对应），`README.md` 记录步骤 1 的进度。

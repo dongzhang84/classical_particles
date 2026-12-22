@@ -35,6 +35,10 @@
 
 尚未做的：本仓库已公开，但附录 D、E 末句仍写代码“可向作者索取”，需改为公开地址后在 dongxiv 发 v2。
 
+**数值计算（系列第三篇，2026-12-21 开始）**：在 RN 黑洞背景中数值求解带电小天体的完全耦合一阶自力，在规范不变量上量化只算电磁自力这一现有近似的误差。计划书 [`docs/numerics/proposal-numerics.md`](docs/numerics/proposal-numerics.md)，文献复查 [`docs/numerics/literature-check.md`](docs/numerics/literature-check.md)，工作文档 [`derivations/numerics/calc_numerical.pdf`](derivations/numerics/calc_numerical.pdf)。
+
+进度：步骤 0（文献复查）完成，空白仍在。步骤 1a（静态平衡的参考答案）完成：固定大黑洞自身通量质量和电荷时，荷质比的一阶相对修正为 −M²b²q(M²−Q²)/(Q(Mb−Q²)³)，换成总质量约定后与第一篇 B₁ 恒等，并与角色互换的 Alekseev–Belinski 精确解逐点对上。下一步 1b：数值管线在静态下复现这一结果。
+
 ## 早期内容
 
 ## 内容

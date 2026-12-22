@@ -1,0 +1,251 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\numberwithin{equation}{section}
+\emergencystretch=3em
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Bon}{\mathcal B}
+
+\title{RN 黑洞旁带电小天体耦合自力的数值计算：\\推导与检验}
+\author{}
+\date{工作文档 \quad 2026 年 12 月起}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本文是系列第三篇（数值计算）的工作文档，按计划书的步骤逐节记录每一步的设定、推导、中间结果、程序和检验，写论文时从这里取材。目前完成的是步骤 1a：RN 黑洞旁静止平衡的带电小天体，一阶自力对平衡条件的修正，作为数值管线的参考答案。结论是，在固定大黑洞自身通量质量和电荷的约定下，以粒子处的正则红移标定位置，荷质比的一阶相对修正为 $-M^2b^2q(M^2-Q^2)/[Q(Mb-Q^2)^3]$。它只正比于小天体的电荷，在 Majumdar--Papapetrou 点为零。换成以总质量、总电荷为参照的约定，它与第一篇由 Alekseev--Belinski 精确解得到的一阶系数恒等。我们还把角色互换的 Alekseev--Belinski 解直接线性化，在 Weyl 坐标下与一阶场逐点比较，两者在 40 位精度内相同。
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{引言}
+%======================================================================
+
+计划书（\texttt{docs/numerics/proposal-numerics.md}）把工作分成静态平衡和圆轨道两个阶段。静态平衡不单独成文，它的作用是在答案已知的情形校准数值流程，并检验耦合的保守部分。本文档相应地先写静态情形。第 \ref{sec:setup} 节给出设定和约定，其中质量的定义需要先说清楚，因为电真空中 Komar 积分随积分面变化。第 \ref{sec:bgr} 节检验 Bini、Geralico 和 Ruffini 给出的一阶闭式场。第 \ref{sec:reg} 节说明这个闭式场在粒子处的正则值和正则梯度都为零，所以自力全部来自 $\ell=0$ 齐次解的选择。第 \ref{sec:l0} 节计算 $\ell=0$ 的整体量，第 \ref{sec:eq} 节按约定补上齐次解，得到不变量形式的平衡修正，并与第一篇的结果比较。第 \ref{sec:ab} 节用 Alekseev--Belinski 精确解做场层面的直接检验。第 \ref{sec:next} 节列出步骤 1b 要做的事。
+
+本文档中新的部分是：电真空中静态平衡的一阶自力修正的不变量形式，它只来自 $\ell=0$ 齐次解这一结构，以及以通量质量为约定时它与 Alekseev--Belinski 参数的对应。闭式场本身和 Bonnor 条件沿用文献，只做了检验。
+
+约定与第一篇相同：号差 $(-,+,+,+)$，$G=c=1$，Gauss 单位，$4\pi T_{ab}=F_{ac}F_b{}^c-\tfrac14 g_{ab}F^2$，$\nabla_bF^{ab}=4\pi j^a$，Lorentz 力为 $m\,u^b\nabla_bu^a=qF^a{}_bu^b$。静电势 $\Phi=-A_t$，RN 中 $\Phi=Q/r$。
+
+%======================================================================
+\section{设定与约定}\label{sec:setup}
+%======================================================================
+
+\subsection{构型}
+
+背景是次极端 RN 黑洞，质量 $M$、电荷 $Q$，
+\begin{equation}
+\dd s^2=-f\,\dd t^2+f^{-1}\dd r^2+r^2\dd\Omega^2,\qquad f=1-\frac{2M}{r}+\frac{Q^2}{r^2},\qquad \Phi=\frac Qr .
+\end{equation}
+记 $\Gamma^2=M^2-Q^2$，视界 $r_\pm=M\pm\Gamma$。小天体是静止于对称轴 $\theta=0$、$r=b$ 处的点源，静止质量 $m$、电荷 $q$，不用支杆。检验粒子在 RN 中静止的条件是 Bonnor 条件
+\begin{equation}
+m=\frac{qQ\,b\sqrt{f(b)}}{Mb-Q^2}.
+\label{eq:bonnor}
+\end{equation}
+对次极端背景它要求 $q/m>1$，所以小天体是裸奇点而不是黑洞，与第一篇的构型角色互换。
+
+\subsection{两个标量与通量质量}
+
+静态轴对称时，检验粒子的平衡只涉及两个标量：静态 Killing 矢量 $\xi=\partial_t$ 的模方 $H=-g(\xi,\xi)$ 和静电势 $\Phi=-A\cdot\xi$。记 $N=\sqrt H$，把度规写成 $-N^2\dd t^2+h_{ij}\dd x^i\dd x^j$，$D_i$ 是 $h_{ij}$ 的协变导数。场方程的 $tt$ 分量和 Maxwell 方程在无源区域给出
+\begin{equation}
+D^iD_iN=\frac{D_i\Phi\,D^i\Phi}{N},\qquad D_i\!\left(\frac{D^i\Phi}{N}\right)=0 .
+\label{eq:static}
+\end{equation}
+第一式来自 $R_{tt}=N\,D^iD_iN$，而电磁应力给出 $R_{tt}=8\pi T_{tt}=D_i\Phi D^i\Phi$。由这两式，
+\begin{equation}
+D_i\!\left(D^iN-\frac{\Phi}{N}D^i\Phi\right)=D^iD_iN-\frac{D_i\Phi D^i\Phi}{N}-\Phi\,D_i\!\left(\frac{D^i\Phi}{N}\right)=0 .
+\end{equation}
+所以
+\begin{equation}
+\mathcal M(S)=\frac1{4\pi}\oint_S\left(D_nN-\frac{\Phi}{N}D_n\Phi\right)\dd A,\qquad
+\mathcal Q(S)=-\frac1{4\pi}\oint_S\frac{D_n\Phi}{N}\,\dd A
+\label{eq:flux}
+\end{equation}
+都只取决于 $S$ 包围了哪些源，而与 $S$ 的具体位置无关，前提是 $\Phi$ 在无穷远归零。对 RN，$\mathcal M=M$、$\mathcal Q=Q$。我们称 $\mathcal M$ 为通量质量。单纯的 Komar 积分 $\frac1{4\pi}\oint D_nN\,\dd A$ 在 RN 中等于 $M-Q^2/r$，随积分面变化，$\mathcal M$ 里的第二项正好抵消这一变化。
+
+点源处 \eqref{eq:static} 多出源项。静止尘埃的 $T_{tt}-\frac12g_{tt}T=\rho N^2/2$，所以第一式右边加 $4\pi N\rho$，电荷密度 $\rho_e$ 给第二式右边 $-4\pi\rho_e$。对包围小天体的小球面积分，
+\begin{equation}
+\mathcal M_{\rm small}=mN+q\Phi\Big|_{\rm particle}
+\label{eq:killing}
+\end{equation}
+在一阶，右边取背景值，这就是静止带电粒子的 Killing 能量。
+
+\subsection{约定}
+
+大源的质量和电荷取它自己的通量质量和 Gauss 电荷，即 \eqref{eq:flux} 对只包围大黑洞的面的值，记为 $M$、$Q$，并在一阶保持不变。小源的质量也用通量质量。这样背景参数就是大黑洞自身的不变量，$\ell=0$ 齐次解的系数由这个条件确定。粒子的位置用粒子处的正则红移 $N_R=\sqrt{H^R}$ 标定，它在一阶是不变量：在规范变换下，场的改变和粒子位置的改变相互抵消。
+
+%======================================================================
+\section{一阶闭式场及其检验}\label{sec:bgr}
+%======================================================================
+
+Bini、Geralico 和 Ruffini 在一种空间共形平坦的规范中求得了这个构型的一阶耦合场的闭式解。度规为
+\begin{equation}
+\dd s^2=-(1-W)f\,\dd t^2+(1+W)\left(f^{-1}\dd r^2+r^2\dd\Omega^2\right),
+\end{equation}
+其中
+\begin{equation}
+W=\frac{2m}{b\,r\sqrt{f(b)}}\,\frac{\mathcal N}{\mathcal D},\qquad
+\mathcal N=(r-M)(b-M)-\Gamma^2\cos\theta,
+\label{eq:W}
+\end{equation}
+\begin{equation}
+\mathcal D^2=(r-M)^2+(b-M)^2-2(r-M)(b-M)\cos\theta-\Gamma^2\sin^2\theta .
+\end{equation}
+用 RN 的 Weyl 坐标 $\rho=\sqrt{(r-M)^2-\Gamma^2}\,\sin\theta$、$z=(r-M)\cos\theta$ 可以验证，$\mathcal D$ 正是 Weyl 坐标中到粒子 $(\rho,z)=(0,b-M)$ 的距离。电磁扰动由他们给出的电场分量积分得到。由于电场分量恰是某个函数的 $r$ 和 $\theta$ 导数，静电势的扰动是
+\begin{equation}
+P\equiv\delta\Phi=\frac{Mr-Q^2}{2rQ}\,W .
+\label{eq:P}
+\end{equation}
+它在无穷远为零。
+
+我们把 \eqref{eq:W}、\eqref{eq:P} 代入线性化的 Einstein--Maxwell 方程，在粒子以外的三组参数点上用精确有理数取值，再以 30 位精度求值。Einstein 方程的五个非平凡分量和 Maxwell 方程的四个分量，残差都在 $10^{-165}$ 量级，即为零。在粒子附近沿轴逼近，以背景度规的固有距离 $s$ 计，$Ws/(2m)$ 和 $Ps/(q\sqrt{f(b)})$ 都趋于 1，误差随 $r-b$ 线性减小，其中 $q$ 由 \eqref{eq:bonnor} 确定。这正是点质量和点电荷的归一化：静止点源的 Lorenz 规范奇异场是 $h_{ab}=(2m/s)(2u_au_b+g_{ab})$，其 $tt$ 分量为 $2mf/s$，空间分量为 $(2m/s)g_{ij}$，与上面的度规形式一致。电势为 $q\sqrt{f(b)}/s$。程序为 \texttt{s1\_bgr\_check.py}。最初抄录时漏了 $W$ 中的因子 $1/r$，归一化比值因而等于 $b$，这一检验发现并改正了它。
+
+%======================================================================
+\section{闭式场在粒子处的正则部分为零}\label{sec:reg}
+%======================================================================
+
+第一篇在静态情形取一阶正则场的方法是：在粒子附近把 $H$ 和 $\Phi$ 展开，正则值取 $r^0$ 阶的 $\ell=0$ 部分，正则梯度取 $r^1$ 阶的 $\ell=1$ 部分。第一篇说明了一阶奇异场没有光滑的 $\ell=1$、$r^1$ 项，所以这样取没有歧义。
+
+$W$ 和 $P$ 都是“光滑函数除以 $\mathcal D$”的形式。以粒子为原点取局部坐标 $x$，$\mathcal D^2$ 是在原点二阶为零、二次型非退化的光滑函数，$\mathcal D^2=A_{ij}x^ix^j+B_{ijk}x^ix^jx^k+\cdots$。于是
+\begin{equation}
+\frac1{\mathcal D}=\frac1{\sqrt{A_{ij}x^ix^j}}\left(1-\frac{B_{ijk}x^ix^jx^k}{2A_{ij}x^ix^j}+\cdots\right),
+\end{equation}
+其中 $|x|^{j}$ 阶的齐次项在 $x\to-x$ 下的宇称为 $(-1)^{j+1}$。乘以光滑分子 $\mathcal N_0+\mathcal N_1(x)+\cdots$（$k$ 次项宇称为 $(-1)^k$）后，这一规律不变：$W$ 和 $P$ 的 $|x|^d$ 阶项宇称都是 $(-1)^{d+1}$。$\ell=0$ 分量需要偶宇称，而 $r^0$ 阶（$d=0$）是奇宇称，所以没有 $\ell=0$ 部分。$\ell=1$ 分量需要奇宇称，而 $r^1$ 阶是偶宇称，所以也没有 $\ell=1$ 部分。乘上光滑因子（如 $f$）也不改变这一结论，所以 $H=f(1-W)$ 和 $\Phi=Q/r+P$ 中来自闭式场的部分，在粒子处的正则值和正则梯度都为零。
+
+这个结论的含义是：如果只用这个闭式场，粒子在背景场中就已平衡，平衡条件就是背景的 Bonnor 条件 \eqref{eq:bonnor}。一阶修正全部来自另外加上的 $\ell=0$ 齐次解，它在粒子处光滑，整体进入正则场。Schwarzschild 中静止电荷的 Smith--Will 自力有同样的结构：Copson 解的正则部分不给力，力全部来自 Linet 为使黑洞不带电而补上的单极项。
+
+%======================================================================
+\section{$\ell=0$ 的整体量}\label{sec:l0}
+%======================================================================
+
+闭式场的 $\ell=0$ 部分由积分常数决定，需要算出它给大黑洞带来了多少电荷和质量。把 \eqref{eq:flux} 线性化。在半径 $r_0$ 的球面上，$N^{-1}D_n\Phi\,\dd A=(1+W)\,\partial_r\Phi\,r^2\sin\theta\,\dd\theta\,\dd\phi$ 准确到一阶，所以电荷的一阶部分为
+\begin{equation}
+\delta\mathcal Q(r_0)=\frac12\int_0^\pi\left(QW-r^2\partial_rP\right)\Big|_{r_0}\sin\theta\,\dd\theta=QW_0-r^2P_0' ,
+\end{equation}
+下标 0 表示对角度的平均。在 $r_+<r<b$ 内，闭式场的 $\ell=0$ 部分是
+\begin{equation}
+W_0=2K\,\frac{r-M}{r},\qquad K=\frac{m}{b\sqrt{f(b)}},
+\end{equation}
+由 \eqref{eq:P}，$P_0=(K/Q)\left[M-(M^2+Q^2)/r+MQ^2/r^2\right]$，于是
+\begin{equation}
+QW_0-r^2P_0'=2KQ\,\frac{r-M}{r}-\frac KQ\left(M^2+Q^2-\frac{2MQ^2}{r}\right)=-\frac{K\Gamma^2}{Q}.
+\end{equation}
+它与 $r_0$ 无关，正如 \eqref{eq:flux} 所要求的。用 \eqref{eq:bonnor} 消去 $m$，大黑洞的电荷改变为
+\begin{equation}
+\delta Q_{\rm BH}=-\frac{q\,\Gamma^2}{Mb-Q^2}.
+\label{eq:dQBH}
+\end{equation}
+数值计算（\texttt{s1\_globals.py}，三组参数，每组在大黑洞与粒子之间取两个积分面，在粒子外取两个积分面）确认了这一点。同一计算给出，大黑洞的通量质量不变（数值为零到 $10^{-35}$），包围两者的通量质量增加 $mN(b)+qQ/b$，与 \eqref{eq:killing} 一致，也与 Bini 等人给出的总质量中的相互作用能一致。包围两者的电荷增加 $q+\delta Q_{\rm BH}$。
+
+顺便记下视界面积。在 $r=r_+$ 上 $\mathcal D=b-M-\Gamma\cos\theta$，$\mathcal N/\mathcal D=\Gamma$ 为常数，所以 $W$ 在视界上为常数 $2m\Gamma/(b\,r_+\sqrt{f(b)})$，面积变为 $4\pi r_+^2(1+W|_{r_+})$。
+
+%======================================================================
+\section{按约定补齐次解：平衡条件的一阶修正}\label{sec:eq}
+%======================================================================
+
+\subsection{补电荷模}
+
+静态球对称的齐次扰动，除了时间重标度和 $\Phi$ 加常数（两者都由无穷远处的归一化排除），只有 RN 的质量模和电荷模，即对 $M$、$Q$ 求导。质量模只改变大黑洞的通量质量，电荷模只改变它的电荷而不改变通量质量（RN 的通量质量与 $Q$ 无关）。按第 \ref{sec:setup} 节的约定，大黑洞的通量质量和电荷都不能变。由第 \ref{sec:l0} 节，闭式场不改变通量质量而改变电荷 \eqref{eq:dQBH}，所以只需加上
+\begin{equation}
+\alpha_Q=\frac{q\,\Gamma^2}{Mb-Q^2}
+\label{eq:alphaQ}
+\end{equation}
+倍的电荷模。这样总电荷恰为 $Q+q$。
+
+\subsection{平衡条件}
+
+由第 \ref{sec:reg} 节，粒子处的正则场只来自电荷模，所以在一阶，粒子附近的正则场就是 RN$(M,Q+\alpha_Q)$ 的场。检验粒子在其中平衡的条件是 Bonnor 条件，位置用 $N_R=\sqrt{f_{M,Q+\alpha_Q}(b)}$ 表示。定义
+\begin{equation}
+\Bon(M,Q;N)=\frac{MR-Q^2}{QRN},\qquad N^2=1-\frac{2M}R+\frac{Q^2}{R^2},
+\end{equation}
+$R$ 取外侧的根。它是 RN$(M,Q)$ 中红移为 $N$ 处静止平衡所需的荷质比。平衡条件为
+\begin{equation}
+\frac qm=\Bon(M,Q+\alpha_Q;N_R).
+\end{equation}
+与以大黑洞自身参数计的检验粒子值比较，一阶相对修正为
+\begin{equation}
+C_{\rm own}\equiv\frac{q/m}{\Bon(M,Q;N_R)}-1=-\frac{M^2b^2\,q\,(M^2-Q^2)}{Q\,(Mb-Q^2)^3}.
+\label{eq:Cown}
+\end{equation}
+它只正比于小天体的电荷 $q$，正比于 $M^2-Q^2$，所以在 MP 点（$Q=M$，此时 $q=m$）为零。大距离时 $C_{\rm own}\to-q(M^2-Q^2)/(QMb)$。
+
+\subsection{与第一篇的比较}
+
+第一篇以两源系统的总质量、总电荷构造 Bonnor 条件，小源是黑洞，大源是裸奇点。在我们的构型中，总通量质量为 $M_{\rm tot}=M+mN(b)+qQ/b$，总电荷为 $Q_{\rm tot}=Q+q$。用同一个平衡条件，
+\begin{equation}
+C_{\rm tot}\equiv\frac{q/m}{\Bon(M_{\rm tot},Q_{\rm tot};N_R)}-1=\frac{M\,b^2\,q\,(b-M)(M^2-Q^2)}{Q\,(Mb-Q^2)^3}.
+\label{eq:Ctot}
+\end{equation}
+第一篇由 Alekseev--Belinski 精确解推出的一阶系数是
+\begin{equation}
+B_1=\frac{e\,m_2R^2(e_2^2-m_2^2)(R-m_2)}{e_2(e_2^2-m_2R)^3},
+\end{equation}
+其中 $e$ 是小源电荷，$m_2,e_2$ 是大源参数，$R$ 是检验体半径。作代换 $e\to q$、$m_2\to M$、$e_2\to Q$、$R\to b$，即解析延拓到 $e_2<m_2$，符号计算给出 $C_{\rm tot}-B_1=0$（\texttt{s1\_equilibrium.py}）。第一篇的结果是对小黑洞、以面积质量和表面引力定义的不变量得到的，这里是点源、以静止质量和正则红移定义的不变量，两者给出同一个闭式。这说明一阶系数不依赖于小源是黑洞还是裸奇点，也不依赖于用哪种局部不变量。
+
+%======================================================================
+\section{Alekseev--Belinski 精确解的直接检验}\label{sec:ab}
+%======================================================================
+
+上面与 $B_1$ 的比较用了解析延拓。为了直接检验，我们取角色互换的 Alekseev--Belinski 解：小源 1 是裸奇点，位于 Weyl 坐标 $z=0$，大源 2 是黑洞，位于 $z=\ell$。$H$ 和 $\Phi$ 的表达式与第一篇程序中的相同。取 $m_2=M$、$e_2=Q$、$\ell=b-M$，$e_1=\varepsilon q$，$m_1$ 由精确平衡条件
+\begin{equation}
+m_1m_2=(e_1-\varpi)(e_2+\varpi),\qquad \varpi=\frac{m_2e_1-m_1e_2}{\ell+m_1+m_2}
+\end{equation}
+解出，然后对 $\varepsilon$ 求导。
+
+先看 $m_1$。在一阶，$\varpi=(Me_1-m_1Q)/(\ell+M)$，平衡条件化为 $m_1(MR-Q^2)=e_1Q(R-M)$，$R=\ell+M=b$。另一方面，由 \eqref{eq:bonnor}，$mN(b)+qQ/b=qQ(b-M)/(Mb-Q^2)$。两者相同，所以 Alekseev--Belinski 的 $m_1$ 就是小源的通量质量 \eqref{eq:killing}。数值上两者在 16 位内一致。
+
+再看场。比较要在同一个不变定义的点上进行。静态轴对称度规的 Weyl 坐标 $\rho^2=H\,g_{\phi\phi}$ 是不变量。闭式场使 $H$ 乘以 $1-W$、使 $g_{\phi\phi}$ 乘以 $1+W$，所以在一阶不改变 $\rho$。但电荷模改变了 RN 的杆长：$\Gamma'^2=M^2-(Q+\alpha_Q)^2$。所以我们的一阶场应在 RN$(M,Q+\varepsilon\alpha_Q)$ 的 Weyl 坐标中取点：
+\begin{equation}
+H=f_{M,Q+\varepsilon\alpha_Q}(r)\,(1-\varepsilon W),\qquad \Phi=\frac{Q+\varepsilon\alpha_Q}{r}+\varepsilon P,
+\end{equation}
+其中 $(r,\theta)$ 由 $(\rho,z)$ 按杆长 $\Gamma'$ 反解，$z$ 从大黑洞的杆中心量起。在四组参数（$Q/M=0.3,0.6,0.95$ 和 $M=2,Q=0.5$）下，于视界附近、粒子附近和远处共取 24 个点，$H$ 和 $\Phi$ 的一阶部分与精确解的一阶部分在 40 位工作精度内相同（\texttt{s1\_ab\_weyl.py}）。
+
+第一次比较时我们用背景的杆长取点，结果只对到 1--3\%，用质量模、电荷模和沿轴平移去拟合差值也拟合不上（\texttt{s1\_ab\_diff.py}）。原因就是电荷模改变了 Weyl 坐标。改正取点后，差值消失。
+
+这个检验同时说明了三件事。线性化的精确解等于闭式场加 \eqref{eq:alphaQ} 倍的电荷模。Alekseev--Belinski 的 $m_2$、$e_2$ 正是大黑洞自身的通量质量和电荷，所以我们的约定与精确解的参数一致。精确解的平衡条件与第 \ref{sec:eq} 节的一阶平衡条件一致。
+
+%======================================================================
+\section{步骤 1b：数值管线要做的事}\label{sec:next}
+%======================================================================
+
+步骤 1b 用阶段二的方法计算同一构型：逐 $\ell$ 求解静态的耦合扰动方程，做模式求和正则化，必须重现第 \ref{sec:eq} 节的结果。由第 \ref{sec:reg} 节，这有两道关。$\ell\ge1$ 的部分正则化后，在粒子处的值和梯度必须为零，这检验正则化参数。$\ell=0$ 部分按第 \ref{sec:setup} 节的约定处理后，必须给出 \eqref{eq:alphaQ}，这检验低阶模式的处理。$q^2$、$qm$、$m^2$ 的记账在静态精确解中做不了，因为单独的质量源或电荷源没有静态解，它要在固定规范下用松弛方程做，也放在 1b。
+
+\appendix
+%======================================================================
+\section{程序}\label{app:code}
+%======================================================================
+
+程序在 \texttt{derivations/numerics/static/}，用项目根目录的 \texttt{.venv}（sympy、mpmath）运行，每个脚本数秒内完成。
+
+\begin{center}\small
+\begin{tabular}{p{0.26\textwidth}p{0.66\textwidth}}
+\hline
+脚本 & 内容\\
+\hline
+\texttt{s1\_bgr\_check.py} & 闭式场代入线性化 Einstein--Maxwell 方程（粒子外残差），粒子附近的源归一化（第 \ref{sec:bgr} 节）\\
+\texttt{s1\_globals.py} & 电荷、通量质量在多个积分面上的一阶值，视界上的 $W$，相互作用能（第 \ref{sec:l0} 节）\\
+\texttt{s1\_equilibrium.py} & $C_{\rm own}$、$C_{\rm tot}$ 的闭式及与 $B_1$ 的比较（第 \ref{sec:eq} 节）\\
+\texttt{s1\_ab\_fields.py} & 角色互换的 Alekseev--Belinski 解的 $H$、$\Phi$ 和平衡条件，$m_1$ 与 Killing 能量的比较\\
+\texttt{s1\_ab\_weyl.py} & 在一阶度规的 Weyl 坐标中逐点比较（第 \ref{sec:ab} 节）\\
+\texttt{s1\_ab\_diff.py} & 用背景杆长取点时的失败拟合，保留作记录\\
+\hline
+\end{tabular}
+\end{center}
+
+运行方法：
+\begin{verbatim}
+cd derivations/numerics/static
+../../../.venv/bin/python s1_bgr_check.py
+../../../.venv/bin/python s1_globals.py
+../../../.venv/bin/python s1_equilibrium.py
+../../../.venv/bin/python s1_ab_weyl.py
+\end{verbatim}
+
+\end{document}
