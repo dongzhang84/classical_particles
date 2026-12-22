@@ -86,6 +86,12 @@ class StaticMode:
         y = self.psi(rv)
         return {k: float(fn(rv, *[float(v) for v in y])) for k, fn in self._fnum.items()}
 
+    def dfields(self, rv):
+        if not hasattr(self, '_dnum'):
+            self._dnum = {k: sp.lambdify(self.S['args'], v, 'numpy') for k, v in self.S['dfields_sym'].items()}
+        y = self.psi(rv)
+        return {k: float(fn(rv, *[float(v) for v in y])) for k, fn in self._dnum.items()}
+
     def reference(self, rv):
         M, Q, b, m, lv = self.M, self.Q, self.b, self.m, self.l
         G2 = M**2 - Q**2; fb = 1 - 2*M/b + Q**2/b**2
