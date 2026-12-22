@@ -23,6 +23,10 @@ Token 用量从本机会话记录算。Claude Code 只算读过或改过这篇�
 
 ## 2026-12-21
 
+### 数值工作文档按阶段分节
+
+- 照第一篇 `calc.tex` 一个阶段一节的做法重排 `calc_numerical.tex`：原第 2–8 节降为第 2 节“步骤 1：静态平衡（校准）”下的 2.1–2.7 小节，内容不变。主要式号：Bonnor 条件 (2.2)，通量质量 (2.5)，δQ_BH (2.15)，α_Q (2.16)，C_own (2.19)，C_tot (2.20)。步骤 1b 接在 2.7，阶段二将是第 3 节。
+
 ### LaTeX 文件归入 `latex/` 子文件夹；数值工作文档改写开头
 
 - `derivations/p1/` 和 `derivations/numerics/` 中的 LaTeX 文件（.tex、.pdf、latexmkrc 和编译中间文件）移入各自的 `latex/` 子文件夹，程序留在原处。`calc.tex` 的书目路径改为 `../../../papers/charged_bh_motion/refs`，编译确认可用。p1 的 PDF 保留原提交版本，因为 `refs.bib` 后来删去了 `Wald1974`、`Harte2009`，重编会多出两处未定义引用。根目录 README、两个 derivations README 和 `paper-notes.tex` 中的路径同步更新。
