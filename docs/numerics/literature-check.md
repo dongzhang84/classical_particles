@@ -8,11 +8,11 @@ INSPIRE 引用检索，列出引用以下七篇的全部文献：ZP 2014（1406.
 
 ## 发现
 
-**Lu、Gao、Gong、Zhang、Zhang、Zhou，arXiv:2612.28055（2026-12-17）**，*Electromagnetic self-force on a charged particle in a circular orbit around a Reissner–Nordström black hole*。在固定的 RN 背景上，用频域 Lorenz 规范和模式求和计算圆轨道带电粒子的电磁自力，保留背景 Lorentz 力，不含度规扰动。这正是计划书中的“电磁近似”模型。他们推导并数值验证了加速轨道径向正则化参数中的加速度项 B^r_acc，时间分量与视界、无穷远能流平衡到高精度，Q → 0 与 Schwarzschild 已发表结果一致。结论一节写明下一步：“Modeling full electrovacuum binaries will further require incorporating linearized metric perturbations coupled to the electromagnetic field”。对本项目有三层含义：
+**Lu、Gao、Gong、Zhang、Zhang、Zhou，arXiv:2612.28055（2026-12-17）**，*Electromagnetic self-force on a charged particle in a circular orbit around a Reissner–Nordström black hole*。在固定的 RN 背景上，用频域 Lorenz 规范和模式求和计算圆轨道带电粒子的电磁自力，保留背景 Lorentz 力，不含度规扰动。这正是计划书中的“电磁近似”模型。他们推导了加速轨道径向正则化参数中的加速度项 B^r_acc（第 III B 节式 (41)），并在第 IV A 节用大 ℓ 衰减数值验证。时间分量与视界、无穷远能流平衡到高精度，与 Schwarzschild 已发表结果一致（第 IV B 节）。结论（第 V 节）写明下一步：“Modeling full electrovacuum binaries will further require incorporating linearized metric perturbations coupled to the electromagnetic field”。对本项目有三层含义：
 
 - 电磁近似在圆轨道上已有数值，可以直接作为我们电磁部分的 Q ≠ 0 对照，不必自己从头建一个模型来比较。
-- 加速世界线的正则化参数要用 LFW 2014 的加速粒子结果（1404.7039），并对照他们的 B^r_acc。计划书阶段二第 4 步目前只写了 LFW 的耦合参数，需要补上。
-- 该组的下一步就是本项目的阶段二，速度要紧。
+- 加速世界线的正则化参数要用 LFW 2014 的加速粒子结果（1404.7039），并对照他们的 B^r_acc（第 III B 节式 (41)）。计划书阶段二第 4 步目前只写了 LFW 的耦合参数，需要补上。
+- 该组的下一步（第 V 节）就是本项目的阶段二，速度要紧。
 
 **Osburn 组 2020 年后**：7 篇，全部是 Kerr 或 Schwarzschild 的 Lorenz 规范方法（椭圆型方程、数值相对论方法、神经网络预条件），没有回到 RN 或耦合问题。其中 Osburn–Wardell–Battaglia 2026（2608.07934，Schwarzschild Lorenz 规范扰动的椭圆方程解法）可以作为备选路线“直接在 Lorenz 规范中求解”的方法参考。
 
@@ -29,7 +29,7 @@ INSPIRE 引用检索，列出引用以下七篇的全部文献：ZP 2014（1406.
 - Léauté–Linet 1976：已核实，*Electrostatics in a Reissner–Nordström space-time*，Phys. Lett. A 58, 5。
 - Alekseev–Belinski 2007：已核实，PRD 76, 021501（0706.1981）。
 - Castillo–Vega–Wardell 2018 的作者署名：已核实。
-- Zel'nikov–Frolov 1982（RN 中静止电荷的电磁自力）：INSPIRE 中未找到对应条目，暂不引用。Lu 等引用 RN 静止电荷闭式自力时用的是 BGR 2007。
+- Zel'nikov–Frolov 1982（RN 中静止电荷的电磁自力）：保留，Sov. Phys. JETP 55, 191。INSPIRE 中没有收录这一条，出处按用户提供的写。
 - Zimmerman 2015：已核实，1505.03915。
 
 ## 对计划书的影响（待与用户讨论后再改）
@@ -39,4 +39,4 @@ INSPIRE 引用检索，列出引用以下七篇的全部文献：ZP 2014（1406.
 3. 核心对照“完全耦合对电磁近似”中的电磁近似数值可与 Lu 等对照。
 4. 风险表“其他人已在做”一行改为具体：Lu–Gong 组已把耦合列为下一步。
 5. 第一节“不存在唯一分法”的结论引 Krtouš–Zelnikov 2020 作为相邻结论。
-6. 删去 Zel'nikov–Frolov 1982，静止电荷的闭式结果引 BGR 2007 和 Léauté–Linet 1976。
+6. 电磁近似在静态情形的基准引 Zel'nikov–Frolov 1982（Sov. Phys. JETP 55, 191）和 Léauté–Linet 1976（Phys. Lett. A 58, 5），补上出处。

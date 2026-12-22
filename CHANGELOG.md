@@ -29,6 +29,7 @@ Token 用量从本机会话记录算。Claude Code 只算读过或改过这篇�
 - 新发现 Lu、Gao、Gong 等 arXiv:2612.28055（2026-12-17）：固定 RN 背景、Lorenz 规范的圆轨道电磁自力，即计划书的电磁近似，结论写明下一步做耦合的度规扰动。Krtouš–Zelnikov 2020 指出静态引力自力的高阶修正不唯一，是相邻结论。
 - 核实 Léauté–Linet 1976、AB 2007、Castillo–Vega–Wardell、Zimmerman 2015。Zel'nikov–Frolov 1982 在 INSPIRE 中找不到。对计划书的六处影响列在记录末尾，待讨论后再改。
 - 计划书和 README 填上形式化边界短文的编号 dongxiv:2612.0003。
+- 按用户意见：Zel'nikov–Frolov 1982 保留（Sov. Phys. JETP 55, 191），电磁近似的静态基准引它和 Léauté–Linet。Lu 等的两条信息注明节号（B^r_acc 在第 III B 节式 (41)、第 IV A 节验证，下一步在第 V 节）。
 
 ### 数值计划书修订（`docs/numerics/proposal-numerics.md`）
 
