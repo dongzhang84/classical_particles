@@ -19,7 +19,7 @@
 \maketitle
 
 \begin{abstract}
-第一篇从 Einstein--Maxwell 场方程推出，带电小天体的一阶运动由背景场加 Detweiler--Whiting 正则场的 Lorentz 力决定，正则场来自耦合的线性化场方程。本篇在 RN 黑洞背景中把这些正则场算出来。本文是本篇的工作文档，按计划书的步骤逐节记录每一步的设定、推导、中间结果、程序和检验，写论文时从这里取材。目前完成的是步骤 1a，即第一篇精确解检验的角色互换版：RN 黑洞旁静止平衡的带电小天体，一阶自力对平衡条件的修正，作为数值管线的参考答案。结论是，在固定大黑洞自身通量质量和电荷的约定下，以粒子处的正则红移标定位置，荷质比的一阶相对修正为 $-M^2b^2q(M^2-Q^2)/[Q(Mb-Q^2)^3]$。它只正比于小天体的电荷，在 Majumdar--Papapetrou 点为零。换成以总质量、总电荷为参照的约定，它与第一篇由 Alekseev--Belinski 精确解得到的一阶系数恒等。我们还把角色互换的 Alekseev--Belinski 解直接线性化，在 Weyl 坐标下与一阶场逐点比较，两者在 40 位精度内相同。
+第一篇从 Einstein--Maxwell 场方程推出，带电小天体的一阶运动由背景场加 Detweiler--Whiting 正则场的 Lorentz 力决定，正则场来自耦合的线性化场方程。本篇在 RN 黑洞背景中把这些正则场算出来。本文是本篇的工作文档，先写共用的方法，再按情形逐章推进，写论文时从这里取材。第 2 章是共用的方法：RN 扰动逐 $\ell$ 的场方程和主函数形式，我们自己推出场方程并逐条检验了 Burton--Osburn 的主函数关系，发现并改正了其中由 $K$ 重建 $h_{rr}$ 的式子的一处符号错误。第 3 章是情形 1，即第一篇精确解检验的角色互换版：RN 黑洞旁静止平衡的带电小天体，一阶自力对平衡条件的修正。结论是，在固定大黑洞自身通量质量和电荷的约定下，以粒子处的正则红移标定位置，荷质比的一阶相对修正为 $-M^2b^2q(M^2-Q^2)/[Q(Mb-Q^2)^3]$。它只正比于小天体的电荷，在 Majumdar--Papapetrou 点为零。换成以总质量、总电荷为参照的约定，它与第一篇由 Alekseev--Belinski 精确解得到的一阶系数恒等。我们还把角色互换的 Alekseev--Belinski 解直接线性化，在 Weyl 坐标下与一阶场逐点比较，两者在 40 位精度内相同。
 \end{abstract}
 
 \tableofcontents
@@ -52,19 +52,57 @@ m\,\partial\sqrt{H^{\rm R}}=-q\,\partial\Phi^{\rm R},
 
 \subsection{本篇从哪里接上}
 
-数值计算要用的背景是 RN 黑洞，小天体在它外面运动。第一篇的精确解检验恰好是反过来的构型：背景是裸奇点。所以本篇的第一步（计划书的步骤 1）把同一个检验换成角色互换的构型：大源是次极端 RN 黑洞，小源是静止于其外的超临界点源。这一步有两个作用。一是给出数值管线的参考答案：静态平衡的一阶修正在这里能精确求出，数值管线必须重现它。二是把第一篇的检验推广到本篇真正要用的背景上。
+数值计算要用的背景是 RN 黑洞，小天体在它外面运动。第一篇的精确解检验恰好是反过来的构型：背景是裸奇点。所以本篇的第一个情形把同一个检验换成角色互换的构型：大源是次极端 RN 黑洞，小源是静止于其外的超临界点源。这个情形有两个作用。一是给出参考答案：静态平衡的一阶修正在这里能精确求出，逐 $\ell$ 的数值方法必须重现它，这是对后面圆轨道计算的校准。二是把第一篇的检验推广到本篇真正要用的背景上。
 
-本文档按计划书的步骤逐节记录每一步的设定、推导、中间结果、程序和检验，写论文时从这里取材。目前完成的是步骤 1a，即静态平衡的参考答案。第 \ref{sec:setup} 节给出设定和约定，其中质量的定义需要先说清楚，因为电真空中 Komar 积分随积分面变化。第 \ref{sec:bgr} 节检验 Bini、Geralico 和 Ruffini 给出的一阶闭式场。第 \ref{sec:reg} 节用第一篇的正则场取法，说明这个闭式场在粒子处的正则值和正则梯度都为零，所以自力全部来自 $\ell=0$ 齐次解的选择。第 \ref{sec:l0} 节计算 $\ell=0$ 的整体量，第 \ref{sec:eq} 节按约定补上齐次解，得到不变量形式的平衡修正，并与第一篇的 $B_1$ 比较。第 \ref{sec:ab} 节用角色互换的 Alekseev--Belinski 精确解做场层面的直接检验。第 \ref{sec:next} 节列出步骤 1b 要做的事。
+本文档的组织与第一篇的工作文档相同：先写各情形共用的方法，再按情形从简单到复杂逐章推进，每章记录设定、推导、中间结果、程序和检验，写论文时从这里取材。第 \ref{sec:master} 章是共用的方法：RN 扰动逐 $\ell$ 的场方程、两个主函数及由它们重建场的公式、点源的源模式。第 \ref{sec:step1} 章是情形 1，静态平衡构型：先给出设定和约定（电真空中 Komar 积分随积分面变化，质量的定义需要先说清楚），检验 Bini、Geralico 和 Ruffini 的一阶闭式场，说明它在粒子处的正则值和正则梯度都为零，所以自力全部来自 $\ell=0$ 齐次解的选择，再按约定补上齐次解，得到不变量形式的平衡修正，与第一篇的 $B_1$ 比较，并用角色互换的 Alekseev--Belinski 精确解做场层面的直接检验，最后用第 \ref{sec:master} 章的方法逐 $\ell$ 重现这一结果。第 \ref{sec:circ} 章是情形 2，圆轨道，是本篇的主体。
 
 本文档中新的部分是：电真空中静态平衡的一阶自力修正的不变量形式，它只来自 $\ell=0$ 齐次解这一结构，以及以通量质量为约定时它与 Alekseev--Belinski 参数的对应。闭式场本身和 Bonnor 条件沿用文献，只做了检验。
 
 约定与第一篇相同：号差 $(-,+,+,+)$，$G=c=1$，Gauss 单位，$4\pi T_{ab}=F_{ac}F_b{}^c-\tfrac14 g_{ab}F^2$，$\nabla_bF^{ab}=4\pi j^a$，Lorentz 力为 $m\,u^b\nabla_bu^a=qF^a{}_bu^b$。静电势 $\Phi=-A_t$，RN 中 $\Phi=Q/r$。第一篇用 $M$、$q$ 记小黑洞的质量和电荷，本篇用 $M$、$Q$ 记背景 RN 黑洞，$m$、$q$ 记小天体。
 
 %======================================================================
-\section{步骤 1：静态平衡（校准）}\label{sec:step1}
+\section{RN 扰动的模式方程与主函数}\label{sec:master}
 %======================================================================
 
+本章给出后面各情形共用的方法：小天体的场按球谐分解后每个 $\ell$ 满足的方程，把这些方程化成两个主函数的方程，由主函数重建场，以及点源的源项。静态构型（$\omega=0$）和圆轨道（$\omega\ne0$）都用这一套。我们采用 Burton 和 Osburn 的有源主函数形式，它把 Moncrief 的齐次主方程推广到有源情形，频率不出现在分母上，所以 $\omega=0$ 的静态模式可以直接用。我们没有直接搬用他们的公式，而是先自己推出逐 $\ell$ 的场方程，再逐条检验他们的主函数关系。
+
+\subsection{逐 $\ell$ 的场方程}\label{sec:fieldeqs}
+
+取 Regge--Wheeler 规范，偶宇称，一个 $(\ell,m=0)$ 模式，时间依赖 $e^{-i\omega t}$。非零的场是 $h_{tt},h_{tr},h_{rr}$（乘 $Y_{\ell0}$）、$h_{AB}=r^2K\Omega_{AB}Y_{\ell0}$，以及电磁势 $a_t,a_r$（规范 $a^\sharp=0$）。源按标量、矢量、张量球谐分解，共十个模式函数。我们把度规和电势代入 Einstein--Maxwell 方程，对 $\epsilon$ 线性化，再按球谐投影，得到十个以场表示源的式子（\texttt{p1\_fieldeqs.py}）。在三组参数（$\ell=2,3,6$，其中一组 $\omega=0$）下，它们与 Burton 和 Osburn 给出的十个式子逐项相同。第一次比较时有三个分量对不上，原因是我们用了 $R_{ab}-8\pi T_{ab}$ 而不是 $G_{ab}-8\pi T_{ab}$。在真空中两者等价，但按源投影时差 $-\tfrac12g_{ab}R^{(1)}$，正好落在 $tt$、$rr$ 和球面迹三个分量上。
+
+\subsection{主函数与场的重建}\label{sec:masterfn}
+
+Burton 和 Osburn 用一个引力主函数 $h^{\rm even}$ 和一个电磁主函数 $a^{\rm even}$ 表示全部偶宇称场，两者满足耦合的主方程
+\begin{equation}
+\left(\frac{\dd^2}{\dd r_*^2}+\omega^2+\begin{pmatrix}\alpha_\ell&\beta_\ell\\ \gamma_\ell&\sigma_\ell\end{pmatrix}\right)\begin{pmatrix}h^{\rm even}\\ a^{\rm even}\end{pmatrix}=\begin{pmatrix}S\\ Z\end{pmatrix},
+\end{equation}
+源项 $S,Z$ 由十个源模式组成。检验的办法是：任取六个场函数，用上面的场方程算出十个源，这样的源自动满足守恒律。再用他们给出的反解关系从场算出 $h^{\rm even}$、$a^{\rm even}$，逐条检查各关系式（\texttt{p3\_clean.py}）。由 $K$ 求 $h^{\rm even}$ 的关系、$a_t$ 和 $a_r$ 的重建式、主方程的四个系数和两个源项，以及他们附录中主方程的另一种写法，都精确成立。唯一不成立的是由 $K$ 和源重建 $h_{rr}$ 的那个式子。按场函数逐项展开残差，差值是 $4Q f^{-2}\left(a_t'+2a_t/r+i\omega a_r\right)$，即原式中三个电磁项的符号整体反了。正确的式子是
+\begin{equation}
+\begin{split}
+h_{rr}={}&\frac{r^2}{2f}K''+\frac{r-M}{f^2}K'+\left(\frac{r^2\omega^2}{2f^3}-\frac{(\ell+2)(\ell-1)}{2f^2}\right)K
++\frac{2Q}{f^2}a_t'+\frac{4Q}{rf^2}a_t+\frac{2i\omega Q}{f^2}a_r\\
+&+\frac{r}{2f}\mathcal Q^{\sharp\prime}+\frac{r^2}{2f}\mathcal Q^{tt}-\frac{4Q^2-r\big(12M+r(\ell(\ell+1)-4)\big)}{4r^2f^2}\mathcal Q^\sharp-\frac{r^2}{2f^3}\mathcal Q^{rr}-\frac r{f^2}\mathcal Q^r ,
+\end{split}
+\label{eq:hrr}
+\end{equation}
+我们逐字核对过原文，抄录无误，所以这是原文的印刷错误。他们的数值计算只用了主方程和能流，不涉及 $h_{rr}$ 的重建，所以不影响他们的结果，但对本篇要从主函数重建场的做法是关键的。
+
+改正后，我们做了完整的反向检验（\texttt{p2\_master.py}）：把主方程当作消去 $h^{\rm even}$、$a^{\rm even}$ 二阶导数的规则，由主函数及其一阶导数（四个独立量，取随机值）和满足守恒律的任意源重建全部场，代回十个场方程。两组参数（$\ell=2$、$\omega=2/7$ 和 $\ell=4$、$\omega=3/2$）下，十个方程都成立，残差在 30 位求值的相消底线（$10^{-14}$）以内。其中按构造恒成立的 $\mathcal Q^{tr}$ 一式残差同量级，说明这是数值底线而不是误差。改正前，五个引力分量的残差是 $O(1)$。
+
+\subsection{点源的源模式}\label{sec:srcmodes}
+
+小天体静止于 $\theta=0$、$r=b$ 时，只有两个源模式非零：
+\begin{equation}
+\mathcal Q^{tt}_\ell=\frac{8\pi m}{b^2\sqrt{f(b)}}\,Y_{\ell0}(0)\,\delta(r-b),\qquad
+\mathcal J^t_\ell=\frac{4\pi q}{b^2}\,Y_{\ell0}(0)\,\delta(r-b),\qquad Y_{\ell0}(0)=\sqrt{\frac{2\ell+1}{4\pi}} .
+\label{eq:staticsrc}
+\end{equation}
+$\omega=0$ 时，偶宇称的四个守恒律中只有径向的一条不自动成立，它要求 $2Q\mathcal J^t/r^2=(Mr-Q^2)\mathcal Q^{tt}/r^3$。代入 \eqref{eq:staticsrc}，正好是 Bonnor 条件 \eqref{eq:bonnor}：只有平衡构型的源是守恒的，与第 \ref{sec:setup} 节的认识一致。主方程的源项含 $\mathcal Q^{tt}$ 和 $\mathcal J^t$ 的导数，所以 $S$、$Z$ 含 $\delta'(r-b)$，主函数在粒子处有跳跃，求解时要单独处理（第 \ref{sec:modesum} 节）。
+
 %======================================================================
+\section{情形 1：静态平衡构型}\label{sec:step1}
+%======================================================================
+
 \subsection{构型与约定}\label{sec:setup}
 %======================================================================
 
@@ -111,7 +149,6 @@ D_i\!\left(D^iN-\frac{\Phi}{N}D^i\Phi\right)=D^iD_iN-\frac{D_i\Phi D^i\Phi}{N}-\
 
 大源的质量和电荷取它自己的通量质量和 Gauss 电荷，即 \eqref{eq:flux} 对只包围大黑洞的面的值，记为 $M$、$Q$，并在一阶保持不变。小源的质量也用通量质量。这样背景参数就是大黑洞自身的不变量，$\ell=0$ 齐次解的系数由这个条件确定。粒子的位置用粒子处的正则红移 $N_R=\sqrt{H^R}$ 标定，它在一阶是不变量：在规范变换下，场的改变和粒子位置的改变相互抵消。
 
-%======================================================================
 \subsection{一阶闭式场及其检验}\label{sec:bgr}
 %======================================================================
 
@@ -137,7 +174,6 @@ P\equiv\delta\Phi=\frac{Mr-Q^2}{2rQ}\,W .
 
 我们把 \eqref{eq:W}、\eqref{eq:P} 代入线性化的 Einstein--Maxwell 方程，在粒子以外的三组参数点上用精确有理数取值，再以 30 位精度求值。Einstein 方程的五个非平凡分量和 Maxwell 方程的四个分量，残差都在 $10^{-165}$ 量级，即为零。在粒子附近沿轴逼近，以背景度规的固有距离 $s$ 计，$Ws/(2m)$ 和 $Ps/(q\sqrt{f(b)})$ 都趋于 1，误差随 $r-b$ 线性减小，其中 $q$ 由 \eqref{eq:bonnor} 确定。这正是点质量和点电荷的归一化：静止点源的 Lorenz 规范奇异场是 $h_{ab}=(2m/s)(2u_au_b+g_{ab})$，其 $tt$ 分量为 $2mf/s$，空间分量为 $(2m/s)g_{ij}$，与上面的度规形式一致。电势为 $q\sqrt{f(b)}/s$。程序为 \texttt{s1\_bgr\_check.py}。最初抄录时漏了 $W$ 中的因子 $1/r$，归一化比值因而等于 $b$，这一检验发现并改正了它。
 
-%======================================================================
 \subsection{闭式场在粒子处的正则部分为零}\label{sec:reg}
 %======================================================================
 
@@ -151,7 +187,6 @@ $W$ 和 $P$ 都是“光滑函数除以 $\mathcal D$”的形式。以粒子为�
 
 这个结论的含义是：代入平衡条件 \eqref{eq:static-balance}，如果只用这个闭式场，粒子在背景场中就已平衡，平衡条件就是背景的 Bonnor 条件 \eqref{eq:bonnor}。一阶修正全部来自另外加上的 $\ell=0$ 齐次解，它在粒子处光滑，整体进入正则场。Schwarzschild 中静止电荷的 Smith--Will 自力有同样的结构：Copson 解的正则部分不给力，力全部来自 Linet 为使黑洞不带电而补上的单极项。
 
-%======================================================================
 \subsection{$\ell=0$ 的整体量}\label{sec:l0}
 %======================================================================
 
@@ -176,7 +211,6 @@ QW_0-r^2P_0'=2KQ\,\frac{r-M}{r}-\frac KQ\left(M^2+Q^2-\frac{2MQ^2}{r}\right)=-\f
 
 顺便记下视界面积。在 $r=r_+$ 上 $\mathcal D=b-M-\Gamma\cos\theta$，$\mathcal N/\mathcal D=\Gamma$ 为常数，所以 $W$ 在视界上为常数 $2m\Gamma/(b\,r_+\sqrt{f(b)})$，面积变为 $4\pi r_+^2(1+W|_{r_+})$。
 
-%======================================================================
 \subsection{按约定补齐次解：平衡条件的一阶修正}\label{sec:eq}
 %======================================================================
 
@@ -219,7 +253,6 @@ B_1=\frac{e\,m_2R^2(e_2^2-m_2^2)(R-m_2)}{e_2(e_2^2-m_2R)^3},
 \end{equation}
 其中 $e$ 是小源电荷，$m_2,e_2$ 是大源参数，$R$ 是检验体半径。作代换 $e\to q$、$m_2\to M$、$e_2\to Q$、$R\to b$，即解析延拓到 $e_2<m_2$，符号计算给出 $C_{\rm tot}-B_1=0$（\texttt{s1\_equilibrium.py}）。第一篇的结果是对小黑洞、以面积质量和表面引力定义的不变量得到的，这里是点源、以静止质量和正则红移定义的不变量，两者给出同一个闭式。这说明一阶系数不依赖于小源是黑洞还是裸奇点，也不依赖于用哪种局部不变量。换句话说，第一篇在裸奇点背景上验证的正则场规则 \eqref{eq:static-balance}，在本篇要用的黑洞背景上同样成立。
 
-%======================================================================
 \subsection{Alekseev--Belinski 精确解的直接检验}\label{sec:ab}
 %======================================================================
 
@@ -242,50 +275,24 @@ H=f_{M,Q+\varepsilon\alpha_Q}(r)\,(1-\varepsilon W),\qquad \Phi=\frac{Q+\varepsi
 这个检验同时说明了三件事。线性化的精确解等于闭式场加 \eqref{eq:alphaQ} 倍的电荷模。Alekseev--Belinski 的 $m_2$、$e_2$ 正是大黑洞自身的通量质量和电荷，所以我们的约定与精确解的参数一致。精确解的平衡条件与第 \ref{sec:eq} 节的一阶平衡条件一致。
 
 %======================================================================
-\subsection{步骤 1b：数值管线}\label{sec:next}
+\subsection{用模式求和重现}\label{sec:modesum}
+
+本章最后用第 \ref{sec:master} 章的方法计算同一构型：逐 $\ell$ 求解静态的耦合扰动方程，做模式求和正则化，必须重现第 \ref{sec:eq} 节的结果。这是为圆轨道（第 \ref{sec:circ} 章）校准方法，因为圆轨道没有精确解可以对照。由第 \ref{sec:reg} 节，这有两道关。$\ell\ge1$ 的部分正则化后，在粒子处的值和梯度必须为零，这检验正则化参数。$\ell=0$ 部分按第 \ref{sec:setup} 节的约定处理后，必须给出 \eqref{eq:alphaQ}，这检验低阶模式的处理。逐 $\ell$ 的解还可以与闭式场 \eqref{eq:W} 的各 $\ell$ 分量逐一比较。$q^2$、$qm$、$m^2$ 的记账在这里做不了，因为单独的质量源或电荷源没有静态解，它要在固定规范下用松弛方程做，放到圆轨道一章。
+
+（待写：逐 $\ell$ 求解，$\ell=0,1$，模式求和正则化，与第 \ref{sec:eq} 节的比较。）
+
+%======================================================================
+\section{情形 2：圆轨道}\label{sec:circ}
 %======================================================================
 
-步骤 1b 用阶段二的方法计算同一构型：逐 $\ell$ 求解静态的耦合扰动方程，做模式求和正则化，必须重现第 \ref{sec:eq} 节的结果。由第 \ref{sec:reg} 节，这有两道关。$\ell\ge1$ 的部分正则化后，在粒子处的值和梯度必须为零，这检验正则化参数。$\ell=0$ 部分按第 \ref{sec:setup} 节的约定处理后，必须给出 \eqref{eq:alphaQ}，这检验低阶模式的处理。$q^2$、$qm$、$m^2$ 的记账在静态精确解中做不了，因为单独的质量源或电荷源没有静态解，它要在固定规范下用松弛方程做，也放在 1b。
-
-步骤 1b 分五步：推出逐 $\ell$ 的耦合方程和主函数形式，逐 $\ell$ 数值求解并与闭式场的各模式比较，单独处理 $\ell=0,1$，模式求和正则化，写入本文档。下面记录已完成的第一步。
-
-\subsubsection{逐 $\ell$ 的场方程与主函数}\label{sec:master}
-
-阶段二采用 Burton 和 Osburn 的有源主函数形式，它把 Moncrief 的齐次主方程推广到有源情形，频率不出现在分母上，所以 $\omega=0$ 的静态模式可以直接用。我们没有直接搬用他们的公式，而是先自己推出逐 $\ell$ 的场方程，再逐条检验他们的主函数关系。
-
-\paragraph{场方程。}取 Regge--Wheeler 规范，偶宇称，一个 $(\ell,m=0)$ 模式，时间依赖 $e^{-i\omega t}$。非零的场是 $h_{tt},h_{tr},h_{rr}$（乘 $Y_{\ell0}$）、$h_{AB}=r^2K\Omega_{AB}Y_{\ell0}$，以及电磁势 $a_t,a_r$（规范 $a^\sharp=0$）。源按标量、矢量、张量球谐分解，共十个模式函数。我们把度规和电势代入 Einstein--Maxwell 方程，对 $\epsilon$ 线性化，再按球谐投影，得到十个以场表示源的式子（\texttt{p1\_fieldeqs.py}）。在三组参数（$\ell=2,3,6$，其中一组 $\omega=0$）下，它们与 Burton 和 Osburn 给出的十个式子逐项相同。第一次比较时有三个分量对不上，原因是我们用了 $R_{ab}-8\pi T_{ab}$ 而不是 $G_{ab}-8\pi T_{ab}$。在真空中两者等价，但按源投影时差 $-\tfrac12g_{ab}R^{(1)}$，正好落在 $tt$、$rr$ 和球面迹三个分量上。
-
-\paragraph{主函数关系的检验。}Burton 和 Osburn 用一个引力主函数 $h^{\rm even}$ 和一个电磁主函数 $a^{\rm even}$ 表示全部偶宇称场，两者满足耦合的主方程
-\begin{equation}
-\left(\frac{\dd^2}{\dd r_*^2}+\omega^2+\begin{pmatrix}\alpha_\ell&\beta_\ell\\ \gamma_\ell&\sigma_\ell\end{pmatrix}\right)\begin{pmatrix}h^{\rm even}\\ a^{\rm even}\end{pmatrix}=\begin{pmatrix}S\\ Z\end{pmatrix},
-\end{equation}
-源项 $S,Z$ 由十个源模式组成。检验的办法是：任取六个场函数，用上面的场方程算出十个源，这样的源自动满足守恒律。再用他们给出的反解关系从场算出 $h^{\rm even}$、$a^{\rm even}$，逐条检查各关系式（\texttt{p3\_clean.py}）。由 $K$ 求 $h^{\rm even}$ 的关系、$a_t$ 和 $a_r$ 的重建式、主方程的四个系数和两个源项，以及他们附录中主方程的另一种写法，都精确成立。唯一不成立的是由 $K$ 和源重建 $h_{rr}$ 的那个式子。按场函数逐项展开残差，差值是 $4Q f^{-2}\left(a_t'+2a_t/r+i\omega a_r\right)$，即原式中三个电磁项的符号整体反了。正确的式子是
-\begin{equation}
-\begin{split}
-h_{rr}={}&\frac{r^2}{2f}K''+\frac{r-M}{f^2}K'+\left(\frac{r^2\omega^2}{2f^3}-\frac{(\ell+2)(\ell-1)}{2f^2}\right)K
-+\frac{2Q}{f^2}a_t'+\frac{4Q}{rf^2}a_t+\frac{2i\omega Q}{f^2}a_r\\
-&+\frac{r}{2f}\mathcal Q^{\sharp\prime}+\frac{r^2}{2f}\mathcal Q^{tt}-\frac{4Q^2-r\big(12M+r(\ell(\ell+1)-4)\big)}{4r^2f^2}\mathcal Q^\sharp-\frac{r^2}{2f^3}\mathcal Q^{rr}-\frac r{f^2}\mathcal Q^r ,
-\end{split}
-\label{eq:hrr}
-\end{equation}
-我们逐字核对过原文，抄录无误，所以这是原文的印刷错误。他们的数值计算只用了主方程和能流，不涉及 $h_{rr}$ 的重建，所以不影响他们的结果，但对本篇要从主函数重建场的做法是关键的。
-
-改正后，我们做了完整的反向检验（\texttt{p2\_master.py}）：把主方程当作消去 $h^{\rm even}$、$a^{\rm even}$ 二阶导数的规则，由主函数及其一阶导数（四个独立量，取随机值）和满足守恒律的任意源重建全部场，代回十个场方程。两组参数（$\ell=2$、$\omega=2/7$ 和 $\ell=4$、$\omega=3/2$）下，十个方程都成立，残差在 30 位求值的相消底线（$10^{-14}$）以内。其中按构造恒成立的 $\mathcal Q^{tr}$ 一式残差同量级，说明这是数值底线而不是误差。改正前，五个引力分量的残差是 $O(1)$。
-
-\paragraph{静态点源的模式。}小天体静止于 $\theta=0$、$r=b$ 时，只有两个源模式非零：
-\begin{equation}
-\mathcal Q^{tt}_\ell=\frac{8\pi m}{b^2\sqrt{f(b)}}\,Y_{\ell0}(0)\,\delta(r-b),\qquad
-\mathcal J^t_\ell=\frac{4\pi q}{b^2}\,Y_{\ell0}(0)\,\delta(r-b),\qquad Y_{\ell0}(0)=\sqrt{\frac{2\ell+1}{4\pi}} .
-\label{eq:staticsrc}
-\end{equation}
-$\omega=0$ 时，偶宇称的四个守恒律中只有径向的一条不自动成立，它要求 $2Q\mathcal J^t/r^2=(Mr-Q^2)\mathcal Q^{tt}/r^3$。代入 \eqref{eq:staticsrc}，正好是 Bonnor 条件 \eqref{eq:bonnor}：只有平衡构型的源是守恒的，与第 \ref{sec:setup} 节的认识一致。主方程的源项含 $\mathcal Q^{tt}$ 和 $\mathcal J^t$ 的导数，所以 $S$、$Z$ 含 $\delta'(r-b)$，主函数在粒子处有跳跃，求解时要单独处理。这是下一步的内容。
+（待写。）小天体在 RN 黑洞外作圆轨道运动，用第 \ref{sec:master} 章的方法在频域逐 $(\ell,m,\omega)$ 求解，先复现 Burton 和 Osburn 的能流，再重建场、处理低阶模式、做正则化，给出完全耦合与只算电磁自力两种情形的规范不变量。
 
 \appendix
 %======================================================================
 \section{程序}\label{app:code}
 %======================================================================
 
-程序都在 \texttt{derivations/numerics/} 下，步骤 1a 的在子目录 \texttt{static/}，步骤 1b 的在子目录 \texttt{pipeline/}，用项目根目录的 \texttt{.venv}（sympy、mpmath）运行。
+程序都在 \texttt{derivations/numerics/} 下，第 3 章解析部分的在子目录 \texttt{static/}，第 2 章的在子目录 \texttt{pipeline/}，用项目根目录的 \texttt{.venv}（sympy、mpmath）运行。
 
 \begin{center}\small
 \begin{tabular}{p{0.30\textwidth}p{0.62\textwidth}}
