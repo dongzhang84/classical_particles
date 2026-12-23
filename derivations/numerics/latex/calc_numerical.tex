@@ -834,7 +834,7 @@ Schwarzschild 中 Detweiler 用 $h^R_{uu}=h^R_{ab}u^au^b$：沿圆轨道 $u\prop
 \begin{equation}
 z_\ell=B+\frac{C}{(2\ell-1)(2\ell+3)}+\frac{D}{(2\ell-3)(2\ell-1)(2\ell+3)(2\ell+5)}+\frac{E}{(2\ell-5)\cdots(2\ell+7)},
 \end{equation}
-后三项对 $\ell\ge0$ 求和为零，所以 $z^R=\sum_{\ell\le\ell_{\max}}(z_\ell-B)$ 加上由 $C$、$D$、$E$ 算出的尾项（\texttt{p28\_redshift\_total.py}）。$\ell_{\max}=30$，换拟合区间和项数，结果的变化在 $10^{-12}$（$r_0=100M$）到 $10^{-9}$（$r_0=8M$）。一个参数点约 30--80 秒（4 核）。方程 B 用同一程序，令度规扰动为零，$z_B=(q/m)a^R_u$。
+后三项对 $\ell\ge0$ 求和为零，所以 $z^R=\sum_{\ell\le\ell_{\max}}(z_\ell-B)$ 加上由 $C$、$D$、$E$ 算出的尾项（\texttt{p28\_redshift\_total.py}）。尾项必须用这个恒等式精确地写成拟合项在 $\ell\le\ell_{\max}$ 上之和的相反数，不能逐项加到某个大的 $\ell$ 为止：$C$ 项只按 $1/(4\ell^2)$ 衰减，加到 $\ell=20000$ 仍漏掉约 $C/80000$，这正是下面 Schwarzschild 检验中查出的错误。粒子两侧的值也必须取在 $r_0$ 处（内外两侧解各自的终点值），不能取在 $r_0\pm\epsilon$，否则两侧平均会多出 $\epsilon\times$(导数跳跃)，在模式求和中累积（第三章静态部分的另一个错误，见第 \ref{sec:ms-reg} 节）。$\ell_{\max}=30$，换拟合区间和项数，结果的变化在 $10^{-12}$（$r_0=100M$）到 $10^{-9}$（$r_0=8M$）。一个参数点约 30--80 秒（4 核）。方程 B 用同一程序，令度规扰动为零，$z_B=(q/m)a^R_u$。
 
 \subsubsection{Schwarzschild 中的检验}
 
