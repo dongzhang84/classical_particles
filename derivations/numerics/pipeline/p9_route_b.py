@@ -28,7 +28,7 @@ def gauge_rhs(M, Q, L, Wfun):
         return [dxr, ddxr, dX, ddX]
     return rhs
 
-def solve_gauge(M, Q, b, l, Wfun, R=None):
+def solve_gauge(M, Q, b, l, Wfun, R=None, atolP=1e-25):
     L = l*(l + 1)
     rp = M + np.sqrt(M*M - Q*Q)
     R = R if R is not None else 200*b
@@ -58,7 +58,7 @@ def solve_gauge(M, Q, b, l, Wfun, R=None):
     if L > 0:
         y_b = reg_start(0.0, 1.0)
         ins.append(solve_ivp(hom, (r0, b), y_b, **scaled(y_b)))
-    optsP = dict(opts, atol=1e-25)
+    optsP = dict(opts, atol=atolP)
     pin = solve_ivp(inh, (r0, b), [0.0, 0.0, 0.0, 0.0], **optsP)
     outs = []
     exps = [-l, -l - 2] if L > 0 else [-l]
