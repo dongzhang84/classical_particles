@@ -37,7 +37,7 @@
 
 **数值计算（系列第三篇，2026-12-21 开始）**：在 RN 黑洞背景中数值求解带电小天体的完全耦合一阶自力，在规范不变量上量化只算电磁自力这一现有近似的误差。计划书 [`docs/numerics/proposal-numerics.md`](docs/numerics/proposal-numerics.md)，文献复查 [`docs/numerics/literature-check.md`](docs/numerics/literature-check.md)，工作文档 [`derivations/numerics/latex/calc_numerical.pdf`](derivations/numerics/latex/calc_numerical.pdf)。
 
-进度：步骤 0（文献复查）完成，空白仍在。步骤 1a（静态平衡的参考答案）完成：固定大黑洞自身通量质量和电荷时，荷质比的一阶相对修正为 −M²b²q(M²−Q²)/(Q(Mb−Q²)³)，换成总质量约定后与第一篇 B₁ 恒等，并与角色互换的 Alekseev–Belinski 精确解逐点对上。下一步 1b：数值管线在静态下复现这一结果。
+进度（2026-12-23）：静态平衡的校准全部完成（精确答案、逐 ℓ 数值求解、低阶模式、两种规范的模式求和，15 组参数上重现解析结果）。圆轨道已完成源模式、求解器和能流，并通过四项检验（Schwarzschild 引力波能流、与 Lu 等 2026 的电磁能流一致到 10⁻¹³、远处电偶极极限、方程 C 的能量平衡到 6×10⁻¹³）。耗散部分的第一批结果：电磁近似漏掉引力辐射，而且因忽略大黑洞的反冲，连电磁偶极辐射也会算错。下一步是保守部分（径向自力），做法待讨论。
 
 ## 早期内容
 
