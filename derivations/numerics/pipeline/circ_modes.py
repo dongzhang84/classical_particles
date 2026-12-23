@@ -75,7 +75,9 @@ def source_AB(M, Q, l, parity, w, r0, src, model='C'):
     return np.array(A, dtype=complex), np.array(B, dtype=complex)
 
 class CircMode:
-    def __init__(self, M, Q, r0, l, m, w, src, nser_h=10, nser_inf=14, model='C'):
+    def __init__(self, M, Q, r0, l, m, w, src, nser_h=10, nser_inf=14, model='C', adv=False):
+        sgn = -1.0 if adv else 1.0      # adv: outgoing at the horizon, ingoing at infinity (advanced solution)
+        self.sgn = sgn
         Ms, Qs = sp.nsimplify(M), sp.nsimplify(Q)
         self.M, self.Q, self.r0, self.l, self.m, self.w = float(M), float(Q), float(r0), l, m, w
         self.parity = 'even' if (l + m) % 2 == 0 else 'odd'
@@ -111,7 +113,7 @@ class CircMode:
                     acc += n*fk[k]*(n - k + 1)*c[n - k + 1]
                 for k in range(0, n):
                     acc += Uk[k] @ c[n - 1 - k]
-                c.append(-acc/(n*n*fk[1] - 2j*w*n))
+                c.append(-acc/(n*n*fk[1] - 2j*sgn*w*n))
             self.hser.append(c)
         # infinity series: phi = sum d_n u^n, u = 1/r; f (f phi')' + 2 i w f phi' + V phi = 0 (derivatives in r)
         u = sp.symbols('u', positive=True)
@@ -139,7 +141,7 @@ class CircMode:
             for p in range(K):
                 if fp_[p] != 0 and p + 1 < K: dfp[p + 1] += -p*fp_[p]
             t1 = poly_mul(fc, dfp, K)                       # f (f phi')'
-            t2 = [2j*w*v for v in fp_]                      # 2 i w f phi'
+            t2 = [2j*sgn*w*v for v in fp_]                  # 2 i w f phi' (sign flipped for adv)
             return [t1[p] + t2[p] for p in range(K)]
         self.iser = []
         for d0 in (np.array([1, 0], dtype=complex), np.array([0, 1], dtype=complex)):
@@ -166,8 +168,8 @@ class CircMode:
         for c in self.hser:
             phi = sum(c[k]*x0**k for k in range(len(c))); dphi = sum(k*c[k]*x0**(k - 1) for k in range(1, len(c)))
             rs = self.rstar(rp + x0); fr = self.fN(rp + x0)
-            e = np.exp(-1j*w*rs)
-            psi = e*phi; dpsi = e*(dphi - 1j*w/fr*phi)
+            e = np.exp(-1j*self.sgn*w*rs)
+            psi = e*phi; dpsi = e*(dphi - 1j*self.sgn*w/fr*phi)
             sol = solve_ivp(self.rhs, (rp + x0, r0), [psi[0], dpsi[0], psi[1], dpsi[1]], **opts)
             ins.append(sol.y[:, -1])
         ri = 30/abs(w) + 10*self.M
@@ -177,13 +179,16 @@ class CircMode:
             u = 1/ri
             phi = sum(d[k]*u**k for k in range(len(d))); dphi_du = sum(k*d[k]*u**(k - 1) for k in range(1, len(d)))
             dphi = -u*u*dphi_du
-            e = np.exp(1j*w*self.rstar(ri)); fr = self.fN(ri)
-            psi = e*phi; dpsi = e*(dphi + 1j*w/fr*phi)
+            e = np.exp(1j*self.sgn*w*self.rstar(ri)); fr = self.fN(ri)
+            psi = e*phi; dpsi = e*(dphi + 1j*self.sgn*w/fr*phi)
             sol = solve_ivp(self.rhs, (ri, r0), [psi[0], dpsi[0], psi[1], dpsi[1]], **opts)
             outs.append(sol.y[:, -1])
         Mm = np.array([[outs[0][i], outs[1][i], -ins[0][i], -ins[1][i]] for i in range(4)])
         C = np.linalg.solve(Mm, self.jump)
         self.Cplus, self.Cminus = C[:2], C[2:]
+        # (psi, psi') at r0 on each side: order (h, h', a, a')
+        self.y_out = C[0]*outs[0] + C[1]*outs[1]
+        self.y_in = C[2]*ins[0] + C[3]*ins[1]
 
     def flux(self):
         l, w = self.l, self.w
