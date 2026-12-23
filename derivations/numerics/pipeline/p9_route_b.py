@@ -49,9 +49,15 @@ def solve_gauge(M, Q, b, l, Wfun, R=None):
         c_X = 2*rp*(M*rp - Q*Q); d_X = -(L*rp*rp - 2*Q*Q); e_X = 2*rp*(rp*rp - 2*M*rp + Q*Q)
         dX = -(d_X*X0 + e_X*xr0)/c_X
         return [xr0 + dxr*x0, dxr, X0 + dX*x0, dX]
-    ins = [solve_ivp(hom, (r0, b), reg_start(1.0, 0.0), **opts)]
+    def scaled(y0):
+        # absolute tolerance relative to the size of the initial data (a component that stays
+        # exactly zero otherwise stalls the integrator)
+        return dict(opts, atol=1e-16*max(abs(v) for v in y0))
+    y_a = reg_start(1.0, 0.0)
+    ins = [solve_ivp(hom, (r0, b), y_a, **scaled(y_a))]
     if L > 0:
-        ins.append(solve_ivp(hom, (r0, b), reg_start(0.0, 1.0), **opts))
+        y_b = reg_start(0.0, 1.0)
+        ins.append(solve_ivp(hom, (r0, b), y_b, **scaled(y_b)))
     optsP = dict(opts, atol=1e-25)
     pin = solve_ivp(inh, (r0, b), [0.0, 0.0, 0.0, 0.0], **optsP)
     outs = []
@@ -62,9 +68,10 @@ def solve_gauge(M, Q, b, l, Wfun, R=None):
             y0 = [R**s_, s_*R**(s_ - 1), c*R**(s_ + 1), c*(s_ + 1)*R**s_]
         else:
             y0 = [R**s_, s_*R**(s_ - 1), 0.0, 0.0]
-        outs.append(solve_ivp(hom, (R, b), y0, **opts))
+        outs.append(solve_ivp(hom, (R, b), y0, **scaled(y0)))
     pout = solve_ivp(inh, (R, b), [0.0, 0.0, 0.0, 0.0], **optsP)
     assert pin.status == 0 and pout.status == 0, (pin.message, pout.message)
+    assert all(x.status == 0 for x in ins + outs), [x.message for x in ins + outs]
     n = len(ins)
     idx = [0, 1, 2, 3] if L > 0 else [0, 1]
     Yin = np.array([[sol.y[i, -1] for sol in ins] for i in idx])

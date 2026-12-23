@@ -463,6 +463,24 @@ $L=\ell(\ell+1)$。源只含 $W$ 而不含 $W'$，$W$ 在粒子处连续，所�
 \end{itemize}
 两种规范下单个的正则量不同，而不变的组合 $C_{\rm own}$ 一致，这正是规范不变性应有的表现，也说明在这两个规范中正则化后都没有剩余常数项。\textbf{在 RN 耦合问题中用两种规范的模式求和得到同一个规范不变量，并给出从闭式场规范到 Lorenz 规范的逐模式规范矢量方程 \eqref{eq:gaugeLor}，是本篇新的。}
 
+\paragraph{多组参数下的对比（图 \ref{fig:conv}、\ref{fig:scan}）。}为了确认上面的一致不是某一组参数上的巧合，我们在 $Q/M=0.3,0.6,0.9$ 三种背景、每种五个粒子位置（从离视界很近的 $b=2.5$--$3$ 到 $b=14$）上重复了两种做法，$L=30$（\texttt{p10\_scan.py}）。图 \ref{fig:scan} 上半幅是解析式 \eqref{eq:Cown}（曲线）与两种做法的模式求和结果（圆圈和叉），下半幅是相对差。所有点上两种做法都与解析值一致，相对差在 $1.5\times10^{-7}$ 到 $2\times10^{-6}$ 之间，两种做法彼此之间相差 $10^{-8}$ 量级。粒子越靠近视界，相对差越大，因为各模式的衰减随 $b$ 减小而变慢（模式之比大致为 $r_+/b$ 的幂），同样的 $L$ 下尾项更大。
+
+图 \ref{fig:conv} 是 $Q=0.6$、$b=7$ 时模式求和的收敛情况。左图是减去常数 $B$ 之后各模式的贡献，两种规范都按 $\ell^{-2}$ 衰减，与标准的正则化理论一致：$A$ 项已由两侧平均消去，$B$ 项已减去，剩下的是对全部 $\ell$ 求和为零的 $\ell^{-2}$ 型项。Lorenz 规范中的振幅比闭式场规范大约一个量级，来自规范矢量。右图是用前 $L$ 个模式（加拟合尾项）得到的 $C_{\rm own}$ 的相对误差：$L$ 到 17 左右以后误差不再下降，稳定在 $3\times10^{-7}$。这说明此时限制精度的已不是截断，而是别的误差。我们推测是双精度下各模式数值与尾项拟合的累积误差：闭式场部分的正则量残差是 $10^{-9}$ 量级，换算到 $C_{\rm own}$ 正是 $10^{-7}$ 量级。用 30 位的高精度版重算可以检验这一推测，尚未做。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/static_modesum_convergence.pdf}
+\caption{模式求和的收敛（$M=1$，$Q=0.6$，$b=7$）。(a) 两侧平均后的径向导数减去常数 $B$，$X=\delta N'$（实线）和 $\delta\Phi'$（虚线），蓝色为闭式场规范，橙色为 Lorenz 规范，点线为 $\ell^{-2}$。(b) 用 $\ell\le L$ 的模式加拟合尾项得到的 $C_{\rm own}$ 与 \eqref{eq:Cown} 的相对差。}
+\label{fig:conv}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/static_cown_scan.pdf}
+\caption{静态平衡的一阶修正 $-C_{\rm own}$ 随粒子位置 $b$ 的变化，$Q/M=0.3,0.6,0.9$。曲线为解析式 \eqref{eq:Cown}，圆圈为闭式场规范中的模式求和，叉为 Lorenz 规范中的模式求和（$L=30$）。下半幅为相对差，实线连圆圈，虚线连叉。$C_{\rm own}$ 按单位 $q$ 计，$m$ 由 Bonnor 条件给出。}
+\label{fig:scan}
+\end{figure}
+
 \paragraph{两种做法的比较与对圆轨道的含义。}两种做法都重现了 \eqref{eq:Cown}，精度都由尾项拟合限制在 $10^{-7}$ 量级，加大 $L$ 可以继续提高。需要说明的是，这里的 Lorenz 规范场是由闭式场规范的场经规范变换得到的，$\ell=0$、$1$ 的输入也来自闭式场，所以做法乙检验的是“逐模式变换到 Lorenz 规范，再按 Lorenz 规范做正则化”这一套操作，包括低阶模式的规范矢量和它的边界条件，而不是独立地在 Lorenz 规范中求解场方程。对圆轨道的含义是：从 Regge--Wheeler 规范出发逐模式求规范矢量变换到 Lorenz 规范是可行的，规范矢量满足的方程只是每个模式两个（偶宇称）常微分方程，比直接在 Lorenz 规范中解十四个分量的耦合方程简单得多；难点转移到 $\ell=0$、$1$ 在圆轨道中的求解上，那里没有闭式场可借。静态中从闭式场规范到 Lorenz 规范的变换在粒子处连续可微，Regge--Wheeler 规范到 Lorenz 规范的变换在粒子处可能更不光滑（Regge--Wheeler 规范的度规扰动在粒子处一般含 $\delta$ 函数），这一点要在圆轨道中重新检验。
 
 
@@ -504,6 +522,8 @@ $L=\ell(\ell+1)$。源只含 $W$ 而不含 $W'$，$W$ 在粒子处连续，所�
 \texttt{pipeline/p7\_route\_a.py} & 做法甲：闭式场规范中的模式求和\\
 \texttt{pipeline/p8\_gauge\_eqs.py} & 到 Lorenz 规范的规范矢量方程 \eqref{eq:gaugeLor}\\
 \texttt{pipeline/p9\_route\_b.py} & 做法乙：逐模式变换到 Lorenz 规范后的模式求和\\
+\texttt{pipeline/p10\_scan.py} & 两种做法在 $3\times5$ 组 $(Q,b)$ 上的扫描\\
+\texttt{pipeline/p11\_figs\_cown.py} & 图 \ref{fig:conv}、\ref{fig:scan}\\
 \hline
 \end{tabular}
 \end{center}
