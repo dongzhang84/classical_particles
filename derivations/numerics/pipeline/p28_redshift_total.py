@@ -18,7 +18,9 @@ def regularize(zl, lmax, lfit, nterms=3):
     A = np.array([[1.0] + [basis(l, k) for k in range(1, nterms + 1)] for l in ls])
     coef, *_ = np.linalg.lstsq(A, np.array([zl[l] for l in ls]), rcond=None)
     B = coef[0]
-    tail = sum(sum(coef[k]*basis(l, k) for k in range(1, nterms + 1)) for l in range(lmax + 1, 20000))
+    # each fitted term sums to zero over all l >= 0, so its tail beyond lmax is exactly minus its partial sum
+    # (an earlier version summed the tail only up to l = 20000; the missing ~C/(4*20000) gave a 1.4e-4 y^2 error)
+    tail = -sum(sum(coef[k]*basis(l, k) for k in range(1, nterms + 1)) for l in range(0, lmax + 1))
     zR = sum(zl[l] - B for l in range(0, lmax + 1)) + tail
     return zR, B, coef
 

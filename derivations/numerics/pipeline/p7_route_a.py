@@ -79,8 +79,10 @@ def regularize(vals, ls, nfit=12):
                    1/((2*ls[sel] - 3)*(2*ls[sel] - 1)*(2*ls[sel] + 3)*(2*ls[sel] + 5))]).T
     B, c1, c2 = np.linalg.lstsq(X, v[sel], rcond=None)[0]
     L = ls.max()
-    lt = np.arange(L + 1, L + 200001, dtype=float)
-    tail = np.sum(c1/((2*lt - 1)*(2*lt + 3)) + c2/((2*lt - 3)*(2*lt - 1)*(2*lt + 3)*(2*lt + 5)))
+    # both fitted terms sum to zero over l >= 0: the tail is exactly minus the partial sum (an earlier version
+    # truncated the tail at L + 200000, missing ~c1/(4*200000))
+    lt = np.arange(0, L + 1, dtype=float)
+    tail = -np.sum(c1/((2*lt - 1)*(2*lt + 3)) + c2/((2*lt - 3)*(2*lt - 1)*(2*lt + 3)*(2*lt + 5)))
     return np.sum(v - B) + tail, B, (c1, c2)
 
 if __name__ == '__main__':

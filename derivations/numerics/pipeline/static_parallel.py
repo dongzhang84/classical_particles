@@ -36,19 +36,21 @@ def mode_task(args):
             W = (pref*(2*Gs*(bs - Ms) - (bs - rpl)*(bs - rmi)*sp.log((bs - rmi)/(bs - rpl)))*(rs - rpl)/(bs - rmi),
                  pref*(2*Gs*(rs - Ms) - (rs - rpl)*(rs - rmi)*sp.log((rs - rmi)/(rs - rpl)))*(bs - rpl)/(rs - rmi))
         Wl = [(sp.lambdify(rs, e, 'numpy'), sp.lambdify(rs, sp.diff(e, rs), 'numpy')) for e in W]
-        Wf = lambda r: Wl[0 if r < b else 1][0](r)
-        dWf = lambda r: Wl[0 if r < b else 1][1](r)
+        Wf = lambda r, side=None: Wl[(0 if r < b else 1) if side is None else (1 if side == 1 else 0)][0](r)
+        dWf = lambda r, side=None: Wl[(0 if r < b else 1) if side is None else (1 if side == 1 else 0)][1](r)
     else:
         sm = StaticMode(Mv, Qv, bv, l, m=m)
         Nl = np.sqrt((2*l + 1)/(4*np.pi))
-        Wf = lambda r: sm.fields(r)['K']*Nl
-        dWf = lambda r: sm.dfields(r)['dK']*Nl
+        Wf = lambda r, side=None: sm.fields(r, side)['K']*Nl
+        dWf = lambda r, side=None: sm.dfields(r, side)['dK']*Nl
     scale = abs(Wf(b))*M*b + 1e-300
     xi = solve_gauge(M, Q, b, l, Wf, R=Rg_fac*b, atolP=1e-16*scale)
     vals = {}
     for side in (+1, -1):
-        rr = b + side*eps
-        W, dW = Wf(rr), dWf(rr)
+        # one-sided values exactly at r = b (an earlier version used b +- eps, which added eps * [jump] to the
+        # side average, i.e. a spurious C/(l+1/2)-type term ~ eps in each mode; the mode sum then drifted with L)
+        rr = b
+        W, dW = Wf(rr, side), dWf(rr, side)
         xr, dxr = xi(rr)[0], xi(rr)[1]
         sf = np.sqrt(f(rr))
         P = (M*rr - Q*Q)/(2*rr*Q)*W

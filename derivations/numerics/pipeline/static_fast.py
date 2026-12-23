@@ -74,22 +74,23 @@ class StaticMode:
         self.ins, self.outs = ins, outs
         self.R = R
 
-    def psi(self, rv):
-        if rv > self.b:
+    def psi(self, rv, side=None):
+        # side = +1 / -1 selects the outer / inner solution explicitly (used at rv = b itself)
+        if (side == 1) or (side is None and rv > self.b):
             return sum(self.c[j]*self.outs[j].sol(rv) for j in range(2))
         return sum(self.c[2 + j]*self.ins[j].sol(rv) for j in range(2))
 
-    def fields(self, rv):
+    def fields(self, rv, side=None):
         if not hasattr(self, '_fnum'):
             # numpy versions of the reconstruction formulas (the mpmath ones in setup are slow)
             self._fnum = {k: sp.lambdify(self.S['args'], v, 'numpy') for k, v in self.S['fields_sym'].items()}
-        y = self.psi(rv)
+        y = self.psi(rv, side)
         return {k: float(fn(rv, *[float(v) for v in y])) for k, fn in self._fnum.items()}
 
-    def dfields(self, rv):
+    def dfields(self, rv, side=None):
         if not hasattr(self, '_dnum'):
             self._dnum = {k: sp.lambdify(self.S['args'], v, 'numpy') for k, v in self.S['dfields_sym'].items()}
-        y = self.psi(rv)
+        y = self.psi(rv, side)
         return {k: float(fn(rv, *[float(v) for v in y])) for k, fn in self._dnum.items()}
 
     def reference(self, rv):
