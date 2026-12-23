@@ -58,7 +58,7 @@ m\,\partial\sqrt{H^{\rm R}}=-q\,\partial\Phi^{\rm R},
 
 本文档的组织与第一篇的工作文档相同：先写各情形共用的方法，再按情形从简单到复杂逐章推进，每章记录设定、推导、中间结果、程序和检验，写论文时从这里取材。第 \ref{sec:master} 章是共用的方法：RN 扰动逐 $\ell$ 的场方程、两个主函数及由它们重建场的公式、点源的源模式。第 \ref{sec:step1} 章是情形 1，静态平衡构型：先给出设定和约定（电真空中 Komar 积分随积分面变化，质量的定义需要先说清楚），检验 Bini、Geralico 和 Ruffini 的一阶闭式场，说明它在粒子处的正则值和正则梯度都为零，所以自力全部来自 $\ell=0$ 齐次解的选择，再按约定补上齐次解，得到不变量形式的平衡修正，与第一篇的 $B_1$ 比较，并用角色互换的 Alekseev--Belinski 精确解做场层面的直接检验，最后用第 \ref{sec:master} 章的方法逐 $\ell$ 重现这一结果。第 \ref{sec:circ} 章是情形 2，圆轨道上的一阶自力，比较检验粒子、只算电磁自力、完全耦合三种运动方程，是本篇的主体。
 
-本文档中新的部分，在正文相应位置用黑体标出，汇总如下。判断“新”的依据是 2026 年 12 月的文献复查（\texttt{docs/numerics/literature-check.md}）。\textbf{（一）发现并改正 Burton--Osburn 由 $K$ 重建 $h_{rr}$ 的式子中三个电磁项的符号错误，并对他们的偶宇称主函数关系做了逐条独立检验（第 \ref{sec:masterfn} 节）。（二）RN 黑洞旁静止平衡的带电小天体，一阶自力对平衡条件的修正，以固定大黑洞自身通量质量和电荷为约定，写成不变量形式 \eqref{eq:Cown}，它只来自 $\ell=0$ 齐次解（第 \ref{sec:reg}--\ref{sec:eq} 节）。（三）这个修正换成总质量约定后与第一篇的 $B_1$ 恒等，并与角色互换的 Alekseev--Belinski 精确解逐点一致，从而 Alekseev--Belinski 的参数正是两个源各自的通量质量和电荷（第 \ref{sec:eq}、\ref{sec:ab} 节）。（四）首次在 RN 中把耦合的度规扰动和电磁扰动逐模式数值重建出来，并在两种规范中做模式求和正则化，重现了 \eqref{eq:Cown}（第 \ref{sec:modesum} 节）。}闭式场本身、Bonnor 条件和主函数形式沿用文献，只做了检验。
+本文档中新的部分，在正文相应位置用黑体标出，汇总如下。判断“新”的依据是 2026 年 12 月的文献复查（\texttt{docs/numerics/literature-check.md}）。\textbf{（一）发现并改正 Burton--Osburn 由 $K$ 重建 $h_{rr}$ 的式子中三个电磁项的符号错误，并对他们的偶宇称主函数关系做了逐条独立检验（第 \ref{sec:masterfn} 节）。（二）RN 黑洞旁静止平衡的带电小天体，一阶自力对平衡条件的修正，以固定大黑洞自身通量质量和电荷为约定，写成不变量形式 \eqref{eq:Cown}，它只来自 $\ell=0$ 齐次解（第 \ref{sec:reg}--\ref{sec:eq} 节）。（三）这个修正换成总质量约定后与第一篇的 $B_1$ 恒等，并与角色互换的 Alekseev--Belinski 精确解逐点一致，从而 Alekseev--Belinski 的参数正是两个源各自的通量质量和电荷（第 \ref{sec:eq}、\ref{sec:ab} 节）。（四）首次在 RN 中把耦合的度规扰动和电磁扰动逐模式数值重建出来，并在两种规范中做模式求和正则化，重现了 \eqref{eq:Cown}（第 \ref{sec:modesum} 节）。（五）发现 Burton--Osburn 奇宇称 Maxwell 方程的整体符号与他们自己的流分解相反，附录 A 的源中三项缺复共轭，改正后电荷守恒和径向力平衡在机器精度内成立（第 \ref{sec:circ-modes} 节）。（六）首次在 RN 中算出完全耦合方程（C）的圆轨道能流，并以能量平衡（$6\times10^{-13}$）和远处偶极极限检验（第 \ref{sec:circ-solve}、\ref{sec:circ-checks} 节）。（七）电磁近似（B）不只漏掉引力辐射，还因忽略大黑洞的反冲而算错电偶极辐射：系统偶极矩是 $(q-Qm/M)\mathbf x_p$，B 只算了 $q\mathbf x_p$，同号时高估、异号时低估，荷质比相同时 B 给出本应消失的偶极辐射（第 \ref{sec:circ-results} 节）。（八）构造了带电情形的红移类不变量 $z=\tfrac12h_{uu}+(q/m)a_u$，证明它在螺旋对称的引力和电磁规范变换下不变，因而可以直接在 Regge--Wheeler 规范中计算，并用它比较 B 与 C 的保守部分：B 一般只有 C 的几十分之一到几分之一，同号近平衡时 B 反而高估（第 \ref{sec:circ-reg}、\ref{sec:circ-results} 节）。}闭式场本身、Bonnor 条件和主函数形式沿用文献，只做了检验。
 
 约定与第一篇相同：号差 $(-,+,+,+)$，$G=c=1$，Gauss 单位，$4\pi T_{ab}=F_{ac}F_b{}^c-\tfrac14 g_{ab}F^2$，$\nabla_bF^{ab}=4\pi j^a$，Lorentz 力为 $m\,u^b\nabla_bu^a=qF^a{}_bu^b$。静电势 $\Phi=-A_t$，RN 中 $\Phi=Q/r$。第一篇用 $M$、$q$ 记小黑洞的质量和电荷，本篇用 $M$、$Q$ 记背景 RN 黑洞，$m$、$q$ 记小天体。
 
@@ -517,7 +517,7 @@ $\ell=0$、$1$ 两个模式起初借用了闭式场的分量，后来在第 \ref
 
 本章只做一阶，二阶不做。第一篇也推出了二阶运动方程，但数值计算二阶自力即使在不带电的 Schwarzschild 情形也是近几年才完成的，带电情形不在本篇范围内。
 
-本章分三部分。理论只占前两节：第 \ref{sec:circ-setup} 节给出圆轨道、要比较的三种运动方程以及它们的区别，第 \ref{sec:circ-modes} 节给出模式分解、奇宇称主函数和边界条件。主体是数值方法（第 \ref{sec:circ-solve}--\ref{sec:circ-parallel} 节），它们沿用第 \ref{sec:step1} 章在静态构型上校准过的做法，并处理圆轨道新增的问题：复数主函数、两种宇称、含时的规范变换、带辐射的低阶模式。最后是检验（第 \ref{sec:circ-checks} 节）和结果（第 \ref{sec:circ-results} 节）。本章只算圆轨道上的自力，包括保守部分和耗散部分。耗散部分使轨道一圈圈缩小，由此得到的旋近轨道以后另写。
+本章分三部分。理论只占前两节：第 \ref{sec:circ-setup} 节给出圆轨道、要比较的三种运动方程以及它们的区别，第 \ref{sec:circ-modes} 节给出模式分解、奇宇称主函数和边界条件。主体是数值方法（第 \ref{sec:circ-solve}--\ref{sec:circ-parallel} 节），它们沿用第 \ref{sec:step1} 章在静态构型上校准过的做法，并处理圆轨道新增的问题：复数主函数、两种宇称、带辐射的低阶模式，以及保守部分的规范问题（用规范不变量 $z$ 绕开，不做到 Lorenz 规范的变换）。最后是检验（第 \ref{sec:circ-checks} 节）和结果（第 \ref{sec:circ-results} 节）。本章只算圆轨道上的自力，包括保守部分和耗散部分。耗散部分使轨道一圈圈缩小，由此得到的旋近轨道以后另写。
 
 \subsection{设定：圆轨道与三种运动方程}\label{sec:circ-setup}
 
