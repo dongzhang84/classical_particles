@@ -544,9 +544,9 @@ u^\phi=\frac{\sqrt{f(r_0)(u^t)^2-1}}{r_0},\qquad \Omega=\frac{u^\phi}{u^t}.
 
 对第一篇所说的带电小黑洞，$|q|\le m$。本章的方法对任意荷质比都适用，也包括 $|q|>m$ 的带电天体，不过它们不再是黑洞，第一篇的推导不直接覆盖。
 
-\subsubsection{三种运动方程}
+\subsubsection{三种情形各解什么方程}\label{sec:three-eqs}
 
-三种方程都包含背景中的测地运动和背景场的 Lorentz 力，区别只在自力，见表 \ref{tab:three-eqs}。下文简称方程 A、B、C。
+三种情形都包含背景中的测地运动和背景场的 Lorentz 力，区别在于自力，也就在于要不要先解场方程、解哪一种场方程。表 \ref{tab:three-eqs} 先列出总览，下文简称方程 A、B、C，然后逐个写全：每种情形要解的场方程（如果有）和运动方程。最后实际要数值求解的方程加红框。
 
 \begin{table}[htbp]
 \centering\small
@@ -556,19 +556,97 @@ u^\phi=\frac{\sqrt{f(r_0)(u^t)^2-1}}{r_0},\qquad \Omega=\frac{u^\phi}{u^t}.
 \hline
 记号 & 名称 & 内容 & 谁在用\\
 \hline
-A & 检验粒子方程 & 只有背景场的引力和 Lorentz 力：$m\,u^b\nabla_bu^a=qF^a{}_bu^b$，没有自力，圆轨道永远不变 & 基准\\[4pt]
-B & 电磁近似 & 加上小天体自身的电磁自力 $q\,f^{{\rm R}\,a}{}_bu^b$，$f^{\rm R}$ 是在固定 RN 背景上只解 Maxwell 方程得到的正则场；不算小天体自身的引力，也不算引力与电磁的耦合 & Zimmerman 等 2013（超荷问题），Lu 等 2026（圆轨道）\\[4pt]
-C & 完全耦合方程 & 检验粒子在度规 $g+h^{\rm R}$、电磁场 $F+f^{\rm R}$ 中的 Lorentz 力方程，一阶线性化，即 \eqref{eq:eom}；$h^{\rm R}$、$f^{\rm R}$ 来自耦合的线性化 Einstein--Maxwell 方程 & 第一篇从场方程推出\\
+A & 检验粒子方程 & 只有背景场的引力和 Lorentz 力，没有自力，圆轨道永远不变 & 基准\\[4pt]
+B & 电磁近似 & 先在固定 RN 背景上只解 Maxwell 方程，得到电磁正则场 $f^{\rm R}$，加上电磁自力 $q\,f^{{\rm R}\,a}{}_bu^b$；不算小天体自身的引力，也不算引力与电磁的耦合 & Zimmerman 等 2013（超荷问题），Lu 等 2026（圆轨道）\\[4pt]
+C & 完全耦合方程 & 先解耦合的线性化 Einstein--Maxwell 方程，得到 $h^{\rm R}$、$f^{\rm R}$，再代入检验粒子在 $g+h^{\rm R}$、$F+f^{\rm R}$ 中的 Lorentz 力方程（一阶线性化）& 第一篇从场方程推出\\
 \hline
 \end{tabular}
 \end{table}
 
-把自力写成具体形式最清楚的是第一篇用过的加速 Fermi 坐标（以检验粒子的世界线为中心，时间沿世界线，空间坐标 $x^i$）。在这个坐标中，方程 C 的自力部分是
+\paragraph{记号。}背景是 RN 度规 $g_{ab}$ 和电磁场 $F_{ab}=\partial_aA_b-\partial_bA_a$，$A=-(Q/r)\,\dd t$。小天体的世界线是 $z^a(\tau)$，$\tau$ 是背景度规下的固有时，$u^a=\dd z^a/\dd\tau$，$g_{ab}u^au^b=-1$，加速度 $u^b\nabla_bu^a$ 用背景协变导数。$P^{ab}=g^{ab}+u^au^b$ 是垂直于 $u$ 的投影。小天体作为点源，它的能动量张量和电流是
+\begin{equation}
+T^{ab}_{\rm p}(x)=m\int u^au^b\,\frac{\delta^4(x-z(\tau))}{\sqrt{-g}}\,\dd\tau,\qquad
+j^a(x)=q\int u^a\,\frac{\delta^4(x-z(\tau))}{\sqrt{-g}}\,\dd\tau .
+\label{eq:pointsrc}
+\end{equation}
+一阶自力计算中，源放在零阶世界线（这里就是检验粒子的圆轨道 \eqref{eq:circ-ut}）上，算出的自力再作为对这条轨道的一阶修正。
+
+\paragraph{方程 A：检验粒子方程。}没有场方程，只有运动方程
+\begin{equation}
+\redbox{m\,u^b\nabla_bu^a=q\,F^a{}_b\,u^b}
+\label{eq:eomA}
+\end{equation}
+对圆轨道，它的解就是第 \ref{sec:circ-setup} 节的 \eqref{eq:circ-ut}，是代数解，不需要数值求解。方程 A 是基准：它给出零阶轨道，方程 B、C 的自力都在这条轨道上计算。
+
+\paragraph{方程 B：电磁近似。}分两步。
+
+第一步，在固定的 RN 背景上只解 Maxwell 方程，度规不动。小天体的电磁势扰动 $a_a$，场 $f_{ab}=\partial_aa_b-\partial_ba_a$，满足
+\begin{equation}
+\redbox{\nabla_b f^{ab}=4\pi j^a}
+\label{eq:fieldB}
+\end{equation}
+指标用背景度规升降。取 Lorenz 规范 $\nabla_aa^a=0$，由 $\nabla_b\nabla^aa^b=\nabla^a\nabla_ba^b+R^a{}_ba^b$，\eqref{eq:fieldB} 化为
+\begin{equation}
+\nabla^b\nabla_b\,a^a-R^a{}_b\,a^b=-4\pi j^a .
+\end{equation}
+RN 的 Ricci 张量不为零（来自背景电场的应力能），所以这里比 Schwarzschild 多一项 $R^a{}_ba^b$。取推迟解，再按 Detweiler--Whiting 分解 $f=f^{\rm S}+f^{\rm R}$ 取出正则部分 $f^{\rm R}$。数值上逐 $(\ell,m)$ 求解：度规不动时，两种宇称的电磁扰动各化为一个主函数 $\Psi$ 的方程，形式为 $\dd^2\Psi/\dd r_*^2+[\omega^2-f\ell(\ell+1)/r^2]\Psi=$ 源，不与度规扰动耦合（第 \ref{sec:circ-emonly} 节）。Lu 等 2026 是在 Lorenz 规范中直接解分量方程，两种做法都可以，要互相对照。
+
+第二步，代入运动方程
+\begin{equation}
+\redbox{m\,u^b\nabla_bu^a=q\,F^a{}_b\,u^b+q\,f^{{\rm R}\,a}{}_b\,u^b}
+\label{eq:eomB}
+\end{equation}
+右边第二项就是电磁自力，在加速 Fermi 坐标中为 $q f^{\rm R}_{i0}$。方程 B 的数值工作全在第一步。
+
+\paragraph{方程 C：完全耦合方程。}也分两步，但第一步要解的是耦合的场方程。
+
+第一步，度规扰动 $h_{ab}$ 和电磁势扰动 $a_a$（场 $f_{ab}$）一起满足线性化的 Einstein--Maxwell 方程
+\begin{equation}
+\redbox{\begin{aligned}
+\delta G_{ab}[h]-8\pi\,\delta T^{\rm EM}_{ab}[h,f]&=8\pi\,T^{\rm p}_{ab},\\
+\delta\!\left(\nabla_bF^{ab}\right)[h,f]&=4\pi j^a,
+\end{aligned}}
+\label{eq:fieldC}
+\end{equation}
+其中 $\delta$ 表示把 $g\to g+h$、$F\to F+f$ 代入后的一阶部分，源由 \eqref{eq:pointsrc} 给出。两式通过背景电场 $F$ 耦合，把它们写开：电磁应力张量 $4\pi T^{\rm EM}_{ab}=F_{ac}F_b{}^c-\tfrac14g_{ab}F_{cd}F^{cd}$ 的一阶变分是
+\begin{equation}
+4\pi\,\delta T^{\rm EM}_{ab}=f_{ac}F_b{}^c+F_{ac}f_b{}^c-F_{ac}F_{bd}h^{cd}-\tfrac14h_{ab}F_{cd}F^{cd}-\tfrac14g_{ab}\left(2f_{cd}F^{cd}-2F_{ce}F_d{}^eh^{cd}\right),
+\label{eq:dTEM}
+\end{equation}
+Maxwell 方程的一阶变分是
+\begin{equation}
+\delta\!\left(\nabla_bF^{ab}\right)=\nabla_b\!\left(f^{ab}-h^{ac}F_c{}^b-h^{bc}F^a{}_c\right)+\tfrac12F^{ab}\nabla_bh,\qquad h=g^{cd}h_{cd},
+\label{eq:dMaxwell}
+\end{equation}
+指标都用背景度规升降。这两个展开式我们用符号运算验证过：在一个随位置变化的非真空度规上，取一般形式的 $h$、$F$、$f$（坐标的多项式），把 \eqref{eq:dTEM}、\eqref{eq:dMaxwell} 与直接对 $\epsilon$ 求导得到的一阶变分在一个点上比较，两者精确相等（\texttt{p14\_variations\_check.py}）。第一次比较时应力张量对不上，查出是检验程序把 $f_{ac}F_b{}^c$ 误写成了 $F_{ac}f_b{}^c$，公式本身无误。从 \eqref{eq:dTEM}、\eqref{eq:dMaxwell} 可以直接看出耦合的来源：引力方程的源里有 $F\cdot f$（小天体的电场与背景电场的交叉应力能），Maxwell 方程里有 $h\cdot F$（小天体的引力弯曲背景电场）。背景电场 $F=0$ 时两式分离，回到真空中互不耦合的引力和电磁问题。数值上逐 $(\ell,m)$ 求解：两种宇称各化为两个耦合主函数的方程（偶宇称是 \eqref{eq:ms-master} 加上 $\omega^2\psi$ 项，奇宇称在第 \ref{sec:circ-modes} 节核对），由主函数重建 $h$、$f$（第 \ref{sec:circ-solve} 节），变换到 Lorenz 规范并做模式求和，得到正则场 $h^{\rm R}$、$f^{\rm R}$（第 \ref{sec:circ-reg} 节）。
+
+第二步，代入运动方程。第一篇的结论是：小天体像检验粒子那样，在度规 $g+h^{\rm R}$、电磁场 $F+f^{\rm R}$ 中受 Lorentz 力运动。把这句话写成背景时空中的协变方程，需要把 $g+h^{\rm R}$ 中的加速度和 Lorentz 力对 $h^{\rm R}$ 展开到一阶。设 $\tilde\tau$ 是 $g+h^{\rm R}$ 中的固有时，则 $\dd\tilde\tau/\dd\tau=1-\tfrac12h^{\rm R}_{uu}$（$h^{\rm R}_{uu}=h^{\rm R}_{cd}u^cu^d$），四速度 $\tilde u^a=(1+\tfrac12h^{\rm R}_{uu})u^a$，Christoffel 符号改变 $\delta\Gamma^a{}_{bc}=\tfrac12g^{ad}(\nabla_bh^{\rm R}_{dc}+\nabla_ch^{\rm R}_{db}-\nabla_dh^{\rm R}_{bc})$，升指标的逆度规改变 $-h^{{\rm R}\,ac}$。把这些代入 $\tilde u^b\tilde\nabla_b\tilde u^a=(q/m)\tilde g^{ac}\tilde F_{cb}\tilde u^b$，保留一阶，再用 $P$ 投影到垂直于 $u$ 的方向（平行于 $u$ 的分量只反映固有时的重新标定），得到
+\begin{equation}
+\redbox{\begin{aligned}
+m\,u^b\nabla_bu^a={}&q\,F^a{}_b\,u^b+q\,f^{{\rm R}\,a}{}_b\,u^b
+-m\,P^{ad}\left(\nabla_ch^{\rm R}_{db}-\tfrac12\nabla_dh^{\rm R}_{cb}\right)u^cu^b\\
+&-q\,P^a{}_e\,h^{{\rm R}\,ed}F_{db}\,u^b-\tfrac12q\,h^{\rm R}_{uu}\,F^a{}_d\,u^d
+\end{aligned}}
+\label{eq:eomC}
+\end{equation}
+右边依次是：背景场的 Lorentz 力，电磁自力，引力自力（与 Schwarzschild 中 MiSaTaQuWa 方程的形式相同），以及两个由 $h^{\rm R}$ 和背景场 $F$ 共同构成的交叉项。后两项的来源是：Lorentz 力 $\tilde g^{ac}\tilde F_{cb}\tilde u^b$ 中，升指标用的是含 $h^{\rm R}$ 的逆度规，四速度也被 $h^{\rm R}$ 重新归一化。
+
+在第一篇用过的加速 Fermi 坐标中（以零阶世界线为中心，时间沿世界线，空间坐标 $x^i$），\eqref{eq:eomC} 的自力部分是
 \begin{equation}
 F^{\rm self}_i=\underbrace{q\,f^{\rm R}_{i0}}_{\text{电磁自力}}\;\underbrace{-\,m\,h^{\rm R}_{i0,0}+\tfrac12m\,h^{\rm R}_{00,i}}_{\text{引力自力}}\;\underbrace{-\,\tfrac12q\,h^{\rm R}_{00}E_i}_{\text{红移对电场力的修正}},
 \label{eq:Fself-fermi}
 \end{equation}
-其中 $E_i=F_{i0}$ 是背景电场，$h^{\rm R}$、$f^{\rm R}$ 是耦合方程的正则场，都在世界线上取值。方程 B 的自力只有第一项，而且其中的 $f^{\rm R}$ 是只解 Maxwell 方程得到的。方程 A 的自力为零。
+其中 $E_i=F_{i0}$ 是背景电场，$h^{\rm R}$、$f^{\rm R}$ 都在世界线上取值。这正是第一篇推出的形式。验证 \eqref{eq:eomC} 化为 \eqref{eq:Fself-fermi} 的方法：世界线上 $g=\eta$，$u=(1,0,0,0)$，非零的 Christoffel 符号只有 $\Gamma^i{}_{00}=\Gamma^0{}_{0i}=a_i$，并有零阶关系 $ma_i=qE_i$。引力项中协变导数带出的 $ma_jh^{\rm R}_{ij}$ 与交叉项 $-qh^{\rm R}_{ij}E_j$ 正好抵消，只剩 $-\tfrac12qh^{\rm R}_{00}E_i$。我们用符号运算对三个空间分量做了这一约化，两边的差恒为零（\texttt{p13\_eomC\_check.py}）。这也说明 \eqref{eq:eomC} 与 Zimmerman 和 Poisson 写下的协变方程一致：第一篇已指出，他们的方程含 $\nabla_th^{\rm R}_{0i}$、$\nabla_ih^{\rm R}_{00}$ 和 $-qh^{\rm R}_{ij}E_j$，在加速 Fermi 坐标中化为同一形式。
+
+把 \eqref{eq:eomC} 与 \eqref{eq:eomB} 对比：方程 B 只有右边前两项，在 Fermi 坐标中只有 \eqref{eq:Fself-fermi} 的第一项，而且其中的 $f^{\rm R}$ 是由 \eqref{eq:fieldB} 而不是由耦合的 \eqref{eq:fieldC} 求得的。方程 A 的自力为零。
+
+\paragraph{最后要数值求解的是哪三个方程。}方程 A 没有场方程，运动方程 \eqref{eq:eomA} 对圆轨道有代数解，不需要数值求解。真正要数值求解的是两种场方程：方程 B 的 \eqref{eq:fieldB}（固定背景上的 Maxwell 方程，逐 $(\ell,m)$ 解一个主函数），方程 C 的 \eqref{eq:fieldC}（耦合的线性化 Einstein--Maxwell 方程，逐 $(\ell,m)$ 解两个耦合主函数）。解出场以后，做正则化，把粒子处的正则场代入运动方程 \eqref{eq:eomB} 或 \eqref{eq:eomC}，这一步只是代数运算。所以三种情形对应的数值任务是：
+\begin{itemize}
+\item 方程 A：无场方程，零阶圆轨道由 \eqref{eq:circ-ut} 直接给出；
+\item 方程 B：数值解 \eqref{eq:fieldB}，正则化后代入 \eqref{eq:eomB}；
+\item 方程 C：数值解 \eqref{eq:fieldC}，正则化后代入 \eqref{eq:eomC}。
+\end{itemize}
+本章数值工作的主体是方程 C 的场方程 \eqref{eq:fieldC}，它的逐模式形式就是第 \ref{sec:master} 章的主方程，静态时（$\omega=0$）已在第 \ref{sec:step1} 章校准过。
 
 \subsubsection{方程 B 与方程 C 差在哪里}
 
