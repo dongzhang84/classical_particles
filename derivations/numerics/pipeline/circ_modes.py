@@ -9,6 +9,8 @@ Energy flux (Burton-Osburn eq. 4.20 per (l, m>0); m<0 doubles it):
 import numpy as np, sympy as sp, warnings
 from scipy.integrate import solve_ivp
 warnings.filterwarnings('ignore')
+import os
+RTOL = float(os.environ.get('CIRC_RTOL', '1e-12')); RFAC = float(os.environ.get('CIRC_RFAC', '50'))
 r_ = sp.symbols('r', positive=True)
 
 def coefficients(M, Q, l, parity, model='C'):
@@ -144,7 +146,7 @@ class CircMode:
             t2 = [2j*sgn*w*v for v in fp_]                  # 2 i w f phi' (sign flipped for adv)
             return [t1[p] + t2[p] for p in range(K)]
         self.iser = []
-        for d0 in (np.array([1, 0], dtype=complex), np.array([0, 1], dtype=complex)):
+        for d0 in ((np.array([1, 0], dtype=complex), np.array([0, 1], dtype=complex)) if w != 0 else ()):
             d = [d0]
             ops = [op_coeffs(n) for n in range(N + 1)]
             for n in range(1, N + 1):
@@ -162,7 +164,7 @@ class CircMode:
 
     def _solve(self):
         w, r0, rp = self.w, self.r0, self.rp
-        opts = dict(method='DOP853', rtol=1e-12, atol=1e-14, dense_output=False)
+        opts = dict(method='DOP853', rtol=RTOL, atol=1e-14, dense_output=False)
         x0 = 1e-3
         ins = []
         for c in self.hser:
@@ -172,9 +174,17 @@ class CircMode:
             psi = e*phi; dpsi = e*(dphi - 1j*self.sgn*w/fr*phi)
             sol = solve_ivp(self.rhs, (rp + x0, r0), [psi[0], dpsi[0], psi[1], dpsi[1]], **opts)
             ins.append(sol.y[:, -1])
-        ri = 30/abs(w) + 10*self.M
-        ri = max(ri, 4*r0)
         outs = []
+        if w == 0:
+            # static (m = 0) modes: decaying solutions ~ r^-l e_k started at R = 50 r0 and integrated inward
+            # (inward integration suppresses the growing r^(l+1) admixture by (r0/R)^(2l+1))
+            R = RFAC*max(r0, 10*self.M)
+            for e in (np.array([1, 0], dtype=complex), np.array([0, 1], dtype=complex)):
+                y0 = [e[0], -self.l/R*e[0], e[1], -self.l/R*e[1]]
+                sol = solve_ivp(self.rhs, (R, r0), y0, **opts)
+                outs.append(sol.y[:, -1])
+        ri = (30/abs(w) if w != 0 else 0) + 10*self.M
+        ri = max(ri, 4*r0)
         for d in self.iser:
             u = 1/ri
             phi = sum(d[k]*u**k for k in range(len(d))); dphi_du = sum(k*d[k]*u**(k - 1) for k in range(1, len(d)))

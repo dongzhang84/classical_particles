@@ -779,15 +779,68 @@ Z_{\rm B}=\frac{r^2f^2}{2(\lambda+1)}\,\mathcal J^{t\prime}-\frac{i\omega r^2}{2
 
 \subsection{低阶模式 $\ell=0$、$1$}\label{sec:circ-lowmodes}
 
-本节用我们自己的方法独立求解 $\ell=0$、$1$ 模式，补上第 \ref{sec:ms-low} 小节的缺口。
+本节求圆轨道的 $\ell=0$ 和 $\ell=1$ 模式。$\ell\ge2$ 的主函数方法对它们不完全适用：$\ell=0$、$1$ 没有 Regge--Wheeler 规范，引力部分没有主函数，而且这两个模式携带系统的总质量、总电荷和总角动量，大黑洞的约定（第 \ref{sec:setup} 节）就在这里体现。三个部分分开处理：$\ell=0$（只有 $m=0$，静态），$\ell=1$、$m=0$（奇宇称，静态，自旋与磁偶极），$\ell=1$、$m=\pm1$（偶宇称，频率 $\pm\Omega$，含电偶极辐射）。
 
-（框架，待做。）$\ell=0$ 只有 $m=0$（静态），决定大黑洞质量、电荷的约定，以及小天体的能量。$\ell=1$ 中 $m=0$ 是静态，$m=\pm1$ 含电磁偶极辐射，引力偶极部分是规范（质心）。要做的事：写出这些模式的方程并求解；按第 \ref{sec:setup} 节的约定固定大黑洞的通量质量和电荷；先在静态构型上检验，必须重现第 \ref{sec:ms-reg} 节的结果，再用于圆轨道。
+\subsubsection{$\ell=0$：闭式解}
 
-\subsection{变换到 Lorenz 规范与模式求和正则化}\label{sec:circ-reg}
+取规范 $K=0$，未知量是 $H_{tt}$、$H_{rr}$、$a_t$（$Y_{00}$ 的系数）。第 \ref{sec:fieldeqs} 节的场方程在 $\ell=0$、$\omega=0$ 时化为
+\begin{equation}
+\begin{aligned}
+&\frac fr H_{rr}'-\frac{4Q^2-r(4M+2r)}{2r^4}H_{rr}-\frac{Q^2}{r^4f^2}H_{tt}-\frac{2Q}{r^2f}a_t'=\mathcal Q^{tt}\,\delta(r-r_0),\\
+&-\frac fr H_{tt}'-\frac{f^2}{r^2}H_{rr}+\frac{2Mr-Q^2}{r^4}H_{tt}+\frac{2fQ}{r^2}a_t'=0,\\
+&a_t''+\frac2r a_t'+\frac{Q}{2r^2f}H_{tt}'-\frac{fQ}{2r^2}H_{rr}'+\frac{Q(Q^2-Mr)}{r^5f^2}\left(H_{tt}+f^2H_{rr}\right)=\mathcal J^t\,\delta(r-r_0),
+\end{aligned}
+\label{eq:l0eqs}
+\end{equation}
+源 $\mathcal Q^{tt}$、$\mathcal J^t$ 取 \eqref{eq:circsrc} 的 $\ell=0$ 值。这组方程有四个精确的齐次解：时间重标度 $H_{tt}=f$、$a_t=Q/(2r)$（$t\to(1-\tfrac12\epsilon)t$ 同时缩放 $A_t=-Q/r$，起初漏了 $a_t$ 这一项，代回方程即发现）；电势常数 $a_t=1$；质量改变 $H_{tt}=2/r$、$H_{rr}=2/(rf^2)$；电荷改变 $H_{tt}=-2Q/r^2$、$H_{rr}=-2Q/(r^2f^2)$、$a_t=-1/r$。约定是大黑洞保持自己的质量和电荷，所以内侧只有前两个（纯规范）解；外侧要求 $H_{tt}\to0$、$a_t\to0$（渐近平直，否则 $\Omega$ 不是无穷远观测者量到的频率），只剩后两个。四个系数由粒子处的四个跳跃条件定出：$[H_{tt}]=0$，$[a_t]=0$，$[H_{rr}]=r_0\mathcal Q^{tt}/f_0$，以及 Gauss 定律 $[a_t']=\mathcal J^t+f_0Q[H_{rr}]/(2r_0^2)$。全部是代数运算（\texttt{p27\_low\_modes.py}）。
 
-本节把各模式变换到 Lorenz 规范，再做模式求和，得到粒子处的正则场和自力。
+三项物理检验，三组参数（$Q=0$、$r_0=10M$；$Q=0.6$、$r_0=8M$、$q/m=0.5$；$Q=0.9$、$r_0=8M$、$q/m=-0.5$）都精确成立：外侧的质量改变等于小天体的守恒能量 $mE$，$E=fu^t+(q/m)Q/r_0$，包括静电势能；外侧的电荷改变等于 $q$；第四个场方程（$\mathcal Q^\flat$）在粒子处的跳跃与源一致，这正是圆轨道的径向力平衡。
 
-（框架，待做。）沿用第 \ref{sec:ms-reg} 节做法乙：逐模式求规范矢量，使场满足 Lorenz 条件。圆轨道中规范矢量多了时间分量，每个模式要解的方程更多。要做的事：推出圆轨道的规范矢量方程；检验 Regge--Wheeler 规范的场在粒子处的 $\delta$ 函数部分经变换后是否消去，以及变换在粒子处的光滑程度；用加速轨道的正则化参数（Linz--Friedman--Wiseman，电磁部分对照 Lu 等的 $B^r_{\rm acc}$）做模式求和，同时用大 $\ell$ 拟合独立定出 $B$，两者互相检验；配图：模式求和的收敛。
+\subsubsection{$\ell=1$、$m=0$：自旋与磁偶极}
+
+奇宇称，取 $h_r=0$，未知量 $h_t$、$a_{\rm odd}$（$X_A$ 的系数）。方程是
+\begin{equation}
+\begin{aligned}
+&h_t''-\frac{2}{r^2}h_t+\frac{4Q}{r^2}a_{\rm odd}'=\mathcal P^t\,\delta(r-r_0),\\
+&f a_{\rm odd}''+\frac{2(Mr-Q^2)}{r^3}a_{\rm odd}'-\frac{2}{r^2}a_{\rm odd}+\frac{Q}{r^2}h_t'-\frac{2Q}{r^3}h_t=-\mathcal J^\flat\,\delta(r-r_0),
+\end{aligned}
+\end{equation}
+第二式的符号按第 \ref{sec:circ-modes} 节改正。四个齐次解中两个有闭式：刚性转动 $h_t=r^2$（坐标系转动，不是规范对称的变换，由无穷远不转动的条件排除于外侧），以及 Kerr--Newman 自旋 $h_t=(2Mr-Q^2)/r^2$、$a_{\rm odd}=-Q/r$（代回方程验证）。另两个是磁场解，一个在视界处正则、在无穷远处 $\propto r^2$（均匀磁场），一个在无穷远衰减（磁偶极）。内侧取视界处正则的三个解（视界处幂级数，十阶），再要求大黑洞的 Komar 角动量为零。由符号计算，Komar 角动量对 $h_t$ 的线性化是 $J\propto r(rh_t'-2h_t)$，所以条件是视界处 $r_+h_t'=2h_t$。外侧取两个衰减解（磁偶极由 $2000r_0$ 处向内积分）。四个系数由 $[h_t]=[a_{\rm odd}]=0$、$[h_t']=\mathcal P^t$、$f_0[a_{\rm odd}']=-\mathcal J^\flat$ 定出。检验：Schwarzschild 中外侧自旋系数给出的总角动量是 $3.7796447301$，等于粒子的轨道角动量 $mu_\phi$；$h_t$ 在 $r_0$ 处的值与闭式 $-\mathcal P^tr_0/3$ 一致。带电时总角动量比 $mu_\phi$ 大约千分之一，差额是电磁场的角动量。
+
+\subsubsection{$\ell=1$、$m=\pm1$}
+
+这一部分直接用第 \ref{sec:circ-solve} 节的耦合主方程求解（$\lambda=0$ 时 Burton--Osburn 的偶宇称公式仍可用）。它的场在能量平衡检验中已经用过（第 \ref{sec:circ-checks} 节），$\ell=1$ 的电偶极辐射是方程 C 与 B 差别的主要来源。$Q=0$ 时它对下一节的不变量贡献为零（$10^{-16}$），这与 Schwarzschild 中偶宇称 $\ell=1$ 是纯规范一致。
+
+\subsection{保守部分：规范不变量与模式求和}\label{sec:circ-reg}
+
+本节计算自力的保守效应。径向自力本身依赖规范，比较方程 B 和 C 必须用规范不变量。我们没有走框架中原计划的路线（逐模式变换到 Lorenz 规范），而是采用计划书中的首选做法：构造一个规范不变量，直接在 Regge--Wheeler 规范中计算。这条路不需要规范矢量，也就绕开了 Regge--Wheeler 场在粒子处的 $\delta$ 函数问题。
+
+\subsubsection{带电情形的红移类不变量}
+
+Schwarzschild 中 Detweiler 用 $h^R_{uu}=h^R_{ab}u^au^b$：沿圆轨道 $u\propto k=\partial_t+\Omega\partial_\phi$（螺旋 Killing 矢量），对任何螺旋对称的规范矢量 $\xi$，$\delta h_{uu}=2u^au^b\nabla_a\xi_b=2\,\dd(u\cdot\xi)/\dd\tau-2\xi_ba^b$，测地线时 $a^b=0$，第一项为零。带电粒子的轨道有加速度 $ma^b=qF^b{}_cu^c$，$h_{uu}$ 不再不变。\textbf{我们找到的补救办法是加上电磁势沿 $u$ 的分量}：$\delta a_u=(\mathcal L_\xi A)_au^a=\xi^bF_{ba}u^a+\dd(\xi\cdot A)/\dd\tau$，于是
+\begin{equation}
+\redbox{z\equiv\tfrac12h_{ab}u^au^b+\frac qm\,a_au^a}
+\label{eq:zdef}
+\end{equation}
+在任何螺旋对称的引力规范变换下不变（两项的改变 $-(q/m)\xi^bF_{bc}u^c$ 与 $+(q/m)\xi^bF_{ba}u^a$ 抵消），在螺旋对称的电磁规范变换 $a\to a+\dd\chi$ 下也不变（$\dd\chi/\dd\tau=0$）。$q=0$ 时它退化为 Detweiler 的 $\tfrac12h_{uu}$。
+
+关键的一点是：证明中只出现沿 $u$ 的导数（$t$ 和 $\phi$ 方向），不出现径向导数。所以即使规范矢量在 $r_0$ 处不连续，$z$ 的每个 $\ell$ 模式在粒子两侧的单侧极限也各自不变。Lorenz 规范的场在 $r_0$ 处连续，于是 Regge--Wheeler 规范中 $z_\ell$ 的两个单侧值必须相等，并且等于 Lorenz 规范的值。这给出一个很强的数值检验：$\ell\ge2$ 的每个模式，两侧的值在 Schwarzschild 中一致到 $10^{-15}$--$10^{-13}$，在带电耦合情形（$Q=0.6$、$q/m=0.5$）一致到 $2\times10^{-13}$。
+
+\subsubsection{算法}
+
+对每个 $(\ell,m)$，$m=0,\dots,\ell$，用第 \ref{sec:circ-solve} 节的求解器得到粒子两侧的 $(\psi,\psi')$，再用 \texttt{circ\_fields.py} 的重建公式（偶宇称 $H_{tt}$、$K$、$a_t$，奇宇称 $h_t$、$a_{\rm odd}$）算出两侧的 $z$（\texttt{p26\_redshift.py}）。$m=0$ 是静态模式，在无穷远用衰减解 $r^{-\ell}$ 从 $50r_0$ 处向内积分（向内积分把增长解的混入压低 $(r_0/R)^{2\ell+1}$ 倍），视界处用正则解。每个 $\ell$ 对 $m$ 求和（$m>0$ 计两倍实部），取两侧的平均作为 $z_\ell$，加上上一节的 $\ell=0$、$1$。正则化与第 \ref{sec:ms-reg} 节相同：在 $\ell\in[\ell_{\max}-14,\ell_{\max}]$ 上拟合
+\begin{equation}
+z_\ell=B+\frac{C}{(2\ell-1)(2\ell+3)}+\frac{D}{(2\ell-3)(2\ell-1)(2\ell+3)(2\ell+5)}+\frac{E}{(2\ell-5)\cdots(2\ell+7)},
+\end{equation}
+后三项对 $\ell\ge0$ 求和为零，所以 $z^R=\sum_{\ell\le\ell_{\max}}(z_\ell-B)$ 加上由 $C$、$D$、$E$ 算出的尾项（\texttt{p28\_redshift\_total.py}）。$\ell_{\max}=30$，换拟合区间和项数，结果的变化在 $10^{-12}$（$r_0=100M$）到 $10^{-9}$（$r_0=8M$）。一个参数点约 30--80 秒（4 核）。方程 B 用同一程序，令度规扰动为零，$z_B=(q/m)a^R_u$。
+
+\subsubsection{Schwarzschild 中的检验}
+
+$Q=0$、$q=0$ 时，$u^tz^R$ 是 Detweiler 的 $u^t$ 自力修正（固定 $\Omega$）。与 Detweiler 2008 的表和后牛顿展开 $-y-2y^2-5y^3+(-\tfrac{121}3+\tfrac{41}{32}\pi^2)y^4+\cdots$（$y=M/r_0$）比较：$r_0=10M$ 时我们得 $-0.1291201$，表中为 $-0.1291222$；$r_0=50M$、$100M$、$200M$ 时我们的值与表和展开的差分别是 $5\times10^{-8}$、$1.4\times10^{-8}$、$3.6\times10^{-9}$。主要部分和前五位都对上，但差值始终是 $1.43\times10^{-4}y^2$，与积分容差、起点位置、$\ell_{\max}$、拟合方式都无关，所以它是一个系统误差，原因尚未查明。它的相对大小是 $10^{-6}$--$10^{-5}$，比下面方程 B 与 C 的差别小几个量级，不影响比较的结论，但在正式结果之前必须查清。（表中数值是从网页转述的，正式引用前要对原文。）
+
+\subsubsection{径向自力}
+
+径向自力 $F^r$ 依赖规范，比较 B 和 C 不用它。若要与 Lu 等的 Lorenz 规范 $F^r$ 逐数对照，仍需原计划的规范变换：规范矢量方程的偶宇称 $t$ 分量已由 \texttt{p25\_gauge\_eqs\_circ.py} 推出，其余分量的符号推导较慢，暂停。
 
 \subsection{电磁近似（方程 B）的算法}\label{sec:circ-emonly}
 
