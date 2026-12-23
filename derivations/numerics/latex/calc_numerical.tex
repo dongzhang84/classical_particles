@@ -725,7 +725,39 @@ F^{\rm self}_i=\underbrace{q\,f^{\rm R}_{i0}}_{\text{电磁自力}}\;\underbrace
 
 本节给出每个 $(\ell,m)$ 模式的数值解法，并说明精度和误差来源。
 
-（框架，待做。）要做的事：视界一侧以 $e^{-i\omega r_*}$ 乘幂级数起步，无穷远一侧以 $e^{+i\omega r_*}$ 乘 $1/r$ 渐近级数起步，确定级数阶数和起点；在 $r=r_0$ 处按 $\delta$、$\delta'$ 跳跃条件匹配；由主函数重建 Regge--Wheeler 规范的场（偶宇称用改正后的 \eqref{eq:hrr}）；估计两侧起点引起的误差，参照第 \ref{sec:ms-method} 节的静态估计；配图：典型模式的径向剖面和误差。
+\paragraph{方程与边界条件。}每个 $(\ell,m)$，$\omega=m\Omega\ne0$，两个复数主函数 $\psi=(h,a)$（两种宇称中的引力和电磁主函数）满足
+\begin{equation}
+f\,(f\psi')'+\left(\omega^2+V\right)\psi=\mathcal A\,\delta(r-r_0)+\mathcal B\,\delta'(r-r_0),
+\label{eq:circ-master}
+\end{equation}
+$V$ 是第 \ref{sec:masterfn} 节（偶宇称）和第 \ref{sec:circ-modes} 节（奇宇称）核对过的系数矩阵，$\mathcal A$、$\mathcal B$ 由源模式 \eqref{eq:circsrc} 代入主方程的源项、再按 $g(r)\delta'=g(r_0)\delta'-g'(r_0)\delta$ 整理得到，与第 \ref{sec:ms-method} 节的静态情形相同。物理解在视界处只有入射波、在无穷远处只有出射波。取四个齐次解作基：两个在无穷远处 $\psi\simeq e^{+i\omega r_*}\mathbf e_k$（$k=0$ 为引力，$k=1$ 为电磁），两个在视界处 $\psi\simeq e^{-i\omega r_*}\mathbf e_k$。解写成 $\psi=\sum_kC^+_k\psi^+_k$（$r>r_0$）和 $\sum_kC^-_k\psi^-_k$（$r<r_0$），系数由 $r_0$ 处的跳跃条件 \eqref{eq:jump} 定出，与 Burton--Osburn 的做法相同。
+
+\paragraph{视界一侧。}令 $\psi=e^{-i\omega r_*}\varphi$，代入 \eqref{eq:circ-master} 的齐次形式，用 $f(f\psi')'=e^{-i\omega r_*}[f(f\varphi')'-2i\omega f\varphi'-\omega^2\varphi]$，得到 $(f\varphi')'-2i\omega\varphi'+U\varphi=0$，$U=V/f$（先约去 $f$，见第 \ref{sec:ms-method} 节）。$\varphi$ 在视界处解析，按 $x=r-r_+$ 展开，比较 $x^{n-1}$ 的系数得递推
+\begin{equation}
+c_n=-\frac{n\sum_{k=2}^{n}f_k(n-k+1)c_{n-k+1}+\sum_{k=0}^{n-1}U_kc_{n-1-k}}{n^2f_1-2i\omega n},
+\end{equation}
+与静态的递推相比只是分母多了 $-2i\omega n$。取 10 阶，从 $x_0=10^{-3}M$ 起步向外积分。
+
+\paragraph{无穷远一侧。}令 $\psi=e^{+i\omega r_*}\varphi$，$\varphi$ 满足 $f(f\varphi')'+2i\omega f\varphi'+V\varphi=0$，按 $u=1/r$ 展开 $\varphi=\sum_nd_nu^n$，$d_0=\mathbf e_k$。$f$ 和 $V$ 先在 $u=0$ 处展开（$V=O(u^2)$），逐阶比较 $u^{n+1}$ 的系数，每阶解一个 $2\times2$ 线性方程得到 $d_n$。取 14 阶，从 $r_i=\max(30/|\omega|+10M,\,4r_0)$ 起步向内积分。这是渐近级数，起点越远越准，$30/|\omega|$ 保证 $|\omega|r_i\gtrsim30$。
+
+\paragraph{积分与能流。}复数主函数用 scipy 的 DOP853 积分（相对容差 $10^{-12}$）。能流按 Burton--Osburn 的公式，对每个 $(\ell,m>0)$（$m<0$ 的贡献相同，已计入因子）
+\begin{equation}
+\dot E=\frac{\omega^2}{32\pi}\left[(\ell+2)(\ell+1)\ell(\ell-1)\left(|C^+_0|^2+|C^-_0|^2\right)+16\ell(\ell+1)\left(|C^+_1|^2+|C^-_1|^2\right)\right],
+\end{equation}
+$C^+$ 给出无穷远能流，$C^-$ 给出视界能流。$Q=0$ 时我们的主函数就是 Martel--Poisson 的 Zerilli--Moncrief 和 Cunningham--Price--Moncrief 函数（由反解式直接看出），引力部分的系数即标准的 $(\ell+2)!/(\ell-2)!/(64\pi)$ 乘 2。
+
+\paragraph{方程 B。}固定背景上的 Maxwell 方程化为一个主函数的方程 $f(fa')'+(\omega^2-fL/r^2)a=Z_{\rm B}$。奇宇称的源是 $-f\mathcal J^\flat$。偶宇称的源需要重新推，因为耦合情形的源项含度规扰动的贡献：我们取电磁主函数的同一定义（度规扰动为零时），用干净检验的办法求出
+\begin{equation}
+Z_{\rm B}=\frac{r^2f^2}{2(\lambda+1)}\,\mathcal J^{t\prime}-\frac{i\omega r^2}{2(\lambda+1)}\,\mathcal J^r+\frac{f(r-M)}{\lambda+1}\,\mathcal J^t,
+\label{eq:ZB}
+\end{equation}
+它在四组参数（含 $M=2$、$\ell=1$、$Q=0$）下精确成立（\texttt{p18\_em\_fixed.py}）。求解器与方程 C 共用，只把系数矩阵换成对角的 $-fL/r^2$、引力源置零（\texttt{circ\_modes.py} 的 \texttt{model='B'}）。
+
+\paragraph{检验一：Schwarzschild 中的引力波能流。}$Q=0$、$q=0$ 时，方程 C 退化为 Schwarzschild 中不带电粒子的引力扰动。$\ell\le12$ 的总能流（无穷远加视界）在 $r_0=10M$ 为 $6.15037\times10^{-5}+1.26\times10^{-8}=6.15163\times10^{-5}$，在 $r_0=6M$ 为 $9.37270\times10^{-4}+3.07\times10^{-6}=9.40339\times10^{-4}$（单位 $(m/M)^2$），与常用的文献值 $6.15163\times10^{-5}$、$9.40339\times10^{-4}$ 一致到六位（\texttt{p17\_flux\_test.py}）。这两个文献值是我们凭记忆引用的，出处（Cutler--Kennefick--Poisson、Fujita--Tagoshi 一类的计算）待核对。
+
+\paragraph{检验二：方程 B 与 Lu 等 2026 的对照。}Lu 等的基准轨道 $r_0=10M$、$Q=0.3M$、$q/m=0.1$，$\ell\le22$ 的电磁能流为 $\dot E_\infty=5.8059995450632\times10^{-7}$、$\dot E_H=2.6981729595257\times10^{-9}$。我们的方程 B 给出 $5.8059995450625\times10^{-7}$ 和 $2.6981729595265\times10^{-9}$，相对差 $1.3\times10^{-13}$ 和 $3.0\times10^{-13}$，轨道频率 $M\Omega=0.03107769$ 也与他们的表一致（\texttt{p19\_lu\_check.py}）。这同时检验了源模式 \eqref{eq:circsrc}、\eqref{eq:ZB}、两侧边界条件和匹配。整个计算在 4 个进程上用 8 秒。
+
+\paragraph{方程 C 的能流还缺一个独立检验。}$Q\ne0$ 时方程 C 的耦合部分没有现成的文献数值可以对照（Burton--Osburn 和 Zhu--Osburn 只给了图）。它的独立检验是能量平衡：在粒子处算出局部的耗散自力，它做的功必须等于无穷远和视界的总能流。这要在第 \ref{sec:circ-reg} 节重建场之后做。
 
 \subsection{低阶模式 $\ell=0$、$1$}\label{sec:circ-lowmodes}
 
