@@ -37,7 +37,7 @@
 
 **数值计算（系列第三篇，2026-12-21 开始）**：在 RN 黑洞背景中数值求解带电小天体的完全耦合一阶自力，在规范不变量上量化只算电磁自力这一现有近似的误差。计划书 [`docs/numerics/proposal-numerics.md`](docs/numerics/proposal-numerics.md)，文献复查 [`docs/numerics/literature-check.md`](docs/numerics/literature-check.md)，工作文档 [`derivations/numerics/latex/calc_numerical.pdf`](derivations/numerics/latex/calc_numerical.pdf)。
 
-进度（2026-12-23）：静态平衡的校准全部完成（精确答案、逐 ℓ 数值求解、低阶模式、两种规范的模式求和，15 组参数上重现解析结果）。圆轨道已完成源模式、求解器和能流，并通过四项检验（Schwarzschild 引力波能流、与 Lu 等 2026 的电磁能流一致到 10⁻¹³、远处电偶极极限、方程 C 的能量平衡到 6×10⁻¹³）。耗散部分的第一批结果：电磁近似漏掉引力辐射，而且因忽略大黑洞的反冲，连电磁偶极辐射也会算错。下一步是保守部分（径向自力），做法待讨论。
+进度（2026-12-24）：静态平衡的校准完成（两种规范的模式求和与解析结果一致到 $10^{-11}$）。圆轨道（第四章）完成：方程 B 复现 Lu 等 2026（能流和径向自力），方程 C 的能流复现 Burton–Osburn 2020，保守部分（不变量 z、径向自力、固定频率红移）为新结果，Schwarzschild 中与 Detweiler、Blanchet 等和 Thompson–Wardell–Whiting 一致。旋进（第五章）完成：方程 C 复现 Burton–Osburn 的相位差（1–5%）。主要结论：只算电磁自力的近似在定性上就是错的，它忽略了大黑洞的反冲而算错电偶极辐射，同号电荷时红移修正符号相反，旋进的误差方向随荷质比反转（异号时慢 2.4–11 倍，同号近平衡时快 3–17 倍）。
 
 ## 早期内容
 
