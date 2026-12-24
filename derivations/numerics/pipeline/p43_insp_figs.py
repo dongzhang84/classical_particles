@@ -39,17 +39,26 @@ if __name__ == '__main__':
         ax.set_aspect('equal'); ax.set_title(f'{name}: {ps[-1]/(2*np.pi):.0f} orbits', fontsize=9)
         ax.set_xlabel(r'$x/M$'); ax.set_ylabel(r'$y/M$')
     fig.savefig('../latex/figures/insp_spirals.pdf'); fig.savefig('../latex/figures/insp_spirals.png', dpi=150)
-    # (2) centre-of-mass frame, last few orbits of equation C
-    rs, ts, ps, Om = T['C']
-    E = np.array([orbit(1.0, Q, r, qm)[0]*(1 - 2/r + Q*Q/r/r) + qm*Q/r for r in rs])
-    k = int(len(rs)*0.85)
-    xp, yp = rs*np.cos(ps), rs*np.sin(ps)
-    w = eps*E/(1 + eps*E)                       # Newtonian centre of mass: M x_BH + m E x_p = 0
-    fig, ax = plt.subplots(figsize=(3.6, 3.5), constrained_layout=True)
-    ax.plot((1 - w[k:])*xp[k:], (1 - w[k:])*yp[k:], color=BLUE, lw=0.8, label='small body')
-    ax.plot(-w[k:]*xp[k:], -w[k:]*yp[k:], color='#222222', lw=1.2, label='large black hole')
-    ax.plot(0, 0, '+', color=GRAY); ax.set_aspect('equal'); ax.legend(fontsize=7, loc='upper right')
-    ax.set_xlabel(r'$x/M$'); ax.set_ylabel(r'$y/M$'); ax.set_title('centre-of-mass frame (equation C)', fontsize=9)
+    # (2) both bodies: equation C in the centre-of-mass frame (the hole moves), equation B (the hole is fixed)
+    fig, axs = plt.subplots(1, 2, figsize=(7.0, 3.5), constrained_layout=True)
+    for ax, m, col in ((axs[0], 'C', BLUE), (axs[1], 'B', ORANGE)):
+        rs, ts, ps, Om = T[m]
+        k = int(np.searchsorted(ps, ps[-1] - 3*2*np.pi))      # last three orbits
+        xp, yp = rs*np.cos(ps), rs*np.sin(ps)
+        if m == 'C':
+            E = np.array([orbit(1.0, Q, r, qm)[0]*(1 - 2/r + Q*Q/r/r) + qm*Q/r for r in rs])
+            w = eps*E/(1 + eps*E)                            # Newtonian centre of mass: M x_BH + m E x_p = 0
+            ax.plot((1 - w[k:])*xp[k:], (1 - w[k:])*yp[k:], color=col, lw=0.8, label='small body')
+            ax.plot(-w[k:]*xp[k:], -w[k:]*yp[k:], color='#222222', lw=1.3, label='large black hole')
+            ax.set_title('equation C: both bodies orbit the centre of mass', fontsize=8.5)
+        else:
+            ax.plot(xp[k:], yp[k:], color=col, lw=0.8, label='small body')
+            ax.plot(0, 0, 'o', color='#222222', ms=4, label='large black hole (fixed)')
+            ax.set_title('equation B: the hole is held fixed', fontsize=8.5)
+        ax.plot(0, 0, '+', color=GRAY); ax.set_aspect('equal')
+        ax.set_xlim(-6, 6); ax.set_ylim(-6, 6)
+        ax.legend(fontsize=7, loc='lower left', bbox_to_anchor=(0.0, 1.06), ncol=2)
+        ax.set_xlabel(r'$x/M$'); ax.set_ylabel(r'$y/M$')
     fig.savefig('../latex/figures/insp_com.pdf'); fig.savefig('../latex/figures/insp_com.png', dpi=150)
     # (3) quadrupole waveforms
     fig, ax = plt.subplots(figsize=(7.0, 2.4), constrained_layout=True)

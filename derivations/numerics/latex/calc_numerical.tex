@@ -1187,7 +1187,34 @@ $Q/M=0.99$、$q/m=+1$ 一组是例外：这时 $qQ\approx mM$，电斥力几乎�
 
 \subsection{空间轨道}\label{sec:insp-orbit}
 
-（框架，待做。）把 $r_0(t)$、$\phi(t)$ 换成 $x=r_0\cos\phi$、$y=r_0\sin\phi$，画出小天体的螺旋线。三张图：（一）方程 B 与 C 的螺旋线对比（$\epsilon=0.1$），哪条转得快、哪条先落入；（二）质心系中两个天体的轨迹，大黑洞绕质心转一个半径约 $(m/M)r_0$ 的小圈，电磁近似恰恰把它钉死不动，这张图直接显示偶极辐射被算错的原因；（三）引力波波形对比（可选）。
+把 $r_0(t)$、$\phi(t)$ 换成 $x=r_0\cos\phi$、$y=r_0\sin\phi$，就是小天体在空间中画出的螺旋线。为了让图看得清，本节取 $\epsilon=0.1$，从 Schwarzschild 中 $12M$ 处的频率 $M\Omega=12^{-3/2}$ 出发，参数取 $Q/M=0.9$、$q/m=0.9$：荷质比相同，完全耦合时系统没有电偶极辐射，方程 B 却照算偶极辐射，两者的差别有代表性（\texttt{p43\_insp\_figs.py}）。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/insp_spirals.pdf}
+\caption{小天体的旋进轨道，$Q/M=0.9$、$q/m=0.9$、$\epsilon=0.1$，从 $M\Omega=12^{-3/2}$（半径约 $7.1M$）到 $r_{\rm ISCO}+0.05M$（点线为 ISCO）。左：方程 B，12 圈。右：方程 C，22 圈。}
+\label{fig:insp-spirals}
+\end{figure}
+
+\paragraph{螺旋线（图 \ref{fig:insp-spirals}）。}两条旋进从同一频率、同一半径（约 $7.1M$）出发。方程 B 转 12 圈落到 ISCO，方程 C 转 22 圈。方程 B 把偶极辐射算进了能流，能量损失得快，所以旋进得快；完全耦合时偶极辐射被大黑洞的反冲抵消，小天体只靠引力辐射和高阶电磁辐射损失能量，要多转近一倍的圈。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/insp_com.pdf}
+\caption{最后三圈中两个天体的轨迹，参数同图 \ref{fig:insp-spirals}。左：方程 C，在质心系中两个天体都绕质心转，大黑洞的轨道半径约为 $\epsilon E\,r_0/(1+\epsilon E)\approx0.4M$（按牛顿质心 $Mx_{\rm BH}+mE\,x_p=0$ 画出，只作示意）。右：方程 B，大黑洞固定在原点。}
+\label{fig:insp-com}
+\end{figure}
+
+\paragraph{两个天体的轨迹（图 \ref{fig:insp-com}）。}这张图直接显示了方程 B 错在哪里。完全耦合时，大黑洞并不静止，它绕质心做一个半径约 $\epsilon r_0$ 的圆周运动，带着自己的电荷 $Q$，产生一个与小天体相反的电偶极矩 $-Q(m/M)\mathbf x_p$。系统的总偶极矩是 $(q-Qm/M)\mathbf x_p$，荷质比相同时正好为零。方程 B 把大黑洞钉在原点，只剩小天体的 $q\mathbf x_p$，于是算出本不存在的偶极辐射。图中大黑洞的轨迹按牛顿质心关系画出，只作示意，精确的反冲在方程 C 中由 $\ell=1$ 模式的耦合自动包含（第 \ref{sec:circ-modes} 节）。\textbf{这是第一次在带电旋进中把大黑洞的运动与偶极辐射的抵消直接画出来。}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/insp_waveform.pdf}
+\caption{沿方程 B（橙）和方程 C（蓝）的旋进轨道的四极引力波 $h_+\propto(M\Omega)^{2/3}\cos2\phi$，参数同图 \ref{fig:insp-spirals}。方程 B 的轨道在 $t\approx2500M$ 到达 ISCO，方程 C 在 $t\approx4600M$。}
+\label{fig:insp-wave}
+\end{figure}
+
+\paragraph{波形（图 \ref{fig:insp-wave}）。}用四极近似 $h_+\propto(M\Omega)^{2/3}\cos2\phi$ 沿两条轨道算出引力波。要说明的是，方程 B 中度规不扰动，模型本身不发引力波；这里画的是“小天体沿方程 B 的轨道运动时会发出的四极波”，用来显示两种旋进在相位上的差别。两条波形从同一相位出发，几百 $M$ 后开始错开，$t\approx1000M$（约 8 个周期）时已相差半个周期，方程 B 的波形在 $2500M$ 处结束，方程 C 的还要持续到 $4600M$。这是 $\epsilon=0.1$ 的情形；相位差正比于 $1/\epsilon$，质量比更小时错开得更早、更彻底（第 \ref{sec:insp-compare} 节）。
 
 \subsection{B 与 C 的比较}\label{sec:insp-compare}
 
@@ -1217,7 +1244,17 @@ $Q/M$ & $q/m$ & $r_{\rm in}/M$ & $\epsilon N_{\rm B}$ & $\epsilon N_{\rm C}$ & $
 
 \subsection{小结}\label{sec:insp-summary}
 
-（框架，待做。）以新意为主线：第一次给出完全耦合与电磁近似的旋进比较，第一次画出两个天体在质心系中的轨迹。
+\paragraph{方程 B 的旋进。}只算电磁自力的旋进由电磁辐射驱动，圈数几乎只由 $|q/m|$ 决定，大致按 $(m/q)^2$ 变化。电磁近似在文献中没有做过旋进，本章第一次给出。
+
+\paragraph{方程 C 的旋进。}完全耦合的旋进复现了 Burton--Osburn 2020：四类小电荷情形的相位差系数与他们相差 1\%--5\%，在他们 $t_{\max}$ 的定义和两位有效数字的精度范围内一致。这同时说明他们文中的符号错误不在他们的程序里。
+
+\paragraph{本章的新意。}\textbf{我们第一次比较了完全耦合与电磁近似的旋进，发现电磁近似的误差不但大，而且方向随荷质比反转。}异号电荷时电磁近似把旋进算慢了 2.4 到 11 倍，因为它漏掉了引力辐射，又低估了偶极辐射；同号电荷、荷质比接近或超过大黑洞时，它反过来把旋进算快了 3 到 17 倍，因为它照算了在完全耦合时被大黑洞反冲抵消的偶极辐射。两种情形之间，存在电磁近似碰巧接近正确的荷质比（例如 $Q/M=0.3$、$q/m=+1$ 时只差 10\%），但这只是两个误差的偶然抵消。
+
+\textbf{我们第一次把大黑洞的反冲与偶极辐射的抵消在轨道上直接画了出来}（图 \ref{fig:insp-com}）：完全耦合时大黑洞绕质心转动，它的电荷产生反向的偶极矩，荷质比相同时与小天体的偶极矩完全抵消；电磁近似把大黑洞钉在原点，于是算出不存在的偶极辐射。
+
+\textbf{在观测上，这些差别是成千上万圈。}圈数差正比于 $1/\epsilon$，$\epsilon=10^{-3}$ 时从几百圈到上万圈，极端质量比 $\epsilon\sim10^{-5}$ 时可达百万圈，远超绝热近似 $O(1)$ 弧度的误差。用电磁近似建立的带电旋进波形，与完全耦合的波形完全错开。
+
+\paragraph{没有做的。}本章只做绝热阶。第 \ref{sec:circ} 章的保守修正进入一阶后绝热的相位（$O(1)$ 弧度），严格处理需要二阶自力。ISCO 附近的过渡到落入没有处理，演化终止在 $r_{\rm ISCO}+0.05M$，结论对终止点不敏感。
 
 \appendix
 %======================================================================
