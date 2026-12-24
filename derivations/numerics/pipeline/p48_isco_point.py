@@ -15,10 +15,9 @@ def compute(M, Q, r0, qm, model='C', jmax=30):
         for p in range(3):
             for s in '+-':
                 Fj[k][p][0][s] += l0[s][k][p]
-    if not (Q == 0 and qm == 0):
-        raise NotImplementedError('charged l = 1 odd mode')
     from p46_ecc_force import cfac
-    l1 = low_contrib(M, Q, r0, qm, 'l1odd', model)
+    from p51_l1odd_ecc import contrib as l1odd_contrib
+    l1 = l1odd_contrib(M, Q, r0, qm, model)
     from scipy.special import sph_harm_y
     for k in KEYS:
         for p in range(3):
