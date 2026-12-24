@@ -58,7 +58,7 @@ m\,\partial\sqrt{H^{\rm R}}=-q\,\partial\Phi^{\rm R},
 
 本文档的组织与第一篇的工作文档相同：先写各情形共用的方法，再按情形从简单到复杂逐章推进，每章记录设定、推导、中间结果、程序和检验，写论文时从这里取材。第 \ref{sec:master} 章是共用的方法：RN 扰动逐 $\ell$ 的场方程、两个主函数及由它们重建场的公式、点源的源模式。第 \ref{sec:step1} 章是情形 1，静态平衡构型：先给出设定和约定（电真空中 Komar 积分随积分面变化，质量的定义需要先说清楚），检验 Bini、Geralico 和 Ruffini 的一阶闭式场，说明它在粒子处的正则值和正则梯度都为零，所以自力全部来自 $\ell=0$ 齐次解的选择，再按约定补上齐次解，得到不变量形式的平衡修正，与第一篇的 $B_1$ 比较，并用角色互换的 Alekseev--Belinski 精确解做场层面的直接检验，最后用第 \ref{sec:master} 章的方法逐 $\ell$ 重现这一结果。第 \ref{sec:circ} 章是情形 2，圆轨道上的一阶自力，比较检验粒子、只算电磁自力、完全耦合三种运动方程，是本篇的主体。
 
-本文档中新的部分，在正文相应位置用黑体标出，汇总如下。判断“新”的依据是 2026 年 12 月的文献复查（\texttt{docs/numerics/literature-check.md}）。\textbf{（一）发现并改正 Burton--Osburn 由 $K$ 重建 $h_{rr}$ 的式子中三个电磁项的符号错误，并对他们的偶宇称主函数关系做了逐条独立检验（第 \ref{sec:masterfn} 节）。（二）RN 黑洞旁静止平衡的带电小天体，一阶自力对平衡条件的修正，以固定大黑洞自身通量质量和电荷为约定，写成不变量形式 \eqref{eq:Cown}，它只来自 $\ell=0$ 齐次解（第 \ref{sec:reg}--\ref{sec:eq} 节）。（三）这个修正换成总质量约定后与第一篇的 $B_1$ 恒等，并与角色互换的 Alekseev--Belinski 精确解逐点一致，从而 Alekseev--Belinski 的参数正是两个源各自的通量质量和电荷（第 \ref{sec:eq}、\ref{sec:ab} 节）。（四）首次在 RN 中把耦合的度规扰动和电磁扰动逐模式数值重建出来，并在两种规范中做模式求和正则化，重现了 \eqref{eq:Cown}（第 \ref{sec:modesum} 节）。（五）发现 Burton--Osburn 奇宇称 Maxwell 方程的整体符号与他们自己的流分解相反，附录 A 的源中三项缺复共轭，改正后电荷守恒和径向力平衡在机器精度内成立（第 \ref{sec:circ-modes} 节）。（六）电磁近似（B）不只漏掉引力辐射，还因忽略大黑洞的反冲而算错电偶极辐射：系统偶极矩是 $(q-Qm/M)\mathbf x_p$，B 只算了 $q\mathbf x_p$，同号时高估、异号时低估，荷质比相同时 B 给出本应消失的偶极辐射（第 \ref{sec:circ-results} 节）。（七）构造了带电情形的红移类不变量 $z=\tfrac12h_{uu}+(q/m)a_u$，证明它在螺旋对称的引力和电磁规范变换下不变，因而可以直接在 Regge--Wheeler 规范中计算，并用它比较 B 与 C 的保守部分：B 一般只有 C 的几十分之一到几分之一，同号近平衡时 B 反而高估（第 \ref{sec:circ-reg}、\ref{sec:circ-C}、\ref{sec:circ-results} 节）。}方程 C 的圆轨道能流（耗散部分）Burton--Osburn 2020 已经算过，本篇是复现，并补了能量平衡和远处偶极极限两项独立检验；方程 B 的能流是复现 Lu 等 2026；方程 A 是已知结果。闭式场本身、Bonnor 条件和主函数形式沿用文献，只做了检验。
+本文档中新的部分，在正文相应位置用黑体标出，汇总如下。判断“新”的依据是 2026 年 12 月的文献复查（\texttt{docs/numerics/literature-check.md}）。\textbf{（一）发现并改正 Burton--Osburn 由 $K$ 重建 $h_{rr}$ 的式子中三个电磁项的符号错误，并对他们的偶宇称主函数关系做了逐条独立检验（第 \ref{sec:masterfn} 节）。（二）RN 黑洞旁静止平衡的带电小天体，一阶自力对平衡条件的修正，以固定大黑洞自身通量质量和电荷为约定，写成不变量形式 \eqref{eq:Cown}，它只来自 $\ell=0$ 齐次解（第 \ref{sec:reg}--\ref{sec:eq} 节）。（三）这个修正换成总质量约定后与第一篇的 $B_1$ 恒等，并与角色互换的 Alekseev--Belinski 精确解逐点一致，从而 Alekseev--Belinski 的参数正是两个源各自的通量质量和电荷（第 \ref{sec:eq}、\ref{sec:ab} 节）。（四）首次在 RN 中把耦合的度规扰动和电磁扰动逐模式数值重建出来，并在两种规范中做模式求和正则化，重现了 \eqref{eq:Cown}（第 \ref{sec:modesum} 节）。（五）发现 Burton--Osburn 奇宇称 Maxwell 方程的整体符号与他们自己的流分解相反，附录 A 的源中三项缺复共轭，改正后电荷守恒和径向力平衡在机器精度内成立（第 \ref{sec:circ-modes} 节）。（六）电磁近似（B）不只漏掉引力辐射，还因忽略大黑洞的反冲而算错电偶极辐射：系统偶极矩是 $(q-Qm/M)\mathbf x_p$，B 只算了 $q\mathbf x_p$，同号时高估、异号时低估，荷质比相同时 B 给出本应消失的偶极辐射（第 \ref{sec:circ-results} 节）。（七）构造了带电情形的红移类不变量 $z=\tfrac12h_{uu}+(q/m)a_u$，证明它在螺旋对称的引力和电磁规范变换下不变，因而可以直接在 Regge--Wheeler 规范中计算，并用它比较 B 与 C 的保守部分：B 一般只有 C 的几十分之一到几分之一，同号近平衡时 B 反而高估（第 \ref{sec:circ-reg}、\ref{sec:circ-C}、\ref{sec:circ-results} 节）。（八）带电完全耦合情形的径向自力（直接在 Regge--Wheeler 规范中求和），以及固定频率下红移的一阶修正 $\Delta u^t$；方程 B 在同号电荷时连符号都算反（第 \ref{sec:circ-Fr}、\ref{sec:circ-results} 节）。}方程 C 的圆轨道能流（耗散部分）Burton--Osburn 2020 已经算过，本篇是复现，并补了能量平衡和远处偶极极限两项独立检验；方程 B 的能流是复现 Lu 等 2026；方程 A 是已知结果。闭式场本身、Bonnor 条件和主函数形式沿用文献，只做了检验。
 
 约定与第一篇相同：号差 $(-,+,+,+)$，$G=c=1$，Gauss 单位，$4\pi T_{ab}=F_{ac}F_b{}^c-\tfrac14 g_{ab}F^2$，$\nabla_bF^{ab}=4\pi j^a$，Lorentz 力为 $m\,u^b\nabla_bu^a=qF^a{}_bu^b$。静电势 $\Phi=-A_t$，RN 中 $\Phi=Q/r$。第一篇用 $M$、$q$ 记小黑洞的质量和电荷，本篇用 $M$、$Q$ 记背景 RN 黑洞，$m$、$q$ 记小天体。
 
@@ -908,7 +908,7 @@ Lu 等的基准轨道 $r_0=10M$、$Q=0.3M$、$q/m=0.1$，$\ell\le22$ 的电磁�
 
 \subsection{完全耦合（方程 C）}\label{sec:circ-C}
 
-方程 C 是第一篇推出的完全耦合方程：小天体的引力自场、电磁自场以及两者通过背景电场的耦合都进入自力。本节分耗散和保守两部分。耗散部分（能流）Burton--Osburn 2020 已经算过，是复现；保守部分（自力本身）没有人做过，是本篇新的，但还没有全部做完。
+方程 C 是第一篇推出的完全耦合方程：小天体的引力自场、电磁自场以及两者通过背景电场的耦合都进入自力。本节分耗散和保守两部分。耗散部分（能流）Burton--Osburn 2020 已经算过，是复现；保守部分（自力本身）没有人做过，是本篇新的，包括不变量 $z$、径向自力和固定频率下的红移，都已完成。
 
 \subsubsection{耗散部分：复现 Burton--Osburn 2020}\label{sec:circ-checks}
 
@@ -957,11 +957,30 @@ $B_{h_{uu}}=\frac{2}{r_0}\sqrt{\frac{r_0-3M}{r_0-2M}}\;{}_2F_1\!\left(\tfrac12,\
 
 \paragraph{结果。}48 个轨道上方程 C 的 $z_C$ 两侧值一致到 $10^{-9}$ 以内，拟合误差最大 $9\times10^{-6}$，结果和与方程 B 的比较见第 \ref{sec:circ-results} 节。
 
-\subsubsection{还没有做的：径向自力}
+\subsubsection{径向自力与固定频率下的红移（新）}\label{sec:circ-Fr}
 
-径向自力 $F^r$ 依赖规范，比较 B 和 C 不用它。若要与 Lu 等的 Lorenz 规范 $F^r$ 逐数对照，仍需原计划的规范变换：规范矢量方程的偶宇称 $t$ 分量已由 \texttt{p25\_gauge\_eqs\_circ.py} 推出，其余分量的符号推导较慢，暂停。
+\paragraph{做法：直接在 Regge--Wheeler 规范中求和。}径向自力依赖规范，标准做法是变到 Lorenz 规范再做模式求和。我们没有做这个变换，而是与 Detweiler 处理 $h_{uu}$ 的做法相同，直接用 Regge--Wheeler 规范中粒子两侧的单侧值做模式求和（\texttt{circ\_force.py}、\texttt{p34\_Fr\_C.py}）。依据是：规范变换对自力的改变由偏离方程给出，只含规范矢量在世界线上的值和沿 $u$ 的导数，不含径向导数，所以对每个模式、在粒子的每一侧都成立。于是 Regge--Wheeler 规范的模式和等于 Lorenz 规范的自力加上一个规范项，规范矢量取两侧的平均。只要这个规范矢量在粒子处有界，模式和就收敛，而规范项会在下面的可观测量中抵消。数值上可以检验有界性：若规范矢量在粒子处发散，大 $\ell$ 拟合中会出现 $C/(\ell+\frac12)$ 项。实际拟合得到的 $C$ 在全部 72 个轨道上不超过 $2.5\times10^{-5}$（最靠近视界的点），一般为 $10^{-9}$--$10^{-11}$，与零一致。
 
-保守部分中真正可观测的量是固定频率下的红移、ISCO 频率的移动，它们都要用径向自力。$z$ 是一个规范不变量，但它本身不是频率修正：带电轨道有加速度，半径的移动会进入红移，这一项要由径向自力定出。所以方程 C 保守部分目前只完成了 $z$，径向自力和 ISCO 移动是下一步。
+每个 $(\ell,m)$ 模式对 $F^r$ 的贡献按 \eqref{eq:eomC} 的 $r$ 分量计算，包括引力项、电磁项和两个交叉项，用到 $h_{tt},h_{tr},h_{rr},h_{t\phi},h_{r\phi},h_{\phi\phi}$ 及前三者和 $h_{\phi\phi}$ 的径向导数（由主函数重建式求导，主函数的二阶导数由主方程消去），以及 $f_{rt},f_{r\phi}$。偶宇称模式正比于 $Y_{\ell m}$，奇宇称正比于 $D_{\ell m}=\sin\theta\,\partial_\theta Y_{\ell m}$，后者像方程 B 一样重新展开成标量模式。两侧平均消去 $A$ 项，$B$ 由大 $\ell$ 拟合（耦合问题没有解析的 $B$），尾项按第 \ref{sec:circ-reg} 节精确算出。低阶模式用第 \ref{sec:circ-lowmodes} 节的规范。
+
+\paragraph{可观测量：固定 $\Omega$ 下的红移。}径向自力本身不是可观测量。我们取固定轨道频率 $\Omega$ 时 $u^t=\dd t/\dd\tau$ 的一阶改变 $\Delta u^t$。方程 \eqref{eq:eomC} 中的四维速度按背景度规归一化（它最后一项 $-\tfrac12qh_{uu}F^a{}_du^d$ 正来源于此），所以径向方程
+\begin{equation}
+u^t\Big(\tfrac12f'-r\Omega^2\Big)-\frac qm\frac{Q}{r^2}=\frac{F^r}{m\,f\,u^t}
+\end{equation}
+与背景归一化 $(u^t)^2(f-r^2\Omega^2)=1$ 联立，在固定 $\Omega$ 下线性化，解出轨道半径的改变 $\delta r$ 和 $\delta u^t_{\rm bg}$；物理固有时由完整度规定义，于是
+\begin{equation}
+\redbox{\Delta u^t=\delta u^t_{\rm bg}(F^r)+\tfrac12u^th^R_{uu}}
+\label{eq:dut}
+\end{equation}
+（\texttt{circ\_force.dut\_from}）。测地线时 $\tfrac12f'=r\Omega^2$，第一项为零，回到 Detweiler 的 $\Delta u^t=\tfrac12u^th^R_{uu}$；带电轨道上径向自力通过 $\delta r$ 进入。第一次推导时我们在归一化中用了完整度规，同时又保留了 $-\tfrac12qh_{uu}F$ 项，把 $h_{uu}$ 算了两次，下面的规范检验立即发现了这个错误。
+
+\paragraph{检验一：规范不变性。}对某一个模式人为加一个光滑的螺旋对称规范矢量（任意取的径向函数），同时改变 $h_{ab}$ 和 $a_a$，重算该模式的 $F^r$ 和 $h_{uu}$。三组参数和三个模式（含 $m=0$）上，$F^r$ 和 $h_{uu}$ 各变化 $10^{-4}$--$10^{-3}$，而 $\Delta u^t$ 的变化在 $10^{-18}$ 以下（\texttt{p35b\_gauge\_invariance\_test.py}）。这一检验同时覆盖了 \eqref{eq:eomC} 的全部四项和 \eqref{eq:dut}。
+
+\paragraph{检验二：Schwarzschild。}$Q=0$、$q=0$、$r_0=10M$ 时 $\Delta u^t=-0.12912227$，与 Detweiler 的表一致（这时 $F^r$ 不进入）。
+
+\paragraph{检验三：电磁部分。}$Q=0$ 时方程 C 的引力与电磁部分分开，$q/m=0.1$ 与 $q=0$ 两次计算之差是纯电磁的 $F^r=9.6786\times10^{-6}$，即 $0.96786\times10^{-3}q^2$，与 Lu 等的 Schwarzschild 值逐位相同（第 \ref{sec:circ-emonly} 节）。
+
+\paragraph{不能做的：ISCO 的移动。}按 Barack--Sago 2009，ISCO 频率的移动除了圆轨道的 $F^r$，还需要略偏心轨道上自力随偏心率的一阶变化（他们的 $F^r_1$、$F^1_\varphi$），这要求偏心轨道的求解器，本章的圆轨道程序做不了。所以本章的保守可观测量是 $z$ 和 $\Delta u^t$。
 
 \subsection{B 与 C 的比较}\label{sec:circ-results}
 
@@ -1006,6 +1025,23 @@ $B_{h_{uu}}=\frac{2}{r_0}\sqrt{\frac{r_0-3M}{r_0-2M}}\;{}_2F_1\!\left(\tfrac12,\
 
 这三点说明，对于带电小天体，电磁近似（方程 B）在保守部分同样不是一个好的近似：它的误差不是小修正，而是量级上的。需要说明的是，$z$ 是一个规范不变量，但它本身不是轨道频率的修正。由 $z$ 得到固定 $\Omega$ 下的红移或 ISCO 频率的移动，还需要径向自力（带电轨道的加速度使半径的移动进入红移，与测地线情形不同），这一步还没有做。
 
+\subsubsection{可观测量：固定频率下的红移}
+
+图 \ref{fig:circ-redshift} 是全部 72 个轨道上方程 C 和 B 的 $\Delta u^t$（\texttt{p36\_redshift\_scan.py}，结果存于 \texttt{redshift\_compare.json}，4 核约 1.5 小时）。方程 B 中 $h=0$，$\Delta u^t_{\rm B}$ 只来自电磁径向自力通过 $\delta r$ 的贡献。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/circ_redshift_compare.pdf}
+\caption{固定轨道频率下红移 $u^t=\dd t/\dd\tau$ 的一阶改变 $\Delta u^t$（单位质量比）。上排：方程 C（实线、实心）与方程 B（虚线、空心）。下排：$\Delta u^t_{\rm B}/\Delta u^t_{\rm C}$。四列为 $Q/M=0.3,0.6,0.9,0.99$，紫线为 $q/m=Q/M$。每条线最左端的点在 ISCO 附近。}
+\label{fig:circ-redshift}
+\end{figure}
+
+\textbf{第一，异号电荷时方程 B 只给出方程 C 的 0.1\%--2\%。}方程 C 中 $\Delta u^t$ 主要来自引力自场（$Q\to0$ 时就是 Detweiler 的红移），方程 B 没有这一部分。例如 $Q/M=0.6$、$q/m=-1$ 时 C 为 $-0.418$ 到 $-0.110$，B 为 $-0.0060$ 到 $-0.0007$。
+
+\textbf{第二，同号电荷时方程 B 连符号都反了。}方程 B 的电磁径向自力向外推，$\Delta u^t_{\rm B}>0$；方程 C 中引力占主导，$\Delta u^t_{\rm C}<0$。
+
+\textbf{第三，荷质比接近大黑洞时，方程 B 的错误被放大到超过方程 C 本身。}$Q/M=0.9$、$q/m=+1$ 时 $\Delta u^t_{\rm B}/\Delta u^t_{\rm C}$ 在 ISCO 附近为 $-1.75$；$Q/M=0.99$、$q/m=+1$ 时为 $-40$（ISCO 附近）到 $-7$（$15M$）。这时 $qQ\approx mM$，电斥力几乎抵消引力，背景的径向方程接近退化，很小的径向力就造成很大的 $\delta r$；方程 B 只有向外的电磁自力，被这种退化放大，方程 C 中引力与电磁自力相互抵消，没有这种放大。
+
 \subsubsection{随参数的变化}
 耗散部分和保守部分随参数的变化已在上两小节给出（图 \ref{fig:flux-ratio} 与图 \ref{fig:circ-z}），参数网格包括 $Q/M=0.3,0.6,0.9,0.99$、$q/m=\pm0.5,\pm1$ 以及荷质比相同的 $q/m=Q/M$，共 72 个轨道。共同的规律是：差别随 $|q/m|$ 增大而增大；异号电荷时方程 B 低估得最多；同号且荷质比接近大黑洞时引力与电磁效应相互抵消，方程 B 反而高估，最极端的是 $Q/M=0.99$、$q/m=+1$：方程 C 的总能流只有 B 的 2\%--3\%，$z_C$ 只有 $z_B$ 的 $1/14$ 到 $1/6$。
 
@@ -1015,11 +1051,13 @@ $B_{h_{uu}}=\frac{2}{r_0}\sqrt{\frac{r_0-3M}{r_0-2M}}\;{}_2F_1\!\left(\tfrac12,\
 
 \paragraph{方程 B（纯电磁近似）。}复现 Lu 等 2026，已完成：能流一致到 $10^{-13}$，径向自力在他们的 13 个数值上全部一致（基准点 $10^{-7}$），正则化参数 $A$、$B$（含加速度项）也一致。
 
-\paragraph{方程 C（完全耦合）。}耗散部分是复现 Burton--Osburn 2020：他们没有数值表，定性规律一致，$Q=0$ 极限与 Detweiler 的表一致到七位，另有偶极极限和能量平衡（$6\times10^{-13}$）两项独立检验。\textbf{保守部分是新的}：构造了带电红移类不变量 $z$，在 Schwarzschild 中与 Detweiler、Blanchet 等一致到 $10^{-11}$，在 48 个轨道上算出了 $z_C$。径向自力、固定频率红移和 ISCO 移动尚未做。
+\paragraph{方程 C（完全耦合）。}耗散部分是复现 Burton--Osburn 2020：他们没有数值表，定性规律一致，$Q=0$ 极限与 Detweiler 的表一致到七位，另有偶极极限和能量平衡（$6\times10^{-13}$）两项独立检验。\textbf{保守部分是新的}：带电红移类不变量 $z$（Schwarzschild 中与 Detweiler、Blanchet 等一致到 $10^{-11}$）；直接在 Regge--Wheeler 规范中求和的径向自力；以及可观测量 $\Delta u^t$（固定频率下的红移，规范不变性检验到 $10^{-18}$），72 个轨道全部算出。ISCO 的移动需要偏心轨道，圆轨道程序做不了。
 
 \paragraph{B 与 C 的比较。}\textbf{耗散和保守两部分中，方程 B 与方程 C 都相差 O(1) 甚至一个量级}：B 漏掉引力辐射和引力自场；\textbf{B 还因忽略大黑洞的反冲而算错电偶极辐射}，同号近平衡时反而高估。这两点 Burton--Osburn 和 Lu 等都没有讨论。
 
-\paragraph{没有做完的。}方程 C 的径向自力，以及由它得到的固定频率红移和 ISCO 移动。下一步是旋近（第 5 章），只用耗散部分的绝热旋近现在已经可以做。
+\paragraph{B 与 C 的保守可观测量。}\textbf{固定频率下的红移，方程 B 在异号电荷时只给出 C 的 0.1\%--2\%，同号时符号相反，荷质比接近大黑洞时错误放大到 C 的 40 倍。}
+
+\paragraph{状态。}圆轨道的计算全部完成。没有做的只有 ISCO 移动（需要偏心轨道）。下一步是旋近（第 5 章），其中第一步是用方程 C 的能流复现 Burton--Osburn 的旋近相位差。
 
 \appendix
 %======================================================================

@@ -23,6 +23,15 @@ Token 用量从本机会话记录算。Claude Code 只算读过或改过这篇�
 
 ## 2026-12-23
 
+### 4.5.4、4.6 节：方程 C 的径向自力与固定频率下的红移，圆轨道完成
+
+- 径向自力不变到 Lorenz 规范，直接用 RW 规范两侧单侧值做模式求和（`circ_force.py`、`p34_Fr_C.py`）：规范变换对自力的改变只依赖规范矢量在世界线上的值，故 RW 模式和 = Lorenz 自力 + 规范项；1/(ℓ+½) 诊断项在 72 个轨道上 ≤ 2.5×10⁻⁵（一般 10⁻⁹–10⁻¹¹），规范矢量有界。
+- 可观测量：固定 Ω 下 u^t = dt/dτ 的一阶改变 Δu^t = δu^t_bg(F^r) + ½u^t h_uu（方程 C 的 u 按背景归一化）。起初在归一化中用了完整度规、又保留 −½q h_uu F 项，重复计算 h_uu，规范检验立即发现。检验：光滑规范变换下 Δu^t 变化 < 10⁻¹⁸（`p35b_gauge_invariance_test.py`）；Schwarzschild r₀ = 10M 得 −0.12912227（Detweiler）；Q = 0 时电磁部分 F^r = 0.96786×10⁻³q²（Lu 等）。
+- 72 个轨道（`p36_redshift_scan.py` → redshift_compare.json，图 circ_redshift_compare）：异号电荷 B 只给出 C 的 0.1–2%；同号 B 符号相反；Q/M = 0.99、q/m = +1 时 B/C = −40（ISCO）到 −7（15M），近平衡时背景径向方程近退化，B 的单向电磁自力被放大。
+- ISCO 移动需要偏心轨道自力（Barack–Sago 2009 的 F^r_1、F^1_φ），圆轨道程序做不了，写明。
+- 加速：常驻进程池保留符号缓存、每个模式求解一次，单点 5.3 → 1.3 分钟。扫描中 Mac 闲置休眠半小时（早上的防休眠已过期），已补开 caffeinate。
+- 1.3 节新意补第（八）条；4.7 小结改为“圆轨道全部完成”。
+
 ### 4.6 节：补算 Q/M = 0.99 和荷质比相同 q/m = Q/M（24 个轨道）
 
 - `p33_extra_points.py` → flux_compare_extra.json、z_compare_extra.json；两张图改为四列（加 Q/M = 0.99），并加 q/m = Q/M 的线。
