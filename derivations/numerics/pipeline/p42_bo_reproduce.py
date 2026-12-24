@@ -37,7 +37,7 @@ if __name__ == '__main__':
     G = json.load(open(fn)) if os.path.exists(fn) else []
     have = {(g['Q'], g['qm']) for g in G}
     cases = {'-q/m = Q/M': lambda k: (k, -k), 'Q = 0': lambda k: (0.0, k), 'q = 0': lambda k: (k, 0.0), 'q/m = Q/M': lambda k: (k, k)}
-    sets = [(0.0, 0.0)] + [cases[c](k) for k in (0.01, 0.02) for c in cases]
+    sets = [(0.0, 0.0)] + [cases[c](k) for k in (0.005, 0.01, 0.02) for c in cases]
     with Pool(4) as pool:
         for Q, qm in sets:
             if (Q, qm) in have: continue
@@ -50,7 +50,7 @@ if __name__ == '__main__':
     ins = {(g['Q'], g['qm']): Inspiral(1.0, g['Q'], g['qm'], g['radii'], np.array(g['Edot'])) for g in G}
     ref = {'-q/m = Q/M': 930, 'Q = 0': 240, 'q = 0': 200, 'q/m = Q/M': -55}
     for c, f in cases.items():
-        for k in (0.01, 0.02):
+        for k in (0.005, 0.01, 0.02):
             dph, tmax = dephase(ins[f(k)], ins[(0.0, 0.0)])
             print(f'{c:12s} kappa={k}: Delta phi * eps = {dph:+.5e}  ->  c = {dph/k**2:+.1f}   (Burton-Osburn {ref[c]:+d})', flush=True)
     print('done', flush=True)
