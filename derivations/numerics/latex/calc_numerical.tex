@@ -982,7 +982,9 @@ u^t\Big(\tfrac12f'-r\Omega^2\Big)-\frac qm\frac{Q}{r^2}=\frac{F^r}{m\,f\,u^t}
 
 \paragraph{检验三：电磁部分。}$Q=0$ 时方程 C 的引力与电磁部分分开，$q/m=0.1$ 与 $q=0$ 两次计算之差是纯电磁的 $F^r=9.6786\times10^{-6}$，即 $0.96786\times10^{-3}q^2$，与 Lu 等的 Schwarzschild 值逐位相同（第 \ref{sec:circ-emonly} 节）。
 
-\paragraph{与 Thompson--Wardell--Whiting 的对照（待完成）。}Thompson--Wardell--Whiting 指出，Regge--Wheeler 规范的径向自力需要一个由 $\ell=0$、1 模式带来的、不为零的正则化参数 $D$，而我们的程序默认 $D=0$。Schwarzschild 中 $r_0=10M$、$q=0$ 时，我们的径向自力为 $-1.380\times10^{-2}$，他们在 Regge--Wheeler 规范中的值为 $2.519\times10^{-2}$。差值相当于约 $9.5M$ 的径向规范移动，接近大黑洞相对质心的位移 $m\tilde Er_0$，所以主要差别可能只是 $\ell=1$ 偶宇称的规范选择不同（我们的规范以黑洞为原点，他们的以质心为原点），但 $D$ 和他们的规范常数 $\zeta$ 的贡献还没有逐项算清。按我们的论证，只要 $h_{uu}$ 和径向自力在同一规范下计算，$D$ 在红移 $\Delta u^t$ 中会抵消，但这一点还没有经过数值验证。所以方程 C 的红移结果还需要一步确认：把 Schwarzschild 的径向自力换算到他们的规范下逐数对照，确认之后才能作为结论。
+\paragraph{检验四：与 Thompson--Wardell--Whiting 逐数对照。}Thompson、Wardell 和 Whiting 2019 在 Schwarzschild 中用 Regge--Wheeler 规范算了引力径向自力，并给出了 13 位的数值表。他们的约定与我们有两处不同：一是 $\ell=1$ 偶宇称取 Zerilli 规范中在轨道外为零的解（以质心为原点），我们的 $\ell=1$ 偶宇称来自主函数重建（以黑洞为原点）；二是他们从模式和中减去一个由 $\ell=0$、1 奇异规范矢量带来的参数 $D^r_{\rm RW}$，我们不减。$\ell=0$（渐近平直的 Zerilli 单极）和 $\ell=1$ 奇宇称两边相同。所以我们的模式和换算到他们的约定，只需换掉 $\ell=1$ 偶宇称的贡献（他们的偶极子等于 Detweiler--Poisson 外部解在轨道内的负延拓），再减去 $D^r_{\rm RW}$（\texttt{p38\_tww\_compare.py}）。$q=0$ 时我们原来的模式和是 $-1.3797\times10^{-2}$（$r_0=10M$），与他们的 $2.5193\times10^{-2}$ 差别很大，换算后得到 $2.5192584415\times10^{-2}$，与他们的 $2.5192584128\times10^{-2}$ 相对差 $1.1\times10^{-8}$；$r_0=6M$ 时相对差 $3.5\times10^{-7}$（靠近 ISCO，模式收敛较慢）。换 $\ell_{\max}=30,35,40$ 和四种拟合方式，结果不变。
+
+这一对照中有两点要说明。第一，他们文中印出的 $D^r_{\rm RW}$ 公式与他们由 $\ell=0$、1 奇异规范矢量给出的 $D^r_{\rm RW}=-\frac{3Mf_0}{r_0^2(r_0-3M)}(\xi^{r,0}+\xi^{r,1})$ 不一致，在 $r_0=10M$ 和 $6M$ 分别差 $9.8\times10^{-8}$ 和 $1.7\times10^{-6}$。用印出的公式，我们的换算结果与他们的表差 $3.9\times10^{-6}$ 和 $1.9\times10^{-5}$，正好是这个差值；用规范矢量给出的 $D$，就一致到上面的精度。所以印出的公式应有笔误，他们的数值本身没有问题。第二，$D^r_{\rm RW}$ 正是一个规范项（$\ell=0$、1 的奇异规范矢量乘以径向自力的规范变换系数），$\ell=1$ 偶宇称的差别也是规范项。所以我们的径向自力与他们的只差规范，并且只要 $h_{uu}$ 和径向自力用同一组低阶模式规范（我们正是如此），这些规范项在 $\Delta u^t$ 中抵消。这一对照因此同时确认了我们在 Regge--Wheeler 规范中求和的径向自力和方程 C 的红移结果。
 
 \paragraph{不能做的：ISCO 的移动。}按 Barack--Sago 2009，ISCO 频率的移动除了圆轨道的 $F^r$，还需要略偏心轨道上自力随偏心率的一阶变化（他们的 $F^r_1$、$F^1_\varphi$），这要求偏心轨道的求解器，本章的圆轨道程序做不了。所以本章的保守可观测量是 $z$ 和 $\Delta u^t$。
 
@@ -1055,7 +1057,7 @@ u^t\Big(\tfrac12f'-r\Omega^2\Big)-\frac qm\frac{Q}{r^2}=\frac{F^r}{m\,f\,u^t}
 
 \paragraph{方程 B（纯电磁近似）。}复现 Lu 等 2026，已完成：能流一致到 $10^{-13}$，径向自力在他们的 13 个数值上全部一致（基准点 $10^{-7}$），正则化参数 $A$、$B$（含加速度项）也一致。
 
-\paragraph{方程 C（完全耦合）。}耗散部分是复现 Burton--Osburn 2020：他们没有数值表，定性规律一致，$Q=0$ 极限与 Detweiler 的表一致到七位，另有偶极极限和能量平衡（$6\times10^{-13}$）两项独立检验。\textbf{保守部分是新的}：带电红移类不变量 $z$（Schwarzschild 中与 Detweiler、Blanchet 等一致到 $10^{-11}$）；带电耦合情形的径向自力（求和方法沿用 Thompson--Wardell--Whiting 在 Schwarzschild 中的 Regge--Wheeler 规范做法）；以及可观测量 $\Delta u^t$（固定频率下的红移，规范不变性检验到 $10^{-18}$），72 个轨道全部算出。ISCO 的移动需要偏心轨道，圆轨道程序做不了。
+\paragraph{方程 C（完全耦合）。}耗散部分是复现 Burton--Osburn 2020：他们没有数值表，定性规律一致，$Q=0$ 极限与 Detweiler 的表一致到七位，另有偶极极限和能量平衡（$6\times10^{-13}$）两项独立检验。\textbf{保守部分是新的}：带电红移类不变量 $z$（Schwarzschild 中与 Detweiler、Blanchet 等一致到 $10^{-11}$）；带电耦合情形的径向自力（求和方法沿用 Thompson--Wardell--Whiting 在 Schwarzschild 中的 Regge--Wheeler 规范做法）；以及可观测量 $\Delta u^t$（固定频率下的红移，规范不变性检验到 $10^{-18}$），72 个轨道全部算出。径向自力换算到 Thompson--Wardell--Whiting 的约定后与他们的 Schwarzschild 数值一致到 $10^{-8}$。ISCO 的移动需要偏心轨道，圆轨道程序做不了。
 
 \paragraph{B 与 C 的比较。}\textbf{耗散和保守两部分中，方程 B 与方程 C 都相差 O(1) 甚至一个量级}：B 漏掉引力辐射和引力自场；\textbf{B 还因忽略大黑洞的反冲而算错电偶极辐射}，同号近平衡时反而高估。这两点 Burton--Osburn 和 Lu 等都没有讨论。
 
