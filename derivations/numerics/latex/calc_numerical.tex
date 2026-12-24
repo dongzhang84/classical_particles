@@ -1088,11 +1088,61 @@ u^t\Big(\tfrac12f'-r\Omega^2\Big)-\frac qm\frac{Q}{r^2}=\frac{F^r}{m\,f\,u^t}
 
 \subsection{设定：绝热旋进与要比较的量}\label{sec:insp-setup}
 
-（框架，待做。）理论压到这一节。准圆轨道的演化方程 $\dd r_0/\dd t=-\dot E(r_0)/(\dd E/\dd r_0)$、$\dd\phi/\dd t=\Omega(r_0)$，其中 $E=fu^t+(q/m)Q/r_0$ 含静电势能，$\dot E$ 是无穷远加视界的总能流，演化到 ISCO 为止。要比较的量：空间轨道、累积相位、圈数、落入时间、引力波相位。参数分两段：小电荷段（$|q/m|$、$Q/M\le0.2$），用来复现 Burton--Osburn；大电荷段（与第 \ref{sec:circ} 章相同），体现 B 与 C 的定性差别。质量比取 $\epsilon=0.1$、$10^{-2}$、$10^{-3}$。方程 A 没有自力，不会旋进，以 $Q=q=0$ 的 Schwarzschild 旋进作参照。保守修正的量级估计。
+\paragraph{两个时间尺度。}小天体绕一圈的时间是轨道周期 $T_\phi=2\pi/\Omega$，半径明显变化的时间是辐射反作用时间 $T_{\rm rr}\sim E/\dot E$。能流 $\dot E$ 正比于 $m^2$，轨道能量正比于 $m$，所以 $T_\phi/T_{\rm rr}\sim\epsilon=m/M$。质量比很小时，小天体先转很多圈，半径才变化一点，任何一刻的轨道都可以近似看成半径为 $r_0(t)$ 的圆轨道，这就是准圆轨道的绝热近似。第 \ref{sec:circ} 章在每个固定半径上算出的量，在这里成为 $r_0$ 的函数，沿着慢慢缩小的 $r_0(t)$ 取值。
+
+\paragraph{演化方程。}带电小天体在 RN 中的圆轨道（第 \ref{sec:circ-setup} 节）有守恒能量（单位质量）
+\begin{equation}
+E(r_0)=f(r_0)\,u^t(r_0)+\frac qm\frac{Q}{r_0},
+\label{eq:insp-E}
+\end{equation}
+第二项是静电势能，$u^t$ 是 \eqref{eq:circ-ut} 的正根。轨道失去的能量等于无穷远和视界的总能流，$m\,\dd E/\dd t=-\dot E_{\rm tot}$。把 $\dot E_{\rm tot}$ 写成 $(m/M)^2\hat{\dot E}(r_0)$（第 \ref{sec:circ-solve} 节的程序算的正是 $\hat{\dot E}$，$M=1$），得到
+\begin{equation}
+\redbox{\frac{\dd r_0}{\dd t}=-\epsilon\,\frac{\hat{\dot E}(r_0)}{\dd E/\dd r_0},\qquad \frac{\dd\phi}{\dd t}=\Omega(r_0)}
+\label{eq:insp-eom}
+\end{equation}
+$\dd E/\dd r_0>0$（ISCO 以外），所以 $r_0$ 单调减小。电荷按荷质比 $q/m$ 固定，所以 $\hat{\dot E}$ 和 $E$ 都与 $\epsilon$ 无关。
+
+\paragraph{用半径作自变量。}因为 $r_0$ 单调，所以不必解含时间的微分方程，时间和相位都是对 $r_0$ 的一重积分：
+\begin{equation}
+t(r_0)=\frac1\epsilon\int_{r_0}^{r_{\rm in}}\frac{\dd E/\dd r'}{\hat{\dot E}(r')}\,\dd r',\qquad
+\phi(r_0)=\frac1\epsilon\int_{r_0}^{r_{\rm in}}\Omega(r')\,\frac{\dd E/\dd r'}{\hat{\dot E}(r')}\,\dd r',
+\label{eq:insp-tphi}
+\end{equation}
+$r_{\rm in}$ 是初始半径。由此有一个简单而重要的结论：\textbf{在荷质比固定时，旋进的时间、圈数和相位都正比于 $1/\epsilon$}。我们只需对 $\epsilon=1$ 算一次，任何质量比的结果都由除以 $\epsilon$ 得到。方程 B 与 C 的相位差同样正比于 $1/\epsilon$，质量比越小，差别累积得越多。
+
+\paragraph{在 ISCO 处终止。}在 ISCO 处 $\dd E/\dd r_0=0$，按 \eqref{eq:insp-eom} 半径的变化率发散，绝热近似失效：小天体从缓慢旋进过渡到快速落入（Ori--Thorne 过渡区，宽度约 $\epsilon^{2/5}$）。积分的被积函数 $(\dd E/\dd r)/\hat{\dot E}$ 在 ISCO 处趋于零，积分本身有限，但 ISCO 附近的那一段物理上不再可靠。我们把演化终止在 $r_{\rm ISCO}+\delta$，取 $\delta=0.05M$，结论对 $\delta$ 是否敏感在第 \ref{sec:insp-B}、\ref{sec:insp-C} 节中检查。所谓“落入时间”指到 $r_{\rm ISCO}+\delta$ 的时间。
+
+\paragraph{要比较的量。}第一，空间轨道 $x=r_0\cos\phi$、$y=r_0\sin\phi$，以及质心系中两个天体的轨迹（第 \ref{sec:insp-orbit} 节）。第二，累积的轨道相位 $\phi$、圈数 $N=\phi/2\pi$、落入时间 $t$。第三，引力波相位，主导的 $(\ell,m)=(2,2)$ 模式的相位是 $2\phi$。比较两种方程时，初始条件取相同的初始轨道频率 $\Omega$ 而不是相同的初始半径，因为频率是可观测量，半径不是（Burton--Osburn 也这样做）。荷质比相同时两种方程的轨道相同，相同 $\Omega$ 就是相同半径；荷质比不同的情形之间比较才需要这一点。
+
+\paragraph{参数。}分两段。小电荷段：$|q/m|\le0.2$、$Q/M\le0.2$，与 Burton--Osburn 的参数范围相同，用来复现他们的结果（第 \ref{sec:insp-C} 节）。大电荷段：与第 \ref{sec:circ} 章相同，$Q/M=0.3,0.6,0.9,0.99$，$q/m=\pm0.5,\pm1$ 和 $q/m=Q/M$，体现方程 B 与 C 的定性差别。$qQ=mM$ 附近没有稳定圆轨道（第 \ref{sec:circ-A} 节），不在参数范围内。画图时取 $\epsilon=0.1$（几十圈，螺旋线看得清），数字结果按 $\epsilon=10^{-2}$、$10^{-3}$ 给出。
+
+\paragraph{方程 A 的角色。}检验粒子没有自力，不会旋进。我们以 $Q=q=0$ 的 Schwarzschild 旋进作参照：它只有引力辐射，有现成的文献结果，用来检验旋进程序（第 \ref{sec:insp-method} 节），也作为“不带电”时的基准。
+
+\paragraph{保守部分为什么不纳入。}第 \ref{sec:circ} 章的保守自力改变轨道频率与半径的关系，相对修正是 $O(\epsilon)$。它对累积相位的贡献是 $O(\epsilon)\times O(1/\epsilon)=O(1)$ 弧度，与二阶自力的耗散部分同阶，即所谓一阶后绝热（1PA）修正。只把一阶保守部分加进去而没有二阶自力，相位在 $O(1)$ 上仍不完整，所以本章只做绝热阶，相位精确到 $O(1/\epsilon)$ 的主项，误差为 $O(1)$ 弧度。方程 B 与 C 的差别出现在 $O(1/\epsilon)$ 的主项中（两者的能流相差一个量级），所以绝热近似足以回答本章的问题。
 
 \subsection{数值方法：能流网格、插值与轨道积分}\label{sec:insp-method}
 
-（框架，待做。）对每组 $(Q/M,q/m)$，在 ISCO 到 $30M$ 之间取一套密的能流网格，方程 B 和 C 各一套（第 \ref{sec:circ-solve} 节的求解器），用样条插值；积分轨道的常微分方程得到 $r_0(t)$、$\phi(t)$。误差检验：加密网格、改变 $\ell_{\max}$、ISCO 附近的插值精度。计算量：每个半径点约 20 秒，一组参数约 15 分钟（4 核）。
+\paragraph{能流网格。}对每组 $(Q/M,q/m)$ 和每种方程，在 $[r_{\rm ISCO}+0.02^2(r_{\max}-r_{\rm ISCO}),\,r_{\max}]$ 上取 $N$ 个半径
+\begin{equation}
+r_k=r_{\rm ISCO}+(r_{\max}-r_{\rm ISCO})\,s_k^2,\qquad s_k\ \text{在}\ [0.02,1]\ \text{上等距},
+\end{equation}
+在 ISCO 附近加密，因为那里能流和 $\dd E/\dd r$ 变化最快。每个半径用第 \ref{sec:circ-solve} 节的求解器算 $\ell\le14$、$1\le m\le\ell$ 的能流（无穷远加视界），$\ell=14$ 一项占总量不到 $10^{-6}$。取 $r_{\max}=40M$。（\texttt{p39\_inspiral.py}）
+
+\paragraph{插值。}$\hat{\dot E}$ 在网格之间用三次样条插值，插值的变量取 $\ln\hat{\dot E}$ 对 $\ln(r_0-r_{\rm ISCO})$：能流在远处按幂律 $r_0^{-5}$ 下降，取对数后近乎线性，样条精度最好；用 $r_0-r_{\rm ISCO}$ 作自变量使 ISCO 附近的加密自然体现出来。
+
+\paragraph{能量的导数。}$E(r_0)$ 由 \eqref{eq:insp-E} 闭式给出，$\dd E/\dd r_0$ 用五点中心差分（步长 $10^{-5}M$），截断误差约 $10^{-20}$，舍入误差约 $10^{-11}$，远小于其他误差。
+
+\paragraph{积分。}\eqref{eq:insp-tphi} 用自适应 Gauss--Kronrod 求积（相对容差 $10^{-11}$）。若要轨道上的点（画螺旋线），就在 $r_0$ 上取细网格，逐段积分得到 $t(r_0)$、$\phi(r_0)$，再换成 $x$、$y$。
+
+\paragraph{检验一：能流与 Detweiler 的表。}Schwarzschild 中 $r_0=6,8,10,12,14,16,18,20M$ 的总能流与 Detweiler 2008 表中的 $\mu^{-2}\dd E/\dd t$（7 位）逐点一致，相对差在 $2\times10^{-10}$ 到 $5\times10^{-7}$ 之间，后者是他们表中舍入的量级。例如 $r_0=10M$ 为 $6.1516317\times10^{-5}$ 对 $6.151631\times10^{-5}$。
+
+\paragraph{检验二：插值收敛。}网格从 $N=20$ 加密到 $40$，Schwarzschild 中从 $r_0=10,20,30M$ 旋进到 $r_{\rm ISCO}+0.05M$ 的时间和圈数变化 $4\times10^{-6}$、$1\times10^{-6}$、$2\times10^{-7}$（例如从 $20M$ 出发：$\epsilon t=2752.3467M$，$\epsilon N=7.114541$）。这一精度远高于 $O(\epsilon)$ 的绝热近似本身的误差，所以 $N=20$--$40$ 足够。
+
+\paragraph{检验三：远处的后牛顿极限。}能流与四极公式 $\frac{32}{5}(M/r_0)^5$ 之比在 $r_0=10,20,30,40M$ 为 $0.961,0.936,0.944,0.952$。按测试粒子能流的后牛顿展开 $1-\frac{1247}{336}x+4\pi x^{3/2}-\frac{44711}{9072}x^2-\frac{8191}{672}\pi x^{5/2}+\cdots$（$x=M/r_0$），$r_0=40M$ 处约 $0.950$，与数值一致；离黑洞越近，高阶项越重要，展开的振荡也越明显。相应地，$\dd t/\dd r_0$ 与牛顿四极值 $\frac{5}{64}r_0^3/M^4$ 之比在 $40M$ 处为 $1.003$，在 $10M$ 处降到 $0.71$（ISCO 附近 $\dd E/\dd r_0\to0$）。
+
+\paragraph{Schwarzschild 中的旋进。}从 $r_0=10,20,30M$ 旋进到 $r_{\rm ISCO}+0.05M$ 分别需要 $\epsilon t=90.756M$、$2752.35M$、$15209.5M$，转 $\epsilon N=0.5647$、$7.1145$、$22.416$ 圈。$\epsilon=10^{-3}$ 时从 $20M$ 出发约转 7100 圈，$\epsilon=0.1$ 时约 71 圈。
+
+\paragraph{计算量。}每个半径点（$\ell\le14$，一种方程）在 4 核上约 3 秒，一组参数 40 个点、两种方程约 4 分钟。积分本身不到一秒。
 
 \subsection{方程 B 的旋进}\label{sec:insp-B}
 
