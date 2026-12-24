@@ -134,7 +134,8 @@ def l1odd_mode(M, Q, r0, qm, model='C'):
     zs = []
     for y in (y_out, y_in):
         zs.append(0.5*ut*ut*2*Om*y[0]*Yth + qm*ut*Om*y[2]*Yth)
-    return dict(z_out=zs[0], z_in=zs[1], ht0=y_out[0], ao0=y_out[2], spin_out=(c[1] if model != 'B' else 0.0))
+    return dict(z_out=zs[0], z_in=zs[1], ht0=y_out[0], ao0=y_out[2], spin_out=(c[1] if model != 'B' else 0.0),
+                y_out=y_out, y_in=y_in)
 
 if __name__ == '__main__':
     print('l = 1 odd (m = 0):')
