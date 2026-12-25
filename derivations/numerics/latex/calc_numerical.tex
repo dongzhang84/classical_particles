@@ -1278,62 +1278,130 @@ $Q/M$ & $q/m$ & $r_{\rm in}/M$ & $\epsilon N_{\rm B}$ & $\epsilon N_{\rm C}$ & $
 
 \section{情形 4：ISCO 频率移动，方程 B 与 C}\label{sec:isco}
 
-第 \ref{sec:circ} 章的保守自力改变了每条圆轨道的频率，第 \ref{sec:insp} 章的旋进停在最内稳定圆轨道（ISCO）附近。本章计算保守自力造成的 ISCO 频率移动 $\Delta\Omega_{\rm isco}$。它是一个规范不变量，标志着强场中保守动力学的临界点，在 Schwarzschild 中是检验自力程序的标准量。本章要回答的问题是：\textbf{只算电磁自力（方程 B）时，ISCO 频率的移动与完全耦合（方程 C）相差多少，方向是否一致。}答案是：\textbf{电磁近似把 ISCO 频率移动低估 2.4 到 14.5 倍，荷质比接近大黑洞、电荷又大时反过来高估，并且完全看不出电荷同号、异号带来的定性差别。}
+最内稳定圆轨道（ISCO）是圆轨道族的终点。它以内不再有稳定的圆轨道，绝热旋进在这里结束，小天体转入快速落入，第 \ref{sec:insp} 章的旋进也正是在 ISCO 附近终止的。ISCO 的轨道频率决定了旋进阶段引力波频率的上限 $2\Omega_{\rm isco}$。保守自力在 $O(\epsilon)$ 上改变 ISCO 的位置和频率。半径的移动依赖规范，频率的移动 $\Delta\Omega_{\rm isco}$ 不依赖，所以它是强场中保守动力学的一个规范不变的临界点，在 Schwarzschild 中被用作检验自力程序和后牛顿方法的标准量。带电时，检验粒子的 ISCO 已经随黑洞电荷和荷质比移动（表 \ref{tab:isco-test}，从不带电的 $6M$ 到 $Q/M=0.9$、$q/m=+0.5$ 时的 $4.32M$），自力再在这个基础上移动它。本章要回答的问题是：\textbf{引力与电磁完全耦合时（方程 C），自力使 ISCO 频率移动多少，只算电磁自力（方程 B）能否给出这个移动。}
 
-ISCO 的判断需要偏心轨道上的自力，圆轨道上的自力不够。本章因此把第 \ref{sec:circ} 章的频域程序推广到偏心率的一阶，这是本章在数值方法上的主要工作。
+ISCO 的自力移动以前只在不带电或单一场的情形中算过。Barack 和 Sago 2009 用小偏心轨道上的引力自力算出了 Schwarzschild 中的移动。Diaz-Rivera 等 2004 算了标量电荷的情形。Isoyama 等 2014 借助第一定律，由圆轨道的红移算出了 Kerr 赤道面的移动。带电小天体在 RN 黑洞旁、引力与电磁耦合的情形，没有人算过。难点在于 ISCO 需要偏心轨道上的保守自力（第 \ref{sec:isco-cond} 节），而耦合问题连圆轨道的保守自力都是第 \ref{sec:circ} 章才第一次算出的，偏心轨道的程序根本不存在。第一定律的路线也走不通：带电且耦合的情形还没有建立第一定律，方程 B 是固定背景上的近似，没有第一定律可言，B 与 C 就无法比较。\textbf{我们的做法是把第 \ref{sec:circ} 章的圆轨道频域程序线性展开到偏心率一阶}：求解器不变，每个模式多解两个频率，偏心项的振幅由对源位置求导并叠加得到，低阶模式拆成准静态的引力部分和辐射的磁偶极。这套方法不需要另写偏心轨道程序，也不需要第一定律。
+
+\textbf{结论是：电磁近似在大多数参数下把 ISCO 频率移动低估 2.4 到 14.5 倍，荷质比接近大黑洞、电荷又大时反过来高估 1.5 倍，并且完全丢掉了电荷同号、异号决定移动方向这一定性特征。}这些结果建立在严格的验证上：同一套程序在 Schwarzschild 中复现了渐近平直时间下的 ISCO 频率移动 $0.2512$（我们得到 $0.2510$--$0.2515$），在弱场中与后牛顿近日点进动和 Smith--Will 极限一致（第 \ref{sec:isco-checks} 节）。
 
 \subsection{ISCO 条件：为什么要偏心率一阶的自力}\label{sec:isco-cond}
 
-ISCO 是圆轨道从稳定变成不稳定的地方。判断一条圆轨道是否稳定，要把小天体稍微推离圆轨道，看它沿径向是振荡还是跑开，也就是看径向振荡频率 $\omega_r$ 的平方是正还是负。被推开后小天体沿一条略偏心的轨道运动，这时自力中有两样东西是圆轨道上没有的。一是保守自力的切向分量 $F_t$、$F_\phi$，它们在圆轨道上为零，在偏心轨道上正比于径向速度，使能量和角动量随半径起伏。二是径向自力随半径摆动的部分，它不等于沿圆轨道族对 $r$ 求导，因为偏心轨道上每个半径处的角速度与同半径圆轨道的角速度不同。下面的推导表明，这两者在 ISCO 条件中与 $F^r$ 同阶。（计划书中“近日点进动和 ISCO 由圆轨道的自力及其导数得到，不需要偏心轨道”的说法是错的。）
+\paragraph{检验粒子的 ISCO。}先看没有自力的情形（方程 A）。带电粒子在 RN 中的圆轨道由第 \ref{sec:circ-setup} 节的 $u^t(r_0)$、$u^\phi(r_0)$ 给出。把它稍微推离圆轨道，径向位移按 $\ddot{\delta r}=-\hat\omega_r^2\,\delta r$ 振荡。$\hat\omega_r^2>0$ 时轨道稳定，$\hat\omega_r^2<0$ 时不稳定，ISCO 在 $\hat\omega_r^2(r_c)=0$ 处。表 \ref{tab:isco-test} 列出本章 9 组参数下检验粒子的 ISCO，作为后面自力移动的基准。异号电荷的吸引使 ISCO 频率升高，同号的排斥使它降低，$Q/M=q/m=0.9$ 时 $qQ=0.81\,mM$，电斥力几乎抵消引力，$M\Omega_c$ 降到 $0.048$。
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{cccccc}
+\hline
+$Q/M$ & $q/m$ & $r_c/M$ & $M\Omega_c$ & $E$ & $L/M$\\
+\hline
+0.0 & $\phantom{+}0.0$ & 6.0000 & 0.06804 & 0.94281 & 3.4641\\
+0.3 & $-0.5$ & 5.8785 & 0.07319 & 0.93330 & 3.6613\\
+0.3 & $+0.5$ & 5.8686 & 0.06588 & 0.95018 & 3.1701\\
+0.3 & $+0.3$ & 5.8630 & 0.06759 & 0.94671 & 3.2713\\
+0.6 & $-0.5$ & 5.5021 & 0.08251 & 0.92045 & 3.7561\\
+0.6 & $+0.5$ & 5.4094 & 0.06741 & 0.95559 & 2.7632\\
+0.6 & $+0.6$ & 5.4244 & 0.06499 & 0.95944 & 2.6540\\
+0.9 & $-0.5$ & 4.7711 & 0.10105 & 0.90046 & 3.7124\\
+0.9 & $+0.5$ & 4.3189 & 0.07927 & 0.95696 & 2.1727\\
+0.9 & $+0.9$ & 4.5471 & 0.04845 & 0.98570 & 1.3499\\
+\hline
+\end{tabular}
+\caption{检验粒子（方程 A）的 ISCO：半径、轨道频率、能量 $E=fu^t+(q/m)Q/r$ 和角动量 $L=r^2u^\phi$（每单位质量）。}
+\label{tab:isco-test}
+\end{table}
+
+\paragraph{为什么圆轨道上的自力不够。}有了自力，判断稳定仍然要把小天体推离圆轨道，看它沿一条略偏心的轨道怎样运动。这时自力中出现两样圆轨道上没有的东西。一是保守自力的切向分量 $F_t$、$F_\phi$。它们在圆轨道上为零，在偏心轨道上正比于径向速度，使能量和角动量随半径起伏，而能量和角动量的起伏直接改变径向的回复力。二是径向自力随半径摆动的部分。它不等于沿圆轨道族对 $r$ 求导，因为偏心轨道经过某个半径时，角速度与同一半径上圆轨道的角速度不同。所以 ISCO 条件中有三个自力量：圆轨道的 $F^r_0$、径向自力的摆动 $F^r_1$、角动量的变化率 $F^1_\phi$（能量的变化率 $F^1_t$ 由正交条件消去，见下文）。圆轨道只给出 $F^r_0$，$F^r_1$ 和 $F^1_\phi$ 必须在偏心轨道上计算。下面把这个论证写成公式。
 
 \paragraph{轨道与自力的展开。}按 Barack 和 Sago 的参数化，把小偏心轨道写成
 \begin{equation}
 r_p(\tau)=r_0\left(1-e\cos\omega_r\tau\right)+O(e^2),
 \label{eq:isco-orbit}
 \end{equation}
-$r_0$ 是半通径，$\tau$ 是固有时（按背景度规归一化，与 \eqref{eq:eomC} 一致）。由时间反演对称，保守自力（每单位质量，已含因子 $\epsilon$）在 $O(e)$ 上的形式是
+$r_0$ 是半通径，$\tau=0$ 在近心点，$\tau$ 是按背景度规归一化的固有时（与运动方程 \eqref{eq:eomC} 一致）。保守自力是推迟场与超前场的平均，在时间反演 $\tau\to-\tau$ 下 $F^r$ 不变、$F_t$ 和 $F_\phi$ 变号。所以在 $O(e)$ 上它的形式只能是（每单位质量，已含因子 $\epsilon$）
 \begin{equation}
 F^r=F^r_0+e\,F^r_1\cos\omega_r\tau,\qquad
 F_\phi=e\,\omega_r F^1_\phi\sin\omega_r\tau,\qquad
 F_t=e\,\omega_r F^1_t\sin\omega_r\tau .
 \label{eq:isco-Fexp}
 \end{equation}
-带电粒子的能量和角动量 $E=f\,u^t+(q/m)Q/r$、$L=r^2u^\phi$ 满足 $\dd E/\dd\tau=-F_t$、$\dd L/\dd\tau=F_\phi$，所以沿轨道它们是半径的函数，
+因子 $\omega_r$ 是为了让 $F^1_\phi$、$F^1_t$ 在 ISCO 处（$\omega_r\to0$）保持有限。
+
+\paragraph{沿轨道的能量和角动量。}带电粒子的能量和角动量 $E=f\,u^t+(q/m)Q/r$、$L=r^2u^\phi$ 在背景中守恒，有自力时满足 $\dd E/\dd\tau=-F_t$、$\dd L/\dd\tau=F_\phi$。由 \eqref{eq:isco-orbit}，$\dot r=r_0e\,\omega_r\sin\omega_r\tau$，所以
+\begin{equation}
+\frac{\dd E}{\dd r}=\frac{\dot E}{\dot r}=-\frac{F^1_t}{r_0},\qquad \frac{\dd L}{\dd r}=\frac{F^1_\phi}{r_0},
+\end{equation}
+即沿轨道 $E$、$L$ 和 $F^r$ 都是半径的函数，
 \begin{equation}
 E(r)=E_0-F^1_t\,\frac{r-r_0}{r_0},\qquad L(r)=L_0+F^1_\phi\,\frac{r-r_0}{r_0},\qquad F^r(r)=F^r_0-F^r_1\,\frac{r-r_0}{r_0}.
+\label{eq:isco-ELr}
 \end{equation}
-四速度与自力正交，$u^aF_a=0$，在 $O(e)$ 上给出
+
+\paragraph{正交条件。}四速度与自力正交，$\dot t\,F_t+\dot r\,F_r+\dot\phi\,F_\phi=0$，其中 $F_r=F^r/f$。代入 \eqref{eq:isco-Fexp} 和 $\dot r$，$O(e)$ 上 $\sin\omega_r\tau$ 的系数给出
 \begin{equation}
 u^t_0F^1_t+\frac{r_0F^r_0}{f_0}+u^\phi_0F^1_\phi=0 .
 \label{eq:isco-orth}
 \end{equation}
-所以 $F^1_t$ 不是独立的。圆轨道只确定 $F^r_0$，\eqref{eq:isco-orth} 只确定 $F^1_t$ 与 $F^1_\phi$ 的一个组合，$F^r_1$ 和 $F^1_\phi$ 必须由偏心轨道算出。
+所以 $F^1_t$ 由 $F^r_0$ 和 $F^1_\phi$ 决定。反过来，圆轨道的 $F^r_0$ 只确定 $F^1_t$ 与 $F^1_\phi$ 的一个组合，$F^1_\phi$ 本身仍是未知的。
 
-\paragraph{径向频率。}径向方程是
+\paragraph{有自力的圆轨道。}径向运动方程是
 \begin{equation}
 \ddot r=\mathcal F(r,E,L)+F^r,\qquad
 \mathcal F=-\tfrac12ff'\,(u^t)^2+rf\,(u^\phi)^2+\frac qm\,\frac{fQ}{r^2}\,u^t,
+\label{eq:isco-radial}
 \end{equation}
-其中 $u^t=(E-qQ/(mr))/f$，$u^\phi=L/r^2$，$\Gamma^r{}_{rr}\dot r^2$ 一项是 $O(e^2)$。圆轨道的 $E_0$、$L_0$ 由 $\mathcal F(r_0,E_0,L_0)+F^r_0=0$ 和归一化条件确定，到 $O(\epsilon)$。把 \eqref{eq:isco-orbit} 代入并线性化，
+右边前两项是 Christoffel 符号 $\Gamma^r{}_{tt}$、$\Gamma^r{}_{\phi\phi}$ 的贡献，第三项是背景电场的 Lorentz 力，其中 $u^t=(E-qQ/(mr))/f$、$u^\phi=L/r^2$。$-\Gamma^r{}_{rr}\dot r^2$ 一项是 $O(e^2)$，略去。圆轨道要求 $\mathcal F(r_0,E_0,L_0)+F^r_0=0$，同时满足归一化 $f(u^t)^2-r^2(u^\phi)^2=1$。在检验粒子的值附近线性化，得到 $O(\epsilon)$ 的修正
 \begin{equation}
-\redbox{\omega_r^2=-\frac{\dd}{\dd r}\Big[\mathcal F\big(r,E(r),L(r)\big)+F^r(r)\Big]_{r_0}
-=\hat\omega_r^2+\alpha\,F^r_0+\beta\,F^r_1+\gamma\,F^1_\phi}
+\delta E=\frac{2r_0u^tF^r_0}{D},\qquad
+\delta L=\frac{2r_0(u^t)^2F^r_0}{u^\phi D},\qquad
+D\equiv2r_0^2(u^\phi)^2+\big(r_0f'-4f\big)(u^t)^2,
+\label{eq:isco-dEL}
+\end{equation}
+这里和下面的 $f$、$f'$、$f''$、$u^t$、$u^\phi$ 都在 $r_0$ 处取检验粒子的值。式中已用检验粒子的径向平衡 $(q/m)Q=r_0^2\big(\tfrac12f'(u^t)^2-r_0(u^\phi)^2\big)/u^t$ 消去了电荷，所以电荷只通过 $u^t$、$u^\phi$ 进入。Schwarzschild 中 $D=-4$。
+
+\paragraph{径向频率。}把 $r=r_0+\delta r$ 代入 \eqref{eq:isco-radial}，沿轨道 $E$、$L$、$F^r$ 按 \eqref{eq:isco-ELr} 随 $r$ 变化，得到 $\ddot{\delta r}=-\omega_r^2\,\delta r$，
+\begin{equation}
+\omega_r^2=-\frac{\dd}{\dd r}\Big[\mathcal F\big(r,E(r),L(r)\big)+F^r(r)\Big]_{r_0}
+=-\partial_r\mathcal F+\frac{F^1_t}{r_0}\,\partial_E\mathcal F-\frac{F^1_\phi}{r_0}\,\partial_L\mathcal F+\frac{F^r_1}{r_0},
+\end{equation}
+偏导数在有自力的圆轨道 $(r_0,E_0+\delta E,L_0+\delta L)$ 上取值。展开到 $O(\epsilon)$，用 \eqref{eq:isco-orth} 消去 $F^1_t$，用 \eqref{eq:isco-dEL} 代入 $\delta E$、$\delta L$，结果写成
+\begin{equation}
+\redbox{\omega_r^2=\hat\omega_r^2+\alpha\,F^r_0+\beta\,F^r_1+\gamma\,F^1_\phi}
 \label{eq:isco-wr}
 \end{equation}
-$\hat\omega_r^2$ 是检验粒子（方程 A）的径向频率，$\alpha$、$\beta$、$\gamma$ 是 $(r_0,Q,q/m)$ 的已知函数（\texttt{p45\_isco\_formula.py} 用符号运算推出，并在数值上调用）。同样，圆轨道频率为 $\Omega=\hat\Omega\,(1+\kappa F^r_0)$。$Q=q=0$ 时 \eqref{eq:isco-wr} 化为
+其中检验粒子的径向频率和三个系数是
+\begin{align}
+\hat\omega_r^2&=\frac{\big[4ff'+2ff''r_0-f'^2r_0\big](u^t)^4+4r_0\big(f-f'r_0\big)(u^\phi)^2(u^t)^2-4r_0^3(u^\phi)^4}{4r_0(u^t)^2},\\
+\alpha&=\frac{\big[24f^2-8ff'r_0+4ff''r_0^2-f'^2r_0^2\big](u^t)^4-16fr_0^2(u^\phi)^2(u^t)^2+4r_0^4(u^\phi)^4}{2fr_0(u^t)^2D},\\
+\beta&=\frac1{r_0},\qquad
+\gamma=\frac{u^\phi D}{2r_0^2(u^t)^2}.
+\end{align}
+同样，有自力的圆轨道频率是
 \begin{equation}
-\alpha=-\frac{3(r_0-4M)}{r_0(r_0-3M)},\qquad \beta=\frac1{r_0},\qquad \gamma=-\frac{2\sqrt{M(r_0-3M)}}{r_0^4},\qquad
-\kappa=-\frac{r_0(r_0-3M)}{2Mf_0},
+\Omega=\frac{L/r_0^2}{(E-qQ/(mr_0))/f}=\hat\Omega\,\big(1+\kappa F^r_0\big),\qquad
+\kappa=\frac{2}{fr_0(u^\phi)^2D},
+\label{eq:isco-kappa}
 \end{equation}
-与 Barack--Sago 2009 的结果逐项相同。推导中曾有一处程序错误：sympy 按顺序做代换时，$\delta E$ 中的 $F^r_0$ 被乘了两次 $\epsilon$，$\alpha$ 因此多出一项，改用同时代换后与 Barack--Sago 一致。
+其中 $\hat\Omega=u^\phi/u^t$。这些式子对任意 $f(r)$ 和库仑势 $A_t=-Q/r$ 成立（符号推导见 \texttt{p45\_isco\_formula.py}，并在 $Q/M=0.6$、$q/m=0.5$、$r_0=6M$ 处与程序中数值求导的系数逐位一致）。$\beta$ 与电荷无关，$\gamma$、$\kappa$ 和 $\alpha$ 的分母都含 $D$。
 
-\paragraph{ISCO 的移动。}检验粒子的 ISCO 在 $\hat\omega_r^2(r_c)=0$ 处（带电时由 \texttt{p45} 数值求根，例如 $Q/M=0.6$、$q/m=0.5$ 时 $r_c=5.4094M$）。记 \eqref{eq:isco-wr} 中的自力部分为 $S(r_0)=\alpha F^r_0+\beta F^r_1+\gamma F^1_\phi$，则
+\paragraph{Schwarzschild 极限。}$Q=q=0$ 时 $(u^t)^2=1/(1-3M/r_0)$、$(u^\phi)^2=M/[r_0^2(r_0-3M)]$、$D=-4$，上面各式化为
+\begin{equation}
+\begin{aligned}
+&\hat\omega_r^2=\frac{M(r_0-6M)}{r_0^3(r_0-3M)},\qquad
+\alpha=-\frac{3(r_0-4M)}{r_0(r_0-3M)},\qquad \beta=\frac1{r_0},\\
+&\gamma=-\frac{2\sqrt{M(r_0-3M)}}{r_0^4},\qquad
+\kappa=-\frac{r_0(r_0-3M)}{2Mf_0},
+\end{aligned}
+\end{equation}
+与 Barack--Sago 2009 的结果逐项相同，这是推导的一个检验。
+
+\paragraph{ISCO 的移动。}检验粒子的 ISCO 在 $r_c$。有自力时，ISCO 在 $\omega_r^2=0$ 处，移动 $\Delta r_{\rm isco}$ 由 $\hat\omega_r^2$ 在 $r_c$ 处的斜率决定。记自力部分 $S(r_0)=\alpha F^r_0+\beta F^r_1+\gamma F^1_\phi$，到 $O(\epsilon)$，
 \begin{equation}
 \Delta r_{\rm isco}=-\frac{S(r_c)}{\hat\omega_r^{2\prime}(r_c)},\qquad
 \frac{\Delta\Omega_{\rm isco}}{\Omega_{\rm isco}}=\frac{\dd\ln\hat\Omega}{\dd r}\bigg|_{r_c}\Delta r_{\rm isco}+\kappa(r_c)\,F^r_0(r_c).
 \label{eq:isco-shift}
 \end{equation}
-$\Delta r_{\rm isco}$ 依赖规范，$\Delta\Omega_{\rm isco}$ 不依赖（在保持轨道周期性的有界规范变换下）。下面所有结果以 $\epsilon=m/M$ 为单位，频率以大黑洞质量 $M$ 和渐近平直的时间度量。
+第一项是 ISCO 半径移动引起的频率变化，第二项是同一半径上自力对圆轨道频率的修正。在保持轨道周期性的有界规范变换下，$F^r_0$、$F^r_1$、$F^1_\phi$ 和半径都会改变，但 $\omega_r$ 和 $\Omega$ 是频率，不变，所以 $\Delta\Omega_{\rm isco}$ 不依赖规范，$\Delta r_{\rm isco}$ 依赖规范。下面所有结果以 $\epsilon=m/M$ 为单位，频率以大黑洞质量 $M$ 和渐近平直的时间度量。
 
 \subsection{数值方法：频域程序推广到偏心率一阶}\label{sec:isco-method}
 
@@ -1391,6 +1459,8 @@ $C$ 内外各为常数，跳跃 $\Delta C=r_p^2[h_t']$ 沿轨道不变，$r\phi$
 由我们的 $F^r_0$、$S$ 和 $u^t$ 的修正，在固定 $\Omega$ 下算出 $\rho$（\texttt{p50\_periastron.py}）。$r_0=30M$、$50M$ 时与上式分别差 $1.6\%$ 和 $0.4\%$，换算成 $x^5$ 项的系数分别是 7500 和 7800，几乎相同，说明剩下的差别正是下一阶后牛顿项。向 ISCO 外推得到 $\rho(1/6)\approx0.83$，文献值是 $0.8342$。$x_{\rm isco}$ 处 $1/K^2=0$，所以 $\rho(1/6)$ 与检验三的 ISCO 移动是同一个量的两种算法，二者相互印证。
 
 \paragraph{检验五：带电粒子的弱场极限。}Schwarzschild 中（$Q=0$）方程 B 的保守电磁自力在弱场中由 Smith--Will 斥力主导，$F^r\approx(q/m)^2M/r^3$。对偏心轨道这给出 $F^r_0\approx(q/m)^2M/r_0^3$、$F^r_1=-r_0\,\dd F^r/\dd r\approx3(q/m)^2M/r_0^3$，而 $F^1_\phi$ 是后牛顿小量（中心力不产生力矩）。$q/m=1$ 时，$r_0=50M$ 处 $F^r_0r_0^3/M=0.9913$、$F^r_1r_0^3/(3M)=0.9931$，$100M$ 处分别为 $0.9954$、$0.9960$，偏差随 $M/r$ 减半。$F^1_\phi$ 与其自然尺度 $r_0F^r_0/(f_0u^\phi)$ 之比从 $-0.074$ 变为 $-0.038$，同样减半。这一检验覆盖了电磁部分的全部偏心机制，包括辐射的磁偶极。
+
+\paragraph{开发记录。}两处值得记下的错误。第一，计划书说近日点进动和 ISCO 移动“由圆轨道的自力及其导数得到，不需要偏心轨道”，这是错的，第 \ref{sec:isco-cond} 节说明了原因。第二，推导 \eqref{eq:isco-wr} 时，sympy 按顺序做代换，$\delta E$ 中的 $F^r_0$ 被乘了两次 $\epsilon$，$\alpha$ 因此多出 $2M(M-r_0)/[r_0(r_0-2M)(r_0-3M)]$ 一项。我们与 Barack--Sago 的 $\alpha$ 对照时发现了这个差别，改用同时代换后一致。
 
 \subsection{结果：方程 B 与 C 的 ISCO 频率移动}\label{sec:isco-results}
 
