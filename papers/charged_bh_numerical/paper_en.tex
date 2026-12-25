@@ -1,0 +1,142 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{xcolor}
+
+\newcommand{\dd}{\mathrm d}
+% placeholder for text still to be written (shown in grey in the draft)
+\newcommand{\todo}[1]{\textcolor{gray}{[To be written: #1]}}
+
+\title{The Motion of a Small Charged Black Hole around a Reissner--Nordstr\"om Black Hole:\\Numerical Solution of the Coupled Self-Force}
+\author{Dong Zhang\thanks{Email: \href{mailto:dongzhanghz@gmail.com}{dongzhanghz@gmail.com}}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\todo{one paragraph. Claim: the electromagnetic-only approximation is qualitatively wrong. Evidence: dissipative (fluxes, inspiral), conservative (redshift) and strong-field (ISCO frequency shift) observables; the errors are large and change sign with the charge-to-mass ratio.}
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+
+\subsection{Setting and motivation}\label{sec:intro-motivation}
+\todo{a small charged body near a charged black hole; gravitational and electromagnetic radiation reaction act together and are coupled.}
+
+\subsection{Previous work and the gap}\label{sec:intro-prior}
+\todo{electromagnetic-only self-force (Lu et al.\ 2026 \cite{Lu2026}; overcharging, Zimmerman et al.\ 2013 \cite{Zimmerman2013}); coupled fluxes only (Burton and Osburn 2020 \cite{BurtonOsburn2020}); the coupled conservative self-force, inspiral and ISCO had not been computed.}
+
+\subsection{Main results}\label{sec:intro-results}
+\todo{state the claim first, then the three observables and the validation.}
+
+\subsection{Outline}\label{sec:intro-outline}
+\todo{contents of the sections.}
+
+%======================================================================
+\section{Model and method}\label{sec:method}
+
+\subsection{Three equations of motion}\label{sec:method-eom}
+\todo{equation A (test particle), B (electromagnetic self-force only), C (fully coupled). Source: notes Sec.~4.1.}
+
+\subsection{Mode decomposition of RN perturbations and master functions}\label{sec:method-master}
+\todo{Burton--Osburn master functions, point-source projections. Source: notes ch.~2, Sec.~4.2.}
+
+\subsection{Frequency-domain solution and low multipoles}\label{sec:method-solver}
+\todo{boundary and jump conditions, $\ell=0,1$. Source: notes Secs.~4.2--4.3.}
+
+\subsection{Mode-sum regularization and gauge invariants}\label{sec:method-reg}
+\todo{one-sided sums in the Regge--Wheeler gauge, fitted $B$; invariant $z$, redshift at fixed frequency $\Delta u^t$. Source: notes Sec.~4.5.}
+
+\subsection{Calibration: static equilibrium}\label{sec:method-static}
+\todo{comparison with the Alekseev--Belinski exact solution; mode sums reproduce the closed form. Source: notes ch.~3.}
+
+%======================================================================
+\section{Circular orbits}\label{sec:circ}
+
+\subsection{Energy fluxes}\label{sec:circ-flux}
+\todo{fluxes of equations B and C; dipole radiation cancelled by the recoil of the large black hole. Source: notes Secs.~4.4, 4.6.}
+
+\subsection{Conservative sector}\label{sec:circ-cons}
+\todo{invariant $z$, radial self-force, redshift at fixed frequency. Source: notes Sec.~4.5.}
+
+\subsection{Equation B versus equation C}\label{sec:circ-compare}
+\todo{main tables and figures. Source: notes Sec.~4.6.}
+
+\subsection{Checks}\label{sec:circ-checks}
+\todo{comparisons with Detweiler, Burton--Osburn, Lu et al., Thompson--Wardell--Whiting.}
+
+%======================================================================
+\section{Adiabatic inspiral}\label{sec:insp}
+
+\subsection{Adiabatic evolution equations}\label{sec:insp-eqs}
+\todo{Source: notes Secs.~5.1--5.2.}
+
+\subsection{Inspirals of equations B and C}\label{sec:insp-compare}
+\todo{cycle table; the error changes sign with the charge-to-mass ratio. Source: notes Secs.~5.3, 5.6.}
+
+\subsection{Reproducing the Burton--Osburn dephasing}\label{sec:insp-bo}
+\todo{Source: notes Sec.~5.4.}
+
+\subsection{Orbits and waveforms}\label{sec:insp-orbits}
+\todo{spirals, two-body trajectories in the centre-of-mass frame, waveforms, eccentric illustration (optional). Source: notes Sec.~5.5.}
+
+%======================================================================
+\section{ISCO frequency shift}\label{sec:isco}
+
+\subsection{ISCO condition}\label{sec:isco-cond}
+\todo{self-force to first order in eccentricity; explicit $\alpha,\beta,\gamma,\kappa$ in charged RN. Source: notes Sec.~6.1.}
+
+\subsection{Frequency-domain method to first order in eccentricity}\label{sec:isco-method}
+\todo{source superposition, extended homogeneous solutions, low multipoles (quasi-static gravity and radiating magnetic dipole). Source: notes Sec.~6.2.}
+
+\subsection{Checks}\label{sec:isco-checks}
+\todo{$0.2512$ in Schwarzschild, periastron advance, Smith--Will limit. Source: notes Sec.~6.3.}
+
+\subsection{Results}\label{sec:isco-results}
+\todo{B versus C, decomposition, the $qQ$-odd part, reversal near equilibrium; $q/m=-1$ may be added here. Source: notes Sec.~6.4.}
+
+%======================================================================
+\section{Discussion and conclusions}\label{sec:concl}
+
+\subsection{A unified picture}\label{sec:concl-picture}
+\todo{the errors of all three observables change sign with the charge-to-mass ratio, for the same reason.}
+
+\subsection{Implications}\label{sec:concl-meaning}
+\todo{effective-one-body calibration; overcharging.}
+
+\subsection{Limitations and outlook}\label{sec:concl-outlook}
+\todo{Source: notes ch.~7.}
+
+%======================================================================
+\appendix
+
+\section{Source projections}\label{app:sources}
+\todo{including the components that appear for $u^r\neq0$.}
+
+\section{Derivation of the low multipoles}\label{app:lowmodes}
+\todo{$\ell=0$ and $\ell=1$, circular and eccentric orbits.}
+
+\section{Numerical convergence and error budget}\label{app:errors}
+\todo{}
+
+\section{Data tables}\label{app:data}
+\todo{self-force at each radius and the ISCO extrapolation.}
+
+\bibliographystyle{unsrtnat}
+\bibliography{paper}
+
+\end{document}
