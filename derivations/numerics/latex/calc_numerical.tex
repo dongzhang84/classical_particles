@@ -56,7 +56,7 @@ m\,\partial\sqrt{H^{\rm R}}=-q\,\partial\Phi^{\rm R},
 
 数值计算要用的背景是 RN 黑洞，小天体在它外面运动。第一篇的精确解检验恰好是反过来的构型：背景是裸奇点。所以本篇的第一个情形把同一个检验换成角色互换的构型：大源是次极端 RN 黑洞，小源是静止于其外的超临界点源。这个情形有两个作用。一是给出参考答案：静态平衡的一阶修正在这里能精确求出，逐 $\ell$ 的数值方法必须重现它，这是对后面圆轨道计算的校准。二是把第一篇的检验推广到本篇真正要用的背景上。
 
-本文档的组织与第一篇的工作文档相同：先写各情形共用的方法，再按情形从简单到复杂逐章推进，每章记录设定、推导、中间结果、程序和检验，写论文时从这里取材。第 \ref{sec:master} 章是共用的方法：RN 扰动逐 $\ell$ 的场方程、两个主函数及由它们重建场的公式、点源的源模式。第 \ref{sec:step1} 章是情形 1，静态平衡构型：先给出设定和约定（电真空中 Komar 积分随积分面变化，质量的定义需要先说清楚），检验 Bini、Geralico 和 Ruffini 的一阶闭式场，说明它在粒子处的正则值和正则梯度都为零，所以自力全部来自 $\ell=0$ 齐次解的选择，再按约定补上齐次解，得到不变量形式的平衡修正，与第一篇的 $B_1$ 比较，并用角色互换的 Alekseev--Belinski 精确解做场层面的直接检验，最后用第 \ref{sec:master} 章的方法逐 $\ell$ 重现这一结果。第 \ref{sec:circ} 章是情形 2，圆轨道上的一阶自力，比较检验粒子、只算电磁自力、完全耦合三种运动方程，是本篇的主体。第 \ref{sec:insp} 章是情形 3，把第 \ref{sec:circ} 章各半径处的能量损失率连起来，积分出绝热旋进的轨道，比较只算电磁自力与完全耦合两种方程的旋进。第 \ref{sec:isco} 章是情形 4，把频域程序推广到偏心率一阶，计算两种方程给出的 ISCO 频率移动。
+本文档的组织与第一篇的工作文档相同：先写各情形共用的方法，再按情形从简单到复杂逐章推进，每章记录设定、推导、中间结果、程序和检验，写论文时从这里取材。第 \ref{sec:master} 章是共用的方法：RN 扰动逐 $\ell$ 的场方程、两个主函数及由它们重建场的公式、点源的源模式。第 \ref{sec:step1} 章是情形 1，静态平衡构型：先给出设定和约定（电真空中 Komar 积分随积分面变化，质量的定义需要先说清楚），检验 Bini、Geralico 和 Ruffini 的一阶闭式场，说明它在粒子处的正则值和正则梯度都为零，所以自力全部来自 $\ell=0$ 齐次解的选择，再按约定补上齐次解，得到不变量形式的平衡修正，与第一篇的 $B_1$ 比较，并用角色互换的 Alekseev--Belinski 精确解做场层面的直接检验，最后用第 \ref{sec:master} 章的方法逐 $\ell$ 重现这一结果。第 \ref{sec:circ} 章是情形 2，圆轨道上的一阶自力，比较检验粒子、只算电磁自力、完全耦合三种运动方程，是本篇的主体。第 \ref{sec:insp} 章是情形 3，把第 \ref{sec:circ} 章各半径处的能量损失率连起来，积分出绝热旋进的轨道，比较只算电磁自力与完全耦合两种方程的旋进。第 \ref{sec:isco} 章是情形 4，把频域程序推广到偏心率一阶，计算两种方程给出的 ISCO 频率移动。第 \ref{sec:outlook} 章列出下一步的工作。
 
 \textbf{本篇的主结论：对 RN 黑洞旁的带电小天体，引力与电磁的耦合不是小修正。现有文献只算电磁自力（电磁近似），它在耗散部分漏掉引力辐射，并因忽略大黑洞的反冲而算错电偶极辐射；在保守部分，它给出的固定频率红移在异号电荷时只有完全耦合结果的 0.1\%--2\%，同号时符号相反，荷质比接近大黑洞时误差放大到完全耦合结果的 40 倍。耦合的自力此前没有人算过：Burton--Osburn 只算了耦合的能流，Lu 等只算了电磁自力。}
 
@@ -1966,6 +1966,48 @@ ISCO 频率的保守移动是 $O(\epsilon)$ 的，而实际旋进中，小天体
 
 \paragraph{没有做的。}本章只算到偏心率一阶，偏心率随辐射的演化（圆化）需要二阶的平均能流，没有计算。参数只做了 9 组（$Q/M\le0.9$，$|q/m|\le0.9$），没有做 $Q/M=0.99$ 和 $|q/m|=1$，后者在同号时接近平衡，ISCO 很靠内，需要更密的半径网格。$F^1_\phi$ 在 $\ell\le31$ 时的截断使近日点进动系统偏低约 $3\times10^{-4}$，对 ISCO 移动的影响不超过 $4\times10^{-4}$。带电耦合的强场情形没有文献值可以直接对照，可信度来自各环节的分别检验（第 \ref{sec:isco-coverage} 节）。带电情形的近日点进动随频率的完整曲线可以由已有数据算出，本章只在 Schwarzschild 中用它做了检验。
 
+\section{展望：下一步的工作}\label{sec:outlook}
+
+第 \ref{sec:circ}--\ref{sec:isco} 章完成了圆轨道、绝热旋进和 ISCO 三类问题，得到的图像是一致的：只算电磁自力的近似在定性上就是错的。本章列出在这些结果的基础上可以继续做的工作，按与主线的关系和准备程度排序，并说明每一项需要什么、已经有什么、预期能回答什么问题。前两项可以直接用已有的程序和数据，后几项需要新的方法。
+
+\subsection{偏心率的演化与偏心旋进}\label{sec:outlook-ecc}
+
+\textbf{第 \ref{sec:isco} 章的方法再推进一阶，就能算出辐射反作用下偏心率的演化，从而比较方程 B 与 C 谁使轨道圆化得更快，并画出完整的偏心旋进。}第 \ref{sec:isco} 章只做到偏心率一阶，那里的耗散自力在一个径向周期上平均为零，不改变偏心率。偏心率的变化率 $\dd e^2/\dd t$ 是二阶量，需要偏心率二阶的平均能流和角动量流。它们有两部分来源。$n=\pm1$ 模式辐射的能流正比于 $|C_{\pm1}|^2$，振幅已经由 \eqref{eq:isco-Cn} 算出。$n=0$ 模式的振幅在二阶上有修正 $C_0^{(2)}$，它与圆轨道振幅的交叉项也贡献二阶能流，要把源的叠加 \eqref{eq:isco-Cn} 推到二阶，包括对源位置的二阶导数、四速度的二阶变化和相位调制的平方项。这一步在方法上与第 \ref{sec:isco-src} 节相同，工作量主要在推导和检验。检验可以与 Schwarzschild 中已知的小偏心率能流对照。
+
+物理上，圆化速率在方程 B 与 C 之间可能有定性差别。电偶极辐射对偏心率的作用与四极引力辐射不同，而完全耦合中电偶极辐射在荷质比相同时消失（第 \ref{sec:circ-C} 节），方程 B 中却照算。所以方程 B 给出的圆化速率在同号电荷时可能偏快，异号时偏慢，与第 \ref{sec:insp-compare} 节旋进的规律类似，这需要计算确认。完成后可以画出从 $12M$ 附近开始、偏心率随旋进逐渐减小的完整轨道，而不必像现在这样把偏心率当作常数。
+
+\subsection{带电情形的近日点进动}\label{sec:outlook-peri}
+
+\textbf{带电情形的近日点进动 $K(\Omega)$ 可以直接由已有数据算出，这是方程 B 与 C 的又一个规范不变的强场比较。}第 \ref{sec:isco-check4} 节只在 Schwarzschild 中用近日点进动做了检验。同样的公式用于带电的 9 组参数（第 \ref{sec:isco-results} 节）的每个半径，就得到带电情形的 $\rho(x)$，不需要新的计算。在 ISCO 附近，近日点进动与 ISCO 频率移动是同一个量，所以预期方程 B 同样在大多数参数下偏小。离 ISCO 较远时需要补算更多半径（每组 5 个左右，方程 C 每个约 8 分钟）。带电情形的 $\rho(x)$ 还可以和后牛顿的带电两体结果对照，在弱场中提供一项新的文献检验。
+
+\subsection{参数范围的扩展}\label{sec:outlook-params}
+
+\textbf{接近电力与引力平衡（$qQ\to mM$）和接近极端（$Q/M\to1$）的情形是方程 B 与 C 差别最大、最可能出现新现象的地方，本篇还没有覆盖。}第 \ref{sec:isco} 章的 9 组参数限于 $Q/M\le0.9$、$|q/m|\le0.9$。$Q/M=q/m=0.9$ 一组已经显示误差方向反转，而且 ISCO 对自力极其敏感（$P=447$）。继续向 $qQ\to mM$ 推进时，检验粒子的 ISCO 向内移动，$\hat\omega_r^2$ 随半径变化越来越慢，需要更密的半径网格和更高阶的外推。$Q/M=0.99$ 时视界附近的模式求解也要加密。这些都是现有程序的直接应用，主要是计算时间。
+
+\subsection{带电耦合情形的第一定律}\label{sec:outlook-firstlaw}
+
+\textbf{建立带电、引力与电磁耦合情形的第一定律，可以把第 \ref{sec:circ} 章的红移与第 \ref{sec:isco} 章的 ISCO 移动联系起来，为耦合强场情形提供一项目前还没有的独立检验。}第 \ref{sec:isco-coverage} 节指出，带电耦合的强场结果没有文献值可以直接对照。在 Schwarzschild 和 Kerr 中，第一定律把圆轨道的红移及其导数与 ISCO 移动、近日点进动联系起来 \cite{Isoyama2014,BlanchetLeTiec2017}。如果带电耦合情形也有类似的关系（红移类不变量 $z$ 中已含 $(q/m)a_u$ 项，可能对应第一定律中的电势项），那么第 \ref{sec:circ} 章的 $z(\Omega)$ 就能独立地预言第 \ref{sec:isco} 章的 ISCO 移动，两者一致即是对耦合强场结果的一项强检验。这需要先在理论上推导第一定律，是一项新的理论工作。
+
+\subsection{径向下落与超荷问题}\label{sec:outlook-infall}
+
+\textbf{用完全耦合模型重做带电粒子落入近极端黑洞的超荷问题，检验以往只算电磁自力得到的“自力保护宇宙监督”结论是否成立。}Zimmerman、Vega、Poisson 和 Haas \cite{Zimmerman2013} 在只算电磁自力的近似下研究了带电粒子落入近极端 RN 黑洞能否使其超荷，结论是电磁自力的斥力阻止了超荷。本篇表明，电磁近似在保守部分的误差可以达到几倍，而且方向随荷质比反转，而超荷问题恰恰发生在 $qQ\approx mM$、$Q\approx M$ 的区域，正是方程 B 与 C 差别最大的地方。所以这个结论需要用完全耦合模型重新检验。径向下落是非束缚轨道，频域方法不再方便，需要时域程序或者对连续频谱积分的频域方法，这是一项新的数值工作，可以独立成文。
+
+\subsection{一阶后绝热相位}\label{sec:outlook-1pa}
+
+\textbf{第 \ref{sec:circ}、\ref{sec:isco} 章的保守自力进入旋进相位的一阶后绝热（1PA）修正，把它与第 \ref{sec:insp} 章的绝热相位合起来，可以估计方程 B 与 C 在 $O(1)$ 弧度上的差别。}第 \ref{sec:insp} 章只做了绝热阶，相位精确到 $O(1/\epsilon)$。保守自力对相位的贡献是 $O(1)$ 弧度，与二阶自力的耗散部分同阶。完整的 1PA 需要二阶自力，这在耦合问题中远超本篇的范围。但保守部分可以先算出来，它至少给出 1PA 中的一部分，并显示电磁近似在这一阶上的误差大小。
+
+\subsection{方法上的改进}\label{sec:outlook-methods}
+
+\textbf{推导耦合问题的解析正则化参数，可以取代现在的数值拟合，提高 $F^1_\phi$ 等量的收敛精度。}第 \ref{sec:isco-check4} 节发现，近日点进动系统偏低约 $3\times10^{-4}$，来自 $F^1_\phi$ 在 $\ell\le31$ 时的截断。现在的正则化参数 $B$ 是从大 $\ell$ 模式拟合的，耦合问题没有解析的正则化参数。推导出耦合情形的 $B$ 以及更高阶的参数，可以加速收敛，把精度提高一到两个量级。另一项改进是在另一种规范（例如 easy 规范 \cite{TWW2019}）中重算若干点，直接检验结果的规范不变性。
+
+\subsection{推广到 Kerr--Newman}\label{sec:outlook-kn}
+
+\textbf{推广到旋转的带电黑洞（Kerr--Newman）是这一方向的长远目标，但 Kerr--Newman 中引力与电磁扰动不能用现有方法分离，需要全新的方法。}RN 中扰动方程可以分离成主函数，本篇的全部计算都建立在这一点上。Kerr--Newman 中引力与电磁扰动耦合，至今没有可分离的主方程，需要直接求解偏微分方程或者发展新的分离方法。这是长期的问题，不在近期计划中。
+
+\subsection{与论文的关系}\label{sec:outlook-papers}
+
+本篇第 \ref{sec:circ}--\ref{sec:isco} 章的圆轨道、旋进和 ISCO 结果构成一篇完整的论文：主张是电磁近似在定性上是错的，证据是三类可观测量（耗散的能流与旋进、保守的红移、ISCO 频率）的误差都大，并且方向随荷质比反转。第 \ref{sec:outlook-ecc}--\ref{sec:outlook-params} 节的偏心率演化、带电近日点进动和参数扩展，可以作为第二篇的主体，以偏心轨道为主线。第 \ref{sec:outlook-firstlaw} 节的第一定律是理论工作，第 \ref{sec:outlook-infall} 节的超荷问题可以独立成文。
+
 \appendix
 %======================================================================
 \section{程序}\label{app:code}
@@ -2025,6 +2067,7 @@ cd ../pipeline
 \bibitem{Isoyama2014} S.~Isoyama \textit{et al.}, Gravitational self-force correction to the innermost stable circular equatorial orbit of a Kerr black hole, Phys.\ Rev.\ Lett.\ \textbf{113}, 161101 (2014), arXiv:1404.6133.
 \bibitem{BarackOriSago2008} L.~Barack, A.~Ori and N.~Sago, Frequency-domain calculation of the self-force: the high-frequency problem and its resolution, Phys.\ Rev.\ D \textbf{78}, 084021 (2008), arXiv:0808.2315.
 \bibitem{OriThorne2000} A.~Ori and K.~S.~Thorne, Transition from inspiral to plunge for a compact body in a circular equatorial orbit around a massive, spinning black hole, Phys.\ Rev.\ D \textbf{62}, 124022 (2000).
+\bibitem{Zimmerman2013} P.~Zimmerman, I.~Vega, E.~Poisson and R.~Haas, Self-force as a cosmic censor, Phys.\ Rev.\ D \textbf{87}, 041501 (2013), arXiv:1211.3889.
 \bibitem{Darwin1959} C.~Darwin, The gravity field of a particle, Proc.\ R.\ Soc.\ Lond.\ A \textbf{249}, 180 (1959).
 \bibitem{BurtonOsburn2020} Z.~Burton and T.~Osburn, Reissner--Nordstr\"om perturbation framework with gravitational wave applications, arXiv:2010.12984 (2020).
 \bibitem{TWW2019} J.~E.~Thompson, B.~Wardell and B.~F.~Whiting, Gravitational self-force regularization in the Regge--Wheeler and easy gauges, arXiv:1811.04432.
