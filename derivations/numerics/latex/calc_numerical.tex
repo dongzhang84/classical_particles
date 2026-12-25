@@ -1405,41 +1405,232 @@ D\equiv2r_0^2(u^\phi)^2+\big(r_0f'-4f\big)(u^t)^2,
 
 \subsection{数值方法：频域程序推广到偏心率一阶}\label{sec:isco-method}
 
-\paragraph{为什么不直接算偏心轨道。}偏心轨道的标准做法是在时域积分，或在频域对 $(\ell,m,n)$ 三重求和并用扩展齐次解。我们只需要 $O(e)$，可以把第 \ref{sec:circ} 章的圆轨道程序做线性展开：只出现 $n=0$（圆轨道本身，振幅在 $O(e)$ 上不变）和 $n=\pm1$（频率 $\omega_{\pm}=m\Omega\pm\varpi$，$\varpi=\omega_r/u^t_0$ 是坐标时间中的径向频率）。求解器不用改，每个 $(\ell,m)$ 多解两个频率。
+本节是本章的主体。第 \ref{sec:isco-overview} 节说明整体思路，第 \ref{sec:isco-orbitlin}--\ref{sec:isco-low} 节是三项新的方法：源的叠加给出偏心项的振幅，扩展齐次解给出粒子处的场和力，低阶模式拆成准静态的引力部分和辐射的磁偶极。第 \ref{sec:isco-reg}--\ref{sec:isco-cost} 节是正则化、外推和计算量。
 
-\paragraph{轨道的线性化。}$E$、$L$ 在背景阶守恒，所以 \eqref{eq:isco-orbit} 给出（每单位 $e$）
+\subsubsection{整体思路}\label{sec:isco-overview}
+
+偏心轨道上的自力已有三类算法。一是时域积分：在 $(t,r)$ 网格上逐个 $\ell$ 模式求解，Barack 和 Sago 在 Lorenz 规范中用的就是这种方法，需要专门的特征网格程序。二是频域方法：对 $(\ell,m,n)$ 三重求和，每个频率 $\omega_{mn}=m\Omega_\phi+n\Omega_r$ 解一次常微分方程，用扩展齐次解避免 Gibbs 振荡，$n$ 的范围随偏心率增大。三是第一定律：在 Schwarzschild 和 Kerr 中，ISCO 移动可以由圆轨道的红移及其导数算出，完全不用偏心轨道。对耦合的带电问题，这三条路都没有现成的工具：没有耦合的时域程序，也没有耦合的偏心轨道频域程序，第一定律则既没有建立，对方程 B 也不存在。
+
+我们只需要偏心率一阶的自力。在 $O(e)$ 上，偏心轨道的场只有三个频率分量：$n=0$ 的分量就是半径 $r_0$ 上的圆轨道场，它的振幅在 $O(e)$ 上不变，$n=\pm1$ 的分量正比于 $e$，频率为
+\begin{equation}
+\omega_\pm=m\Omega\pm\varpi,\qquad \varpi=\frac{\omega_r}{u^t_0},
+\end{equation}
+$\varpi$ 是坐标时间中的径向频率。所以第 \ref{sec:circ} 章的圆轨道求解器可以原样使用，每个 $(\ell,m)$ 在频率 $m\Omega$ 之外再解 $\omega_+$、$\omega_-$ 两个频率。要新做的是三件事：$n=\pm1$ 的振幅怎样由源算出（第 \ref{sec:isco-src} 节），粒子处的场和力怎样展开到 $O(e)$（第 \ref{sec:isco-force} 节），低阶模式怎样处理（第 \ref{sec:isco-low} 节）。表 \ref{tab:isco-flow} 列出一个半径上的计算流程。
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{0.04\textwidth}p{0.5\textwidth}p{0.36\textwidth}}
+\hline
+步 & 内容 & 程序\\
+\hline
+1 & 检验粒子的轨道数据和 $O(e)$ 振幅：$u^t$、$u^\phi$、$\omega_r$、$\varpi$、$\delta r$、$\delta u^t$、$\delta u^\phi$、$u^r$、$\delta\phi$ & \texttt{ecc\_core.ecc\_orbit}\\
+2 & 每个 $(\ell,m)$，$\ell\le31$：频率 $m\Omega$、$\omega_\pm$ 的四个齐次解，保留 $r_0$ 附近的稠密输出 & \texttt{ecc\_core.ExtMode}\\
+3 & 圆轨道振幅 $C_0$，偏心振幅 $C_{\pm1}$（对源位置求导并叠加） & \texttt{p46\_ecc\_force.mode\_task}\\
+4 & 两侧粒子处的力 $F^r$、$F_t$、$F_\phi$ 的 $F_0$、$F_c$、$F_s$ 三部分 & \texttt{ecc\_force.force}\\
+5 & $\ell=0$、$\ell=1$ 奇宇称的低阶模式 & \texttt{p47\_ecc\_low}、\texttt{p51\_l1odd\_ecc}\\
+6 & 重排为标量调和的 $j$ 模式，拟合 $B$ 并正则化 & \texttt{p46\_ecc\_force.jmodes}、\texttt{p48}\\
+7 & $F^r_0$、$F^r_1$、$F^1_\phi$，自力部分 $S$，正交条件检验 & \texttt{p48\_isco\_point}\\
+8 & 多个半径外推到 ISCO，得到 $\Delta\Omega_{\rm isco}$ & \texttt{p49\_isco\_extrap}\\
+\hline
+\end{tabular}
+\caption{一个半径上 $O(e)$ 自力的计算流程。}
+\label{tab:isco-flow}
+\end{table}
+
+\subsubsection{轨道的线性化}\label{sec:isco-orbitlin}
+
+在背景阶（不计自力），$E$ 和 $L$ 沿偏心轨道守恒，取它们在圆轨道 $r_0$ 上的值即可（$O(e^2)$ 的差别不影响 $O(e)$）。于是 $u^t=(E-qQ/(mr))/f$、$u^\phi=L/r^2$ 只通过 $r_p$ 随时间变化。由 \eqref{eq:isco-orbit}，每单位 $e$，
+\begin{align}
+\delta r&=-r_0\cos\omega_r\tau,\\
+\delta u^t&=\frac{\dd u^t}{\dd r}\bigg|_{E,L}\delta r=\left[\frac{qQ}{mr_0^2f}-\frac{u^tf'}{f}\right]\delta r,\qquad
+\delta u^\phi=-\frac{2u^\phi}{r_0}\,\delta r,\\
+u^r&=\dot r_p=r_0\,\omega_r\sin\omega_r\tau .
+\end{align}
+归一化条件在 $O(e)$ 上自动满足，因为 $(u^r)^2$ 是 $O(e^2)$，而 $E$、$L$ 不变时 $f(u^t)^2-r^2(u^\phi)^2-1$ 的一阶变分就是 $(u^r)^2/f$。坐标时间 $t=u^t_0\tau+O(e)$，所以在 $O(e)$ 的量中可以把 $\omega_r\tau$ 换成 $\varpi t$。方位角满足 $\dd\phi/\dd t=u^\phi/u^t$，它的一阶变分
+\begin{equation}
+\delta\!\left(\frac{u^\phi}{u^t}\right)=\frac{\delta u^\phi}{u^t}-\frac{u^\phi\,\delta u^t}{(u^t)^2}\propto\cos\varpi t
+\quad\Longrightarrow\quad
+\phi_p(t)=\Omega t+\delta\phi_s\sin\varpi t,\qquad
+\delta\phi_s=\frac1\varpi\,\delta\!\left(\frac{u^\phi}{u^t}\right)_c .
+\end{equation}
+$\delta\phi_s$ 正比于 $1/\varpi$，在 ISCO 处（$\varpi\to0$）发散。物理上这是因为 ISCO 附近径向振荡极慢，一个径向周期内方位角的偏离累积得很大。$O(e)$ 展开在 ISCO 处因此失效，计算只能放在 ISCO 外的一串半径上，再外推（第 \ref{sec:isco-extrap} 节）。径向频率 $\omega_r^2=\hat\omega_r^2$ 由 \eqref{eq:isco-wr} 的检验粒子部分给出，在程序中用 $-\dd\mathcal F/\dd r$ 的五点差分计算，与显式式子一致。
+
+\subsubsection{源的叠加与偏心项的振幅}\label{sec:isco-src}
+
+\paragraph{偏心轨道的源。}粒子的应力能张量和电流是
+\begin{equation}
+T^{ab}=\frac{m\,u^au^b}{u^tr^2}\,\delta\big(r-r_p(t)\big)\,\delta(\cos\theta)\,\delta\big(\phi-\phi_p(t)\big),\qquad
+j^a=\frac{q\,u^a}{u^tr^2}\,\delta\big(r-r_p(t)\big)\,\delta(\cos\theta)\,\delta\big(\phi-\phi_p(t)\big).
+\end{equation}
+投影到 $(\ell,m)$ 模式（第 \ref{sec:circ-modes} 节的定义），每个投影都是 $X_k(t)\,\delta(r-r_p(t))\,e^{-{\rm i}m\phi_p(t)}$ 的形式，系数 $X_k$ 由 $u^a(t)$ 和 $r_p(t)$ 决定。圆轨道只有 9 个非零投影。$u^r\neq0$ 时多出 5 个：
 \begin{equation}
 \begin{aligned}
-&\delta r=-r_0\cos\varpi t,\qquad
-\delta u^t=\partial_ru^t\big|_{E,L}\,\delta r,\qquad
-\delta u^\phi=-\frac{2L}{r_0^3}\,\delta r,\\
-&u^r=r_0\,\omega_r\sin\varpi t,\qquad
-\delta\phi=\frac{1}{\varpi}\,\delta\!\left(\frac{u^\phi}{u^t}\right)\sin\varpi t .
+&J^r=\frac{4\pi q\,u^r}{u^tr^2}\,\bar Y,\qquad
+Q^{tr}=\frac{8\pi m\,u^tu^r}{u^tr^2}\,\bar Y,\qquad
+Q^{rr}=\frac{8\pi m\,(u^r)^2}{u^tr^2}\,\bar Y,\\
+&Q^r=\frac{16\pi r^2}{L}\,\frac{m\,u^ru^\phi}{u^tr^2}\,\bar Y_\phi,\qquad
+P^r=\frac{16\pi r^2}{L}\,\frac{m\,u^ru^\phi}{u^tr^2}\,\bar X_\phi,
 \end{aligned}
 \end{equation}
-$\delta\phi$ 正比于 $1/\varpi$，在 ISCO 处发散，所以计算放在 ISCO 外的一串半径上，再外推。
+$L=\ell(\ell+1)$，调和函数在 $(\pi/2,0)$ 取值（\texttt{ecc\_core.src\_general}）。$Q^{rr}$ 是 $O(e^2)$，保留在程序中但不贡献。
 
-\paragraph{源的叠加。}偏心轨道的源是沿 $r_p(t)$ 移动的 $\delta$ 函数，它的每个频率分量是一串位于不同半径 $r_s$ 的 $\delta$ 函数的叠加。对位于 $r_s$、投影系数为 $X$（第 \ref{sec:circ-modes} 节的 14 个投影，加上 $u^r\neq0$ 时出现的 $J^r$、$Q^{tr}$、$Q^{rr}$、$Q^r$、$P^r$）的 $\delta$ 源，频率 $\omega$ 下外侧的振幅由跳跃条件给出：$K(r_s,X)=\mathsf M(r_s)^{-1}\mathbf j(r_s,X)$，$\mathsf M$ 由四个齐次解在 $r_s$ 处的值构成。对一个径向周期做傅里叶平均，
+\paragraph{叠加原理。}频率 $\omega$ 的分量是对一个径向周期 $T_r=2\pi/\varpi$ 的傅里叶平均，
 \begin{equation}
-C_{\pm1}=\tfrac12\Big[\delta r_c\,\partial_{r_s}K+K(\delta X_c)\Big]\pm\tfrac{\rm i}2\Big[K(\delta X_s)-{\rm i}m\,\delta\phi_s\,K\Big],
+S_\omega(r)=\frac1{T_r}\int_0^{T_r}\dd t\;e^{{\rm i}\omega t}\,e^{-{\rm i}m\phi_p(t)}\,X(t)\,\delta\big(r-r_p(t)\big),
+\end{equation}
+它是一串位于不同半径 $r_s=r_p(t)$ 的 $\delta$ 源的叠加，权重为 $e^{{\rm i}\omega t-{\rm i}m\phi_p(t)}X(t)/T_r$。主方程对源是线性的，所以轨道外侧的解是各个 $\delta$ 源的解的同样叠加。对位于 $r_s$、投影系数为 $X$ 的单个 $\delta$ 源，频率 $\omega$ 下的外侧振幅由第 \ref{sec:circ-solve} 节的跳跃条件给出，
+\begin{equation}
+K(r_s,X)=\mathsf M(r_s)^{-1}\,\mathbf j(r_s,X),
+\end{equation}
+$\mathsf M$ 的四列是两个入射解和两个出射解在 $r_s$ 处的 $(\psi_h,\psi_h',\psi_a,\psi_a')$，$\mathbf j$ 是由主方程源的 $\delta$、$\delta'$ 系数算出的跳跃。于是
+\begin{equation}
+C_\omega=\frac1{T_r}\int_0^{T_r}\dd t\;e^{{\rm i}\omega t-{\rm i}m\phi_p(t)}\,K\big(r_p(t),X(t)\big).
+\end{equation}
+要说明的一点是，固定在 $r_s$ 的单个 $\delta$ 源本身不守恒（静止的质点不能有随时间变化的质量），场方程对它没有自洽的解。但主方程的源是投影系数的线性泛函，单个源的“解”只是叠加中的一项，所有项加起来对应守恒的源，所以叠加的结果是正确的。
+
+\paragraph{展开到 $O(e)$。}把 $r_p=r_0+e\,\delta r$、$X=X_0+e(\delta X_c\cos\varpi t+\delta X_s\sin\varpi t)$、$e^{-{\rm i}m\phi_p}=e^{-{\rm i}m\Omega t}(1-{\rm i}me\,\delta\phi_s\sin\varpi t)$ 代入，$K$ 对 $r_s$ 和 $X$ 展开到一阶。$\delta X_c$ 来自 $\delta u^t$、$\delta u^\phi$（$X$ 中显含的 $r$ 已计入对 $r_s$ 的导数），$\delta X_s$ 来自 $u^r$。用
+\begin{equation}
+\frac1{T_r}\int_0^{T_r}e^{{\rm i}n\varpi t}\cos\varpi t\,\dd t=\frac12,\qquad
+\frac1{T_r}\int_0^{T_r}e^{{\rm i}n\varpi t}\sin\varpi t\,\dd t=\frac{{\rm i}n}{2}\qquad(n=\pm1),
+\end{equation}
+得到
+\begin{equation}
+\redbox{C_{\pm1}=\tfrac12\Big[\delta r_c\,\partial_{r_s}K+K(\delta X_c)\Big]\pm\tfrac{\rm i}2\Big[K(\delta X_s)-{\rm i}m\,\delta\phi_s\,K(X_0)\Big]}
 \label{eq:isco-Cn}
 \end{equation}
-所有 $K$ 都在频率 $\omega_\pm$ 处取值，下标 $c$、$s$ 表示 $\cos\varpi t$、$\sin\varpi t$ 的系数。$\partial_{r_s}K$ 用四点中心差分。为此齐次解保留为稠密输出，覆盖 $[r_0-0.02r_0,\ r_0+0.02r_0]$（\texttt{ecc\_core.py}）。源投影的系数函数预先符号化并编译，一次 $K$ 约 10 毫秒。
+所有 $K$ 都在频率 $\omega_\pm$、$r_s=r_0$ 处取值，$\delta r_c=-r_0$。$n=0$ 的振幅是 $K(r_0,X_0)$ 在频率 $m\Omega$ 处的值，即圆轨道振幅，$O(e)$ 修正为零（$\cos$、$\sin$ 的平均为零）。
 
-\paragraph{粒子处的场与力。}扩展齐次解定理保证：轨道两侧的单侧场就是各频率分量的振幅乘以扩展到粒子位置的齐次解。到 $O(e)$，一个 $(\ell,m)$ 模式在粒子处的力由四部分组成：$n=0$ 的场在 $r_p(t)$ 处取值（对半径求导）、四速度变化 $\delta u^t$、$\delta u^\phi$、$u^r$、相位调制 ${\rm i}m\,\delta\phi$，以及 $n=\pm1$ 的场。力用 \eqref{eq:eomC} 的完整形式，包括 $u^r\neq0$ 时投影算子 $P^{ab}=g^{ab}+u^au^b$ 的全部分量，并同时算出 $F^r$、$F_t$、$F_\phi$（\texttt{ecc\_force.py}）。投影算子使每个模式自动满足 $u\cdot F=0$，这同时检验了线性化是否自洽。
+\paragraph{实现。}$\partial_{r_s}K$ 要在 $r_0$ 附近的几个点上计算 $\mathsf M(r_s)$，所以四个齐次解保留为 DOP853 的稠密输出，覆盖 $[r_0-0.02r_0,\ r_0+0.02r_0]$（\texttt{ExtMode}）。$\partial_{r_s}K$ 用四点中心差分，步长 $4\times10^{-4}r_0$（第 \ref{sec:isco-reg} 节）。$K$ 对 $X$ 是线性的，$X$ 对 $u^a$ 至多是二次的，所以 $K(\delta X_c)$、$K(\delta X_s)$ 用 $u^a$ 的中心差分（步长 $10^{-6}$），对二次函数这是精确的。主方程源中各投影的系数函数（第 \ref{sec:circ-modes} 节的 $S$、$Z$）预先用 sympy 化简并编译成数值函数，一次 $K$ 的计算约 10 毫秒。
 
-\paragraph{低阶模式。}$\ell=0$ 和 $\ell=1$ 奇宇称没有主函数，需要单独处理。$\ell=0$ 取 $K=h_{tr}=a_r=0$ 的规范，这时 Einstein 方程的 $tt$、$rr$ 分量和 Gauss 定律都不含时间导数，所以每一时刻的场就是粒子位于 $r_p(t)$、四速度为 $u(t)$ 时的静态解（第 \ref{sec:circ-lowmodes} 节）。外侧只依赖 $E$ 和 $q$，沿轨道不变。内侧是纯规范 $h_{tt}=\alpha(t)f$，它随时间的变化通过 $\partial_th$ 进入力。$\ell=1$ 奇宇称取 $h_r=0$，$t\phi$ 方程同样不含时间导数。令 $h_t=r^2y$，它积分为
+\subsubsection{粒子处的场与力}\label{sec:isco-force}
+
+\paragraph{扩展齐次解。}偏心轨道的场在 $r_{\min}\le r\le r_{\max}$ 之间是有源的，但 Barack、Ori 和 Sago 证明了：轨道外侧（$r>r_p(t)$）每一时刻的场，等于各频率分量的外侧振幅乘以出射齐次解后求和，并且这个和可以一直取到粒子处，内侧同理。所以两侧的单侧场是
+\begin{equation}
+\psi^\pm\big(t,r_p(t)\big)=\sum_nC^\pm_n\,\hat\psi^\pm_{\omega_n}\big(r_p(t)\big)\,e^{-{\rm i}\omega_nt}.
+\end{equation}
+再乘上角向因子
+\begin{equation}
+Y_{\ell m}\big(\tfrac\pi2,\phi_p(t)\big)=Y_{\ell m}\big(\tfrac\pi2,0\big)\,e^{{\rm i}m\phi_p(t)},
+\end{equation}
+第 $n$ 项的时间依赖就是 $e^{-{\rm i}n\varpi t}\,e^{{\rm i}m\,e\,\delta\phi_s\sin\varpi t}$。
+
+\paragraph{力的四部分。}力对场是线性的，对四速度是多项式，还显含半径（Christoffel 符号）。展开到 $O(e)$，一个 $(\ell,m)$ 模式一侧的力写成 $F_0+e(F_c\cos\varpi t+F_s\sin\varpi t)$，其中
+\begin{align}
+F_c&=\delta r_c\,\frac{\dd}{\dd r}F\big[\hat\psi_0\big]_{u_0}+\frac{\partial F}{\partial u^t}\delta u^t_c+\frac{\partial F}{\partial u^\phi}\delta u^\phi_c+F\big[\psi_{+1}\big]+F\big[\psi_{-1}\big],
+\label{eq:isco-Fc}\\
+F_s&=\frac{\partial F}{\partial u^r}u^r_s+{\rm i}m\,\delta\phi_s\,F_0-{\rm i}F\big[\psi_{+1}\big]+{\rm i}F\big[\psi_{-1}\big].
+\label{eq:isco-Fs}
+\end{align}
+第一项是粒子径向移动时，$n=0$ 的场在新位置上的值（沿扩展齐次解对 $r$ 求导，场的分量和 Christoffel 符号都在 $r_p$ 处取值）。第二、三项是四速度的变化。第四项是相位调制。最后两项是 $n=\pm1$ 的场，$e^{\mp{\rm i}\varpi t}=\cos\varpi t\mp{\rm i}\sin\varpi t$ 把它们分到 $\cos$、$\sin$ 两部分。对 $r$ 的导数用四点差分（步长同上），对 $u^a$ 的导数用中心差分。
+
+\paragraph{一般方向的力。}第 \ref{sec:circ} 章只需要 $u^r=0$ 时的 $F^r$。这里要用运动方程 \eqref{eq:eomC} 的完整形式，
+\begin{equation}
+F^a=-m\,P^{ad}\Big(\nabla_ch_{db}-\tfrac12\nabla_dh_{cb}\Big)u^cu^b+q\,g^{ad}f_{db}u^b-q\,P^a{}_e\,h^{ed}F_{db}u^b-\tfrac12q\,h_{uu}F^a{}_du^d,
+\end{equation}
+$P^{ad}=g^{ad}+u^au^d$。$u^r\neq0$ 时投影算子的 $P^{rt}=u^ru^t$、$P^{r\phi}=u^ru^\phi$ 等分量不再为零，$\nabla_ch_{db}$ 中 $c$、$b$ 取 $r$ 的项也出现。对频率 $\omega$、方位数 $m$ 的模式，$\partial_t\to-{\rm i}\omega$，$\partial_\phi\to{\rm i}m$。偶宇称需要 $h_{tt}$、$h_{tr}$、$h_{rr}$、$K$ 及其径向导数（圆轨道不需要 $\partial_rh_{tr}$、$\partial_rh_{rr}$）和电磁的 $a_t$、$a_r$，由主函数按第 \ref{sec:circ-modes} 节的重建公式算出。奇宇称需要 $h_t$、$h_r$、$a_o$ 及其导数。电磁场强为 $f_{rt}=a_t'+{\rm i}\omega a_r$、$f_{t\phi}=-{\rm i}ma_t$、$f_{r\phi}=-{\rm i}ma_r$（偶），$f_{t\phi}=-{\rm i}\omega a_o$、$f_{r\phi}=a_o'$（奇）。程序同时给出 $F^r$、$F_t$、$F_\phi$（\texttt{ecc\_force.force}）。$u^r=0$ 时它的 $F^r$ 与第 \ref{sec:circ-Fr} 节的程序完全相同。
+
+\paragraph{正交性作为检验。}投影算子使每个模式、每一时刻都满足 $u\cdot F=0$。在 $O(e)$ 上这要求 \eqref{eq:isco-Fc}、\eqref{eq:isco-Fs} 的各部分与 $F_0$ 之间满足 \eqref{eq:isco-orth} 那样的关系，只有线性化的每一项（场、四速度、相位、位置）都处理一致时才成立。它因此是对展开的一个整体检验。正则化后的总力满足 \eqref{eq:isco-orth}，残差在 $10^{-11}$ 量级。
+
+\paragraph{$m$ 求和与 $j$ 模式。}实场要求 $(\ell,-m)$ 模式是 $(\ell,m)$ 模式的复共轭，所以只算 $m\ge0$，$m>0$ 取两倍实部。$m=0$ 时 $n=\pm1$ 两项本身互为共轭，结果自动是实数。奇宇称的角向因子 $D_{\ell m}=\sin\theta\,\partial_\theta Y_{\ell m}$ 按第 \ref{sec:circ-Fr} 节重排成标量调和的 $j$ 模式，正则化在 $j$ 模式上进行。
+
+\subsubsection{低阶模式}\label{sec:isco-low}
+
+$\ell=0$ 和 $\ell=1$ 奇宇称（$m=0$）没有主函数。第 \ref{sec:circ-lowmodes} 节在圆轨道上用静态方程处理它们。在偏心轨道上它们随时间变化，需要重新考虑。$\ell=1$ 偶宇称（$m=\pm1$）由主函数给出，$\ell=1$、$m=0$ 偶宇称的源在赤道面上为零。
+
+\paragraph{$\ell=0$：准静态。}取规范 $K=h_{tr}=a_r=0$，未知量是 $H_{tt}$、$H_{rr}$、$a_t$（$Y_{00}$ 的系数）。Einstein 方程的 $tt$ 分量（Hamilton 约束）只含 $H_{rr}'$、$H_{rr}$、$H_{tt}$、$a_t'$，$rr$ 分量只含 $H_{tt}'$、$H_{rr}$、$H_{tt}$、$a_t'$，Gauss 定律只含 $a_t''$、$a_t'$ 和度规分量，三者在这个规范中都不含时间导数（含时间导数的项是 $\partial_tK$、$\partial_th_{tr}$、$\partial_ta_r$，都已设为零）。所以每一时刻的场就是粒子位于 $r_p(t)$、四速度为 $u(t)$ 时的静态解。外侧是质量和电荷的改变 $\delta M$、$\delta Q$，它们正比于 $E$ 和 $q$，沿轨道不变。内侧是纯规范：$H_{tt}=\alpha(t)f$ 是时间的重新标度，$a_t=c(t)+\alpha(t)Q/(2r)$ 是标度对背景势的作用加上一个常数势。$\alpha(t)$、$c(t)$ 由跳跃条件 $[H_{rr}]=r_pS_{Q_{tt}}/f$、$[H_{tt}]=0$、$[a_t]=0$ 和 Gauss 定律的跳跃确定，与第 \ref{sec:circ-lowmodes} 节的公式相同，只是参数换成瞬时值。$tr$、$\theta\theta$ 分量和 Maxwell 方程的 $r$ 分量由守恒律自动满足。内侧的场随时间变化，力中的 $\partial_th_{tt}=\dot\alpha f$ 由链式法则给出，$\dot\alpha=-e\varpi\,(\partial\alpha/\partial p)\cdot p_c\sin\varpi t$，$p=(r_p,u^t,u^\phi)$，$p_c$ 是它们的 $\cos$ 振幅（\texttt{p47\_ecc\_low.py}）。
+
+\paragraph{$\ell=1$ 奇宇称：电磁部分解耦。}奇宇称的电磁主方程是
+\begin{equation}
+f(fa')'+\big(\omega^2+\sigma\big)a+\gamma_{\rm c}\,h=-fJ^\flat,\qquad
+\gamma_{\rm c}=\frac{fQ(\ell+2)(\ell-1)}{2r^3},
+\end{equation}
+$h$ 是引力主函数。$\ell=1$ 时耦合系数 $\gamma_{\rm c}=0$，电磁主函数自成一个方程，
+\begin{equation}
+f(fa_o')'+\Big(\omega^2-\frac{f(2r^2+4Q^2)}{r^4}\Big)a_o=-fJ^\flat\,\delta(r-r_s)\quad(\text{方程 C}),
+\end{equation}
+方程 B 中势为 $-2f/r^2$。$\omega=\pm\varpi\neq0$ 时这是一个真实辐射的磁偶极：轨道半径和角速度的振荡使小天体的磁偶极矩 $\propto qr_p^2\dot\phi_p$ 振荡。$n=\pm1$ 的 $a_o$ 按出射、入射条件求解，振幅仍用 \eqref{eq:isco-Cn}（$m=0$，没有相位项，$J^\flat$ 与 $u^r$ 无关）。$n=0$ 的部分用第 \ref{sec:circ-lowmodes} 节的静态耦合解。
+
+\paragraph{$\ell=1$ 奇宇称：引力部分由约束积分。}取规范 $h_r=0$，Einstein 方程的 $t\phi$ 分量是
+\begin{equation}
+h_t''-\frac{2h_t}{r^2}+\frac{4Q\,a_o'}{r^2}=S_{P_t}\,\delta(r-r_p),
+\end{equation}
+它不含时间导数。令 $h_t=r^2y$，则 $h_t''-2h_t/r^2=(r^4y')'/r^2$，上式积分为
 \begin{equation}
 r^4y'=-4Q\,a_o+C,
 \label{eq:isco-l1}
 \end{equation}
-$C$ 内外各为常数，跳跃 $\Delta C=r_p^2[h_t']$ 沿轨道不变，$r\phi$ 方程保证 $C$ 不随时间变化（场与黑洞的总角动量守恒）。电磁部分 $a_o$ 在 $\omega\neq0$ 时与引力解耦，因为奇宇称主方程中电磁对引力的耦合系数正比于 $(\ell+2)(\ell-1)$。所以 $n=\pm1$ 的 $a_o$ 是一个真实辐射的磁偶极，按出射、入射条件单独求解，$n=0$ 用静态耦合解。$h_t$ 由 \eqref{eq:isco-l1} 对 $a_o$ 积分得到，内侧的刚性转动常数由 $y$ 在运动的粒子处连续确定（\texttt{p47\_ecc\_low.py}、\texttt{p51\_l1odd\_ecc.py}）。第一次实现时漏了这个连续条件，内侧 $F^r$ 的 $O(e)$ 部分与纯引力的准静态结果差 4 倍，加上之后一致到 $10^{-6}$。
+$C$ 在粒子内外各为常数，跳跃 $\Delta C=r_p^2[h_t']=r_p^2S_{P_t}$ 正比于小天体的角动量 $L$，沿轨道不变。$r\phi$ 分量是 $\partial_t(r^4y'+4Qa_o)$ 与源的关系，在真空中给出 $\dot C=0$，即场与黑洞的总角动量守恒。内侧的 $C$ 按第 \ref{sec:circ-lowmodes} 节的约定取黑洞 Komar 角动量为零。于是外侧
+\begin{equation}
+y_{\rm out}(t,r)=-\int_r^\infty\frac{-4Q\,a_o^+(t,r')+C_{\rm out}}{r'^4}\,\dd r',
+\end{equation}
+其中 $n=\pm1$ 部分的积分沿出射解进行（它在大 $r$ 处振荡，被 $1/r'^4$ 压低，积分到 $\varpi$ 对应的外边界即可）。内侧的 $y$ 由 $y$ 在运动的粒子处连续确定，$y_{\rm in}(t,r_p)=y_{\rm out}(t,r_p)$。这个连续条件意味着内侧的刚性转动常数随粒子移动而调整：粒子外移 $\delta r$ 时，内侧的 $y$ 比静态解多出 $\delta r\,\Delta C/r_0^4$，内侧 $h_t$ 的时间导数多出 $\dot r_p\,\Delta C/r_p^2$。第一次实现时漏了这一项，内侧 $F^r$ 的 $O(e)$ 部分与纯引力的准静态结果差 4 倍，补上后一致到 $10^{-6}$（\texttt{p51\_l1odd\_ecc.py}）。
 
-\paragraph{正则化。}$O(e)$ 的每一部分都按第 \ref{sec:circ-Fr} 节的做法，在标量调和的 $j$ 模式上拟合大 $j$ 常数 $B$ 并减去。耗散部分（$F^r$ 的 $\sin$ 项、$F_t$ 和 $F_\phi$ 的 $\cos$ 项）指数收敛，拟合出的 $B$ 为零。保守部分（$F^r$ 的 $\cos$ 项、$F_t$ 和 $F_\phi$ 的 $\sin$ 项）趋于常数，按 $1/[(2j-1)(2j+3)]$ 的规律逼近，拟合稳定在 $10^{-7}$。有一个数值细节：对半径求导的步长起初取 $2\times10^{-3}r_0$，高 $j$ 模式在粒子附近变化快，本应与 $j$ 无关的单侧跳跃项在 $j=30$ 时漂移了 $10^{-6}$，$F^r_1$ 因此有 $3\times10^{-3}$ 的误差。步长改为 $4\times10^{-4}r_0$ 后，再减小到 $1.5\times10^{-4}r_0$，结果只变 $4\times10^{-6}$。
+\paragraph{两项检验。}$n=0$ 部分在三组带电参数（方程 B、C）上与第 \ref{sec:circ-lowmodes} 节的静态结果逐位一致。$Q=q=0$ 时上面的做法与直接的准静态处理（内侧 $h_t=c(t)r^2$，$c(t)$ 由瞬时的跳跃条件给出）一致到 $10^{-6}$。
 
-\paragraph{外推到 ISCO。}$\delta\phi\propto1/\varpi$，ISCO 处不能直接算。我们在 $r_c+0.05$、$0.1$、$0.2$、$0.4$、$0.8M$ 五个半径上算出 $S$ 和 $F^r_0$，用多项式外推到 $r_c$ 后代入 \eqref{eq:isco-shift}。$\Delta\Omega_{\rm isco}$ 对 $S$ 非常敏感（Schwarzschild 中 $\partial(\Delta\Omega/\Omega)/\partial S=162$），所以外推的多项式次数取 3，误差估计取 2 次与 3 次之差。
+\subsubsection{正则化与收敛}\label{sec:isco-reg}
 
-\paragraph{计算量。}$j\le30$，每个半径 Schwarzschild 约 80 秒，带电时方程 B 约 1 分钟，方程 C 约 8 分钟（4 核）。9 组参数、两种方程、每组 5 个半径共 90 个点，约 7 小时（\texttt{p52\_isco\_scan.py}）。
+$O(e)$ 的 9 个量（$F^r$、$F_t$、$F_\phi$ 各有 $F_0$、$F_c$、$F_s$）都在 $j$ 模式上按第 \ref{sec:circ-Fr} 节的办法正则化：对两侧的平均拟合 $F_j=B+\sum_kc_k/[(2j-1)(2j+3)\cdots]$，减去 $B$ 后求和，尾项解析补上。时间反演对称决定了哪些部分需要正则化。保守部分（$F^r$ 的 $F_0$ 和 $F_c$，$F_t$、$F_\phi$ 的 $F_s$）的 $j$ 模式趋于非零常数，按 $1/[(2j-1)(2j+3)]$ 的规律逼近。耗散部分（$F^r$ 的 $F_s$，$F_t$、$F_\phi$ 的 $F_0$、$F_c$）指数衰减，拟合出的 $B$ 在 $10^{-12}$ 以下。$r_0=8M$ 时（Schwarzschild，$\ell\ge1$ 的部分），$j=2,10,20,30$ 的 $F^r_c$ 依次为 $-5.14\times10^{-3}$、$-1.039\times10^{-2}$、$-1.041\times10^{-2}$、$-1.041\times10^{-2}$，而 $F^r_s$ 依次为 $8.1\times10^{-4}$、$7.7\times10^{-9}$、$2\times10^{-16}$、$1\times10^{-14}$。两种拟合（窗口 $j\in[16,30]$ 三项、$[20,30]$ 两项）的差别：$F^r_0$ 约 $2\times10^{-8}$，$F^r_1$ 约 $10^{-7}$ 到 $2\times10^{-6}$，$F^1_\phi$ 约 $10^{-6}$。
+
+\paragraph{求导步长。}对半径的差分步长 $h$ 起初取 $2\times10^{-3}r_0$。检验发现，本应与 $j$ 无关的单侧跳跃项 $(F^+_j-F^-_j)/[2(2j+1)]$ 在 $j=5$ 到 $25$ 之间漂移了 $10^{-6}$，$F_\phi$ 本应为零的跳跃项随 $j$ 增大到 $6\times10^{-9}$。原因是高 $j$ 模式在粒子附近按 $(r/r_0)^{\pm j}$ 变化，四点差分的截断误差约 $(hj/r_0)^4$。缩小步长后：
+
+\begin{center}
+\small
+\begin{tabular}{cccc}
+\hline
+$h/r_0$ & $F^r_c$（$\ell\ge1$） & $F_{\phi,s}$（$\ell\ge1$） & 跳跃项漂移\\
+\hline
+$2\times10^{-3}$ & $-3.6694963\times10^{-2}$ & $2.3111680\times10^{-2}$ & $10^{-6}$\\
+$4\times10^{-4}$ & $-3.6594851\times10^{-2}$ & $2.3132481\times10^{-2}$ & $10^{-10}$\\
+$1.5\times10^{-4}$ & $-3.6594707\times10^{-2}$ & $2.3132546\times10^{-2}$ & $10^{-10}$\\
+\hline
+\end{tabular}
+\end{center}
+原步长带来 $3\times10^{-3}$ 的误差，后两种步长只差 $4\times10^{-6}$，此后取 $h=4\times10^{-4}r_0$。
+
+\subsubsection{外推到 ISCO}\label{sec:isco-extrap}
+
+$\delta\phi_s\propto1/\varpi$，ISCO 处不能直接计算。在 ISCO 外的若干半径上算出 $S(r_0)$ 和 $F^r_0(r_0)$，用多项式外推到 $r_c$，再代入 \eqref{eq:isco-shift}。$\Delta\Omega_{\rm isco}$ 对 $S$ 非常敏感：Schwarzschild 中 $\hat\omega_r^{2\prime}(6M)=1/648$，所以 $\partial(\Delta\Omega/\Omega)/\partial S=162$，$S$ 差 $10^{-5}$，结果就差 $1.6\times10^{-3}$。外推必须用靠近 ISCO 的点。
+
+Schwarzschild 中各半径的数据如下（$\epsilon=1$，$M=1$）。
+
+\begin{center}
+\footnotesize
+\begin{tabular}{cccccc}
+\hline
+$r_0$ & $F^r_0$ & $F^r_1$ & $F^1_\phi$ & $S$ & 拟合差\\
+\hline
+6.05 & $-4.616845\times10^{-2}$ & $-1.167925\times10^{-1}$ & $-6.385162\times10^{-1}$ & $-2.252471\times10^{-3}$ & $2\times10^{-6}$\\
+6.1 & $-4.522087\times10^{-2}$ & $-1.144955\times10^{-1}$ & $-6.184266\times10^{-1}$ & $-2.131283\times10^{-3}$ & $1\times10^{-6}$\\
+6.15 & $-4.430203\times10^{-2}$ & $-1.122595\times10^{-1}$ & $-5.994007\times10^{-1}$ & $-2.016077\times10^{-3}$ & $1\times10^{-6}$\\
+6.2 & $-4.341076\times10^{-2}$ & $-1.100838\times10^{-1}$ & $-5.814571\times10^{-1}$ & $-1.906523\times10^{-3}$ & $1\times10^{-6}$\\
+6.3 & $-4.170660\times10^{-2}$ & $-1.059034\times10^{-1}$ & $-5.485976\times10^{-1}$ & $-1.702796\times10^{-3}$ & $1\times10^{-6}$\\
+6.45 & $-3.933142\times10^{-2}$ & $-1.000363\times10^{-1}$ & $-5.060319\times10^{-1}$ & $-1.432220\times10^{-3}$ & $9\times10^{-7}$\\
+6.6 & $-3.715221\times10^{-2}$ & $-9.461314\times10^{-2}$ & $-4.700174\times10^{-1}$ & $-1.198909\times10^{-3}$ & $8\times10^{-7}$\\
+7 & $-3.214806\times10^{-2}$ & $-8.202472\times10^{-2}$ & $-3.981895\times10^{-1}$ & $-7.211397\times10^{-4}$ & $4\times10^{-7}$\\
+8 & $-2.328737\times10^{-2}$ & $-5.932372\times10^{-2}$ & $-3.037581\times10^{-1}$ & $-9.760173\times10^{-5}$ & $1\times10^{-7}$\\
+\hline
+\end{tabular}
+\end{center}
+“拟合差”是 $F^r_1$ 两种拟合的差。这些是 Regge--Wheeler 规范（低阶模式按第 \ref{sec:isco-low} 节）中的值，与 Barack--Sago 的 Lorenz 规范值（$6M$ 处 $F^r_0=0.0245$、$F^r_1=0.0621$、$F^1_\phi=-1.07$）不同，因为它们依赖规范。用不同的点集和多项式次数外推，$\Delta\Omega_{\rm isco}/\Omega_{\rm isco}$ 为
+
+\begin{center}
+\small
+\begin{tabular}{cccc}
+\hline
+点集 & 2 次 & 3 次 & 4 次\\
+\hline
+$6.05$--$8M$（9 点） & 0.2559 & 0.2515 & 0.2510\\
+$6.05$--$7M$（8 点） & 0.2525 & 0.2511 & 0.2510\\
+$6.05$--$6.45M$（6 点） & 0.2513 & 0.2509 & 0.2509\\
+\hline
+\end{tabular}
+\end{center}
+点集越靠近 ISCO、次数越高，结果越稳定，3 次和 4 次多项式在三种点集上都落在 $0.2509$--$0.2515$。带电情形每组只算 5 个半径 $r_c+0.05$、$0.1$、$0.2$、$0.4$、$0.8M$，取 3 次多项式，误差估计取 2 次与 3 次之差（表 \ref{tab:isco} 中不超过 $1\%$）。
+
+\subsubsection{计算量与程序}\label{sec:isco-cost}
+
+$j\le30$（$\ell\le31$），每个半径约 530 个 $(\ell,m)$ 模式，每个模式解三个频率。4 核并行时，Schwarzschild 每个半径约 80 秒，带电时方程 B 约 1 分钟，方程 C 约 8 分钟（耦合的 $2\times2$ 主方程，且偏心项要多次求 $K$）。$\varpi$ 小时 $m=0$ 模式的出射解要从 $30/\varpi$ 处积分进来，靠近 ISCO 时这部分最慢。本章共计算 Schwarzschild 13 个半径、Smith--Will 检验 2 个半径，以及带电扫描 90 个点（9 组参数、两种方程、各 5 个半径），扫描用时约 7 小时（\texttt{p52\_isco\_scan.py}）。所用程序：\texttt{p45\_isco\_formula.py}（ISCO 条件的符号推导和系数）、\texttt{ecc\_core.py}（轨道线性化、源投影、扩展齐次解、$K$）、\texttt{ecc\_force.py}（场分量和一般方向的力）、\texttt{p46\_ecc\_force.py}（$\ell\ge1$ 模式的 $O(e)$ 力和 $j$ 模式）、\texttt{p47\_ecc\_low.py}（$\ell=0$）、\texttt{p51\_l1odd\_ecc.py}（$\ell=1$ 奇宇称）、\texttt{p48\_isco\_point.py}（一个半径的完整计算）、\texttt{p49\_isco\_extrap.py}（外推）、\texttt{p50\_periastron.py}（近日点进动）、\texttt{p53\_isco\_table\_fig.py}（表和图）。
 
 \subsection{检验}\label{sec:isco-checks}
 
