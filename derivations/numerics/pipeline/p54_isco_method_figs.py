@@ -23,13 +23,15 @@ if 'conv' in what:
             v = {int(j): 0.5*(x['+'] + x['-']) for j, x in d[key][p].items()}
             jm = max(v)
             R, B, coef = P.regularize(v, jm, jm - 14, 3)
+            if ls == '--':
+                B = 0.0          # dissipative parts are not regularized (B = 0)
             js = np.arange(2, jm + 1)
             y = np.array([abs(v[j] - B) for j in js])
             ax.semilogy(js, np.maximum(y, 1e-17), ls, color=col, lw=1.5, label=lab)
         ax.set_title(title, fontsize=8.5)
         ax.set_xlabel(r'$j$')
     axs[0].set_ylabel(r'$|F_j-B|$')
-    axs[0].legend(fontsize=7, frameon=False, loc='lower left')
+    axs[0].legend(fontsize=7, frameon=False, loc='center right', bbox_to_anchor=(1.0, 0.55))
     fig.savefig('../latex/figures/isco_conv.pdf'); fig.savefig('../latex/figures/isco_conv.png', dpi=150)
     print('conv written')
 

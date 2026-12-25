@@ -1572,6 +1572,15 @@ y_{\rm out}(t,r)=-\int_r^\infty\frac{-4Q\,a_o^+(t,r')+C_{\rm out}}{r'^4}\,\dd r'
 
 $O(e)$ 的 9 个量（$F^r$、$F_t$、$F_\phi$ 各有 $F_0$、$F_c$、$F_s$）都在 $j$ 模式上按第 \ref{sec:circ-Fr} 节的办法正则化：对两侧的平均拟合 $F_j=B+\sum_kc_k/[(2j-1)(2j+3)\cdots]$，减去 $B$ 后求和，尾项解析补上。时间反演对称决定了哪些部分需要正则化。保守部分（$F^r$ 的 $F_0$ 和 $F_c$，$F_t$、$F_\phi$ 的 $F_s$）的 $j$ 模式趋于非零常数，按 $1/[(2j-1)(2j+3)]$ 的规律逼近。耗散部分（$F^r$ 的 $F_s$，$F_t$、$F_\phi$ 的 $F_0$、$F_c$）指数衰减，拟合出的 $B$ 在 $10^{-12}$ 以下。$r_0=8M$ 时（Schwarzschild，$\ell\ge1$ 的部分），$j=2,10,20,30$ 的 $F^r_c$ 依次为 $-5.14\times10^{-3}$、$-1.039\times10^{-2}$、$-1.041\times10^{-2}$、$-1.041\times10^{-2}$，而 $F^r_s$ 依次为 $8.1\times10^{-4}$、$7.7\times10^{-9}$、$2\times10^{-16}$、$1\times10^{-14}$。两种拟合（窗口 $j\in[16,30]$ 三项、$[20,30]$ 两项）的差别：$F^r_0$ 约 $2\times10^{-8}$，$F^r_1$ 约 $10^{-7}$ 到 $2\times10^{-6}$，$F^1_\phi$ 约 $10^{-6}$。
 
+图 \ref{fig:isco-conv} 显示了两种行为：保守部分减去 $B$ 后按 $j^{-2}$ 衰减，耗散部分直接指数衰减。带电情形耗散部分在 $10^{-11}$--$10^{-12}$ 停住，这是耦合求解器的数值精度底限，比保守部分小 6 个量级以上。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/isco_conv.pdf}
+\caption{$O(e)$ 自力的 $j$ 模式收敛（$\ell\ge1$ 部分，两侧平均）。实线：保守部分 $F^r_c$、$F_{\phi,s}$，减去拟合的常数 $B$。虚线：耗散部分 $F^r_s$、$F_{\phi,c}$，不需要正则化（$B=0$）。左：Schwarzschild，$r_0=6.3M$。右：$Q/M=0.6$、$q/m=0.5$、方程 C，$r_0=r_c+0.2M$。}
+\label{fig:isco-conv}
+\end{figure}
+
 \paragraph{求导步长。}对半径的差分步长 $h$ 起初取 $2\times10^{-3}r_0$。检验发现，本应与 $j$ 无关的单侧跳跃项 $(F^+_j-F^-_j)/[2(2j+1)]$ 在 $j=5$ 到 $25$ 之间漂移了 $10^{-6}$，$F_\phi$ 本应为零的跳跃项随 $j$ 增大到 $6\times10^{-9}$。原因是高 $j$ 模式在粒子附近按 $(r/r_0)^{\pm j}$ 变化，四点差分的截断误差约 $(hj/r_0)^4$。缩小步长后：
 
 \begin{center}
@@ -1626,7 +1635,14 @@ $6.05$--$6.45M$（6 点） & 0.2513 & 0.2509 & 0.2509\\
 \hline
 \end{tabular}
 \end{center}
-点集越靠近 ISCO、次数越高，结果越稳定，3 次和 4 次多项式在三种点集上都落在 $0.2509$--$0.2515$。带电情形每组只算 5 个半径 $r_c+0.05$、$0.1$、$0.2$、$0.4$、$0.8M$，取 3 次多项式，误差估计取 2 次与 3 次之差（表 \ref{tab:isco} 中不超过 $1\%$）。
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/isco_extrap.pdf}
+\caption{自力部分 $S(r_0)=\alpha F^r_0+\beta F^r_1+\gamma F^1_\phi$ 外推到检验粒子的 ISCO（竖线）。左：Schwarzschild，9 个半径，2 次（点线）和 3 次（实线）多项式。右：$Q/M=0.6$、$q/m=0.5$，方程 B（橙）和 C（蓝）各 5 个半径，3 次多项式。}
+\label{fig:isco-extrap}
+\end{figure}
+
+图 \ref{fig:isco-extrap} 左栏显示，离 ISCO 越近 2 次与 3 次拟合越一致，远处的点会把 2 次拟合带偏。右栏中方程 B 与 C 的 $S$ 符号相反（C 为负、B 为正），所以按 \eqref{eq:isco-shift}，两种方程给出的 ISCO 半径朝相反方向移动。点集越靠近 ISCO、次数越高，结果越稳定，3 次和 4 次多项式在三种点集上都落在 $0.2509$--$0.2515$。带电情形每组只算 5 个半径 $r_c+0.05$、$0.1$、$0.2$、$0.4$、$0.8M$，取 3 次多项式，误差估计取 2 次与 3 次之差（表 \ref{tab:isco} 中不超过 $1\%$）。
 
 \subsubsection{计算量与程序}\label{sec:isco-cost}
 
