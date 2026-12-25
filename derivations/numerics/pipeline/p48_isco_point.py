@@ -48,6 +48,6 @@ if __name__ == '__main__':
     print(f"{model} Q={Q} r0={r0} q/m={qm}: F0 = {R['F0']:.10e}  F1 = {R['F1']:.10e}  Fph1 = {R['Fph1']:.10e}  "
           f"S = {R['S']:.10e}  (w_r0^2 = {R['wr2']:.6e}), orthogonality {R['orth']:.1e}, {R['time']:.0f} s", flush=True)
     print('   spreads:', {k: f'{v:.1e}' for k, v in R['spreads'].items() if k in ('Fr0', 'Frc', 'Fphs')}, flush=True)
-    fn = 'isco_points.json'
+    fn = os.environ.get('ISCO_OUT', 'isco_points.json')   # far radii for figures go to a separate file
     data = json.load(open(fn)) if os.path.exists(fn) else []
     data.append(R); json.dump(data, open(fn, 'w'), indent=1)
