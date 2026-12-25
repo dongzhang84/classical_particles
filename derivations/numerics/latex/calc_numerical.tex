@@ -1654,18 +1654,14 @@ $j\le30$（$\ell\le31$），每个半径约 530 个 $(\ell,m)$ 模式，每个�
 
 \subsubsection{检验一：偏心项的振幅}\label{sec:isco-check1}
 
-\textbf{为什么要检验：振幅公式 \eqref{eq:isco-Cn} 是本章新推出的，它把“对源位置求导、对四速度求导、相位调制、傅里叶平均”合在一个式子里，任何一项的符号或因子错了，后面的一切都错。}
-
-\textbf{检验类型：自洽检验，与自己的另一种算法比较。}
-
-\textbf{比较什么：}不做线性展开，直接对一条有限偏心率的精确测地线做傅里叶积分，得到 $n=\pm1$ 的振幅，与线性化公式比较。Schwarzschild 偏心测地线用 Darwin 参数化 \cite{Darwin1959}：$r=p/(1+e\cos\chi)$，
+\textbf{振幅公式 \eqref{eq:isco-Cn} 是本章新推出的，它把对源位置求导、对四速度求导、相位调制和傅里叶平均合在一个式子里，任何一项的符号或因子错了，后面的一切都会错，所以要先单独核对它。}这是一项自洽检验，不依赖外部答案。我们不做线性展开，直接对一条有限偏心率的精确测地线做傅里叶积分，得到 $n=\pm1$ 的振幅，与线性化公式比较。Schwarzschild 偏心测地线用 Darwin 参数化 \cite{Darwin1959}：$r=p/(1+e\cos\chi)$，
 \begin{equation}
 \frac{\dd t}{\dd\chi}=\frac{p^2\sqrt{(p-2-2e)(p-2+2e)}}{(p-2-2e\cos\chi)(1+e\cos\chi)^2\sqrt{p-6-2e\cos\chi}},\qquad
 \frac{\dd\phi}{\dd\chi}=\sqrt{\frac{p}{p-6-2e\cos\chi}},
 \end{equation}
 $E^2=(p-2-2e)(p-2+2e)/[p(p-3-e^2)]$，$L^2=p^2/(p-3-e^2)$（$M=1$）。$t(\chi)$、$\phi(\chi)$ 用自适应求积（相对容差 $10^{-13}$），由此得到精确的 $\Omega_r$、$\Omega_\phi$。在 $\chi\in[0,2\pi]$ 上取 3000 个点，每点用精确的 $r_p$、$u^t$、$u^r$、$u^\phi$ 算 $K(r_p,X)$，对 $C_\omega=T_r^{-1}\int\dd t\,e^{{\rm i}\omega t-{\rm i}m\phi_p}K$ 做梯形积分（被积函数是 $\chi$ 的光滑周期函数，梯形积分指数收敛）。取 $p=8M$、$e=10^{-4}$（\texttt{p55\_check\_amp\_brute.py}）。
 
-\textbf{结论：对。}引力主函数振幅 $C^+_{\pm1}$ 的第一分量：
+两种算法的结果一致，下表列出引力主函数振幅 $C^+_{\pm1}$ 的第一分量。
 
 \begin{center}
 \small
@@ -1687,37 +1683,25 @@ $(3,3,-1)$ & $\phantom{-}0.076358+0.100797\,{\rm i}$ & $\phantom{-}0.076358+0.10
 
 \subsubsection{检验二：粒子处的力}\label{sec:isco-check2}
 
-\textbf{为什么要检验：检验一只确认了振幅。粒子处的力 \eqref{eq:isco-Fc}、\eqref{eq:isco-Fs} 由四部分组成（径向位移、四速度变化、相位调制、$n=\pm1$ 的场），漏掉一部分或弄错一个符号，振幅对了力仍然会错。}
+\textbf{检验一只确认了振幅。粒子处的力 \eqref{eq:isco-Fc}、\eqref{eq:isco-Fs} 由径向位移、四速度变化、相位调制和 $n=\pm1$ 的场四部分组成，漏掉一部分或弄错一个符号，振幅对了力仍然会错，所以力的展开也要单独核对。}这同样是自洽检验。我们用检验一直接积分得到的振幅 $C_{-1}$、$C_0$、$C_{+1}$（$e=2\times10^{-4}$），在若干时刻 $t$ 把三个频率的场在精确的 $r_p(t)$ 处求和，乘上相位 $e^{-{\rm i}\omega_nt+{\rm i}m\phi_p(t)}$，用精确的 $u^a(t)$ 直接算出一侧的力，不经过任何对 $r$、$u^a$ 或相位的展开，再与线性化的 $F_0+e(F_c\cos\varpi t+F_s\sin\varpi t)$ 比较（\texttt{p56\_check\_force\_brute.py}）。另外，每个半径正则化后的总力都检验正交条件 \eqref{eq:isco-orth}。
 
-\textbf{检验类型：自洽检验，与自己的另一种算法比较。}
-
-\textbf{比较什么：}用检验一直接积分得到的振幅 $C_{-1}$、$C_0$、$C_{+1}$（$e=2\times10^{-4}$），在若干时刻 $t$ 把三个频率的场在精确的 $r_p(t)$ 处求和，乘上相位 $e^{-{\rm i}\omega_nt+{\rm i}m\phi_p(t)}$，用精确的 $u^a(t)$ 直接算出一侧的力，不经过任何对 $r$、$u^a$ 或相位的展开，再与线性化的 $F_0+e(F_c\cos\varpi t+F_s\sin\varpi t)$ 比较（\texttt{p56\_check\_force\_brute.py}）。另外，每个半径正则化后的总力都检验正交条件 \eqref{eq:isco-orth}。
-
-\textbf{结论：对。}在 $\varpi t=0.628$、$1.571$、$2.304$ 三个时刻，$(\ell,m)=(2,2)$、$(2,0)$、$(3,2)$ 两侧的 $F^r$、$F_\phi$，$O(e)$ 部分的直接值与线性化值相差 $10^{-3}$ 到 $10^{-4}$（相对），正是 $O(e)$ 余项的大小。例如 $(2,2)$ 外侧在 $\varpi t=0.628$ 处，$F^r$ 的 $O(e)$ 部分直接为 $-0.067097+0.006599\,{\rm i}$，线性化为 $-0.067127+0.006558\,{\rm i}$。$(2,0)$ 内侧，直接为 $-0.125739$，线性化为 $-0.125740$。正交条件在全部 105 个点上成立：Schwarzschild 残差中位数 $2\times10^{-11}$，带电方程 B 为 $1\times10^{-11}$，方程 C 为 $6\times10^{-11}$，最大不超过 $6\times10^{-10}$。
+两者一致。在 $\varpi t=0.628$、$1.571$、$2.304$ 三个时刻，$(\ell,m)=(2,2)$、$(2,0)$、$(3,2)$ 两侧的 $F^r$、$F_\phi$，$O(e)$ 部分的直接值与线性化值相差 $10^{-3}$ 到 $10^{-4}$（相对），正是 $O(e)$ 余项的大小。例如 $(2,2)$ 外侧在 $\varpi t=0.628$ 处，$F^r$ 的 $O(e)$ 部分直接为 $-0.067097+0.006599\,{\rm i}$，线性化为 $-0.067127+0.006558\,{\rm i}$。$(2,0)$ 内侧，直接为 $-0.125739$，线性化为 $-0.125740$。正交条件在全部 105 个点上成立：Schwarzschild 残差中位数 $2\times10^{-11}$，带电方程 B 为 $1\times10^{-11}$，方程 C 为 $6\times10^{-11}$，最大不超过 $6\times10^{-10}$。
 
 \subsubsection{检验三：Schwarzschild 的 ISCO 频率移动}\label{sec:isco-check3}
 
-\textbf{为什么要检验：检验一、二只核对了线性展开。低阶模式、正则化、外推和 ISCO 公式 \eqref{eq:isco-shift} 都没有被检验到。只有算出一个别人算过的最终结果，才能确认整条计算链是对的。}
-
-\textbf{检验类型：与文献比较。}
-
-\textbf{跟谁比较、比较什么：}Barack 和 Sago 2009 \cite{BarackSago2009} 用小偏心轨道上的引力自力，在 Lorenz 规范中算出 Schwarzschild 的 ISCO 频率移动 $\Delta\Omega_{\rm isco}/\Omega_{\rm isco}=0.4870\,\epsilon$，此后的改进值为 $0.4869\pm0.0004$。这个值用的是 Lorenz 规范的时间坐标。Damour 2010 \cite{Damour2010} 指出，Lorenz 规范的单极子在无穷远不趋于零，$h_{tt}\to-2\alpha$，$\alpha=mE/[r_0(1-2M/r_0)]$，所以 Lorenz 时间与渐近平直的时间差一个常数因子，频率相应地 $\Omega_{\rm flat}=\Omega_{\rm Lorenz}(1-\alpha)$。ISCO 处 $\alpha=\sqrt2\,\epsilon/6$。Favata 2011 \cite{Favata2011} 据此给出渐近平直时间下的值
+\textbf{检验一、二只核对了线性展开本身，低阶模式、正则化、外推和 ISCO 公式 \eqref{eq:isco-shift} 都还没有经过检验，要确认整条计算链是对的，就必须算出一个别人已经算过的最终结果。}最合适的对照是 Schwarzschild 中的 ISCO 频率移动。Barack 和 Sago 2009 \cite{BarackSago2009} 用小偏心轨道上的引力自力，在 Lorenz 规范中算出 Schwarzschild 的 ISCO 频率移动 $\Delta\Omega_{\rm isco}/\Omega_{\rm isco}=0.4870\,\epsilon$，此后的改进值为 $0.4869\pm0.0004$。这个值用的是 Lorenz 规范的时间坐标。Damour 2010 \cite{Damour2010} 指出，Lorenz 规范的单极子在无穷远不趋于零，$h_{tt}\to-2\alpha$，$\alpha=mE/[r_0(1-2M/r_0)]$，所以 Lorenz 时间与渐近平直的时间差一个常数因子，频率相应地 $\Omega_{\rm flat}=\Omega_{\rm Lorenz}(1-\alpha)$。ISCO 处 $\alpha=\sqrt2\,\epsilon/6$。Favata 2011 \cite{Favata2011} 据此给出渐近平直时间下的值
 \begin{equation}
 \frac{\Delta\Omega_{\rm isco}}{\Omega_{\rm isco}}=0.4869-\frac{\sqrt2}6=0.2512\pm0.0004
 \end{equation}
 （按总质量 $M+m$ 归一化写作 $1.2512$）。我们的 $\ell=0$ 在外侧是 $\delta M$、$\delta Q$ 的静态解，$h_{tt}\to0$，时间是渐近平直的，所以应当与 $0.2512$ 比较。
 
-\textbf{结论：对。}第 \ref{sec:isco-extrap} 节的外推给出 $0.2509$--$0.2515$（3、4 次多项式，三种点集），与 $0.2512\pm0.0004$ 一致。依赖规范的量与他们不同，这是应该的：ISCO 半径的移动在我们的规范中是 $+1.54M$，Lorenz 规范中是 $-3.27M$ \cite{BarackSago2009}，$6M$ 处的径向自力我们是 $-0.047$，他们是 $+0.0245$。
+我们的结果与之一致。第 \ref{sec:isco-extrap} 节的外推给出 $0.2509$--$0.2515$（3、4 次多项式，三种点集），与 $0.2512\pm0.0004$ 一致。依赖规范的量与他们不同，这是应该的：ISCO 半径的移动在我们的规范中是 $+1.54M$，Lorenz 规范中是 $-3.27M$ \cite{BarackSago2009}，$6M$ 处的径向自力我们是 $-0.047$，他们是 $+0.0245$。
 
-\textbf{这一检验是怎样通过的。}第一次外推只用了 $6.15$--$8M$ 的 5 个半径，得到 $0.25$--$0.29$，我们当时以 $0.4870$ 为目标，差将近一半。我们没有调整程序去迁就文献值，而是先做了检验一和二，确认线性展开没有错，再查到 Lorenz 规范的时间归一化问题，之后补算 $6.05$--$6.45M$ 的近 ISCO 半径，外推收敛到 $0.2512$。
+这项检验并不是一次就通过的。第一次外推只用了 $6.15$--$8M$ 的 5 个半径，得到 $0.25$--$0.29$，我们当时以 $0.4870$ 为目标，差将近一半。我们没有调整程序去迁就文献值，而是先做了检验一和二，确认线性展开没有错，再查到 Lorenz 规范的时间归一化问题，之后补算 $6.05$--$6.45M$ 的近 ISCO 半径，外推收敛到 $0.2512$。
 
 \subsubsection{检验四：近日点进动}\label{sec:isco-check4}
 
-\textbf{为什么要检验：检验三要外推到 ISCO，外推本身可能带入误差，而且只检验了一个点。近日点进动在任意半径上都是规范不变量，可以在每个计算过的半径上直接检验 $O(e)$ 的保守自力，不经过外推，并且覆盖从弱场到强场。}
-
-\textbf{检验类型：与文献比较。}
-
-\textbf{跟谁比较、比较什么：}Damour 2010 \cite{Damour2010} 把近日点进动 $K=\Omega_\phi/\Omega_r$ 的自力修正写成
+\textbf{检验三要外推到 ISCO，外推本身可能带入误差，而且只检验了一个点。近日点进动在任意半径上都是规范不变量，可以在每个计算过的半径上直接检验 $O(e)$ 的保守自力，不经过外推，并且从弱场一直覆盖到强场。}这项检验与三篇文献比较。Damour 2010 \cite{Damour2010} 把近日点进动 $K=\Omega_\phi/\Omega_r$ 的自力修正写成
 \begin{equation}
 \frac1{K^2}=1-6x+\epsilon\,\rho(x),\qquad x=\big[(M+m)\,\Omega_\phi\big]^{2/3}.
 \end{equation}
@@ -1736,7 +1720,7 @@ $(3,3,-1)$ & $\phantom{-}0.076358+0.100797\,{\rm i}$ & $\phantom{-}0.076358+0.10
 \end{equation}
 $4x_0$ 一项来自 $x$ 中的总质量 $M+m$（\texttt{p50\_periastron.py}）。
 
-\textbf{结论：对，精度约 $3\times10^{-4}$。}
+结果列在下表中，与文献一致，精度约 $3\times10^{-4}$。
 
 \begin{center}
 \small
@@ -1755,21 +1739,15 @@ $r_0/M$ & $x$ & $\rho$（本文） & 对照值 & 相对差\\
 \end{center}
 弱场中与后牛顿展开的差别从 $30M$ 的 $0.32\%$ 降到 $50M$ 的 $0.061\%$，比值 5.3，接近 $x^3$ 的比值 4.6，说明剩下的差别是下一阶（$x^5$）后牛顿项，不是程序误差。强场中与 Barack--Damour--Sago 的数值逐点一致到 $(2$--$4)\times10^{-4}$，而且我们的值系统性地略低。我们查了这个偏低的来源：$r_0=8M$ 处把 $\ell$ 求和从 31 提高到 41，$\rho$ 从 $0.406668$ 变为 $0.406710$，差距缩小 $40\%$，变化主要来自 $F^1_\phi$（变了 $4\times10^{-4}$，$F^r_1$ 几乎不变），所以偏低来自 $F^1_\phi$ 在 $\ell\le31$ 时的正则化截断。$F^1_\phi$ 在 ISCO 公式中的系数 $\gamma$ 很小（$6M$ 处 $-0.0027$），这一截断对 $\Delta\Omega_{\rm isco}$ 的影响小于 $10^{-4}$，在文献值本身 $\pm0.0004$ 的误差之内。
 
-\textbf{与检验三的关系。}ISCO 处 $1/K^2=0$，所以 $\rho(1/6)$ 与 ISCO 频率移动是同一个量：按大黑洞质量和渐近平直时间，$\Delta\Omega_{\rm isco}/\Omega_{\rm isco}=\frac32\rho(1/6)-1$ \cite{BarackDamourSago2010}。$\frac32\times0.83413-1=0.2512$，正是检验三的文献值。检验三和检验四因此是同一物理量的两种算法，互相印证。
+检验四与检验三其实是同一个物理量的两种算法。ISCO 处 $1/K^2=0$，所以 $\rho(1/6)$ 与 ISCO 频率移动是同一个量：按大黑洞质量和渐近平直时间，$\Delta\Omega_{\rm isco}/\Omega_{\rm isco}=\frac32\rho(1/6)-1$ \cite{BarackDamourSago2010}。$\frac32\times0.83413-1=0.2512$，正是检验三的文献值，两项检验互相印证。
 
 \subsubsection{检验五：带电粒子的弱场极限}\label{sec:isco-check5}
 
-\textbf{为什么要检验：检验一到四都是不带电的纯引力情形，电磁部分完全没有被检验到，包括电磁主函数的重建、电磁自力的 $O(e)$ 展开和第 \ref{sec:isco-low} 节新加的 $\ell=1$ 辐射磁偶极。而方程 B 和 C 的差别恰恰在电磁部分。}
-
-\textbf{检验类型：与文献比较（解析结果）。}
-
-\textbf{跟谁比较、比较什么：}Smith 和 Will 1980 \cite{SmithWill1980} 算出，Schwarzschild 中静止电荷受到一个排斥的电磁自力，弱场中为 $F^r\approx(q/m)^2M/r^3$（每单位质量）。它是中心力，对偏心轨道给出
+\textbf{检验一到四都是不带电的纯引力情形，电磁部分完全没有经过检验，包括电磁主函数的重建、电磁自力的 $O(e)$ 展开和第 \ref{sec:isco-low} 节新加的 $\ell=1$ 辐射磁偶极，而方程 B 和 C 的差别恰恰在电磁部分。}弱场中有一个解析结果可以对照。Smith 和 Will 1980 \cite{SmithWill1980} 算出，Schwarzschild 中静止电荷受到一个排斥的电磁自力，弱场中为 $F^r\approx(q/m)^2M/r^3$（每单位质量）。它是中心力，对偏心轨道给出
 \begin{equation}
 F^r_0\approx\frac{(q/m)^2M}{r_0^3},\qquad F^r_1=-r_0\frac{\dd F^r}{\dd r}\approx\frac{3(q/m)^2M}{r_0^3},
 \end{equation}
-而 $F^1_\phi$ 在牛顿极限下为零（中心力没有力矩），只能是后牛顿量级。$F^1_\phi$ 的自然尺度取 $r_0F^r_0/(f_0u^\phi)$，即 $F^1_t=0$ 时由正交条件 \eqref{eq:isco-orth} 得到的值。我们用方程 B，$Q=0$，$q/m=1$。
-
-\textbf{结论：对。}
+而 $F^1_\phi$ 在牛顿极限下为零（中心力没有力矩），只能是后牛顿量级。$F^1_\phi$ 的自然尺度取 $r_0F^r_0/(f_0u^\phi)$，即 $F^1_t=0$ 时由正交条件 \eqref{eq:isco-orth} 得到的值。我们用方程 B（$Q=0$，$q/m=1$）在 $50M$ 和 $100M$ 处计算，结果与预期一致。
 
 \begin{center}
 \small
