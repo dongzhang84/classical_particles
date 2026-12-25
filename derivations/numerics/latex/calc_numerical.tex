@@ -56,11 +56,11 @@ m\,\partial\sqrt{H^{\rm R}}=-q\,\partial\Phi^{\rm R},
 
 数值计算要用的背景是 RN 黑洞，小天体在它外面运动。第一篇的精确解检验恰好是反过来的构型：背景是裸奇点。所以本篇的第一个情形把同一个检验换成角色互换的构型：大源是次极端 RN 黑洞，小源是静止于其外的超临界点源。这个情形有两个作用。一是给出参考答案：静态平衡的一阶修正在这里能精确求出，逐 $\ell$ 的数值方法必须重现它，这是对后面圆轨道计算的校准。二是把第一篇的检验推广到本篇真正要用的背景上。
 
-本文档的组织与第一篇的工作文档相同：先写各情形共用的方法，再按情形从简单到复杂逐章推进，每章记录设定、推导、中间结果、程序和检验，写论文时从这里取材。第 \ref{sec:master} 章是共用的方法：RN 扰动逐 $\ell$ 的场方程、两个主函数及由它们重建场的公式、点源的源模式。第 \ref{sec:step1} 章是情形 1，静态平衡构型：先给出设定和约定（电真空中 Komar 积分随积分面变化，质量的定义需要先说清楚），检验 Bini、Geralico 和 Ruffini 的一阶闭式场，说明它在粒子处的正则值和正则梯度都为零，所以自力全部来自 $\ell=0$ 齐次解的选择，再按约定补上齐次解，得到不变量形式的平衡修正，与第一篇的 $B_1$ 比较，并用角色互换的 Alekseev--Belinski 精确解做场层面的直接检验，最后用第 \ref{sec:master} 章的方法逐 $\ell$ 重现这一结果。第 \ref{sec:circ} 章是情形 2，圆轨道上的一阶自力，比较检验粒子、只算电磁自力、完全耦合三种运动方程，是本篇的主体。第 \ref{sec:insp} 章是情形 3，把第 \ref{sec:circ} 章各半径处的能量损失率连起来，积分出绝热旋进的轨道，比较只算电磁自力与完全耦合两种方程的旋进。
+本文档的组织与第一篇的工作文档相同：先写各情形共用的方法，再按情形从简单到复杂逐章推进，每章记录设定、推导、中间结果、程序和检验，写论文时从这里取材。第 \ref{sec:master} 章是共用的方法：RN 扰动逐 $\ell$ 的场方程、两个主函数及由它们重建场的公式、点源的源模式。第 \ref{sec:step1} 章是情形 1，静态平衡构型：先给出设定和约定（电真空中 Komar 积分随积分面变化，质量的定义需要先说清楚），检验 Bini、Geralico 和 Ruffini 的一阶闭式场，说明它在粒子处的正则值和正则梯度都为零，所以自力全部来自 $\ell=0$ 齐次解的选择，再按约定补上齐次解，得到不变量形式的平衡修正，与第一篇的 $B_1$ 比较，并用角色互换的 Alekseev--Belinski 精确解做场层面的直接检验，最后用第 \ref{sec:master} 章的方法逐 $\ell$ 重现这一结果。第 \ref{sec:circ} 章是情形 2，圆轨道上的一阶自力，比较检验粒子、只算电磁自力、完全耦合三种运动方程，是本篇的主体。第 \ref{sec:insp} 章是情形 3，把第 \ref{sec:circ} 章各半径处的能量损失率连起来，积分出绝热旋进的轨道，比较只算电磁自力与完全耦合两种方程的旋进。第 \ref{sec:isco} 章是情形 4，把频域程序推广到偏心率一阶，计算两种方程给出的 ISCO 频率移动。
 
 \textbf{本篇的主结论：对 RN 黑洞旁的带电小天体，引力与电磁的耦合不是小修正。现有文献只算电磁自力（电磁近似），它在耗散部分漏掉引力辐射，并因忽略大黑洞的反冲而算错电偶极辐射；在保守部分，它给出的固定频率红移在异号电荷时只有完全耦合结果的 0.1\%--2\%，同号时符号相反，荷质比接近大黑洞时误差放大到完全耦合结果的 40 倍。耦合的自力此前没有人算过：Burton--Osburn 只算了耦合的能流，Lu 等只算了电磁自力。}
 
-本文档中新的部分，在正文相应位置用黑体标出，汇总如下。判断“新”的依据是 2026 年 12 月的文献复查（\texttt{docs/numerics/literature-check.md}）。\textbf{（一）发现并改正 Burton--Osburn 由 $K$ 重建 $h_{rr}$ 的式子中三个电磁项的符号错误，并对他们的偶宇称主函数关系做了逐条独立检验（第 \ref{sec:masterfn} 节）。（二）RN 黑洞旁静止平衡的带电小天体，一阶自力对平衡条件的修正，以固定大黑洞自身通量质量和电荷为约定，写成不变量形式 \eqref{eq:Cown}，它只来自 $\ell=0$ 齐次解（第 \ref{sec:reg}--\ref{sec:eq} 节）。（三）这个修正换成总质量约定后与第一篇的 $B_1$ 恒等，并与角色互换的 Alekseev--Belinski 精确解逐点一致，从而 Alekseev--Belinski 的参数正是两个源各自的通量质量和电荷（第 \ref{sec:eq}、\ref{sec:ab} 节）。（四）首次在 RN 中把耦合的度规扰动和电磁扰动逐模式数值重建出来，并在两种规范中做模式求和正则化，重现了 \eqref{eq:Cown}（第 \ref{sec:modesum} 节）。（五）发现 Burton--Osburn 奇宇称 Maxwell 方程的整体符号与他们自己的流分解相反，附录 A 的源中三项缺复共轭，改正后电荷守恒和径向力平衡在机器精度内成立（第 \ref{sec:circ-modes} 节）。（六）电磁近似（B）不只漏掉引力辐射，还因忽略大黑洞的反冲而算错电偶极辐射：系统偶极矩是 $(q-Qm/M)\mathbf x_p$，B 只算了 $q\mathbf x_p$，同号时高估、异号时低估，荷质比相同时 B 给出本应消失的偶极辐射（第 \ref{sec:circ-results} 节）。（七）构造了带电情形的红移类不变量 $z=\tfrac12h_{uu}+(q/m)a_u$，证明它在螺旋对称的引力和电磁规范变换下不变，因而可以直接在 Regge--Wheeler 规范中计算，并用它比较 B 与 C 的保守部分：B 一般只有 C 的几十分之一到几分之一，同号近平衡时 B 反而高估（第 \ref{sec:circ-reg}、\ref{sec:circ-C}、\ref{sec:circ-results} 节）。（八）带电完全耦合情形的径向自力（求和方法沿用 Thompson--Wardell--Whiting 在 Regge--Wheeler 规范中的做法，Schwarzschild 中与他们一致到 $10^{-8}$），以及固定频率下红移的一阶修正 $\Delta u^t$；方程 B 在同号电荷时连符号都算反（第 \ref{sec:circ-Fr}、\ref{sec:circ-results} 节）。（九）第一次比较了完全耦合与电磁近似的旋进：电磁近似的误差方向随荷质比反转，异号电荷时把旋进算慢 2.4 到 11 倍，同号且荷质比接近大黑洞时算快 3 到 17 倍，并在轨道图上直接画出大黑洞绕质心的反冲与偶极辐射的抵消（第 \ref{sec:insp-compare}、\ref{sec:insp-orbit} 节）。}方程 C 的圆轨道能流（耗散部分）Burton--Osburn 2020 已经算过，本篇是复现，并补了能量平衡和远处偶极极限两项独立检验；方程 B 的能流是复现 Lu 等 2026；方程 A 是已知结果。闭式场本身、Bonnor 条件和主函数形式沿用文献，只做了检验。
+本文档中新的部分，在正文相应位置用黑体标出，汇总如下。判断“新”的依据是 2026 年 12 月的文献复查（\texttt{docs/numerics/literature-check.md}）。\textbf{（一）发现并改正 Burton--Osburn 由 $K$ 重建 $h_{rr}$ 的式子中三个电磁项的符号错误，并对他们的偶宇称主函数关系做了逐条独立检验（第 \ref{sec:masterfn} 节）。（二）RN 黑洞旁静止平衡的带电小天体，一阶自力对平衡条件的修正，以固定大黑洞自身通量质量和电荷为约定，写成不变量形式 \eqref{eq:Cown}，它只来自 $\ell=0$ 齐次解（第 \ref{sec:reg}--\ref{sec:eq} 节）。（三）这个修正换成总质量约定后与第一篇的 $B_1$ 恒等，并与角色互换的 Alekseev--Belinski 精确解逐点一致，从而 Alekseev--Belinski 的参数正是两个源各自的通量质量和电荷（第 \ref{sec:eq}、\ref{sec:ab} 节）。（四）首次在 RN 中把耦合的度规扰动和电磁扰动逐模式数值重建出来，并在两种规范中做模式求和正则化，重现了 \eqref{eq:Cown}（第 \ref{sec:modesum} 节）。（五）发现 Burton--Osburn 奇宇称 Maxwell 方程的整体符号与他们自己的流分解相反，附录 A 的源中三项缺复共轭，改正后电荷守恒和径向力平衡在机器精度内成立（第 \ref{sec:circ-modes} 节）。（六）电磁近似（B）不只漏掉引力辐射，还因忽略大黑洞的反冲而算错电偶极辐射：系统偶极矩是 $(q-Qm/M)\mathbf x_p$，B 只算了 $q\mathbf x_p$，同号时高估、异号时低估，荷质比相同时 B 给出本应消失的偶极辐射（第 \ref{sec:circ-results} 节）。（七）构造了带电情形的红移类不变量 $z=\tfrac12h_{uu}+(q/m)a_u$，证明它在螺旋对称的引力和电磁规范变换下不变，因而可以直接在 Regge--Wheeler 规范中计算，并用它比较 B 与 C 的保守部分：B 一般只有 C 的几十分之一到几分之一，同号近平衡时 B 反而高估（第 \ref{sec:circ-reg}、\ref{sec:circ-C}、\ref{sec:circ-results} 节）。（八）带电完全耦合情形的径向自力（求和方法沿用 Thompson--Wardell--Whiting 在 Regge--Wheeler 规范中的做法，Schwarzschild 中与他们一致到 $10^{-8}$），以及固定频率下红移的一阶修正 $\Delta u^t$；方程 B 在同号电荷时连符号都算反（第 \ref{sec:circ-Fr}、\ref{sec:circ-results} 节）。（九）第一次比较了完全耦合与电磁近似的旋进：电磁近似的误差方向随荷质比反转，异号电荷时把旋进算慢 2.4 到 11 倍，同号且荷质比接近大黑洞时算快 3 到 17 倍，并在轨道图上直接画出大黑洞绕质心的反冲与偶极辐射的抵消（第 \ref{sec:insp-compare}、\ref{sec:insp-orbit} 节）。（十）第一次算出完全耦合时的 ISCO 频率移动：为此把频域程序推广到偏心率一阶（源位置求导叠加、扩展齐次解、准静态低阶模式加辐射磁偶极），Schwarzschild 中复现 $0.2512$。电磁近似在大多数参数下低估 2.4 到 14.5 倍，荷质比接近大黑洞时高估，并且丢掉了电荷符号决定移动方向这一定性特征（第 \ref{sec:isco-method}、\ref{sec:isco-results} 节）。}方程 C 的圆轨道能流（耗散部分）Burton--Osburn 2020 已经算过，本篇是复现，并补了能量平衡和远处偶极极限两项独立检验；方程 B 的能流是复现 Lu 等 2026；方程 A 是已知结果。闭式场本身、Bonnor 条件和主函数形式沿用文献，只做了检验。
 
 约定与第一篇相同：号差 $(-,+,+,+)$，$G=c=1$，Gauss 单位，$4\pi T_{ab}=F_{ac}F_b{}^c-\tfrac14 g_{ab}F^2$，$\nabla_bF^{ab}=4\pi j^a$，Lorentz 力为 $m\,u^b\nabla_bu^a=qF^a{}_bu^b$。静电势 $\Phi=-A_t$，RN 中 $\Phi=Q/r$。第一篇用 $M$、$q$ 记小黑洞的质量和电荷，本篇用 $M$、$Q$ 记背景 RN 黑洞，$m$、$q$ 记小天体。
 
@@ -1275,6 +1275,172 @@ $Q/M$ & $q/m$ & $r_{\rm in}/M$ & $\epsilon N_{\rm B}$ & $\epsilon N_{\rm C}$ & $
 \textbf{在观测上，这些差别是成千上万圈。}圈数差正比于 $1/\epsilon$，$\epsilon=10^{-3}$ 时从几百圈到上万圈，极端质量比 $\epsilon\sim10^{-5}$ 时可达百万圈，远超绝热近似 $O(1)$ 弧度的误差。用电磁近似建立的带电旋进波形，与完全耦合的波形完全错开。
 
 \paragraph{没有做的。}本章只做绝热阶。第 \ref{sec:circ} 章的保守修正进入一阶后绝热的相位（$O(1)$ 弧度），严格处理需要二阶自力。ISCO 附近的过渡到落入没有处理，演化终止在 $r_{\rm ISCO}+0.05M$，结论对终止点不敏感。
+
+\section{情形 4：ISCO 频率移动，方程 B 与 C}\label{sec:isco}
+
+第 \ref{sec:circ} 章的保守自力改变了每条圆轨道的频率，第 \ref{sec:insp} 章的旋进停在最内稳定圆轨道（ISCO）附近。本章计算保守自力造成的 ISCO 频率移动 $\Delta\Omega_{\rm isco}$。它是一个规范不变量，标志着强场中保守动力学的临界点，在 Schwarzschild 中是检验自力程序的标准量。本章要回答的问题是：\textbf{只算电磁自力（方程 B）时，ISCO 频率的移动与完全耦合（方程 C）相差多少，方向是否一致。}答案是：\textbf{电磁近似把 ISCO 频率移动低估 2.4 到 14.5 倍，荷质比接近大黑洞、电荷又大时反过来高估，并且完全看不出电荷同号、异号带来的定性差别。}
+
+ISCO 的判断需要偏心轨道上的自力，圆轨道上的自力不够。本章因此把第 \ref{sec:circ} 章的频域程序推广到偏心率的一阶，这是本章在数值方法上的主要工作。
+
+\subsection{ISCO 条件：为什么要偏心率一阶的自力}\label{sec:isco-cond}
+
+ISCO 是圆轨道从稳定变成不稳定的地方。判断一条圆轨道是否稳定，要把小天体稍微推离圆轨道，看它沿径向是振荡还是跑开，也就是看径向振荡频率 $\omega_r$ 的平方是正还是负。被推开后小天体沿一条略偏心的轨道运动，这时自力中有两样东西是圆轨道上没有的。一是保守自力的切向分量 $F_t$、$F_\phi$，它们在圆轨道上为零，在偏心轨道上正比于径向速度，使能量和角动量随半径起伏。二是径向自力随半径摆动的部分，它不等于沿圆轨道族对 $r$ 求导，因为偏心轨道上每个半径处的角速度与同半径圆轨道的角速度不同。下面的推导表明，这两者在 ISCO 条件中与 $F^r$ 同阶。（计划书中“近日点进动和 ISCO 由圆轨道的自力及其导数得到，不需要偏心轨道”的说法是错的。）
+
+\paragraph{轨道与自力的展开。}按 Barack 和 Sago 的参数化，把小偏心轨道写成
+\begin{equation}
+r_p(\tau)=r_0\left(1-e\cos\omega_r\tau\right)+O(e^2),
+\label{eq:isco-orbit}
+\end{equation}
+$r_0$ 是半通径，$\tau$ 是固有时（按背景度规归一化，与 \eqref{eq:eomC} 一致）。由时间反演对称，保守自力（每单位质量，已含因子 $\epsilon$）在 $O(e)$ 上的形式是
+\begin{equation}
+F^r=F^r_0+e\,F^r_1\cos\omega_r\tau,\qquad
+F_\phi=e\,\omega_r F^1_\phi\sin\omega_r\tau,\qquad
+F_t=e\,\omega_r F^1_t\sin\omega_r\tau .
+\label{eq:isco-Fexp}
+\end{equation}
+带电粒子的能量和角动量 $E=f\,u^t+(q/m)Q/r$、$L=r^2u^\phi$ 满足 $\dd E/\dd\tau=-F_t$、$\dd L/\dd\tau=F_\phi$，所以沿轨道它们是半径的函数，
+\begin{equation}
+E(r)=E_0-F^1_t\,\frac{r-r_0}{r_0},\qquad L(r)=L_0+F^1_\phi\,\frac{r-r_0}{r_0},\qquad F^r(r)=F^r_0-F^r_1\,\frac{r-r_0}{r_0}.
+\end{equation}
+四速度与自力正交，$u^aF_a=0$，在 $O(e)$ 上给出
+\begin{equation}
+u^t_0F^1_t+\frac{r_0F^r_0}{f_0}+u^\phi_0F^1_\phi=0 .
+\label{eq:isco-orth}
+\end{equation}
+所以 $F^1_t$ 不是独立的。圆轨道只确定 $F^r_0$，\eqref{eq:isco-orth} 只确定 $F^1_t$ 与 $F^1_\phi$ 的一个组合，$F^r_1$ 和 $F^1_\phi$ 必须由偏心轨道算出。
+
+\paragraph{径向频率。}径向方程是
+\begin{equation}
+\ddot r=\mathcal F(r,E,L)+F^r,\qquad
+\mathcal F=-\tfrac12ff'\,(u^t)^2+rf\,(u^\phi)^2+\frac qm\,\frac{fQ}{r^2}\,u^t,
+\end{equation}
+其中 $u^t=(E-qQ/(mr))/f$，$u^\phi=L/r^2$，$\Gamma^r{}_{rr}\dot r^2$ 一项是 $O(e^2)$。圆轨道的 $E_0$、$L_0$ 由 $\mathcal F(r_0,E_0,L_0)+F^r_0=0$ 和归一化条件确定，到 $O(\epsilon)$。把 \eqref{eq:isco-orbit} 代入并线性化，
+\begin{equation}
+\redbox{\omega_r^2=-\frac{\dd}{\dd r}\Big[\mathcal F\big(r,E(r),L(r)\big)+F^r(r)\Big]_{r_0}
+=\hat\omega_r^2+\alpha\,F^r_0+\beta\,F^r_1+\gamma\,F^1_\phi}
+\label{eq:isco-wr}
+\end{equation}
+$\hat\omega_r^2$ 是检验粒子（方程 A）的径向频率，$\alpha$、$\beta$、$\gamma$ 是 $(r_0,Q,q/m)$ 的已知函数（\texttt{p45\_isco\_formula.py} 用符号运算推出，并在数值上调用）。同样，圆轨道频率为 $\Omega=\hat\Omega\,(1+\kappa F^r_0)$。$Q=q=0$ 时 \eqref{eq:isco-wr} 化为
+\begin{equation}
+\alpha=-\frac{3(r_0-4M)}{r_0(r_0-3M)},\qquad \beta=\frac1{r_0},\qquad \gamma=-\frac{2\sqrt{M(r_0-3M)}}{r_0^4},\qquad
+\kappa=-\frac{r_0(r_0-3M)}{2Mf_0},
+\end{equation}
+与 Barack--Sago 2009 的结果逐项相同。推导中曾有一处程序错误：sympy 按顺序做代换时，$\delta E$ 中的 $F^r_0$ 被乘了两次 $\epsilon$，$\alpha$ 因此多出一项，改用同时代换后与 Barack--Sago 一致。
+
+\paragraph{ISCO 的移动。}检验粒子的 ISCO 在 $\hat\omega_r^2(r_c)=0$ 处（带电时由 \texttt{p45} 数值求根，例如 $Q/M=0.6$、$q/m=0.5$ 时 $r_c=5.4094M$）。记 \eqref{eq:isco-wr} 中的自力部分为 $S(r_0)=\alpha F^r_0+\beta F^r_1+\gamma F^1_\phi$，则
+\begin{equation}
+\Delta r_{\rm isco}=-\frac{S(r_c)}{\hat\omega_r^{2\prime}(r_c)},\qquad
+\frac{\Delta\Omega_{\rm isco}}{\Omega_{\rm isco}}=\frac{\dd\ln\hat\Omega}{\dd r}\bigg|_{r_c}\Delta r_{\rm isco}+\kappa(r_c)\,F^r_0(r_c).
+\label{eq:isco-shift}
+\end{equation}
+$\Delta r_{\rm isco}$ 依赖规范，$\Delta\Omega_{\rm isco}$ 不依赖（在保持轨道周期性的有界规范变换下）。下面所有结果以 $\epsilon=m/M$ 为单位，频率以大黑洞质量 $M$ 和渐近平直的时间度量。
+
+\subsection{数值方法：频域程序推广到偏心率一阶}\label{sec:isco-method}
+
+\paragraph{为什么不直接算偏心轨道。}偏心轨道的标准做法是在时域积分，或在频域对 $(\ell,m,n)$ 三重求和并用扩展齐次解。我们只需要 $O(e)$，可以把第 \ref{sec:circ} 章的圆轨道程序做线性展开：只出现 $n=0$（圆轨道本身，振幅在 $O(e)$ 上不变）和 $n=\pm1$（频率 $\omega_{\pm}=m\Omega\pm\varpi$，$\varpi=\omega_r/u^t_0$ 是坐标时间中的径向频率）。求解器不用改，每个 $(\ell,m)$ 多解两个频率。
+
+\paragraph{轨道的线性化。}$E$、$L$ 在背景阶守恒，所以 \eqref{eq:isco-orbit} 给出（每单位 $e$）
+\begin{equation}
+\begin{aligned}
+&\delta r=-r_0\cos\varpi t,\qquad
+\delta u^t=\partial_ru^t\big|_{E,L}\,\delta r,\qquad
+\delta u^\phi=-\frac{2L}{r_0^3}\,\delta r,\\
+&u^r=r_0\,\omega_r\sin\varpi t,\qquad
+\delta\phi=\frac{1}{\varpi}\,\delta\!\left(\frac{u^\phi}{u^t}\right)\sin\varpi t .
+\end{aligned}
+\end{equation}
+$\delta\phi$ 正比于 $1/\varpi$，在 ISCO 处发散，所以计算放在 ISCO 外的一串半径上，再外推。
+
+\paragraph{源的叠加。}偏心轨道的源是沿 $r_p(t)$ 移动的 $\delta$ 函数，它的每个频率分量是一串位于不同半径 $r_s$ 的 $\delta$ 函数的叠加。对位于 $r_s$、投影系数为 $X$（第 \ref{sec:circ-modes} 节的 14 个投影，加上 $u^r\neq0$ 时出现的 $J^r$、$Q^{tr}$、$Q^{rr}$、$Q^r$、$P^r$）的 $\delta$ 源，频率 $\omega$ 下外侧的振幅由跳跃条件给出：$K(r_s,X)=\mathsf M(r_s)^{-1}\mathbf j(r_s,X)$，$\mathsf M$ 由四个齐次解在 $r_s$ 处的值构成。对一个径向周期做傅里叶平均，
+\begin{equation}
+C_{\pm1}=\tfrac12\Big[\delta r_c\,\partial_{r_s}K+K(\delta X_c)\Big]\pm\tfrac{\rm i}2\Big[K(\delta X_s)-{\rm i}m\,\delta\phi_s\,K\Big],
+\label{eq:isco-Cn}
+\end{equation}
+所有 $K$ 都在频率 $\omega_\pm$ 处取值，下标 $c$、$s$ 表示 $\cos\varpi t$、$\sin\varpi t$ 的系数。$\partial_{r_s}K$ 用四点中心差分。为此齐次解保留为稠密输出，覆盖 $[r_0-0.02r_0,\ r_0+0.02r_0]$（\texttt{ecc\_core.py}）。源投影的系数函数预先符号化并编译，一次 $K$ 约 10 毫秒。
+
+\paragraph{粒子处的场与力。}扩展齐次解定理保证：轨道两侧的单侧场就是各频率分量的振幅乘以扩展到粒子位置的齐次解。到 $O(e)$，一个 $(\ell,m)$ 模式在粒子处的力由四部分组成：$n=0$ 的场在 $r_p(t)$ 处取值（对半径求导）、四速度变化 $\delta u^t$、$\delta u^\phi$、$u^r$、相位调制 ${\rm i}m\,\delta\phi$，以及 $n=\pm1$ 的场。力用 \eqref{eq:eomC} 的完整形式，包括 $u^r\neq0$ 时投影算子 $P^{ab}=g^{ab}+u^au^b$ 的全部分量，并同时算出 $F^r$、$F_t$、$F_\phi$（\texttt{ecc\_force.py}）。投影算子使每个模式自动满足 $u\cdot F=0$，这同时检验了线性化是否自洽。
+
+\paragraph{低阶模式。}$\ell=0$ 和 $\ell=1$ 奇宇称没有主函数，需要单独处理。$\ell=0$ 取 $K=h_{tr}=a_r=0$ 的规范，这时 Einstein 方程的 $tt$、$rr$ 分量和 Gauss 定律都不含时间导数，所以每一时刻的场就是粒子位于 $r_p(t)$、四速度为 $u(t)$ 时的静态解（第 \ref{sec:circ-lowmodes} 节）。外侧只依赖 $E$ 和 $q$，沿轨道不变。内侧是纯规范 $h_{tt}=\alpha(t)f$，它随时间的变化通过 $\partial_th$ 进入力。$\ell=1$ 奇宇称取 $h_r=0$，$t\phi$ 方程同样不含时间导数。令 $h_t=r^2y$，它积分为
+\begin{equation}
+r^4y'=-4Q\,a_o+C,
+\label{eq:isco-l1}
+\end{equation}
+$C$ 内外各为常数，跳跃 $\Delta C=r_p^2[h_t']$ 沿轨道不变，$r\phi$ 方程保证 $C$ 不随时间变化（场与黑洞的总角动量守恒）。电磁部分 $a_o$ 在 $\omega\neq0$ 时与引力解耦，因为奇宇称主方程中电磁对引力的耦合系数正比于 $(\ell+2)(\ell-1)$。所以 $n=\pm1$ 的 $a_o$ 是一个真实辐射的磁偶极，按出射、入射条件单独求解，$n=0$ 用静态耦合解。$h_t$ 由 \eqref{eq:isco-l1} 对 $a_o$ 积分得到，内侧的刚性转动常数由 $y$ 在运动的粒子处连续确定（\texttt{p47\_ecc\_low.py}、\texttt{p51\_l1odd\_ecc.py}）。第一次实现时漏了这个连续条件，内侧 $F^r$ 的 $O(e)$ 部分与纯引力的准静态结果差 4 倍，加上之后一致到 $10^{-6}$。
+
+\paragraph{正则化。}$O(e)$ 的每一部分都按第 \ref{sec:circ-Fr} 节的做法，在标量调和的 $j$ 模式上拟合大 $j$ 常数 $B$ 并减去。耗散部分（$F^r$ 的 $\sin$ 项、$F_t$ 和 $F_\phi$ 的 $\cos$ 项）指数收敛，拟合出的 $B$ 为零。保守部分（$F^r$ 的 $\cos$ 项、$F_t$ 和 $F_\phi$ 的 $\sin$ 项）趋于常数，按 $1/[(2j-1)(2j+3)]$ 的规律逼近，拟合稳定在 $10^{-7}$。有一个数值细节：对半径求导的步长起初取 $2\times10^{-3}r_0$，高 $j$ 模式在粒子附近变化快，本应与 $j$ 无关的单侧跳跃项在 $j=30$ 时漂移了 $10^{-6}$，$F^r_1$ 因此有 $3\times10^{-3}$ 的误差。步长改为 $4\times10^{-4}r_0$ 后，再减小到 $1.5\times10^{-4}r_0$，结果只变 $4\times10^{-6}$。
+
+\paragraph{外推到 ISCO。}$\delta\phi\propto1/\varpi$，ISCO 处不能直接算。我们在 $r_c+0.05$、$0.1$、$0.2$、$0.4$、$0.8M$ 五个半径上算出 $S$ 和 $F^r_0$，用多项式外推到 $r_c$ 后代入 \eqref{eq:isco-shift}。$\Delta\Omega_{\rm isco}$ 对 $S$ 非常敏感（Schwarzschild 中 $\partial(\Delta\Omega/\Omega)/\partial S=162$），所以外推的多项式次数取 3，误差估计取 2 次与 3 次之差。
+
+\paragraph{计算量。}$j\le30$，每个半径 Schwarzschild 约 80 秒，带电时方程 B 约 1 分钟，方程 C 约 8 分钟（4 核）。9 组参数、两种方程、每组 5 个半径共 90 个点，约 7 小时（\texttt{p52\_isco\_scan.py}）。
+
+\subsection{检验}\label{sec:isco-checks}
+
+\paragraph{检验一：振幅与有限偏心率的直接积分。}取 $e=10^{-4}$ 的精确 Schwarzschild 偏心测地线，在 3000 个点上直接对 $K(r_p(t),X(t))$ 做傅里叶积分，得到 $n=\pm1$ 的振幅。它与线性化公式 \eqref{eq:isco-Cn} 在 $(\ell,m)=(2,2)$、$(3,1)$、$(2,0)$、$(3,3)$ 上一致到 $10^{-7}$。
+
+\paragraph{检验二：粒子处的力。}用直接积分得到的振幅，在若干时刻算出粒子处每个模式的单侧力，与 $F_0+e(F_c\cos\varpi t+F_s\sin\varpi t)$ 比较。$e=2\times10^{-4}$ 时差别在 $10^{-3}$ 到 $10^{-4}$，正是 $O(e)$ 余项的大小。正则化后的总力满足 \eqref{eq:isco-orth}，残差 $10^{-11}$。
+
+\paragraph{检验三：Schwarzschild 的 ISCO 频率移动。}Barack 和 Sago 2009 给出 $\Delta\Omega_{\rm isco}/\Omega_{\rm isco}=0.4870\,\epsilon$。这个值是在 Lorenz 规范的时间下得到的，而 Lorenz 规范在无穷远不是渐近平直的：$h_{tt}$ 趋于常数 $-2\alpha$，在 ISCO 处 $\alpha=\sqrt2\,\epsilon/6$。换到渐近平直的时间，要减去 $\sqrt2/6$，得到 $0.4869-0.2357=0.2512\pm0.0004$（Favata 2011，按总质量归一化写作 $1.2512$）。我们的规范在无穷远渐近平直，在 $6.05$--$8M$ 的 7 个半径上计算并外推，得到 $0.2510$--$0.2515$（3、4 次多项式，两组半径），与 $0.2512$ 一致。我们第一次外推时只有 5 个较远的半径，得到 $0.25$--$0.29$，与 $0.4870$ 差将近一半。我们先用检验一、二排除了程序错误，再查到这个时间归一化问题。ISCO 半径的移动在我们的规范中是 $+1.54M$，Lorenz 规范中是 $-3.27M$，这是依赖规范的量。
+
+\paragraph{检验四：近日点进动。}近日点进动 $K=\Omega_\phi/\Omega_r$ 在任意半径上都是规范不变量。Damour 把它的自力修正写成 $1/K^2=1-6x+\epsilon\rho(x)$，$x=(M_{\rm tot}\Omega)^{2/3}$，后牛顿展开为
+\begin{equation}
+\begin{aligned}
+\rho(x)={}&14x^2+\Big(\frac{397}2-\frac{123\pi^2}{16}\Big)x^3\\
+&+\Big(-\frac{215729}{180}+\frac{58265\pi^2}{1536}+\frac{1184}{15}\gamma_E-\frac{2496}{15}\ln2+\frac{1458}5\ln3+\frac{592}{15}\ln x\Big)x^4+\cdots
+\end{aligned}
+\end{equation}
+由我们的 $F^r_0$、$S$ 和 $u^t$ 的修正，在固定 $\Omega$ 下算出 $\rho$（\texttt{p50\_periastron.py}）。$r_0=30M$、$50M$ 时与上式分别差 $1.6\%$ 和 $0.4\%$，换算成 $x^5$ 项的系数分别是 7500 和 7800，几乎相同，说明剩下的差别正是下一阶后牛顿项。向 ISCO 外推得到 $\rho(1/6)\approx0.83$，文献值是 $0.8342$。$x_{\rm isco}$ 处 $1/K^2=0$，所以 $\rho(1/6)$ 与检验三的 ISCO 移动是同一个量的两种算法，二者相互印证。
+
+\paragraph{检验五：带电粒子的弱场极限。}Schwarzschild 中（$Q=0$）方程 B 的保守电磁自力在弱场中由 Smith--Will 斥力主导，$F^r\approx(q/m)^2M/r^3$。对偏心轨道这给出 $F^r_0\approx(q/m)^2M/r_0^3$、$F^r_1=-r_0\,\dd F^r/\dd r\approx3(q/m)^2M/r_0^3$，而 $F^1_\phi$ 是后牛顿小量（中心力不产生力矩）。$q/m=1$ 时，$r_0=50M$ 处 $F^r_0r_0^3/M=0.9913$、$F^r_1r_0^3/(3M)=0.9931$，$100M$ 处分别为 $0.9954$、$0.9960$，偏差随 $M/r$ 减半。$F^1_\phi$ 与其自然尺度 $r_0F^r_0/(f_0u^\phi)$ 之比从 $-0.074$ 变为 $-0.038$，同样减半。这一检验覆盖了电磁部分的全部偏心机制，包括辐射的磁偶极。
+
+\subsection{结果：方程 B 与 C 的 ISCO 频率移动}\label{sec:isco-results}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{cccccc}
+\hline
+$Q/M$ & $q/m$ & $r_c/M$ & 方程 B & 方程 C & C/B\\
+\hline
+% rows generated by pipeline/p53_isco_table_fig.py
+0.3 & -0.5 & 5.8785 & 0.0425 & 0.3706 & 8.7\\
+0.3 & +0.5 & 5.8686 & 0.0456 & 0.2357 & 5.2\\
+0.3 & +0.3 ($=Q/M$) & 5.8630 & 0.0162 & 0.2344 & 14.5\\
+0.6 & -0.5 & 5.5021 & 0.0465 & 0.4818 & 10.4\\
+0.6 & +0.5 & 5.4094 & 0.0543 & 0.1980 & 3.6\\
+0.6 & +0.6 ($=Q/M$) & 5.4244 & 0.0796 & 0.1928 & 2.4\\
+0.9 & -0.5 & 4.7711 & 0.0605 & 0.6957 & 11.5\\
+0.9 & +0.5 & 4.3189 & 0.0852 & 0.2210 & 2.6\\
+0.9 & +0.9 ($=Q/M$) & 4.5471 & 0.3339 & 0.2170 & 0.6\\
+\hline
+\end{tabular}
+\caption{ISCO 频率移动 $\Delta\Omega_{\rm isco}/(\epsilon\,\Omega_{\rm isco})$。$r_c$ 是检验粒子的 ISCO。不带电时为 $0.2512$。外推误差（2 次与 3 次多项式之差）不超过 $1\%$。}
+\label{tab:isco}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/isco_shift.pdf}
+\caption{ISCO 频率移动随荷质比的变化。蓝：方程 C（完全耦合）。橙：方程 B（只算电磁自力）。点线：不带电的 $0.2512$。}
+\label{fig:isco-shift}
+\end{figure}
+
+表 \ref{tab:isco} 和图 \ref{fig:isco-shift} 给出 9 组参数的结果，有三个特点。
+
+\textbf{第一，电磁近似在大多数参数下把 ISCO 频率移动低估数倍。}方程 B 的移动在 $0.016$ 到 $0.085$ 之间，方程 C 在 $0.19$ 到 $0.70$ 之间，比值从 2.4 到 14.5。原因是方程 B 漏掉了引力自力，而引力自力本身的贡献（不带电时 $0.251$）比电磁自力大一个量级。荷质比 $|q/m|\lesssim1$ 时电磁自力正比于 $q^2$，比引力自力小。
+
+\textbf{第二，完全耦合下，电荷符号决定移动比不带电时大还是小。}异号电荷时，移动随 $Q/M$ 单调增大：$0.37$、$0.48$、$0.70$，在 $Q/M=0.9$ 时接近不带电值的 3 倍。同号电荷时，移动都略低于不带电值，在 $0.19$ 到 $0.24$ 之间。方程 B 在两种情形下几乎相同（$Q/M=0.3$ 时 $0.043$ 对 $0.046$），看不出这个差别，随 $Q/M$ 的变化方向也不对。
+
+\textbf{第三，荷质比接近大黑洞、电荷又大时，误差方向反转。}$Q/M=q/m=0.9$ 时方程 B 给出 $0.334$，方程 C 给出 $0.217$，电磁近似反而高估 1.5 倍。这时 $qQ=0.81\,mM$，电斥力与引力接近平衡，方程 B 的电磁自力被放大，而完全耦合中这部分被大黑洞的反冲抵消（第 \ref{sec:circ-C} 节的偶极抵消）。这与第 \ref{sec:insp-compare} 节旋进的规律相同：远离平衡时电磁近似太弱，接近平衡时太强。
+
+\subsection{小结}\label{sec:isco-summary}
+
+\textbf{我们第一次算出了带电小天体在 RN 黑洞旁、引力与电磁完全耦合时的 ISCO 频率移动。}这需要偏心率一阶的保守自力，我们为此把第 \ref{sec:circ} 章的频域程序推广到小偏心率：在频域中对源的位置求导并叠加，用扩展齐次解在粒子处取值，把 $\ell=0$、$\ell=1$ 处理为准静态的引力部分加上辐射的磁偶极。整套方法在 Schwarzschild 中复现了渐近平直时间下的 ISCO 频率移动 $0.2512$（我们得到 $0.2510$--$0.2515$），并与后牛顿近日点进动和 Smith--Will 弱场极限一致。
+
+\textbf{我们发现电磁近似对 ISCO 的误差不但大，而且方向随荷质比反转。}在大多数参数下它把移动低估 2.4 到 14.5 倍，荷质比接近大黑洞、电荷又大时反过来高估 1.5 倍。完全耦合下，电荷同号还是异号决定了 ISCO 频率的移动比不带电时小还是大，这一定性特征在电磁近似中完全消失。
+
+\textbf{第 \ref{sec:circ} 到 \ref{sec:isco} 章的三个可观测量给出同一幅图像。}耗散方面的能流和旋进、保守方面的红移，以及这里的 ISCO 频率，都表明只算电磁自力的近似在定性上就是错的。它漏掉引力自力，又忽略大黑洞的反冲而算错电偶极效应，误差的方向随荷质比反转。
+
+\paragraph{没有做的。}本章只算到偏心率一阶，只做了 9 组参数，没有做 $Q/M=0.99$。近日点进动随频率的完整曲线可以用同一套数据算出，本章只用它做了检验。
 
 \appendix
 %======================================================================

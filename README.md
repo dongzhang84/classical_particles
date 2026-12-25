@@ -37,7 +37,7 @@
 
 **数值计算（系列第三篇，2026-12-21 开始）**：在 RN 黑洞背景中数值求解带电小天体的完全耦合一阶自力，在规范不变量上量化只算电磁自力这一现有近似的误差。计划书 [`docs/numerics/proposal-numerics.md`](docs/numerics/proposal-numerics.md)，文献复查 [`docs/numerics/literature-check.md`](docs/numerics/literature-check.md)，工作文档 [`derivations/numerics/latex/calc_numerical.pdf`](derivations/numerics/latex/calc_numerical.pdf)。
 
-进度（2026-12-24）：静态平衡的校准完成（两种规范的模式求和与解析结果一致到 $10^{-11}$）。圆轨道（第四章）完成：方程 B 复现 Lu 等 2026（能流和径向自力），方程 C 的能流复现 Burton–Osburn 2020，保守部分（不变量 z、径向自力、固定频率红移）为新结果，Schwarzschild 中与 Detweiler、Blanchet 等和 Thompson–Wardell–Whiting 一致。旋进（第五章）完成：方程 C 复现 Burton–Osburn 的相位差（1–5%）。主要结论：只算电磁自力的近似在定性上就是错的，它忽略了大黑洞的反冲而算错电偶极辐射，同号电荷时红移修正符号相反，旋进的误差方向随荷质比反转（异号时慢 2.4–11 倍，同号近平衡时快 3–17 倍）。
+进度（2026-12-24）：静态平衡的校准完成（两种规范的模式求和与解析结果一致到 $10^{-11}$）。圆轨道（第四章）完成：方程 B 复现 Lu 等 2026（能流和径向自力），方程 C 的能流复现 Burton–Osburn 2020，保守部分（不变量 z、径向自力、固定频率红移）为新结果，Schwarzschild 中与 Detweiler、Blanchet 等和 Thompson–Wardell–Whiting 一致。旋进（第五章）完成：方程 C 复现 Burton–Osburn 的相位差（1–5%）。ISCO 频率移动（第六章）完成：频域程序推广到偏心率一阶，Schwarzschild 中复现 0.2512。主要结论：只算电磁自力的近似在定性上就是错的，它忽略了大黑洞的反冲而算错电偶极辐射，同号电荷时红移修正符号相反，旋进的误差方向随荷质比反转（异号时慢 2.4–11 倍，同号近平衡时快 3–17 倍），ISCO 频率移动在大多数参数下被低估 2.4–14.5 倍、接近平衡时被高估。
 
 ## 早期内容
 
