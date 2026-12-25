@@ -47,10 +47,11 @@ def model_funcs(model):
     return freqs, ins, (x.min() + rc, x.max() + rc)
 
 fig, axs = plt.subplots(1, 2, figsize=(7.0, 3.6), constrained_layout=True)
+R_START = float(os.environ.get('R_START', '0')) or None
 info = {}
 for ax, model, col, name in ((axs[0], 'B', ORANGE, 'equation B (EM only)'), (axs[1], 'C', BLUE, 'equation C (fully coupled)')):
     freqs, ins, (rlo, rhi) = model_funcs(model)
-    r_start, r_end = rhi, rlo
+    r_start, r_end = (min(R_START, rhi) if R_START else rhi), rlo
     def rhs(t, y):
         r0, psi, ph = y
         Om, Omr, dphis, _, drdt = freqs(r0)
@@ -78,7 +79,8 @@ for ax, model, col, name in ((axs[0], 'B', ORANGE, 'equation B (EM only)'), (axs
     ax.set_aspect('equal'); ax.set_xlabel(r'$x/M$'); ax.set_ylabel(r'$y/M$')
     lim = 1.15*r_start
     ax.set_xlim(-lim, lim); ax.set_ylim(-lim, lim)
-fig.savefig('../latex/figures/isco_ecc_inspiral.pdf'); fig.savefig('../latex/figures/isco_ecc_inspiral.png', dpi=150)
+out = os.environ.get('FIG_OUT', '../latex/figures/isco_ecc_inspiral')
+fig.savefig(out + '.pdf'); fig.savefig(out + '.png', dpi=150)
 print(f'Q={Q} q/m={qm} eps={eps} e={e} r_c={rc:.4f}')
 for m, (no, nr, adv, T) in info.items():
     print(f'  {m}: {no:.2f} orbits, {nr:.2f} radial periods, mean periapsis advance {adv:.1f} deg per radial period, t = {T:.0f} M')
