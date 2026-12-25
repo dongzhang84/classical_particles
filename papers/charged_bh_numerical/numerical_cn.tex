@@ -32,17 +32,36 @@
 %======================================================================
 \section{引言}\label{sec:intro}
 
-\subsection{研究对象与动机}\label{sec:intro-motivation}
-\todo{带电小天体在带电黑洞旁的运动，引力辐射反作用与电磁辐射反作用同时存在，两者耦合。}
+一个小物体在弯曲时空中运动时，它自身产生的场会反过来作用于它，使轨道偏离背景中的测地线或 Lorentz 力轨道，这种作用称为自力，它的耗散部分就是辐射反作用 \citep{PoissonPoundVega2011,BarackPound2019}。本文研究一个具体而又不平凡的情形：质量为 $m$、电荷为 $q$ 的带电小黑洞，在质量为 $M$、电荷为 $Q$ 的 Reissner--Nordstr\"om（RN）黑洞 \citep{Reissner1916,Nordstrom1918} 旁运动。这时小黑洞同时受到三种自力：它自身电磁场产生的电磁自力，正比于 $q^2$，它自身引力场产生的引力自力，正比于 $m^2$，以及两者的耦合，正比于 $qm$。耦合来自背景电场：小黑洞的电磁扰动通过能量--动量张量成为度规扰动的源，它的度规扰动又通过 Maxwell 方程扰动背景电场。对带电黑洞，荷质比满足 $|q|/m\le1$，三种自力的量级相当，没有一个小参数能把它们分开，也就没有理由只保留其中一种。问题是：在这种情况下，小黑洞的轨道究竟怎样演化，旋进多快，轨道频率怎样被修正，最内稳定圆轨道（ISCO）在哪里。
 
-\subsection{已有工作与空白}\label{sec:intro-prior}
-\todo{只算电磁自力的近似（Lu 等 2026 \cite{Lu2026}；超荷问题 Zimmerman 等 2013 \cite{Zimmerman2013}）；耦合情形只有能流（Burton--Osburn 2020 \cite{BurtonOsburn2020}）；耦合的保守自力、旋进和 ISCO 都没有人算过。}
+自力的运动方程有很长的历史。在平直时空中，\citet{Abraham1905} 和 \citet{Lorentz1909} 从带电球模型得到辐射反作用力，\citet{Dirac1938} 把它写成协变形式。\citet{DeWittBrehme1960} 把电磁自力推广到弯曲时空，出现了依赖粒子过去历史的尾巴项。只有质量时，一阶自力由 \citet{MinoSasakiTanaka1997} 和 \citet{QuinnWald1997} 的 MiSaTaQuWa 方程描述，\citet{GrallaWald2008} 从场方程的一族解推出了它，适用于包括黑洞在内的任意小物体。引力与电磁耦合的情形较晚才被处理。\citet{ZimmermanPoisson2014} 把耦合的扰动当作一个多分量场，导出了电真空中带电质点的一阶运动方程，其中“运动由正则场驱动”这一步沿用了 \citet{DetweilerWhiting2003} 的处方。\citet{LinzFriedmanWiseman2014b} 从模式求和正规化出发研究了同一问题，依靠的是质量重整化的假设。这两项工作的结果一致，但都没有从场方程本身推出这条规则。
 
-\subsection{主要结论}\label{sec:intro-results}
-\todo{先亮主张，再概括三类可观测量的结果和验证。}
+我们在前一篇文章 \citep{ZhangMotion} 中补上了这一步。从 Einstein--Maxwell 场方程的一族精确解出发，用匹配渐近展开，我们推出了无自旋带电小黑洞在一般电真空中的一阶运动方程：它就是检验粒子的 Lorentz 力方程在世界线附近的线性化，其中的度规扰动和电磁扰动取 Detweiler--Whiting 正则场，近区本身不产生额外的局部力。我们还把推导推进到二阶，并用 \citet{AlekseevBelinski2007} 的两 RN 源平衡精确解做了检验。这样，带电小黑洞的运动方程有了从第一性原理出发的基础。那篇文章只推导方程，没有计算一般轨道上自力的数值。
 
-\subsection{文章结构}\label{sec:intro-outline}
-\todo{各章内容。}
+方程确立以后，剩下的问题是定量的：耦合到底有多重要？现有的计算普遍只保留电磁自力，把背景时空和背景电场当作固定的，既不考虑小天体自身的引力，也不考虑耦合，下文称为电磁近似。\citet{ZimmermanVegaPoissonHaas2013} 在这一近似下研究带电粒子落入近极端 RN 黑洞能否使其超荷，结论是电磁自力的斥力阻止了超荷。\citet{Lu2026} 在同一近似下计算了 RN 黑洞旁圆轨道上的电磁自力，并把耦合列为下一步的工作。电磁近似在 $|q|/m\gg1$ 时有道理，但对带电黑洞 $|q|/m\le1$，它的可靠性从来没有被检验过。要检验它，必须把完整的耦合方程解出来，在同样的轨道上与电磁近似比较。
+
+自力的数值计算在不带电黑洞中已经很成熟。\citet{Detweiler2008} 引入了圆轨道上规范不变的红移量，\citet{BarackSago2009} 用小偏心轨道上的引力自力算出了 Schwarzschild 中 ISCO 频率的移动，\citet{BarackDamourSago2010} 算出了近日点进动的自力修正，\citet{DiazRivera2004} 做了标量电荷的情形。频域方法配合扩展齐次解 \citep{BarackOriSago2008,HopperEvans2010} 使偏心轨道上的计算变得高效，\citet{TWW2019} 给出了 Regge--Wheeler 规范中的正则化。在这些工作中大黑洞不带电，引力与电磁扰动在一阶上自动解耦，耦合问题根本不出现。带电黑洞的情形只有能流方面的结果。\citet{ZhuOsburn2018} 计算了不带电小天体落入 RN 黑洞时耦合的引力与电磁能流。\citet{BurtonOsburn2020} 把它推广到带电小天体，建立了耦合扰动的主函数，计算了能流和绝热旋进的相位差，但没有计算自力本身。表~\ref{tab:literature} 按可观测量和背景列出这些工作。
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{自力数值计算的已有工作与本文。行是可观测量，列是背景和所含的自力。电磁近似指只保留小天体的电磁自力，背景固定。}
+\label{tab:literature}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm}*{3}{>{\raggedright\arraybackslash}p{4.0cm}}}
+\hline
+ & 不带电黑洞，引力自力 & RN 黑洞，电磁近似 & RN 黑洞，完全耦合 \\
+\hline
+能流与旋进 & 已成熟 \citep{BarackPound2019} & Lu 等 2026 \citep{Lu2026}（能流） & Zhu、Osburn 2018 \citep{ZhuOsburn2018}（$q=0$），Burton、Osburn 2020 \citep{BurtonOsburn2020}。\textbf{本文}：与电磁近似比较 \\[6pt]
+保守自力与红移 & Detweiler 2008 \citep{Detweiler2008}，Thompson 等 2019 \citep{TWW2019} & Smith、Will 1980 \citep{SmithWill1980}（静止电荷），Zimmerman 等 2013 \citep{ZimmermanVegaPoissonHaas2013}，Lu 等 2026 \citep{Lu2026} & \textbf{本文} \\[6pt]
+ISCO 与近日点进动 & Barack、Sago 2009 \citep{BarackSago2009}，Barack、Damour、Sago 2010 \citep{BarackDamourSago2010} & \textbf{本文} & \textbf{本文} \\
+\hline
+\end{tabular}
+\end{table}
+
+所以耦合情形还有三个问题没有回答：保守自力是多少，包含耦合的旋进与电磁近似差多少，ISCO 怎样移动。这些问题没有被回答，有技术上的原因。耦合问题的模式求和没有解析的正则化参数，$\ell=0$、$1$ 的低阶模式要单独处理，而 ISCO 需要偏心轨道上的保守自力，耦合问题既没有偏心轨道的程序，也没有可以绕开偏心轨道的第一定律。
+
+本文求解前一篇文章的运动方程，回答这三个问题。\textbf{我们的结论是：电磁近似在定性上就是错的，它对三类可观测量的误差都很大，而且误差的方向随荷质比反转。}在耗散部分，电磁近似漏掉引力辐射，又因忽略大黑洞的反冲而算错电偶极辐射，异号电荷时把旋进算慢 2.4 到 11 倍，荷质比接近大黑洞时算快，最多 17 倍。在保守部分，它给出的固定频率红移在异号电荷时只有完全耦合结果的 $0.1\%$ 到 $2\%$，同号时符号相反。在强场中，它把 ISCO 频率的移动低估 2.4 到 14.5 倍，荷质比接近大黑洞时反过来高估，并且丢掉了完全耦合中由 $qQ$ 交叉项决定的电荷符号效应。为了得到这些结果，我们第一次算出了耦合情形的保守自力，并把圆轨道的频域程序线性展开到偏心率一阶，从而在没有偏心轨道程序和第一定律的情况下算出 ISCO 的移动。所有程序都在已知的极限下复现了文献：Schwarzschild 中的红移 \citep{Detweiler2008}、Regge--Wheeler 规范中的径向自力 \citep{TWW2019}、ISCO 频率移动 \citep{BarackSago2009} 和近日点进动 \citep{BarackDamourSago2010}，RN 中的耦合能流与旋进相位差 \citep{BurtonOsburn2020} 和电磁自力 \citep{Lu2026}，以及静止电荷的 Smith--Will 斥力 \citep{SmithWill1980}。第~\ref{sec:method} 节给出模型与方法，并用静态平衡构型校准，第~\ref{sec:circ}--\ref{sec:isco} 节依次给出圆轨道、绝热旋进和 ISCO 的结果，第~\ref{sec:concl} 节讨论这些结果的统一图像和意义。
 
 %======================================================================
 \section{模型与方法}\label{sec:method}
