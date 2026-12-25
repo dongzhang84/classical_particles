@@ -1,0 +1,140 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+
+\newcommand{\dd}{\mathrm d}
+% placeholder for text still to be written (shown in grey in the draft)
+\newcommand{\todo}[1]{\textcolor{gray}{[待写：#1]}}
+
+\title{RN 黑洞旁带电小天体的耦合自力：\\圆轨道、绝热旋进与 ISCO 频率移动}
+\author{Dong Zhang}
+\date{\today}
+
+\setlength{\emergencystretch}{1.5em}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\todo{摘要，一段。主张：只算电磁自力的近似在定性上是错的。证据：耗散（能流、旋进）、保守（红移）、强场临界点（ISCO 频率移动）三类可观测量，误差都大，且方向随荷质比反转。}
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{引言}\label{sec:intro}
+
+\subsection{研究对象与动机}\label{sec:intro-motivation}
+\todo{带电小天体在带电黑洞旁的运动，引力辐射反作用与电磁辐射反作用同时存在，两者耦合。}
+
+\subsection{已有工作与空白}\label{sec:intro-prior}
+\todo{只算电磁自力的近似（Lu 等 2026 \cite{Lu2026}；超荷问题 Zimmerman 等 2013 \cite{Zimmerman2013}）；耦合情形只有能流（Burton--Osburn 2020 \cite{BurtonOsburn2020}）；耦合的保守自力、旋进和 ISCO 都没有人算过。}
+
+\subsection{主要结论}\label{sec:intro-results}
+\todo{先亮主张，再概括三类可观测量的结果和验证。}
+
+\subsection{文章结构}\label{sec:intro-outline}
+\todo{各章内容。}
+
+%======================================================================
+\section{模型与方法}\label{sec:method}
+
+\subsection{三种运动方程}\label{sec:method-eom}
+\todo{方程 A（检验粒子）、B（只算电磁自力）、C（完全耦合）。方程 C 的推导与含义。取材：笔记第 4.1 节。}
+
+\subsection{RN 扰动的模式分解与主函数}\label{sec:method-master}
+\todo{Burton--Osburn 主函数、点源投影。取材：笔记第 2 章、第 4.2 节。}
+
+\subsection{频域求解与低阶模式}\label{sec:method-solver}
+\todo{边界条件、跳跃条件、$\ell=0,1$。取材：笔记第 4.2--4.3 节。}
+
+\subsection{模式求和正则化与规范不变量}\label{sec:method-reg}
+\todo{Regge--Wheeler 规范中的单侧求和，拟合 $B$；不变量 $z$、固定频率红移 $\Delta u^t$。取材：笔记第 4.5 节。}
+
+\subsection{校准：静态平衡构型}\label{sec:method-static}
+\todo{与 Alekseev--Belinski 精确解对照，模式求和重现闭式结果。取材：笔记第 3 章。}
+
+%======================================================================
+\section{圆轨道}\label{sec:circ}
+
+\subsection{能流}\label{sec:circ-flux}
+\todo{方程 B 与 C 的能流；偶极辐射被大黑洞反冲抵消。取材：笔记第 4.4、4.6 节。}
+
+\subsection{保守部分}\label{sec:circ-cons}
+\todo{不变量 $z$、径向自力、固定频率红移。取材：笔记第 4.5 节。}
+
+\subsection{方程 B 与 C 的比较}\label{sec:circ-compare}
+\todo{主要的表和图。取材：笔记第 4.6 节。}
+
+\subsection{检验}\label{sec:circ-checks}
+\todo{与 Detweiler、Burton--Osburn、Lu 等、Thompson--Wardell--Whiting 的对照。}
+
+%======================================================================
+\section{绝热旋进}\label{sec:insp}
+
+\subsection{绝热演化方程}\label{sec:insp-eqs}
+\todo{取材：笔记第 5.1--5.2 节。}
+
+\subsection{方程 B 与 C 的旋进}\label{sec:insp-compare}
+\todo{圈数表，误差方向随荷质比反转。取材：笔记第 5.3、5.6 节。}
+
+\subsection{复现 Burton--Osburn 的相位差}\label{sec:insp-bo}
+\todo{取材：笔记第 5.4 节。}
+
+\subsection{轨道与波形}\label{sec:insp-orbits}
+\todo{螺旋线、质心系两体轨迹、波形、偏心旋进示意（可选）。取材：笔记第 5.5 节。}
+
+%======================================================================
+\section{ISCO 频率移动}\label{sec:isco}
+
+\subsection{ISCO 条件}\label{sec:isco-cond}
+\todo{偏心率一阶的自力；带电 RN 中 $\alpha,\beta,\gamma,\kappa$ 的显式式子。取材：笔记第 6.1 节。}
+
+\subsection{偏心率一阶的频域方法}\label{sec:isco-method}
+\todo{源叠加、扩展齐次解、低阶模式（准静态引力部分与辐射磁偶极）。取材：笔记第 6.2 节。}
+
+\subsection{检验}\label{sec:isco-checks}
+\todo{Schwarzschild 中的 $0.2512$、近日点进动、Smith--Will 极限。取材：笔记第 6.3 节。}
+
+\subsection{结果}\label{sec:isco-results}
+\todo{方程 B 与 C 的比较、分解、$qQ$ 奇部分、接近平衡时的反转。可在此补算 $q/m=-1$。取材：笔记第 6.4 节。}
+
+%======================================================================
+\section{讨论与结论}\label{sec:concl}
+
+\subsection{统一的图像}\label{sec:concl-picture}
+\todo{三类可观测量的误差都随荷质比反转，原因相同。}
+
+\subsection{意义}\label{sec:concl-meaning}
+\todo{对有效单体模型校准的影响；对超荷问题的影响。}
+
+\subsection{局限与展望}\label{sec:concl-outlook}
+\todo{取材：笔记第 7 章。}
+
+%======================================================================
+\appendix
+
+\section{源投影}\label{app:sources}
+\todo{包括 $u^r\neq0$ 时新增的分量。}
+
+\section{低阶模式的推导}\label{app:lowmodes}
+\todo{$\ell=0$、$\ell=1$ 的圆轨道与偏心轨道情形。}
+
+\section{数值收敛与误差预算}\label{app:errors}
+\todo{}
+
+\section{数据表}\label{app:data}
+\todo{各半径的自力与 ISCO 外推。}
+
+\bibliographystyle{unsrtnat}
+\bibliography{paper}
+
+\end{document}
