@@ -69,10 +69,102 @@ ISCO 与近日点进动 & Barack、Sago 2009 \citep{BarackSago2009}，Barack、D
 \section{模型与方法}\label{sec:method}
 
 \subsection{三种运动方程}\label{sec:method-eom}
-\todo{方程 A（检验粒子）、B（只算电磁自力）、C（完全耦合）。方程 C 的推导与含义。取材：笔记第 4.1 节。}
+
+背景是 RN 时空，
+\begin{equation}
+\dd s^2=-f\,\dd t^2+f^{-1}\dd r^2+r^2\dd\Omega^2,\qquad f=1-\frac{2M}{r}+\frac{Q^2}{r^2},\qquad A=-\frac Qr\,\dd t,
+\label{eq:rn}
+\end{equation}
+采用 $G=c=1$ 和 Gauss 单位，背景电磁场 $F_{ab}=\partial_aA_b-\partial_bA_a$。小天体质量为 $m$、电荷为 $q$，世界线为 $z^a(\tau)$，$\tau$ 是背景度规下的固有时，四速度 $u^a=\dd z^a/\dd\tau$ 按背景度规归一化，$g_{ab}u^au^b=-1$。小参数是质量比 $\epsilon=m/M$，荷质比 $q/m$ 是独立的参数。对带电小黑洞 $|q|\le m$，本文的方法对任意荷质比都适用，但 $|q|>m$ 的物体不再是黑洞。作为一阶自力的源，小天体的能动量张量和电流取点源形式，
+\begin{equation}
+T^{ab}_{\rm p}=m\int u^au^b\,\frac{\delta^4(x-z(\tau))}{\sqrt{-g}}\,\dd\tau,\qquad
+j^a=q\int u^a\,\frac{\delta^4(x-z(\tau))}{\sqrt{-g}}\,\dd\tau,
+\label{eq:pointsrc}
+\end{equation}
+源放在零阶世界线上，算出的自力作为对这条世界线的一阶修正。$P^{ab}=g^{ab}+u^au^b$ 是垂直于 $u$ 的投影。
+
+本文比较三种运动方程。它们都包含背景中的引力和背景电场的 Lorentz 力，区别在于自力，也就在于要不要先解场方程、解哪一种场方程。
+
+方程 A 是检验粒子方程，没有自力，
+\begin{equation}
+m\,u^b\nabla_bu^a=q\,F^a{}_b\,u^b .
+\label{eq:eomA}
+\end{equation}
+它给出零阶轨道，另外两种方程的自力都在这条轨道上计算，自力引起的频率修正、旋进和 ISCO 移动也都相对于它度量。
+
+方程 B 是电磁近似。度规不动，在固定的 RN 背景上只解小天体电磁势扰动 $a_a$ 的 Maxwell 方程，
+\begin{equation}
+\nabla_bf^{ab}=4\pi j^a,\qquad f_{ab}=\partial_aa_b-\partial_ba_a,
+\label{eq:fieldB}
+\end{equation}
+取推迟解，按 Detweiler--Whiting 分解 $f=f^{\rm S}+f^{\rm R}$ 取出正则部分 $f^{\rm R}$ \citep{DetweilerWhiting2003}，代入
+\begin{equation}
+m\,u^b\nabla_bu^a=q\,F^a{}_b\,u^b+q\,f^{{\rm R}\,a}{}_b\,u^b .
+\label{eq:eomB}
+\end{equation}
+右边第二项是电磁自力。\citet{ZimmermanVegaPoissonHaas2013} 和 \citet{Lu2026} 用的都是这一方程。
+
+方程 C 是完全耦合方程。度规扰动 $h_{ab}$ 和电磁势扰动 $a_a$ 一起满足线性化的 Einstein--Maxwell 方程
+\begin{equation}
+\begin{aligned}
+\delta G_{ab}[h]-8\pi\,\delta T^{\rm EM}_{ab}[h,f]&=8\pi\,T^{\rm p}_{ab},\\
+\delta\big(\nabla_bF^{ab}\big)[h,f]&=4\pi j^a,
+\end{aligned}
+\label{eq:fieldC}
+\end{equation}
+$\delta$ 表示把 $g\to g+h$、$F\to F+f$ 代入后的一阶部分。两式通过背景电场 $F$ 耦合。电磁应力张量 $4\pi T^{\rm EM}_{ab}=F_{ac}F_b{}^c-\tfrac14g_{ab}F_{cd}F^{cd}$ 的一阶变分是
+\begin{equation}
+4\pi\,\delta T^{\rm EM}_{ab}=f_{ac}F_b{}^c+F_{ac}f_b{}^c-F_{ac}F_{bd}h^{cd}-\tfrac14h_{ab}F_{cd}F^{cd}-\tfrac14g_{ab}\big(2f_{cd}F^{cd}-2F_{ce}F_d{}^eh^{cd}\big),
+\label{eq:dTEM}
+\end{equation}
+Maxwell 方程的一阶变分是
+\begin{equation}
+\delta\big(\nabla_bF^{ab}\big)=\nabla_b\big(f^{ab}-h^{ac}F_c{}^b-h^{bc}F^a{}_c\big)+\tfrac12F^{ab}\nabla_bh,\qquad h=g^{cd}h_{cd},
+\label{eq:dMaxwell}
+\end{equation}
+指标都用背景度规升降。从这两式可以直接看出耦合的来源：引力方程的源里有 $F\cdot f$，即小天体的电场与背景电场的交叉应力能，Maxwell 方程里有 $h\cdot F$，即小天体的引力弯曲了背景电场。背景电场为零时两式分离，回到互不耦合的引力问题和电磁问题。我们用符号运算在一般的非真空度规上核对了这两个变分，取一般形式的 $h$、$F$、$f$，与直接对扰动参数求导的结果在一点上精确相等。
+
+解出推迟场并取正则部分 $h^{\rm R}$、$f^{\rm R}$ 后，代入运动方程。前一篇文章 \citep{ZhangMotion} 证明，带电小黑洞像检验粒子那样，在度规 $g+h^{\rm R}$、电磁场 $F+f^{\rm R}$ 中受 Lorentz 力运动。把这一结论写成背景时空中的协变方程，需要把 $g+h^{\rm R}$ 中的加速度和 Lorentz 力对 $h^{\rm R}$ 展开到一阶。设 $\tilde\tau$ 是 $g+h^{\rm R}$ 中的固有时，则 $\dd\tilde\tau/\dd\tau=1-\tfrac12h^{\rm R}_{uu}$，$h^{\rm R}_{uu}=h^{\rm R}_{cd}u^cu^d$，四速度变为 $\tilde u^a=(1+\tfrac12h^{\rm R}_{uu})u^a$，Christoffel 符号改变 $\delta\Gamma^a{}_{bc}=\tfrac12g^{ad}(\nabla_bh^{\rm R}_{dc}+\nabla_ch^{\rm R}_{db}-\nabla_dh^{\rm R}_{bc})$，升指标的逆度规改变 $-h^{{\rm R}\,ac}$。把这些代入 $\tilde u^b\tilde\nabla_b\tilde u^a=(q/m)\tilde g^{ac}\tilde F_{cb}\tilde u^b$，保留一阶，再投影到垂直于 $u$ 的方向（平行于 $u$ 的分量只反映固有时的重新标定），得到
+\begin{equation}
+\begin{aligned}
+m\,u^b\nabla_bu^a={}&q\,F^a{}_b\,u^b+q\,f^{{\rm R}\,a}{}_b\,u^b
+-m\,P^{ad}\Big(\nabla_ch^{\rm R}_{db}-\tfrac12\nabla_dh^{\rm R}_{cb}\Big)u^cu^b\\
+&-q\,P^a{}_e\,h^{{\rm R}\,ed}F_{db}\,u^b-\tfrac12q\,h^{\rm R}_{uu}\,F^a{}_d\,u^d .
+\end{aligned}
+\label{eq:eomC}
+\end{equation}
+右边依次是背景场的 Lorentz 力、电磁自力、引力自力（形式与 Schwarzschild 中的 MiSaTaQuWa 方程相同），以及两个由 $h^{\rm R}$ 和背景场 $F$ 共同构成的交叉项。后两项来自 Lorentz 力 $\tilde g^{ac}\tilde F_{cb}\tilde u^b$：升指标用的是含 $h^{\rm R}$ 的逆度规，四速度也被 $h^{\rm R}$ 重新归一化。在以零阶世界线为中心的加速 Fermi 坐标中，\eqref{eq:eomC} 的自力部分化为
+\begin{equation}
+F^{\rm self}_i=q\,f^{\rm R}_{i0}-m\,h^{\rm R}_{i0,0}+\tfrac12m\,h^{\rm R}_{00,i}-\tfrac12q\,h^{\rm R}_{00}E_i,
+\label{eq:Fself-fermi}
+\end{equation}
+$E_i=F_{i0}$ 是背景电场。约化时，引力项中协变导数带出的 $ma_jh^{\rm R}_{ij}$ 与交叉项 $-qh^{\rm R}_{ij}E_j$ 借零阶关系 $ma_i=qE_i$ 正好抵消，只剩最后一项。我们用符号运算对三个空间分量核对了这一约化。\eqref{eq:Fself-fermi} 正是前一篇文章推出的形式，也与 \citet{ZimmermanPoisson2014} 的方程一致，一阶上它们是同一个方程。
+
+方程 C 比方程 B 多出三样东西。第一是小天体自身的引力自力，正比于 $m^2$，方程 B 完全没有它，而对带电小黑洞它至少与正比于 $q^2$ 的电磁自力同阶。第二是电磁正则场本身不同：方程 C 中的 $f^{\rm R}$ 由耦合的 \eqref{eq:fieldC} 求得，小天体的电场经交叉应力能产生度规扰动，它的质量又扰动背景电场，这些反馈都进入 $f^{\rm R}$，这部分差别正比于 $Q$。第三是 \eqref{eq:Fself-fermi} 的最后一项，小天体自身引力造成的红移改变了它所感受的背景电场。这三样不能分开比较：自力的各项依赖规范，耦合部分也没有唯一的规范不变分法。能比较的是两种方程各自给出的规范不变的物理量，它们的差就是电磁近似的总误差，这正是本文第~\ref{sec:circ}--\ref{sec:isco} 节要计算的。最后要说明，\eqref{eq:eomC} 中的四速度按背景度规归一化，涉及物理固有时的量（例如红移）还要计入 $g+h^{\rm R}$ 中的归一化，第~\ref{sec:method-reg} 节会用到这一点。
 
 \subsection{RN 扰动的模式分解与主函数}\label{sec:method-master}
-\todo{Burton--Osburn 主函数、点源投影。取材：笔记第 2 章、第 4.2 节。}
+
+两种场方程都按球谐函数分解，逐个模式求解。时间依赖取 $e^{-{\rm i}\omega t}$，角向用 Martel--Poisson 的谐函数：标量 $Y_{\ell m}$，偶宇称矢量 $Y_A=D_AY$ 和张量 $Y_{AB}=[D_AD_B+\tfrac12\ell(\ell+1)\Omega_{AB}]Y$，奇宇称矢量 $X_A=-\varepsilon_A{}^BD_BY$ 和张量 $X_{AB}=-\tfrac12(\varepsilon_A{}^CD_B+\varepsilon_B{}^CD_A)D_CY$，其中 $D_A$、$\Omega_{AB}$、$\varepsilon_{AB}$ 是单位球面上的协变导数、度规和体积形式。赤道面上的点源同时激发两种宇称：$\ell+m$ 为偶数时只有偶宇称，为奇数时只有奇宇称。
+
+度规取 Regge--Wheeler 规范。偶宇称的非零分量是 $h_{tt}$、$h_{tr}$、$h_{rr}$（乘 $Y$）和 $h_{AB}=r^2K\Omega_{AB}Y$，电磁势取 $a_t$、$a_r$（乘 $Y$），角向部分为零。奇宇称只有 $h_{tA}=h_tX_A$、$h_{rA}=h_rX_A$ 和 $a_A=a_{\rm odd}X_A$。源也按谐函数投影，定义与 \citet{BurtonOsburn2020} 相同：电流有 $\mathcal J^t$、$\mathcal J^r$ 和角向的 $\mathcal J^\sharp$（偶）、$\mathcal J^\flat$（奇），能动量有偶宇称的 $\mathcal Q^{tt}$、$\mathcal Q^{tr}$、$\mathcal Q^{rr}$、$\mathcal Q^t$、$\mathcal Q^r$、$\mathcal Q^\flat$、$\mathcal Q^\sharp$ 和奇宇称的 $\mathcal P^t$、$\mathcal P^r$、$\mathcal P$，都对复共轭的谐函数积分。点源 \eqref{eq:pointsrc} 的每个投影都是一个系数乘 $\delta(r-r_p)$ 和相位 $e^{-{\rm i}m\phi_p}$，系数由 $u^a$ 和 $r_p$ 决定，完整的式子列在附录~\ref{app:sources}。圆轨道上只有 $\mathcal J^t$、$\mathcal J^\sharp$、$\mathcal J^\flat$、$\mathcal Q^{tt}$、$\mathcal Q^t$、$\mathcal Q^\flat$、$\mathcal Q^\sharp$、$\mathcal P^t$、$\mathcal P$ 九个不为零，带径向速度时还有 $\mathcal J^r$、$\mathcal Q^{tr}$、$\mathcal Q^{rr}$、$\mathcal Q^r$、$\mathcal P^r$（第~\ref{sec:isco} 节）。
+
+我们没有直接搬用已有的模式方程，而是把扰动代入 Einstein--Maxwell 方程，线性化，再按谐函数投影，自己推出了每个模式的场方程，然后与 \citet{BurtonOsburn2020} 逐项比较。偶宇称的十个方程在几组参数下逐项相同。比较时要注意用 $G_{ab}-8\pi T_{ab}$ 而不是 $R_{ab}-8\pi T_{ab}$：两者在真空中等价，但按源投影时相差 $-\tfrac12g_{ab}R^{(1)}$。奇宇称的三个 Einstein 方程也逐项相同，但 Maxwell 方程的比值精确为 $-1$。由 $\nabla_bF^{ab}=4\pi j^a$ 和他们自己的电流分解算出的 $\mathcal J^\flat$，是他们给出的式子的相反数。偶宇称和奇宇称的度规部分都一致，所以这不是谐函数约定的问题，而是他们奇宇称 Maxwell 方程的整体符号与源的定义相反。
+
+\citet{BurtonOsburn2020} 把每种宇称的场用一个引力主函数和一个电磁主函数表示，记 $\psi=(h,a)$。两者满足耦合的主方程
+\begin{equation}
+f\,(f\psi')'+\big(\omega^2+V\big)\psi=\mathcal A\,\delta(r-r_p)+\mathcal B\,\delta'(r-r_p),\qquad
+V=\begin{pmatrix}\alpha_\ell&\beta_\ell\\ \gamma_\ell&\sigma_\ell\end{pmatrix},
+\label{eq:master}
+\end{equation}
+撇号表示对 $r$ 的导数。源项 $\mathcal A$、$\mathcal B$ 由源的投影组成，其中含 $\mathcal Q^{tt}$ 和 $\mathcal J^t$ 的径向导数，所以主函数在粒子处有跳跃。这一形式的好处是频率不出现在分母上，$\omega=0$ 的静态模式可以直接用。耦合来自势矩阵的非对角元。偶宇称的 $\beta_\ell$、$\gamma_\ell$ 和奇宇称的 $\beta_\ell$ 正比于 $Q$，奇宇称的 $\gamma_\ell=fQ(\ell+2)(\ell-1)/(2r^3)$。$Q=0$ 时两个方程分离，引力主函数化为 Zerilli--Moncrief 和 Cunningham--Price--Moncrief 函数。奇宇称的 $\gamma_\ell$ 在 $\ell=1$ 时也为零，这时电磁主函数单独满足一个方程，第~\ref{sec:isco} 节会用到这一点。方程 B 没有度规扰动，只剩电磁主函数，势为 $-f\ell(\ell+1)/r^2$，两种宇称都是同一形式。
+
+由主函数可以重建全部场。奇宇称的引力主函数 $h^{\rm odd}=\lambda^{-1}(\mathrm i\omega rh_r-2h_t+rh_t'+4Qa_{\rm odd}/r)$，$\lambda=(\ell+2)(\ell-1)/2$，反过来
+\begin{equation}
+h_t=\frac{rf}{2}\,h^{\rm odd\,\prime}+\frac f2\,h^{\rm odd},\qquad h_r=-\frac{\mathrm i\omega r}{2f}\,h^{\rm odd},\qquad a_{\rm odd}=a^{\rm odd},
+\end{equation}
+在粒子以外成立。偶宇称先由主函数得到 $K$ 和 $a_t$、$a_r$，再由 $K$ 得到 $h_{rr}$、$h_{tr}$、$h_{tt}=f^2h_{rr}$，式子较长，列在附录~\ref{app:sources}。我们对这套主函数关系做了逐条的独立检验：任取场函数，由场方程算出源（这样的源自动满足守恒律），再由主函数的定义算出主函数，逐条检查重建式、主方程的系数和源项。只有一条不成立，即由 $K$ 重建 $h_{rr}$ 的式子，残差是 $4Qf^{-2}(a_t'+2a_t/r+\mathrm i\omega a_r)$，也就是原式中三个电磁项的符号整体反了，改正后的式子见附录~\ref{app:sources}。改正后做反向检验，由主函数及其一阶导数和任意守恒的源重建全部场，代回十个场方程，残差在 30 位求值的相消底线以内。他们的数值计算只用了主方程和能流，不涉及 $h_{rr}$ 的重建，所以这处错误不影响他们的结果，但对本文从主函数重建场、计算保守自力是关键的。
+
+源的投影本身我们用两种办法检验。一是守恒律：点源的能动量和电荷守恒要求投影满足五个关系（偶宇称四个，奇宇称一个），其中径向的一条就是轨道的力平衡，几组参数下五个关系都在机器精度内成立。二是与 \citet{BurtonOsburn2020} 附录的比较：$\mathcal J^\sharp$、$\mathcal Q^t$、$\mathcal P$ 三项与我们的符号相反，因为他们用的是 $Y_\phi$、$X_{\phi\phi}$ 而不是它们的复共轭，与他们自己的投影定义不一致，按他们的式子电荷守恒 ${\rm i}\omega\mathcal J^t+\ell(\ell+1)\mathcal J^\sharp/r_p^2=0$ 不成立。本文的源一律按附录~\ref{app:sources} 的式子，奇宇称电磁主方程的源按上面的符号改正。
 
 \subsection{频域求解与低阶模式}\label{sec:method-solver}
 \todo{边界条件、跳跃条件、$\ell=0,1$。取材：笔记第 4.2--4.3 节。}
